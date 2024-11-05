@@ -75,6 +75,10 @@ lint() {
   docker-compose run --rm -u "$USER_UID:$GROUP_GID" app pnpm run lint
 }
 
+fixLint() {
+  docker-compose run --rm -u "$USER_UID:$GROUP_GID" app pnpm run fix
+}
+
 format() {
   docker-compose run --rm -u "$USER_UID:$GROUP_GID" app pnpm run format
 }
@@ -120,6 +124,9 @@ do
       ;;
     format)
       format
+      ;;
+    fixLint)
+      fixLint
       ;;
     *)
       echo "Invalid argument : $param"
