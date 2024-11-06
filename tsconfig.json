@@ -33,6 +33,9 @@
       "@cgi-learning-hub/icons": [
         "node_modules/@cgi-learning-hub/icons"
       ],
+      "@cgi-learning-hub/theme": [
+        "node_modules/@cgi-learning-hub/theme"
+      ]
     }
   },
   "include": [

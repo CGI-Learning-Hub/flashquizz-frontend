@@ -3,14 +3,18 @@
 import { FC } from "react";
 import { useTranslation } from "react-i18next";
 
-import { Example } from "@/components/Example/Example";
+import { Header } from "@/components/Header";
+import { headerImages } from "./utils";
+import { MainWrapper } from "./style";
+import { MainView } from "@/containers/MainView";
 
 export const HomePage: FC = () => {
-  const { t } = useTranslation();
   return (
     <div>
-      <Example></Example>
-      {t("flashquizz.hello")}
+      <Header items={headerImages} />
+      <MainWrapper>
+        <MainView />
+      </MainWrapper>
     </div>
   );
 };
