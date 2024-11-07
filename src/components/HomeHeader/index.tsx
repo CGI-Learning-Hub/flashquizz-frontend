@@ -1,5 +1,5 @@
 import { FC } from "react";
-import { HomeHeaderWrapper, Img } from "./style";
+import { boxButtonStyle, BreadscrumbsStyle, buttonStyle, HomeHeaderWrapper, Img, LinkStyle } from "./style";
 import { Box, Breadcrumbs, Link } from "@mui/material";
 import { METATITLE } from "@/core/const";
 import { useTranslation } from "react-i18next";
@@ -11,24 +11,25 @@ export const HomeHeader: FC = () => {
 
   return (
     <HomeHeaderWrapper>
-      <Box>
+      <Box sx={BreadscrumbsStyle}>
         <Img
-          alt="Flashquizz logo"
-          src="/logo.png"
+          src="/images/logo.svg"
+          alt="Logo Flashquizz"
         />
         <Breadcrumbs>
-          <Link underline="hover" color="inherit" href="/">
+          <Link underline="hover" color="inherit" href="/" sx={LinkStyle}>
             {METATITLE}
           </Link>
-          <Link>
+          <Link underline="hover" color="inherit" href="/" sx={LinkStyle}>
             {t("flashquizz.breadscumbs.home")}
           </Link>
         </Breadcrumbs>
       </Box>
-      <Box>
+      <Box sx={boxButtonStyle}>
         <Button
           color="primary"
           onClick={() => {}}
+          style={buttonStyle}
         >
           {t("flashquizz.home.create.quizz")}
         </Button>

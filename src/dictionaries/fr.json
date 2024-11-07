@@ -1,4 +1,7 @@
 {
   "flashquizz.breadscumbs.home": "Mes quizz",
-  "flashquizz.home.create.quizz": "Créer un flashquizz"
+  "flashquizz.home.create.quizz": "Créer un flashquizz",
+  "flashquizz.home.tabs.myquizz": "Mes quizz",
+  "flashquizz.home.tabs.bin": "Corbeille",
+  "flashquizz.home.searchbar.placeholder": "Recherche (titre, auteur, éditeur, etc.)"
 }

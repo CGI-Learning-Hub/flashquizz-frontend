@@ -4,8 +4,11 @@ export interface TabsProps {
   tabs: TabItem[];
 }
 
+export interface TabWrapperProps {
+  isSelected: boolean;
+}
+
 export interface TabItem {
   name: string;
-  fn: () => void;
   icon: React.ReactNode;
 }
