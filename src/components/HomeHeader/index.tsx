@@ -1,22 +1,36 @@
-import { FC } from "react";
-import { boxButtonStyle, BreadscrumbsStyle, buttonStyle, HomeHeaderWrapper, Img, LinkStyle } from "./style";
-import { Box, Breadcrumbs, Link } from "@mui/material";
-import { METATITLE } from "@/core/const";
-import { useTranslation } from "react-i18next";
 import { Button } from "@cgi-learning-hub/ui";
+import MenuIcon from "@mui/icons-material/Menu";
+import { Box, Breadcrumbs, IconButton, Link } from "@mui/material";
+import { FC } from "react";
+import { useTranslation } from "react-i18next";
 
-export const HomeHeader: FC = () => {
+import { METATITLE } from "@/core/const";
+import { flexStartBoxStyle } from "@/core/style/boxStyles";
 
+import {
+  BreadscrumbsStyle,
+  HomeHeaderWrapper,
+  Img,
+  LinkStyle,
+  MenuButtonStyle,
+  boxButtonStyle,
+  buttonStyle,
+} from "./style";
+import { HomeHeaderProps } from "./types";
+
+export const HomeHeader: FC<HomeHeaderProps> = ({ onMenuClick }) => {
   const { t } = useTranslation();
 
   return (
     <HomeHeaderWrapper>
-      <Box sx={BreadscrumbsStyle}>
-        <Img
-          src="/images/logo.svg"
-          alt="Logo Flashquizz"
-        />
-        <Breadcrumbs>
+      <Box sx={MenuButtonStyle}>
+        <IconButton edge="start" color="inherit" onClick={onMenuClick} sx={{ mr: 2 }}>
+          <MenuIcon />
+        </IconButton>
+      </Box>
+      <Box sx={flexStartBoxStyle}>
+        <Img src="/images/logo.svg" alt="Logo Flashquizz" />
+        <Breadcrumbs sx={BreadscrumbsStyle}>
           <Link underline="hover" color="inherit" href="/" sx={LinkStyle}>
             {METATITLE}
           </Link>
@@ -26,14 +40,10 @@ export const HomeHeader: FC = () => {
         </Breadcrumbs>
       </Box>
       <Box sx={boxButtonStyle}>
-        <Button
-          color="primary"
-          onClick={() => {}}
-          style={buttonStyle}
-        >
+        <Button color="primary" onClick={() => {}} style={buttonStyle}>
           {t("flashquizz.home.create.quizz")}
         </Button>
       </Box>
     </HomeHeaderWrapper>
-  )
-}
+  );
+};

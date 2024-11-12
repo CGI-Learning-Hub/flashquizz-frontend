@@ -13,4 +13,3 @@ type UserData = {
 };
 
 export type UsersData = UserData[];
-

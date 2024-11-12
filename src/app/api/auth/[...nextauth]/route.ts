@@ -1,6 +1,7 @@
 import NextAuth from "next-auth";
 import type { NextAuthOptions } from "next-auth";
 import type { NextRequest } from "next/server";
+
 import { authOptions } from "@/auth.config";
 
 type NextAuthAppRouteHandler = (request: NextRequest) => Promise<Response>;

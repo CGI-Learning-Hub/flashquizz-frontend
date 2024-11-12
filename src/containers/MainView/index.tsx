@@ -1,37 +1,47 @@
+import Bin from "@mui/icons-material/DeleteForever";
+import QuizIcon from "@mui/icons-material/Quiz";
 import { Box } from "@mui/material";
-import { FC } from "react";
-import { HomeContainer, mainViewWrapperStyle, QuizzContainer, SearchContainer } from "./style";
+import { FC, useState } from "react";
+import { useTranslation } from "react-i18next";
+
+import { AllQuizz } from "@/components/AllQuizz";
 import { HomeHeader } from "@/components/HomeHeader";
+import { SearchBar } from "@/components/SearchBar";
+import { Sidebar } from "@/components/Sidebar";
 import { Tabs } from "@/components/Tabs";
 import { TabItem } from "@/components/Tabs/types";
-import { SearchBar } from "@/components/SearchBar";
-import { AllQuizz } from "@/components/AllQuizz";
-import { useTranslation } from "react-i18next";
-import QuizIcon from '@mui/icons-material/Quiz';
-import Bin from '@mui/icons-material/DeleteForever';
+
+import { HomeContainer, QuizzContainer, SearchContainer, mainViewWrapperStyle } from "./style";
 
 export const MainView: FC = () => {
-
   const { t } = useTranslation();
+  const [sidebarOpen, setSidebarOpen] = useState<boolean>(false);
 
   const tabs: TabItem[] = [
     {
       name: t("flashquizz.home.tabs.myquizz"),
-      icon: <QuizIcon />
+      icon: <QuizIcon />,
     },
     {
       name: t("flashquizz.home.tabs.bin"),
-      icon: <Bin />
-    }
-  ]
+      icon: <Bin />,
+    },
+  ];
+
+  const handleMenuClick = () => {
+    setSidebarOpen(true);
+  };
+
+  const handleSidebarClose = () => {
+    setSidebarOpen(false);
+  };
 
   return (
     <Box sx={mainViewWrapperStyle}>
-      <HomeHeader />
+      <HomeHeader onMenuClick={handleMenuClick} />
+      <Sidebar open={sidebarOpen} onClose={handleSidebarClose} tabs={tabs} />
       <HomeContainer>
-        <Tabs 
-          tabs={tabs}
-        />
+        <Tabs tabs={tabs} />
         <QuizzContainer>
           <SearchContainer>
             <SearchBar />

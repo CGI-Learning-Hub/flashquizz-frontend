@@ -1,4 +1,5 @@
-import { Box, styled, SxProps } from "@mui/material";
+import { Box, SxProps, styled } from "@mui/material";
+
 import { TabWrapperProps } from "./types";
 
 export const TabsWrapper = styled("div")(() => ({
@@ -6,31 +7,34 @@ export const TabsWrapper = styled("div")(() => ({
   flexDirection: "column",
   width: "30rem",
   padding: "1rem",
-  gap: "0.5rem",
+  gap: ".5rem",
   borderRight: "1px solid #E0DAEF",
-  height: "100%"
+  height: "100%",
+  "@media (max-width: 768px)": {
+    display: "none",
+  },
 }));
 
 export const TabWrapper = styled(Box, {
-  shouldForwardProp: (prop) => prop !== 'isSelected',
-})<TabWrapperProps>(
-  ({ isSelected }) => ({
+  shouldForwardProp: prop => prop !== "isSelected",
+})<TabWrapperProps>(({ isSelected }) => ({
   width: "100%",
   backgroundColor: isSelected ? "#E8DEF8" : "none",
-  borderRadius: "0.5rem",
-  padding: "0.5rem 0.5rem 0.5rem 1rem",
+  display: "flex",
+  borderRadius: ".5rem",
+  padding: ".5rem .5rem .5rem 1rem",
   cursor: "pointer",
-  '& span': {
-    fontWeight: isSelected ? "600" : "normal"
+  "& .tab-name": {
+    fontWeight: isSelected ? "600" : "normal",
   },
-  '&:hover': {
+  "&:hover": {
     backgroundColor: "#E8DEF8",
-    'span': {
-      fontWeight: "600"
-    }
-  }
-}))
+    ".tab-name": {
+      fontWeight: "600",
+    },
+  },
+}));
 
 export const TabNameStyle: SxProps = {
-  marginLeft: "0.5rem",
-}
+  marginLeft: ".5rem",
+};

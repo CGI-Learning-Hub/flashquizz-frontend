@@ -1,22 +1,22 @@
 "use client";
 
-import { CssBaseline } from "@mui/material";
 import { ThemeProvider } from "@cgi-learning-hub/theme";
 import { Loader } from "@cgi-learning-hub/ui";
+import { CssBaseline } from "@mui/material";
 import "dayjs/locale/fr";
+import { signIn } from "next-auth/react";
 import { FC, useEffect, useState } from "react";
 import { I18nextProvider } from "react-i18next";
 import { Provider } from "react-redux";
 import "react-toastify/dist/ReactToastify.css";
 
+import "@/core/style/globals.css";
 import { getI18nProvider } from "@/i18n";
 import "@/i18n/client";
 import { setToken, store } from "@/stores/store";
 
-import "@/core/style/globals.css";
 import { ClientLayoutWrapper, LoaderWrapper } from "./style";
 import { ClientLayoutProps } from "./types";
-import { signIn } from "next-auth/react";
 
 export const ClientLayout: FC<ClientLayoutProps> = ({ session, children }) => {
   const [isTokenSet, setIsTokenSet] = useState(false);

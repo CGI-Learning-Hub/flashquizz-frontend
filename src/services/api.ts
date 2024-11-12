@@ -19,11 +19,9 @@ export const api = createApi({
   baseQuery,
   endpoints: builder => ({
     getQuizz: builder.query({
-      query: () => "/quizz"
-    })
+      query: () => "/quizz",
+    }),
   }),
 });
 
-export const {
-  useGetQuizzQuery
-} = api;
+export const { useGetQuizzQuery } = api;

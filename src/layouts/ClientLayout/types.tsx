@@ -1,5 +1,6 @@
-import { Session } from "@/types";
 import { ReactNode } from "react";
+
+import { Session } from "@/types";
 
 export interface ClientLayoutProps {
   children: ReactNode;
