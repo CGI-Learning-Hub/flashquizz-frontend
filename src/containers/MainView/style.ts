@@ -1,6 +1,6 @@
 import { styled } from "@mui/material";
 
-import { Breakpoints } from "@/core/breakpoints";
+import { Breakpoints } from "@/core/enum/breakpoints";
 import { columnBoxStyle } from "@/core/style/boxStyles";
 
 export const mainViewWrapperStyle = {

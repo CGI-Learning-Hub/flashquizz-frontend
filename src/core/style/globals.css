@@ -9,16 +9,15 @@
 }
 
 @font-face {
-  font-family: "robotoRegular";
+  font-family: "Roboto";
   src: url("/fonts/Roboto-Regular.ttf") format("opentype");
   font-weight: 300;
   font-style: normal;
 }
 
 @font-face {
-  font-family: 'Comfortaa';
-  src: url('/fonts/Comfortaa.ttf') format('opentype');
-  font-weight: normal;
+  font-family: "Comfortaa";
+  src: url("/fonts/Comfortaa-Medium.ttf") format("opentype");
   font-style: normal;
 }
 
@@ -50,6 +49,10 @@ a:focus {
 body {
   color: #4A4A4A;
   background: #fafafa !important;
+}
+
+.MuiFormLabel-asterisk {
+  color: red;
 }
 
 @layer utilities {

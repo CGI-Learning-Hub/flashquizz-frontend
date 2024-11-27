@@ -1,16 +1,16 @@
-import { Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { FC } from "react";
 
 import { useTabs } from "@/hooks/useTabs";
 
-import { TabNameStyle, TabWrapper, TabsWrapper } from "./style";
+import { TabNameStyle, TabWrapper, TabsWrapperStyle } from "./style";
 import { TabItem, TabsProps } from "./types";
 
 export const Tabs: FC<TabsProps> = ({ tabs = [] }) => {
   const { selectedTab, handleTab } = useTabs();
 
   return (
-    <TabsWrapper>
+    <Box sx={TabsWrapperStyle}>
       {tabs.map((tab: TabItem, index) => (
         <TabWrapper
           key={`tab-wrapper-${index}`}
@@ -22,6 +22,6 @@ export const Tabs: FC<TabsProps> = ({ tabs = [] }) => {
           </Typography>
         </TabWrapper>
       ))}
-    </TabsWrapper>
+    </Box>
   );
 };

@@ -1,17 +1,18 @@
 import { Button } from "@cgi-learning-hub/ui";
 import MenuIcon from "@mui/icons-material/Menu";
-import { Box, Breadcrumbs, IconButton, Link } from "@mui/material";
-import { FC } from "react";
+import { Box, Breadcrumbs, IconButton } from "@mui/material";
+import { FC, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { METATITLE } from "@/core/const";
 import { flexStartBoxStyle } from "@/core/style/boxStyles";
 
+import { CreateQuizzModal } from "../modals/CreateQuizzModal";
 import {
+  BreadcrumbsLink,
   BreadscrumbsStyle,
   HomeHeaderWrapper,
-  Img,
-  LinkStyle,
+  ImgStyle,
   MenuButtonStyle,
   boxButtonStyle,
   buttonStyle,
@@ -20,30 +21,32 @@ import { HomeHeaderProps } from "./types";
 
 export const HomeHeader: FC<HomeHeaderProps> = ({ onMenuClick }) => {
   const { t } = useTranslation();
+  const [modalOpen, setModalOpen] = useState<boolean>(false);
 
   return (
-    <HomeHeaderWrapper>
+    <Box sx={HomeHeaderWrapper}>
       <Box sx={MenuButtonStyle}>
         <IconButton edge="start" color="inherit" onClick={onMenuClick} sx={{ mr: 2 }}>
           <MenuIcon />
         </IconButton>
       </Box>
       <Box sx={flexStartBoxStyle}>
-        <Img src="/images/logo.svg" alt="Logo Flashquizz" />
+        <Box component="img" src="/images/logo.svg" alt="Logo Flashquizz" sx={ImgStyle} />
         <Breadcrumbs sx={BreadscrumbsStyle}>
-          <Link underline="hover" color="inherit" href="/" sx={LinkStyle}>
+          <BreadcrumbsLink underline="hover" color="inherit" href="/">
             {METATITLE}
-          </Link>
-          <Link underline="hover" color="inherit" href="/" sx={LinkStyle}>
+          </BreadcrumbsLink>
+          <BreadcrumbsLink underline="hover" color="inherit" href="/">
             {t("flashquizz.breadscumbs.home")}
-          </Link>
+          </BreadcrumbsLink>
         </Breadcrumbs>
       </Box>
       <Box sx={boxButtonStyle}>
-        <Button color="primary" onClick={() => {}} style={buttonStyle}>
+        <Button color="primary" onClick={() => setModalOpen(true)} sx={buttonStyle} variant="contained">
           {t("flashquizz.home.create.quizz")}
         </Button>
       </Box>
-    </HomeHeaderWrapper>
+      <CreateQuizzModal open={modalOpen} onClose={() => setModalOpen(false)} onSubmit={() => {}} />
+    </Box>
   );
 };

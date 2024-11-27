@@ -1,6 +1,6 @@
-import { PayloadAction, configureStore, createSlice } from "@reduxjs/toolkit";
+import { PayloadAction, combineReducers, configureStore, createSlice } from "@reduxjs/toolkit";
 
-import { api } from "@/services/api";
+import { emptySplitApi } from "@/services/api/emptySplitApi.service";
 
 const authSlice = createSlice({
   name: "auth",
@@ -17,12 +17,14 @@ const authSlice = createSlice({
 
 export const { setToken, clearToken } = authSlice.actions;
 
+const rootReducer = combineReducers({
+  [emptySplitApi.reducerPath]: emptySplitApi.reducer,
+  auth: authSlice.reducer,
+});
+
 export const store = configureStore({
-  reducer: {
-    [api.reducerPath]: api.reducer,
-    auth: authSlice.reducer,
-  },
-  middleware: getDefaultMiddleware => getDefaultMiddleware().concat(api.middleware),
+  reducer: rootReducer,
+  middleware: getDefaultMiddleware => getDefaultMiddleware().concat(emptySplitApi.middleware),
 });
 
 export type RootState = ReturnType<typeof store.getState>;

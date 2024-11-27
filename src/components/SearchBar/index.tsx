@@ -1,19 +1,3 @@
-// import { FC } from "react";
-// import SearchIcon from '@mui/icons-material/Search';
-// import { SearchIconWrapper, Search, StyledInputBase } from "./style";
-// export const SearchBar: FC = () => {
-//   return (
-//     <Search>
-//       <SearchIconWrapper>
-//         <SearchIcon />
-//       </SearchIconWrapper>
-//       <StyledInputBase
-//         placeholder="Search…"
-//         inputProps={{ 'aria-label': 'search' }}
-//       />
-//     </Search>
-//   )
-// }
 import SearchIcon from "@mui/icons-material/Search";
 import { Box, IconButton, InputBase } from "@mui/material";
 import React, { FC } from "react";

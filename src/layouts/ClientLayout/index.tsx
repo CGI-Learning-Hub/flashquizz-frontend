@@ -8,6 +8,7 @@ import { signIn } from "next-auth/react";
 import { FC, useEffect, useState } from "react";
 import { I18nextProvider } from "react-i18next";
 import { Provider } from "react-redux";
+import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
 import "@/core/style/globals.css";
@@ -47,7 +48,21 @@ export const ClientLayout: FC<ClientLayoutProps> = ({ session, children }) => {
       <Provider store={store}>
         <ThemeProvider themeId={"default"}>
           <CssBaseline />
-          <ClientLayoutWrapper>{children}</ClientLayoutWrapper>
+          <ClientLayoutWrapper>
+            {children}
+            <ToastContainer
+              position="top-right"
+              autoClose={4000}
+              hideProgressBar={false}
+              newestOnTop={false}
+              closeOnClick
+              rtl={false}
+              pauseOnFocusLoss
+              draggable
+              pauseOnHover
+              theme="light"
+            />
+          </ClientLayoutWrapper>
         </ThemeProvider>
       </Provider>
     </I18nextProvider>

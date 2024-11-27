@@ -2,7 +2,7 @@ import { Box, SxProps, styled } from "@mui/material";
 
 import { TabWrapperProps } from "./types";
 
-export const TabsWrapper = styled("div")(() => ({
+export const TabsWrapperStyle: SxProps = {
   display: "flex",
   flexDirection: "column",
   width: "30rem",
@@ -13,13 +13,13 @@ export const TabsWrapper = styled("div")(() => ({
   "@media (max-width: 768px)": {
     display: "none",
   },
-}));
+};
 
 export const TabWrapper = styled(Box, {
   shouldForwardProp: prop => prop !== "isSelected",
-})<TabWrapperProps>(({ isSelected }) => ({
+})<TabWrapperProps>(({ isSelected, theme }) => ({
   width: "100%",
-  backgroundColor: isSelected ? "#E8DEF8" : "none",
+  backgroundColor: isSelected ? theme.palette.primary.lighter : "none",
   display: "flex",
   borderRadius: ".5rem",
   padding: ".5rem .5rem .5rem 1rem",

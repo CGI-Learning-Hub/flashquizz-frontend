@@ -14,14 +14,8 @@ const baseQuery = fetchBaseQuery({
   },
 });
 
-export const api = createApi({
+export const emptySplitApi = createApi({
+  baseQuery: baseQuery,
   tagTypes: ["Quizz"],
-  baseQuery,
-  endpoints: builder => ({
-    getQuizz: builder.query({
-      query: () => "/quizz",
-    }),
-  }),
+  endpoints: () => ({}),
 });
-
-export const { useGetQuizzQuery } = api;
