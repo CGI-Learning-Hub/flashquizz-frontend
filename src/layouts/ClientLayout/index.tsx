@@ -24,7 +24,6 @@ export const ClientLayout: FC<ClientLayoutProps> = ({ session, children }) => {
 
   useEffect(() => {
     if (session?.error === "RefreshAccessTokenError") {
-      console.log("refreshing");
       return void signIn("keycloak", { callbackUrl: window.location.origin });
     }
     if (session?.token) {

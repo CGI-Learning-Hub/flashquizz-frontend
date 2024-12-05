@@ -3,6 +3,7 @@ import { jwtDecode } from "jwt-decode";
 import { AuthOptions } from "next-auth";
 import { JWT } from "next-auth/jwt";
 import KeycloakProvider from "next-auth/providers/keycloak";
+import { getProviders } from "./middleware";
 
 declare module "next-auth/jwt" {
   interface JWT {
@@ -80,21 +81,20 @@ export const refreshAccessToken = async (token: JWT): Promise<RefreshAccessToken
 
 export const authOptions: AuthOptions = {
   // debug: true,
-  providers: [
-    KeycloakProvider({
-      clientId: process.env.KEYCLOAK_ID || "",
-      clientSecret: process.env.KEYCLOAK_SECRET || "",
-      issuer: process.env.KEYCLOAK_ISSUER,
-      checks: "none",
-    }),
-  ],
+  providers: (getProviders() ?? []).map(provider => KeycloakProvider({
+    id: provider,
+    name: provider,
+    clientId: process.env[`${provider.toUpperCase()}_KEYCLOAK_ID`] ?? "",
+    clientSecret: process.env[`${provider.toUpperCase()}_KEYCLOAK_SECRET`] ?? "",
+    issuer: process.env[`${provider.toUpperCase()}_KEYCLOAK_ISSUER`] ?? "",
+    checks: "none",
+  })),
   callbacks: {
     async jwt({ token, account, trigger }) {
       const nowTimeStamp = dayjs();
 
       try {
         if (trigger === "update") {
-          console.log("passe");
           return await refreshAccessToken(token);
         }
 
@@ -134,7 +134,7 @@ export const authOptions: AuthOptions = {
   },
   events: {
     async signOut({ token }) {
-      const logOutUrl = new URL(`${process.env.KEYCLOACK_ISSUER}/protocol/openid-connect/logout`);
+      const logOutUrl = new URL(`${process.env.KEYCLOAK_ISSUER}/protocol/openid-connect/logout`);
       logOutUrl.searchParams.set("id_token_hint", token.id_token);
       await fetch(logOutUrl);
     },

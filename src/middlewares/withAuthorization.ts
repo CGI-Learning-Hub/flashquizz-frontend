@@ -1,3 +1,4 @@
+import { getResolveProvider } from "@/auth.mapper";
 import { getToken } from "next-auth/jwt";
 import type { JWT } from "next-auth/jwt";
 import type { NextAuthMiddlewareOptions, NextMiddlewareWithAuth, WithAuthArgs } from "next-auth/middleware";
@@ -45,7 +46,7 @@ export const getCsrfInfo = async (req: NextRequest): Promise<CsrfInfo | null> =>
 
 const handleMiddleware = async (
   req: NextRequest,
-  options: (AuthMiddlewareOptions & { provider?: string }) | undefined = {},
+  options: (AuthMiddlewareOptions & { providers?: string[] }) | undefined = {},
   onSuccess?: (token: JWT | null) => ReturnType<NextMiddleware>,
 ) => {
   const { origin, basePath } = req.nextUrl;
@@ -55,9 +56,17 @@ const handleMiddleware = async (
   options.trustHost ??= !!(process.env.NEXTAUTH_URL ?? process.env.AUTH_TRUST_HOST);
 
   options.secret ??= process.env.NEXTAUTH_SECRET;
+  const provider = getResolveProvider(req.headers.get("host") ?? "");
   if (!options.secret) {
     const errorUrl = new URL(`${basePath}${errorPage}`, origin);
     errorUrl.searchParams.append("error", "Configuration");
+    return NextResponse.redirect(errorUrl);
+  }
+
+  if (!provider || !options?.providers?.includes(provider)) {
+    const errorUrl = new URL(`${basePath}${errorPage}`, origin);
+    errorUrl.searchParams.append("error", "MissingProvider");
+    errorUrl.searchParams.append("message", "Host is not in env file");
     return NextResponse.redirect(errorUrl);
   }
 
@@ -69,14 +78,13 @@ const handleMiddleware = async (
   });
 
   const isAuthorized = (await options?.callbacks?.authorized?.({ req, token })) ?? !!token;
-
   if (isAuthorized) {
     return onSuccess?.(token);
   }
   const csrfInfo = ((await getCsrfInfo(req)) as CsrfInfo) ?? "";
 
   try {
-    const signinUrl = `${getHost(req)}/api/auth/signin/${options.provider ?? ""}`;
+    const signinUrl = `${getHost(req)}/api/auth/signin/${provider}`;
     const headers = {
       "Content-Type": "application/x-www-form-urlencoded",
       "X-Auth-Return-Redirect": "1",
@@ -108,7 +116,7 @@ export declare type WithAuthProviderArgs = [
   ...(WithAuthArgs &
     [
       {
-        provider: LiteralUnion<RedirectableProviderType | BuiltInProviderType>;
+        providers: LiteralUnion<RedirectableProviderType | BuiltInProviderType>[];
       },
     ]),
 ];
@@ -136,8 +144,8 @@ export const withAuth = (...args: WithAuthProviderArgs) => {
 };
 
 export const withAuthProvider = (
-  provider: LiteralUnion<RedirectableProviderType | BuiltInProviderType>,
+  providers: LiteralUnion<RedirectableProviderType | BuiltInProviderType>[],
   ...args: WithAuthArgs
 ) => {
-  return withAuth({ ...args, provider });
+  return withAuth({ ...args, providers });
 };
