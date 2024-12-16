@@ -71,6 +71,13 @@ Open your windows /etc/hosts file and add this IP address to localdev
 172.17.40.241 localdev
 ```
 
+Open your /etc/hosts in your WSL 
+
+```bash
+# /etc/hosts
+172.17.40.241 localdev
+```
+
 The application can now be run from localhost:3000 and localdev:3000
 
 ## Add a new provider
