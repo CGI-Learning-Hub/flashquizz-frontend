@@ -18,6 +18,7 @@ import { setToken, store } from "@/stores/store";
 
 import { ClientLayoutWrapper, LoaderWrapper } from "./style";
 import { ClientLayoutProps } from "./types";
+import { QuizzProvider } from "@/providers/QuizzProvider";
 
 export const ClientLayout: FC<ClientLayoutProps> = ({ session, children }) => {
   const [isTokenSet, setIsTokenSet] = useState(false);
@@ -46,22 +47,24 @@ export const ClientLayout: FC<ClientLayoutProps> = ({ session, children }) => {
     <I18nextProvider i18n={getI18nProvider()} defaultNS="flashquizz">
       <Provider store={store}>
         <ThemeProvider themeId={"default"}>
-          <CssBaseline />
-          <ClientLayoutWrapper>
-            {children}
-            <ToastContainer
-              position="top-right"
-              autoClose={4000}
-              hideProgressBar={false}
-              newestOnTop={false}
-              closeOnClick
-              rtl={false}
-              pauseOnFocusLoss
-              draggable
-              pauseOnHover
-              theme="light"
-            />
-          </ClientLayoutWrapper>
+          <QuizzProvider>
+            <CssBaseline />
+            <ClientLayoutWrapper>
+              {children}
+              <ToastContainer
+                position="top-right"
+                autoClose={4000}
+                hideProgressBar={false}
+                newestOnTop={false}
+                closeOnClick
+                rtl={false}
+                pauseOnFocusLoss
+                draggable
+                pauseOnHover
+                theme="light"
+              />
+            </ClientLayoutWrapper>
+          </QuizzProvider>
         </ThemeProvider>
       </Provider>
     </I18nextProvider>

@@ -6,6 +6,18 @@
   --foreground-rgb: 0, 0, 0;
   --background-start-rgb: 255, 255, 255;
   --background-end-rgb: 255, 255, 255;
+
+  --toastify-color-light: var(--theme-palette-common-white);
+  --toastify-color-dark: var(--theme-palette-common-black);
+  --toastify-color-info: var(--theme-palette-info-main);
+  --toastify-color-success: var(--theme-palette-success-main);
+  --toastify-color-warning: var(--theme-palette-warning-main);
+  --toastify-color-error: var(--theme-palette-error-main);
+
+  --toastify-font-family: helvetica;
+
+  --toastify-text-color-light: var(--theme-palette-text-primary);
+  --toastify-text-color-dark: var(--theme-palette-common-white);
 }
 
 @font-face {

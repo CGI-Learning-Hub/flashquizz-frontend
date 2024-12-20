@@ -3,20 +3,8 @@ import { Box, Paper, SxProps, styled } from "@mui/material";
 import { Breakpoints } from "@/core/enum/breakpoints";
 
 export const ModalWrapper = styled(Paper)(({ theme }) => ({
-  position: "absolute",
-  top: "50%",
-  left: "50%",
-  transform: "translate(-50%, -50%)",
-  width: "60vw",
   backgroundColor: "#FFFFFF",
-  borderRadius: "8px",
   maxWidth: Breakpoints.MD,
-  [theme.breakpoints.down("md")]: {
-    width: "80vw",
-  },
-  [theme.breakpoints.down("sm")]: {
-    width: "90vw",
-  },
 }));
 
 export const ModalHeaderStyle: SxProps = {

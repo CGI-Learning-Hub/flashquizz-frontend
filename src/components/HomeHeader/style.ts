@@ -1,6 +1,7 @@
-import { Link, SxProps, styled } from "@mui/material";
+import { Box, styled, SxProps } from "@mui/material";
 
 import { centerBoxStyle } from "@/core/style/boxStyles";
+import Link from "next/link";
 
 export const HomeHeaderWrapper: SxProps = {
   display: "flex",
@@ -17,34 +18,29 @@ export const ImgStyle: SxProps = {
   marginRight: "1rem",
 };
 
-export const BreadscrumbsStyle: SxProps = {
-  "@media (max-width: 480px)": {
-    display: "none",
-  },
-};
-
 export const boxButtonStyle: SxProps = {
   ...centerBoxStyle,
   width: "auto",
 };
+
+export const NavLink = styled(Link)(({ theme }) => ({
+  fontSize: "1.5rem",
+  color: theme.palette.primary.main
+}));
 
 export const buttonStyle: SxProps = {
   width: "fit-content",
   whiteSpace: "nowrap",
 };
 
-export const BreadcrumbsLink = styled(Link)(({ theme }) => ({
-  fontSize: "1.3rem",
-  fontWeight: "500",
-  fontFamily: "Comfortaa",
-  color: theme.palette.primary.dark,
-  "@media (max-width: 768px)": {
-    fontSize: "1rem",
-  },
-}));
-
 export const MenuButtonStyle: SxProps = {
   "@media (min-width: 768px)": {
     display: "none",
   },
 };
+
+export const Title = styled(Box)(({ theme }) => ({
+  [theme.breakpoints.down("sm")]: {
+    display: "none",
+  },
+}));

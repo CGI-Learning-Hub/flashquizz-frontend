@@ -4,6 +4,7 @@
   "flashquizz.home.tabs.myquizz": "My quizz",
   "flashquizz.home.tabs.bin": "Bin",
   "flashquizz.home.searchbar.placeholder": "Search (title, author, edithors, etc.)",
+  "flashquizz.home.quizz.title": "My quizz",
   "flashquizz.modal.create.quizz.title": "Create quizz",
   "flashquizz.modal.create.quizz.subtitle": "Flashquizz Properties",
   "flashquizz.modal.create.quizz.title.placeholder": "Flashquizz title",
@@ -26,7 +27,9 @@
   "flashquizz.winners.five": "The first 5",
   "flashquizz.winners.ten": "The first 10",
   "flashquizz.winners.all": "Everybody",
+  "flashquizz.quizz.card.questions": "questions",
 
   "flashquizz.notification.create.quizz.success": "Quizz is created",
+  "flashquizz.notification.create.quizz.error": "An error occurred while creating your quizz",
   "flashquizz.notification.extension.not.authorized": "Extension not authorized"
 }

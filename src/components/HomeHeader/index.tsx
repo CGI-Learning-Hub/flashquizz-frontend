@@ -1,6 +1,6 @@
 import { Button } from "@cgi-learning-hub/ui";
 import MenuIcon from "@mui/icons-material/Menu";
-import { Box, Breadcrumbs, IconButton } from "@mui/material";
+import { Box, IconButton } from "@mui/material";
 import { FC, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -9,11 +9,11 @@ import { flexStartBoxStyle } from "@/core/style/boxStyles";
 
 import { CreateQuizzModal } from "../modals/CreateQuizzModal";
 import {
-  BreadcrumbsLink,
-  BreadscrumbsStyle,
   HomeHeaderWrapper,
   ImgStyle,
   MenuButtonStyle,
+  NavLink,
+  Title,
   boxButtonStyle,
   buttonStyle,
 } from "./style";
@@ -32,14 +32,7 @@ export const HomeHeader: FC<HomeHeaderProps> = ({ onMenuClick }) => {
       </Box>
       <Box sx={flexStartBoxStyle}>
         <Box component="img" src="/images/logo.svg" alt="Logo Flashquizz" sx={ImgStyle} />
-        <Breadcrumbs sx={BreadscrumbsStyle}>
-          <BreadcrumbsLink underline="hover" color="inherit" href="/">
-            {METATITLE}
-          </BreadcrumbsLink>
-          <BreadcrumbsLink underline="hover" color="inherit" href="/">
-            {t("flashquizz.breadscumbs.home")}
-          </BreadcrumbsLink>
-        </Breadcrumbs>
+        <Title><NavLink href="/">{METATITLE}</NavLink></Title>
       </Box>
       <Box sx={boxButtonStyle}>
         <Button color="primary" onClick={() => setModalOpen(true)} sx={buttonStyle} variant="contained">

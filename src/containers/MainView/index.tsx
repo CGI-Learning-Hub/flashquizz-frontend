@@ -1,12 +1,12 @@
 import Bin from "@mui/icons-material/DeleteForever";
 import QuizIcon from "@mui/icons-material/Quiz";
+import { SearchInput } from "@cgi-learning-hub/ui";
 import { Box } from "@mui/material";
 import { FC, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { AllQuizz } from "@/components/AllQuizz";
 import { HomeHeader } from "@/components/HomeHeader";
-import { SearchBar } from "@/components/SearchBar";
 import { Sidebar } from "@/components/Sidebar";
 import { Tabs } from "@/components/Tabs";
 import { TabItem } from "@/components/Tabs/types";
@@ -44,7 +44,7 @@ export const MainView: FC = () => {
         <Tabs tabs={tabs} />
         <QuizzContainer>
           <SearchContainer>
-            <SearchBar />
+            <SearchInput sx={{ width: "100%" }}/>
           </SearchContainer>
           <AllQuizz />
         </QuizzContainer>

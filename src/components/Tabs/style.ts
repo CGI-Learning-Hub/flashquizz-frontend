@@ -9,7 +9,6 @@ export const TabsWrapperStyle: SxProps = {
   padding: "1rem",
   gap: ".5rem",
   borderRight: "1px solid #E0DAEF",
-  height: "100%",
   "@media (max-width: 768px)": {
     display: "none",
   },

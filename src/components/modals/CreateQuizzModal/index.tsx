@@ -1,11 +1,10 @@
-import { Button, FormControl, ImagePicker, InputLabel, TextField } from "@cgi-learning-hub/ui";
+import { Button, FormControl, ImagePicker, InputLabel, TextField, Dialog } from "@cgi-learning-hub/ui";
 import CloseIcon from "@mui/icons-material/Close";
 import InfoIcon from "@mui/icons-material/InfoOutlined";
 import {
   Box,
   IconButton,
   MenuItem,
-  Modal,
   Select,
   SelectChangeEvent,
   Switch,
@@ -52,15 +51,24 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
     if (!file) {
       return;
     }
-    const body: QuizzPayload = {
-      title,
-      public: isPublic,
-      display_ranking: rank,
-      nb_winners_displayed: winners,
-      image: file,
-    };
+    const formData = new FormData();
+    formData.append("title", title);
+    formData.append("public", isPublic.toString());
+    formData.append("displayRanking", rank.toString());
+    formData.append("nbOfWinnersDisplayed", winners.toString());
+    formData.append("image", file);
     try {
-      await createQuizz(body);
+      const result = await createQuizz(formData);
+      if (result.error) {
+        toast.error(t("flashquizz.notification.create.quizz.error"), {
+          position: "top-right",
+          autoClose: 3000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          draggable: true,
+        });
+      }
       toast.success(t("flashquizz.notification.create.quizz.success"), {
         position: "top-right",
         autoClose: 3000,
@@ -77,14 +85,16 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
   };
 
   return (
-    <Modal
+    <Dialog
       open={open}
       onClose={() => {
         onClose();
         resetFields();
       }}
-      aria-labelledby="modal-quiz-creation">
-      <ModalWrapper>
+      aria-labelledby="modal-quiz-creation"
+      fullWidth
+      maxWidth="md"
+    >
         <Box sx={ModalHeaderStyle}>
           <Typography
             variant="h6"
@@ -241,7 +251,6 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
             </Button>
           </Box>
         </Box>
-      </ModalWrapper>
-    </Modal>
+    </Dialog>
   );
 };

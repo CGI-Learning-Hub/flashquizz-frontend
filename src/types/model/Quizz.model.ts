@@ -1,15 +1,17 @@
-import { Rank } from "@/core/enum/rank";
-import { Winners } from "@/core/enum/winners";
+import { RANK } from "@/core/enum/rank";
+import { WINNERS } from "@/core/enum/winners";
+import { Question } from "./Question.model";
 
 export interface Quizz {
   id: number;
   title: string;
   public: boolean;
-  display_ranking: Rank;
-  nb_winners_displayed: Winners;
-  creation_date: Date;
-  modification_date: Date;
-  author_id: string;
+  displayRanking: RANK;
+  nbOfWinnersDiaplyed: WINNERS;
+  creationDate: Date;
+  modificationDate: Date;
+  authorId: string;
   deleted: boolean;
   image: string;
+  questions: Question[];
 }

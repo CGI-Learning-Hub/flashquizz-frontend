@@ -7,12 +7,13 @@ export const mainViewWrapperStyle = {
   ...columnBoxStyle,
   maxWidth: `${Breakpoints.XXL}px`,
   backgroundColor: "#FFFFFF",
-  height: "calc(100vh - 3.5rem)",
+  minHeight: "calc(100vh - 3.5rem)"
 };
 
 export const HomeContainer = styled("div")(() => ({
   display: "flex",
-  height: "100%",
+  minHeight: "100%",
+  flex: "1"
 }));
 
 export const QuizzContainer = styled("div")(() => ({
@@ -22,7 +23,7 @@ export const QuizzContainer = styled("div")(() => ({
 }));
 
 export const SearchContainer = styled("div")(() => ({
-  backgroundColor: "#fafafa",
+  width: "100%",
   padding: "1rem",
   borderBottom: "1px solid #E0DAEF",
 }));

@@ -5,6 +5,6 @@ export interface QuizzPayload {
   title: string;
   image: File;
   public: boolean;
-  display_ranking: RANK;
-  nb_winners_displayed: WINNERS;
+  displayRanking: RANK;
+  nbOfWinnersDisplayed: WINNERS;
 }

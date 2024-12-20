@@ -4,6 +4,7 @@
   "flashquizz.home.tabs.myquizz": "Mes quizz",
   "flashquizz.home.tabs.bin": "Corbeille",
   "flashquizz.home.searchbar.placeholder": "Recherche (titre, auteur, éditeur, etc.)",
+  "flashquizz.home.quizz.title": "Mes quizz",
   "flashquizz.modal.create.quizz.title": "Créer un quizz",
   "flashquizz.modal.create.quizz.subtitle": "Propriétés du Flashquizz",
   "flashquizz.modal.create.quizz.title.placeholder": "Titre du Flashquizz",
@@ -26,7 +27,10 @@
   "flashquizz.winners.five": "Les 5 premiers",
   "flashquizz.winners.ten": "Les 10 premiers",
   "flashquizz.winners.all": "Tout le monde",
+  "flashquizz.quizz.card.questions": "questions",
 
   "flashquizz.notification.create.quizz.success": "Votre quizz a bien été créé",
+  "flashquizz.notification.create.quizz.error": "Une erreur est survenue lors de la création de votre quizz",
   "flashquizz.notification.extension.not.authorized": "L'extension n'est pas prise en charge"
+  
 }
