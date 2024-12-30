@@ -6,21 +6,22 @@ import Grid from '@mui/material/Grid2';
 import { useQuizzProvider } from "@/providers/QuizzProvider";
 import { QuizzCard } from "@/components/QuizzCard";
 import { Loader } from "@cgi-learning-hub/ui";
-import { NUMBER_MORE_USERS } from "@/providers/QuizzProvider/utils";
+import { EmptyState } from "@/components/EmptyState";
+import { GridStyle } from "./style";
 
 export const AllQuizz: FC = () => {
   const { t } = useTranslation();
-  const { quizzes, hasMoreQuizzes, isLoading, loadMoreQuizzes } = useQuizzProvider();
+  const { quizzes, hasMoreQuizzes, search, isLoading, loadMoreQuizzes } = useQuizzProvider();
   const observerRef = useRef<IntersectionObserver | null>(null);
   const targetRef = useRef<HTMLDivElement | null>(null);
 
   const handleObserver = useCallback(
     (entries: IntersectionObserverEntry[]) => {
-      if (entries[0].isIntersecting && hasMoreQuizzes && !isLoading) {
+      if (entries[0].isIntersecting && hasMoreQuizzes) {
         loadMoreQuizzes();
       }
     },
-    [hasMoreQuizzes, isLoading, loadMoreQuizzes],
+    [hasMoreQuizzes, loadMoreQuizzes],
   );
 
   useEffect(() => {
@@ -41,7 +42,16 @@ export const AllQuizz: FC = () => {
         observerRef.current.unobserve(targetRef.current);
       }
     };
-  }, [quizzes, handleObserver]);
+  }, [quizzes, handleObserver, search]);
+
+  // need scrollbar everytime
+  useEffect(() => {
+    document.body.style.overflowY = 'scroll';
+    
+    return () => {
+      document.body.style.overflowY = 'auto';
+    };
+  }, []);
 
   return (
     <Box sx={{ padding: "2rem" }}>
@@ -49,18 +59,25 @@ export const AllQuizz: FC = () => {
         <QuizIcon sx={{ marginRight: "10px" }} />
         <Box component="h3" sx={{ fontSize: "1.3rem" }}>{t("flashquizz.home.quizz.title")}</Box>
       </Box>
-      <Box sx={{ padding: "1rem 0" }}>
+      <Box sx={GridStyle}>
         <Grid container spacing={{ xs: 2, md: 3 }} columns={{ xs: 4, sm: 8, md: 8, lg: 12 }}>
           {quizzes?.map((quizz, index) => (
             <Grid size={4} key={quizz.id}>
               <QuizzCard
                 quizz={quizz}
-                ref={index === quizzes.length - NUMBER_MORE_USERS ? targetRef : null}
               />
             </Grid>
           ))}
+          {!quizzes?.length && !isLoading && (
+            <EmptyState title={search ? "flashquizz.quizz.empty.state.search" : "flashquizz.quizz.empty.state"} />
+          )}
         </Grid>
-        {isLoading && <Loader />}
+        <Box ref={targetRef}></Box>
+        {isLoading && (
+          <Box sx={{ height: "100px" }}>
+            <Loader />
+          </Box>
+        )}
       </Box>
     </Box>
   );

@@ -15,16 +15,15 @@ import {
 import { Theme } from "node_modules/@cgi-learning-hub/theme/dist";
 import { ChangeEvent, FC, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { toast } from "react-toastify";
-
 import { RANK } from "@/core/enum/rank";
 import { WINNERS } from "@/core/enum/winners";
 import { useCreateQuizzMutation } from "@/services/api/quizz.service";
-import { QuizzPayload } from "@/types/payload/QuizzPayload";
 
 import { MobileLabel } from "./MobileImageLabel";
 import { ContentInput, ContentStyle, IconButtonStyle, InputContainer, ModalHeaderStyle, ModalWrapper } from "./style";
 import { CreateQuizzModalProps } from "./types";
+import { toast } from "react-toastify";
+import { useQuizzProvider } from "@/providers/QuizzProvider";
 
 export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) => {
   const { t } = useTranslation();
@@ -35,6 +34,7 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
   const [winners, setWinners] = useState<WINNERS>(WINNERS.THREE);
   const [file, setFile] = useState<File | null>(null);
   const [createQuizz] = useCreateQuizzMutation();
+  const { refreshSearch } = useQuizzProvider();
 
   const resetFields = () => {
     setTitle("");
@@ -60,23 +60,10 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
     try {
       const result = await createQuizz(formData);
       if (result.error) {
-        toast.error(t("flashquizz.notification.create.quizz.error"), {
-          position: "top-right",
-          autoClose: 3000,
-          hideProgressBar: false,
-          closeOnClick: true,
-          pauseOnHover: true,
-          draggable: true,
-        });
+        toast.error(t("flashquizz.notification.create.quizz.error"));
+      } else {
+        toast.success(t("flashquizz.notification.create.quizz.success"));
       }
-      toast.success(t("flashquizz.notification.create.quizz.success"), {
-        position: "top-right",
-        autoClose: 3000,
-        hideProgressBar: false,
-        closeOnClick: true,
-        pauseOnHover: true,
-        draggable: true,
-      });
     } catch (error) {
       console.error(error);
     }

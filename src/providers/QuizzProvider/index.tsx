@@ -21,9 +21,8 @@ export const QuizzProvider: FC<QuizzProviderProps> = ({ children }) => {
   const [search, setSearch] = useState<string>(searchParams.get("search") ?? "");
   const [page, setPage] = useState<number>(0);
   const [hasMoreQuizzes, setHasMoreQuizzes] = useState(true);
-  const [isLoading, setIsLoading] = useState(false);
 
-  const { data: newQuizzes } = useGetQuizzQuery(
+  const { data: newQuizzes, isLoading, isFetching, refetch } = useGetQuizzQuery(
     {
       search,
       page: page.toString(),
@@ -32,62 +31,37 @@ export const QuizzProvider: FC<QuizzProviderProps> = ({ children }) => {
   );
 
   useEffect(() => {
-    if (page === 0 && newQuizzes) {
-      setQuizzes((prev) => {
-        const uniqueQuizzes = newQuizzes.filter(
-          (newQuiz) => !prev.some((existingQuiz) => existingQuiz.id === newQuiz.id)
-        );
-        return [...prev, ...uniqueQuizzes];
-      });
-    } 
-  }, [newQuizzes])
-
-  useEffect(() => {
-    if (!newQuizzes) {
-      return;
-    }
-    if (newQuizzes && newQuizzes.length === 0) {
+    if (newQuizzes) setQuizzes((prev) => (page === 0 ? newQuizzes : [...prev, ...newQuizzes]));
+    if (newQuizzes && newQuizzes.length < NUMBER_MORE_USERS) {
       setHasMoreQuizzes(false);
-      return;
+    } else {
+      setHasMoreQuizzes(true);
     }
-
-    setQuizzes((prev) => {
-      const uniqueQuizzes = newQuizzes.filter(
-        (newQuiz) => !prev.some((existingQuiz) => existingQuiz.id === newQuiz.id)
-      );
-      return [...prev, ...uniqueQuizzes];
-    });
-
-    if (newQuizzes.length < NUMBER_MORE_USERS) {
-      setHasMoreQuizzes(false);
-    }
-    setIsLoading(false);
   }, [newQuizzes]);
 
   const loadMoreQuizzes = () => {
-    if (!hasMoreQuizzes || isLoading) return;
-    setIsLoading(true);
+    if (!hasMoreQuizzes || isLoading || isFetching) return;
     setPage((prev) => prev + 1);
   };
 
   const handleSearch = (newSearch: string) => {
     setSearch(newSearch);
-    setPage(0);
-    setQuizzes([]);
-    setHasMoreQuizzes(true);
-    setIsLoading(false);
+    refreshSearch();
   };
 
   const resetSearch = () => {
     setSearch("");
-    refreshSearch();
   };
 
   const refreshSearch = () => {
     setPage(0);
     setQuizzes([]);
     setHasMoreQuizzes(true);
-    setIsLoading(false);
+  };
+
+  const refetchSearch = () => {
+    refreshSearch();
+    refetch();
   };
 
   const value = useMemo<QuizzProviderContextType>(
@@ -100,6 +74,7 @@ export const QuizzProvider: FC<QuizzProviderProps> = ({ children }) => {
       handleSearch,
       refreshSearch,
       resetSearch,
+      refetchSearch
     }),
     [quizzes, hasMoreQuizzes, isLoading, search]
   );

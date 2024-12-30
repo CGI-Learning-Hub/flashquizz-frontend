@@ -6,14 +6,11 @@ import CalendarIcon from '@mui/icons-material/CalendarToday';
 import { useTranslation } from "react-i18next";
 import { CardType, ImageStyle, ItemCard } from "./style";
 import { centerBoxStyle } from "@/core/style/boxStyles";
+import { formatDate } from "@/utils/dateUtils";
 
 export const QuizzCard = forwardRef<HTMLDivElement, QuizzCardProps>(
   ({ quizz }, ref) => {
     const { t } = useTranslation();
-
-    const formattedDate = quizz?.creationDate
-      ? new Intl.DateTimeFormat("fr-FR", { day: "2-digit", month: "long", year: "numeric" }).format(new Date(quizz.creationDate))
-      : "";
 
     return (
       <Box ref={ref}>
@@ -37,7 +34,7 @@ export const QuizzCard = forwardRef<HTMLDivElement, QuizzCardProps>(
             </Box>
             <Box sx={ItemCard}>
               <CalendarIcon color="primary"/>
-              <Typography color="text.secondary" sx={{ marginLeft: "0.5rem" }}>{formattedDate}</Typography>
+              <Typography color="text.secondary" sx={{ marginLeft: "0.5rem" }}>{formatDate(quizz.creationDate)}</Typography>
             </Box>
           </CardContent>
         </Card>

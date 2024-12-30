@@ -28,6 +28,8 @@
   "flashquizz.winners.ten": "The first 10",
   "flashquizz.winners.all": "Everybody",
   "flashquizz.quizz.card.questions": "questions",
+  "flashquizz.quizz.empty.state.search": "No items match the search",
+  "flashquizz.quizz.empty.state": "You have not created a quiz",
 
   "flashquizz.notification.create.quizz.success": "Quizz is created",
   "flashquizz.notification.create.quizz.error": "An error occurred while creating your quizz",
