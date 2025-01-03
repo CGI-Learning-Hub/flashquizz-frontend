@@ -61,6 +61,7 @@ export const QuizzProvider: FC<QuizzProviderProps> = ({ children }) => {
 
   const refetchSearch = () => {
     refreshSearch();
+    setPage(0);
     refetch();
   };
 

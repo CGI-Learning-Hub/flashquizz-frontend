@@ -19,6 +19,7 @@ import { setToken, store } from "@/stores/store";
 import { ClientLayoutWrapper, LoaderWrapper } from "./style";
 import { ClientLayoutProps } from "./types";
 import { QuizzProvider } from "@/providers/QuizzProvider";
+import { QuizzSelectedProvider } from "@/providers/QuizzSelectedProvider";
 
 export const ClientLayout: FC<ClientLayoutProps> = ({ session, children }) => {
   const [isTokenSet, setIsTokenSet] = useState(false);
@@ -48,22 +49,24 @@ export const ClientLayout: FC<ClientLayoutProps> = ({ session, children }) => {
       <Provider store={store}>
         <ThemeProvider themeId={"default"}>
           <QuizzProvider>
-            <CssBaseline />
-            <ClientLayoutWrapper>
-              {children}
-              <ToastContainer
-                position="top-right"
-                autoClose={3000}
-                hideProgressBar={false}
-                newestOnTop={false}
-                closeOnClick
-                rtl={false}
-                pauseOnFocusLoss
-                draggable
-                pauseOnHover
-                theme="light"
-              />
-            </ClientLayoutWrapper>
+            <QuizzSelectedProvider>
+              <CssBaseline />
+              <ClientLayoutWrapper>
+                {children}
+                <ToastContainer
+                  position="top-right"
+                  autoClose={3000}
+                  hideProgressBar={false}
+                  newestOnTop={false}
+                  closeOnClick
+                  rtl={false}
+                  pauseOnFocusLoss
+                  draggable
+                  pauseOnHover
+                  theme="light"
+                />
+              </ClientLayoutWrapper>
+            </QuizzSelectedProvider>
           </QuizzProvider>
         </ThemeProvider>
       </Provider>

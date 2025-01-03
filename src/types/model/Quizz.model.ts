@@ -7,7 +7,7 @@ export interface Quizz {
   title: string;
   public: boolean;
   displayRanking: RANK;
-  nbOfWinnersDiaplyed: WINNERS;
+  nbOfWinnersDisplayed: WINNERS;
   creationDate: Date;
   modificationDate: Date;
   authorId: string;

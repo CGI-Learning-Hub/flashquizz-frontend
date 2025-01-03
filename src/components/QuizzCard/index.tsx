@@ -3,18 +3,22 @@ import { forwardRef } from "react";
 import { QuizzCardProps } from "./types";
 import QuestionIcon from '@mui/icons-material/LiveHelp';
 import CalendarIcon from '@mui/icons-material/CalendarToday';
+import MoreVertIcon from '@mui/icons-material/MoreVert';
 import { useTranslation } from "react-i18next";
-import { CardType, ImageStyle, ItemCard } from "./style";
+import { ImageStyle, ItemCard, SelectedIcon, StyledCard } from "./style";
 import { centerBoxStyle } from "@/core/style/boxStyles";
 import { formatDate } from "@/utils/dateUtils";
+import { useQuizzSelectedProvider } from "@/providers/QuizzSelectedProvider";
 
 export const QuizzCard = forwardRef<HTMLDivElement, QuizzCardProps>(
   ({ quizz }, ref) => {
     const { t } = useTranslation();
+    const { toggleQuizzSelection, isQuizzSelected } = useQuizzSelectedProvider();
+    const selected = isQuizzSelected(quizz)
 
     return (
-      <Box ref={ref}>
-        <Card sx={CardType}>
+      <Box ref={ref} sx={{ position: "relative" }}>
+        <StyledCard selected={selected}>
           <Box sx={centerBoxStyle}>
             <CardMedia
               image={process.env.NEXT_PUBLIC_API_SERVER + "/files/" + quizz.image}
@@ -37,8 +41,18 @@ export const QuizzCard = forwardRef<HTMLDivElement, QuizzCardProps>(
               <Typography color="text.secondary" sx={{ marginLeft: "0.5rem" }}>{formatDate(quizz.creationDate)}</Typography>
             </Box>
           </CardContent>
-        </Card>
-        </Box>
+          <SelectedIcon 
+            onClick={(e) => {
+              e.stopPropagation();
+              toggleQuizzSelection(quizz);
+            }}
+            className="selected-icon"
+            selected={selected}
+          >
+            <MoreVertIcon />
+          </SelectedIcon>
+        </StyledCard>
+      </Box>
     )
   }
 )

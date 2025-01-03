@@ -69,6 +69,7 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
     }
     onClose();
     resetFields();
+    refreshSearch();
   };
 
   return (

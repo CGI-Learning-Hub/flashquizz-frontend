@@ -28,7 +28,14 @@ export const quizzApi = emptySplitApi.injectEndpoints({
       }),
       invalidatesTags: ["Quizz"],
     }),
+    duplicateQuizz: builder.mutation({
+      query: (id: string) => ({
+        url: `/quizz/${id}/duplicate`,
+        method: "POST"
+      }),
+      invalidatesTags: ["Quizz"],
+    })
   }),
 });
 
-export const { useCreateQuizzMutation, useGetQuizzQuery } = quizzApi;
+export const { useCreateQuizzMutation, useGetQuizzQuery, useDuplicateQuizzMutation } = quizzApi;

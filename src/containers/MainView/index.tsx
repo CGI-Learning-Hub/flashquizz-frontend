@@ -13,6 +13,7 @@ import { TabItem } from "@/components/Tabs/types";
 
 import { HomeContainer, QuizzContainer, SearchContainer, mainViewWrapperStyle } from "./style";
 import { useQuizzProvider } from "@/providers/QuizzProvider";
+import { QuizzActionBar } from "@/components/QuizzActionBar";
 
 export const MainView: FC = () => {
   const { t } = useTranslation();
