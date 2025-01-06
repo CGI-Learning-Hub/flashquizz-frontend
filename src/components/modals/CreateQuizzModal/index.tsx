@@ -13,42 +13,57 @@ import {
   useMediaQuery,
 } from "@mui/material";
 import { Theme } from "node_modules/@cgi-learning-hub/theme/dist";
-import { ChangeEvent, FC, useState } from "react";
+import { ChangeEvent, FC, useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { RANK } from "@/core/enum/rank";
 import { WINNERS } from "@/core/enum/winners";
-import { useCreateQuizzMutation } from "@/services/api/quizz.service";
+import { useCreateQuizzMutation, useUpdateQuizzMutation } from "@/services/api/quizz.service";
 
 import { MobileLabel } from "./MobileImageLabel";
-import { ContentInput, ContentStyle, IconButtonStyle, InputContainer, ModalHeaderStyle, ModalWrapper } from "./style";
+import { ContentInput, ContentStyle, InputContainer, ModalHeaderStyle } from "./style";
 import { CreateQuizzModalProps } from "./types";
 import { toast } from "react-toastify";
 import { useQuizzProvider } from "@/providers/QuizzProvider";
 
-export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) => {
+export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose, quizz }) => {
   const { t } = useTranslation();
   const isSmallScreen = useMediaQuery("(max-width:599px)");
   const [title, setTitle] = useState<string>("");
   const [isPublic, setIsPublic] = useState<boolean>(false);
   const [rank, setRank] = useState<RANK>(RANK.EVERYTIME);
   const [winners, setWinners] = useState<WINNERS>(WINNERS.THREE);
+  const [image, setImage] = useState<string | null>(quizz?.image ?? null);
   const [file, setFile] = useState<File | null>(null);
   const [createQuizz] = useCreateQuizzMutation();
-  const { refreshSearch } = useQuizzProvider();
+  const [updateQuizz] = useUpdateQuizzMutation();
+  const { refetchSearch } = useQuizzProvider();
+
+  useEffect(() => {
+    if (quizz) {
+      setTitle(quizz?.title ?? "");
+      setIsPublic(quizz?.public ?? false);
+      setRank(quizz?.displayRanking ?? RANK.EVERYTIME);
+      setWinners(quizz?.nbOfWinnersDisplayed ?? WINNERS.THREE);
+      setImage(quizz?.image ?? null);
+    }
+  }, [quizz]);
 
   const resetFields = () => {
     setTitle("");
     setIsPublic(false);
     setRank(RANK.EVERYTIME);
     setWinners(WINNERS.THREE);
+    setImage("");
+    setFile(null);
   };
 
   const handleFile = (fileEmit: File | null) => {
     setFile(fileEmit);
+    setImage(null);
   };
 
   const onSubmit = async () => {
-    if (!file) {
+    if (!file && !image) {
       return;
     }
     const formData = new FormData();
@@ -56,20 +71,31 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
     formData.append("public", isPublic.toString());
     formData.append("displayRanking", rank.toString());
     formData.append("nbOfWinnersDisplayed", winners.toString());
-    formData.append("image", file);
+    if (file) {
+      formData.append("image", file);
+    }
     try {
-      const result = await createQuizz(formData);
-      if (result.error) {
-        toast.error(t("flashquizz.notification.create.quizz.error"));
+      if (quizz) {
+        const result = await updateQuizz({ id: quizz.id.toString(), body: formData});
+        if (result.error) {
+          toast.error(t("flashquizz.notification.update.quizz.error"));
+        } else {
+          toast.success(t("flashquizz.notification.update.quizz.success"));
+        }
       } else {
-        toast.success(t("flashquizz.notification.create.quizz.success"));
+        const result = await createQuizz(formData);
+        if (result.error) {
+          toast.error(t("flashquizz.notification.create.quizz.error"));
+        } else {
+          toast.success(t("flashquizz.notification.create.quizz.success"));
+        }
       }
     } catch (error) {
       console.error(error);
     }
     onClose();
     resetFields();
-    refreshSearch();
+    refetchSearch();
   };
 
   return (
@@ -107,15 +133,6 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
           </Typography>
         </Box>
 
-        <IconButton
-          onClick={() => {
-            onClose();
-            resetFields();
-          }}
-          sx={IconButtonStyle}>
-          <CloseIcon sx={{ width: "1.5rem", height: "1.5rem" }} />
-        </IconButton>
-
         <Box sx={ContentStyle}>
           <InputContainer>
             <Box>
@@ -125,6 +142,7 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
                 height="160px"
                 information={t("flashquizz.modal.image.information")}
                 {...(isSmallScreen && { defaultLabel: <MobileLabel /> })}
+                initialFile={image ? process.env.NEXT_PUBLIC_API_SERVER + "/files/" + image : undefined}
               />
               {!file && (
                 <Typography sx={{ color: theme => theme.palette.error.main, fontSize: "0.8rem", marginTop: "0.5rem" }}>
@@ -132,7 +150,6 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
                 </Typography>
               )}
             </Box>
-
             <ContentInput
               sx={{
                 marginTop: { xs: "1.5rem", sm: "0" },

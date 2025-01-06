@@ -1,6 +1,8 @@
+import { Quizz } from "@/types/model/Quizz.model";
 import { emptySplitApi } from "./emptySplitApi.service";
 import { GetQuizzPayload } from "@/types/payload/GetQuizzPayload";
 import { AllQuizzResponse } from "@/types/response/AllQuizzResponse";
+import { UpdateQuizzPayload } from "@/types/payload/UpdateQuizzPayload";
 
 export const quizzApi = emptySplitApi.injectEndpoints({
   endpoints: builder => ({
@@ -20,6 +22,9 @@ export const quizzApi = emptySplitApi.injectEndpoints({
       },
       providesTags: ["Quizz"]
     }),
+    getOneQuizz: builder.query<Quizz, string>({
+      query: (id: string) => `/quizz/${id}`
+    }),
     createQuizz: builder.mutation({
       query: (body: FormData) => ({
         url: "/quizz",
@@ -34,8 +39,15 @@ export const quizzApi = emptySplitApi.injectEndpoints({
         method: "POST"
       }),
       invalidatesTags: ["Quizz"],
+    }),
+    updateQuizz: builder.mutation({
+      query: (payload: UpdateQuizzPayload) => ({
+        url: `/quizz/${payload.id}`,
+        method: "PUT",
+        body: payload.body
+      })
     })
   }),
 });
 
-export const { useCreateQuizzMutation, useGetQuizzQuery, useDuplicateQuizzMutation } = quizzApi;
+export const { useCreateQuizzMutation, useGetQuizzQuery, useGetOneQuizzQuery, useDuplicateQuizzMutation, useUpdateQuizzMutation } = quizzApi;

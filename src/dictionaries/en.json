@@ -35,7 +35,9 @@
   "flashquizz.notification.create.quizz.error": "An error occurred while creating your quizz",
   "flashquizz.notification.extension.not.authorized": "Extension not authorized",
   "flashquizz.notification.error.anyResource": "Any quizz is selected",
-  "flashquizz.notification.error.duplicate.quizz": "An error occurred while duplicating your quiz",
+  "flashquizz.notification.error.duplicate.quizz": "An error occurred while duplicating your quizz",
   "flashquizz.notification.success.many.duplicate": "Your quizzes have been successfully duplicated",
-  "flashquizz.notification.success.duplicate": "Your quiz has been successfully duplicated"
+  "flashquizz.notification.success.duplicate": "Your quizz has been successfully duplicated",
+  "flashquizz.notification.update.quizz.error": "An error occured while updating your quizz",
+  "flashquizz.notification.update.quizz.success": "Your quizz has been successfully updated"
 }

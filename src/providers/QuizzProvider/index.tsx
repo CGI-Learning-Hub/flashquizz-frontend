@@ -22,7 +22,7 @@ export const QuizzProvider: FC<QuizzProviderProps> = ({ children }) => {
   const [page, setPage] = useState<number>(0);
   const [hasMoreQuizzes, setHasMoreQuizzes] = useState(true);
 
-  const { data: newQuizzes, isLoading, isFetching, refetch } = useGetQuizzQuery(
+  const { data: newQuizzes, isLoading, isFetching, isError, refetch } = useGetQuizzQuery(
     {
       search,
       page: page.toString(),
@@ -31,6 +31,7 @@ export const QuizzProvider: FC<QuizzProviderProps> = ({ children }) => {
   );
 
   useEffect(() => {
+    if (isError) return;
     if (newQuizzes) setQuizzes((prev) => (page === 0 ? newQuizzes : [...prev, ...newQuizzes]));
     if (newQuizzes && newQuizzes.length < NUMBER_MORE_USERS) {
       setHasMoreQuizzes(false);
@@ -40,7 +41,7 @@ export const QuizzProvider: FC<QuizzProviderProps> = ({ children }) => {
   }, [newQuizzes]);
 
   const loadMoreQuizzes = () => {
-    if (!hasMoreQuizzes || isLoading || isFetching) return;
+    if (!hasMoreQuizzes || isLoading || isFetching || isError) return;
     setPage((prev) => prev + 1);
   };
 
