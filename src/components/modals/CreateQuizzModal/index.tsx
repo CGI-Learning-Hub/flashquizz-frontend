@@ -1,5 +1,4 @@
-import { Button, FormControl, ImagePicker, InputLabel, TextField, Dialog } from "@cgi-learning-hub/ui";
-import CloseIcon from "@mui/icons-material/Close";
+import { Button, Dialog, FormControl, ImagePicker, InputLabel, TextField } from "@cgi-learning-hub/ui";
 import InfoIcon from "@mui/icons-material/InfoOutlined";
 import {
   Box,
@@ -13,17 +12,18 @@ import {
   useMediaQuery,
 } from "@mui/material";
 import { Theme } from "node_modules/@cgi-learning-hub/theme/dist";
-import { ChangeEvent, FC, useState, useEffect } from "react";
+import { ChangeEvent, FC, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { toast } from "react-toastify";
+
 import { RANK } from "@/core/enum/rank";
 import { WINNERS } from "@/core/enum/winners";
+import { useQuizzProvider } from "@/providers/QuizzProvider";
 import { useCreateQuizzMutation, useUpdateQuizzMutation } from "@/services/api/quizz.service";
 
 import { MobileLabel } from "./MobileImageLabel";
 import { ContentInput, ContentStyle, InputContainer, ModalHeaderStyle } from "./style";
 import { CreateQuizzModalProps } from "./types";
-import { toast } from "react-toastify";
-import { useQuizzProvider } from "@/providers/QuizzProvider";
 
 export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose, quizz }) => {
   const { t } = useTranslation();
@@ -76,7 +76,7 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose, qui
     }
     try {
       if (quizz) {
-        const result = await updateQuizz({ id: quizz.id.toString(), body: formData});
+        const result = await updateQuizz({ id: quizz.id.toString(), body: formData });
         if (result.error) {
           toast.error(t("flashquizz.notification.update.quizz.error"));
         } else {
@@ -107,155 +107,154 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose, qui
       }}
       aria-labelledby="modal-quiz-creation"
       fullWidth
-      maxWidth="md"
-    >
-        <Box sx={ModalHeaderStyle}>
-          <Typography
-            variant="h6"
-            component="h2"
-            sx={{
-              color: theme => (theme as unknown as Theme)?.palette?.grey?.darker ?? "#383D3E",
-              fontSize: "1.75rem",
-              fontWeight: "600",
-              marginBottom: "0.5rem",
-            }}>
-            {t("flashquizz.modal.create.quizz.title")}
-          </Typography>
+      maxWidth="md">
+      <Box sx={ModalHeaderStyle}>
+        <Typography
+          variant="h6"
+          component="h2"
+          sx={{
+            color: theme => (theme as unknown as Theme)?.palette?.grey?.darker ?? "#383D3E",
+            fontSize: "1.75rem",
+            fontWeight: "600",
+            marginBottom: "0.5rem",
+          }}>
+          {t("flashquizz.modal.create.quizz.title")}
+        </Typography>
 
-          <Typography
-            variant="subtitle2"
-            gutterBottom
-            sx={{
-              marginBottom: "1.5rem",
-              fontSize: "1.1rem",
-            }}>
-            {t("flashquizz.modal.create.quizz.subtitle")}
-          </Typography>
-        </Box>
+        <Typography
+          variant="subtitle2"
+          gutterBottom
+          sx={{
+            marginBottom: "1.5rem",
+            fontSize: "1.1rem",
+          }}>
+          {t("flashquizz.modal.create.quizz.subtitle")}
+        </Typography>
+      </Box>
 
-        <Box sx={ContentStyle}>
-          <InputContainer>
-            <Box>
-              <ImagePicker
-                onFileChange={handleFile}
-                width={isSmallScreen ? "100%" : "160px"}
-                height="160px"
-                information={t("flashquizz.modal.image.information")}
-                {...(isSmallScreen && { defaultLabel: <MobileLabel /> })}
-                initialFile={image ? process.env.NEXT_PUBLIC_API_SERVER + "/files/" + image : undefined}
-              />
-              {!file && (
-                <Typography sx={{ color: theme => theme.palette.error.main, fontSize: "0.8rem", marginTop: "0.5rem" }}>
-                  {t("flashquizz.modal.image.required") + " *"}
-                </Typography>
-              )}
-            </Box>
-            <ContentInput
-              sx={{
-                marginTop: { xs: "1.5rem", sm: "0" },
-              }}>
-              <TextField
-                id="input-title"
-                label={t("flashquizz.modal.create.quizz.title.placeholder")}
-                value={title}
-                onChange={(event: ChangeEvent<HTMLInputElement>) => {
-                  setTitle(event.target.value);
-                }}
-                required
-              />
-              <Box sx={{ marginTop: "1rem" }}>
-                <Typography component="span">{t("flashquizz.modal.create.quizz.public")}</Typography>
-                <Tooltip placement="top" title={t("flashquizz.modal.create.quizz.public.tooltip")}>
-                  <IconButton>
-                    <InfoIcon />
-                  </IconButton>
-                </Tooltip>
-                <Typography component="span">:</Typography>
-                <Switch
-                  checked={isPublic}
-                  onChange={(event: ChangeEvent<HTMLInputElement>) => setIsPublic(event.target.checked)}
-                />
-              </Box>
-              <FormControl sx={{ marginTop: "1rem", width: "100%", maxWidth: "275px" }}>
-                <InputLabel
-                  id="rank-select-label"
-                  sx={{
-                    bgcolor: "#FFFFFF",
-                  }}>
-                  {t("flashquizz.modal.create.quizz.ranks")}{" "}
-                  <Box component="span" sx={{ color: theme => theme.palette.error.main }}>
-                    *
-                  </Box>
-                </InputLabel>
-                <Select
-                  value={rank}
-                  onChange={(event: SelectChangeEvent<unknown>) => setRank(event.target.value as RANK)}
-                  labelId="rank-select-label"
-                  id="rank-select"
-                  label={t("flashquizz.modal.create.quizz.ranks")}>
-                  {Object.values(RANK).map(rank => (
-                    <MenuItem key={rank} value={rank}>
-                      {t(`flashquizz.ranks.${rank.toLowerCase()}`)}
-                    </MenuItem>
-                  ))}
-                </Select>
-              </FormControl>
-              <FormControl sx={{ marginTop: "1rem", width: "100%", maxWidth: "275px" }}>
-                <InputLabel
-                  id="winners-select-label"
-                  sx={{
-                    bgcolor: "#FFFFFF",
-                  }}>
-                  {t("flashquizz.modal.create.quizz.winners")}{" "}
-                  <Box component="span" sx={{ color: theme => theme.palette.error.main }}>
-                    *
-                  </Box>
-                </InputLabel>
-                <Select
-                  labelId="winners-select-label"
-                  id="winners-select"
-                  label={t("flashquizz.modal.create.quizz.winners")}
-                  value={winners}
-                  onChange={(event: SelectChangeEvent<unknown>) => setWinners(event.target.value as WINNERS)}>
-                  {Object.values(WINNERS).map(winner => (
-                    <MenuItem key={winner} value={winner}>
-                      {t(`flashquizz.winners.${winner.toLowerCase()}`)}
-                    </MenuItem>
-                  ))}
-                </Select>
-              </FormControl>
-            </ContentInput>
-          </InputContainer>
-
-          <Box
-            sx={{
-              py: 3,
-              display: "flex",
-              justifyContent: "flex-end",
-              gap: 1,
-            }}>
-            <Button
-              onClick={() => {
-                onClose();
-                resetFields();
-              }}
-              sx={{ color: "grey.dark", padding: "0 1rem" }}
-              variant="text"
-              color="inherit">
-              {t("flashquizz.modal.cancel")}
-            </Button>
-            <Button
-              variant="contained"
-              color="primary"
-              sx={{
-                padding: "0 1rem",
-              }}
-              onClick={onSubmit}
-              disabled={!title || !file}>
-              {t("flashquizz.modal.save")}
-            </Button>
+      <Box sx={ContentStyle}>
+        <InputContainer>
+          <Box>
+            <ImagePicker
+              onFileChange={handleFile}
+              width={isSmallScreen ? "100%" : "160px"}
+              height="160px"
+              information={t("flashquizz.modal.image.information")}
+              {...(isSmallScreen && { defaultLabel: <MobileLabel /> })}
+              initialFile={image ? process.env.NEXT_PUBLIC_API_SERVER + "/files/" + image : undefined}
+            />
+            {!file && (
+              <Typography sx={{ color: theme => theme.palette.error.main, fontSize: "0.8rem", marginTop: "0.5rem" }}>
+                {t("flashquizz.modal.image.required") + " *"}
+              </Typography>
+            )}
           </Box>
+          <ContentInput
+            sx={{
+              marginTop: { xs: "1.5rem", sm: "0" },
+            }}>
+            <TextField
+              id="input-title"
+              label={t("flashquizz.modal.create.quizz.title.placeholder")}
+              value={title}
+              onChange={(event: ChangeEvent<HTMLInputElement>) => {
+                setTitle(event.target.value);
+              }}
+              required
+            />
+            <Box sx={{ marginTop: "1rem" }}>
+              <Typography component="span">{t("flashquizz.modal.create.quizz.public")}</Typography>
+              <Tooltip placement="top" title={t("flashquizz.modal.create.quizz.public.tooltip")}>
+                <IconButton>
+                  <InfoIcon />
+                </IconButton>
+              </Tooltip>
+              <Typography component="span">:</Typography>
+              <Switch
+                checked={isPublic}
+                onChange={(event: ChangeEvent<HTMLInputElement>) => setIsPublic(event.target.checked)}
+              />
+            </Box>
+            <FormControl sx={{ marginTop: "1rem", width: "100%", maxWidth: "275px" }}>
+              <InputLabel
+                id="rank-select-label"
+                sx={{
+                  bgcolor: "#FFFFFF",
+                }}>
+                {t("flashquizz.modal.create.quizz.ranks")}{" "}
+                <Box component="span" sx={{ color: theme => theme.palette.error.main }}>
+                  *
+                </Box>
+              </InputLabel>
+              <Select
+                value={rank}
+                onChange={(event: SelectChangeEvent<unknown>) => setRank(event.target.value as RANK)}
+                labelId="rank-select-label"
+                id="rank-select"
+                label={t("flashquizz.modal.create.quizz.ranks")}>
+                {Object.values(RANK).map(rank => (
+                  <MenuItem key={rank} value={rank}>
+                    {t(`flashquizz.ranks.${rank.toLowerCase()}`)}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
+            <FormControl sx={{ marginTop: "1rem", width: "100%", maxWidth: "275px" }}>
+              <InputLabel
+                id="winners-select-label"
+                sx={{
+                  bgcolor: "#FFFFFF",
+                }}>
+                {t("flashquizz.modal.create.quizz.winners")}{" "}
+                <Box component="span" sx={{ color: theme => theme.palette.error.main }}>
+                  *
+                </Box>
+              </InputLabel>
+              <Select
+                labelId="winners-select-label"
+                id="winners-select"
+                label={t("flashquizz.modal.create.quizz.winners")}
+                value={winners}
+                onChange={(event: SelectChangeEvent<unknown>) => setWinners(event.target.value as WINNERS)}>
+                {Object.values(WINNERS).map(winner => (
+                  <MenuItem key={winner} value={winner}>
+                    {t(`flashquizz.winners.${winner.toLowerCase()}`)}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
+          </ContentInput>
+        </InputContainer>
+
+        <Box
+          sx={{
+            py: 3,
+            display: "flex",
+            justifyContent: "flex-end",
+            gap: 1,
+          }}>
+          <Button
+            onClick={() => {
+              onClose();
+              resetFields();
+            }}
+            sx={{ color: "grey.dark", padding: "0 1rem" }}
+            variant="text"
+            color="inherit">
+            {t("flashquizz.modal.cancel")}
+          </Button>
+          <Button
+            variant="contained"
+            color="primary"
+            sx={{
+              padding: "0 1rem",
+            }}
+            onClick={onSubmit}
+            disabled={!title || !file}>
+            {t("flashquizz.modal.save")}
+          </Button>
         </Box>
+      </Box>
     </Dialog>
   );
 };

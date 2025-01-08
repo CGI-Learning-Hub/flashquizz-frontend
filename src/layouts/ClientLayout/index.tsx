@@ -14,12 +14,12 @@ import "react-toastify/dist/ReactToastify.css";
 import "@/core/style/globals.css";
 import { getI18nProvider } from "@/i18n";
 import "@/i18n/client";
+import { QuizzProvider } from "@/providers/QuizzProvider";
+import { QuizzSelectedProvider } from "@/providers/QuizzSelectedProvider";
 import { setToken, store } from "@/stores/store";
 
 import { ClientLayoutWrapper, LoaderWrapper } from "./style";
 import { ClientLayoutProps } from "./types";
-import { QuizzProvider } from "@/providers/QuizzProvider";
-import { QuizzSelectedProvider } from "@/providers/QuizzSelectedProvider";
 
 export const ClientLayout: FC<ClientLayoutProps> = ({ session, children }) => {
   const [isTokenSet, setIsTokenSet] = useState(false);

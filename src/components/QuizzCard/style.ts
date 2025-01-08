@@ -1,10 +1,9 @@
-import { Opacity } from "@mui/icons-material";
-import { Box, Card, styled, SxProps } from "@mui/material";
+import { Box, Card, SxProps, styled } from "@mui/material";
 
 export const ItemCard: SxProps = {
   display: "flex",
-  marginTop: "0.5rem"
-}
+  marginTop: "0.5rem",
+};
 
 export const StyledCard = styled(Card)<{ selected?: boolean }>(({ theme, selected }) => ({
   boxShadow: "0px 4px 12px rgba(0, 0, 0, 0.1), 0px 2px 4px rgba(0, 0, 0, 0.06)",
@@ -13,23 +12,23 @@ export const StyledCard = styled(Card)<{ selected?: boolean }>(({ theme, selecte
   transition: "border-color 0.2s ease-in-out",
   position: "relative",
   ...(selected && {
-    borderColor: theme.palette.primary.light
+    borderColor: theme.palette.primary.light,
   }),
   "&:hover": {
     "& .MuiBox-root.selected-icon": {
       opacity: 1,
-      visibility: "visible"
-    }
-  }
-}))
+      visibility: "visible",
+    },
+  },
+}));
 
 export const ImageStyle: SxProps = {
   height: 180,
   width: "calc(100% - 2rem)",
   objectFit: "cover",
   margin: "1rem",
-  borderRadius: "0.5rem"
-}
+  borderRadius: "0.5rem",
+};
 
 export const SelectedIcon = styled(Box)<{ selected?: boolean }>(({ theme, selected }) => ({
   position: "absolute",
@@ -50,12 +49,12 @@ export const SelectedIcon = styled(Box)<{ selected?: boolean }>(({ theme, select
   ...(selected && {
     background: theme.palette.primary.lighter,
     opacity: 1,
-    visibility: "visible"
+    visibility: "visible",
   }),
   "&:hover": {
-    background: theme.palette.primary.lighter
+    background: theme.palette.primary.lighter,
   },
   "& .MuiSvgIcon-root": {
-    color: theme.palette.primary.main
-  }
-}))
+    color: theme.palette.primary.main,
+  },
+}));

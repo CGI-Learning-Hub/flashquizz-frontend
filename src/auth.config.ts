@@ -3,6 +3,7 @@ import { jwtDecode } from "jwt-decode";
 import { AuthOptions } from "next-auth";
 import { JWT } from "next-auth/jwt";
 import KeycloakProvider from "next-auth/providers/keycloak";
+
 import { getProviders } from "./middleware";
 
 declare module "next-auth/jwt" {
@@ -81,14 +82,16 @@ export const refreshAccessToken = async (token: JWT): Promise<RefreshAccessToken
 
 export const authOptions: AuthOptions = {
   // debug: true,
-  providers: (getProviders() ?? []).map(provider => KeycloakProvider({
-    id: provider,
-    name: provider,
-    clientId: process.env[`${provider.toUpperCase()}_KEYCLOAK_ID`] ?? "",
-    clientSecret: process.env[`${provider.toUpperCase()}_KEYCLOAK_SECRET`] ?? "",
-    issuer: process.env[`${provider.toUpperCase()}_KEYCLOAK_ISSUER`] ?? "",
-    checks: "none",
-  })),
+  providers: (getProviders() ?? []).map(provider =>
+    KeycloakProvider({
+      id: provider,
+      name: provider,
+      clientId: process.env[`${provider.toUpperCase()}_KEYCLOAK_ID`] ?? "",
+      clientSecret: process.env[`${provider.toUpperCase()}_KEYCLOAK_SECRET`] ?? "",
+      issuer: process.env[`${provider.toUpperCase()}_KEYCLOAK_ISSUER`] ?? "",
+      checks: "none",
+    }),
+  ),
   callbacks: {
     async jwt({ token, account, trigger }) {
       const nowTimeStamp = dayjs();

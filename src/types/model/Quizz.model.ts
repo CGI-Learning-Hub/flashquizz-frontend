@@ -1,5 +1,6 @@
 import { RANK } from "@/core/enum/rank";
 import { WINNERS } from "@/core/enum/winners";
+
 import { Question } from "./Question.model";
 
 export interface Quizz {

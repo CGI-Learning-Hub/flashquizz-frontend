@@ -1,8 +1,8 @@
+import { SearchInput } from "@cgi-learning-hub/ui";
 import Bin from "@mui/icons-material/DeleteForever";
 import QuizIcon from "@mui/icons-material/Quiz";
-import { SearchInput } from "@cgi-learning-hub/ui";
 import { Box } from "@mui/material";
-import { ChangeEventHandler, FC, useState } from "react";
+import { FC, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { AllQuizz } from "@/components/AllQuizz";
@@ -10,10 +10,9 @@ import { HomeHeader } from "@/components/HomeHeader";
 import { Sidebar } from "@/components/Sidebar";
 import { Tabs } from "@/components/Tabs";
 import { TabItem } from "@/components/Tabs/types";
+import { useQuizzProvider } from "@/providers/QuizzProvider";
 
 import { HomeContainer, QuizzContainer, SearchContainer, mainViewWrapperStyle } from "./style";
-import { useQuizzProvider } from "@/providers/QuizzProvider";
-import { QuizzActionBar } from "@/components/QuizzActionBar";
 
 export const MainView: FC = () => {
   const { t } = useTranslation();
@@ -47,7 +46,10 @@ export const MainView: FC = () => {
         <Tabs tabs={tabs} />
         <QuizzContainer>
           <SearchContainer>
-            <SearchInput sx={{ width: "100%" }} onChange={(event) => handleSearch(event.target.value)}/>
+            <SearchInput
+              sx={{ width: "100%" }}
+              onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleSearch(event.target.value)}
+            />
           </SearchContainer>
           <AllQuizz />
         </QuizzContainer>

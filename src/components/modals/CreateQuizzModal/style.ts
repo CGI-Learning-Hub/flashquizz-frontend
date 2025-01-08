@@ -2,7 +2,7 @@ import { Box, Paper, SxProps, styled } from "@mui/material";
 
 import { Breakpoints } from "@/core/enum/breakpoints";
 
-export const ModalWrapper = styled(Paper)(({ theme }) => ({
+export const ModalWrapper = styled(Paper)(() => ({
   backgroundColor: "#FFFFFF",
   maxWidth: Breakpoints.MD,
 }));

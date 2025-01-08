@@ -1,7 +1,7 @@
-import { Box, styled, SxProps } from "@mui/material";
+import { Box, SxProps, styled } from "@mui/material";
+import Link from "next/link";
 
 import { centerBoxStyle } from "@/core/style/boxStyles";
-import Link from "next/link";
 
 export const HomeHeaderWrapper: SxProps = {
   display: "flex",
@@ -25,7 +25,7 @@ export const boxButtonStyle: SxProps = {
 
 export const NavLink = styled(Link)(({ theme }) => ({
   fontSize: "1.5rem",
-  color: theme.palette.primary.main
+  color: theme.palette.primary.main,
 }));
 
 export const buttonStyle: SxProps = {

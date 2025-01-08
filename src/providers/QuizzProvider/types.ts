@@ -1,5 +1,6 @@
-import { AllQuizzResponse } from "@/types/response/AllQuizzResponse";
 import { ReactNode } from "react";
+
+import { AllQuizzResponse } from "@/types/response/AllQuizzResponse";
 
 export interface QuizzProviderProps {
   children: ReactNode;
@@ -15,4 +16,4 @@ export type QuizzProviderContextType = {
   refreshSearch: () => void;
   resetSearch: () => void;
   refetchSearch: () => void;
-}
+};

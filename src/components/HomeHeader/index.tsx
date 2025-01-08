@@ -8,15 +8,7 @@ import { METATITLE } from "@/core/const";
 import { flexStartBoxStyle } from "@/core/style/boxStyles";
 
 import { CreateQuizzModal } from "../modals/CreateQuizzModal";
-import {
-  HomeHeaderWrapper,
-  ImgStyle,
-  MenuButtonStyle,
-  NavLink,
-  Title,
-  boxButtonStyle,
-  buttonStyle,
-} from "./style";
+import { HomeHeaderWrapper, ImgStyle, MenuButtonStyle, NavLink, Title, boxButtonStyle, buttonStyle } from "./style";
 import { HomeHeaderProps } from "./types";
 
 export const HomeHeader: FC<HomeHeaderProps> = ({ onMenuClick }) => {
@@ -32,7 +24,9 @@ export const HomeHeader: FC<HomeHeaderProps> = ({ onMenuClick }) => {
       </Box>
       <Box sx={flexStartBoxStyle}>
         <Box component="img" src="/images/logo.svg" alt="Logo Flashquizz" sx={ImgStyle} />
-        <Title><NavLink href="/">{METATITLE}</NavLink></Title>
+        <Title>
+          <NavLink href="/">{METATITLE}</NavLink>
+        </Title>
       </Box>
       <Box sx={boxButtonStyle}>
         <Button color="primary" onClick={() => setModalOpen(true)} sx={buttonStyle} variant="contained">

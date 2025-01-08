@@ -1,8 +1,7 @@
+import { Box } from "@mui/material";
 import { useTranslation } from "react-i18next";
 
 import { EmptyStateFlashquizz } from "../SVG/EmptyStateFlashquizz";
-
-import { Box } from "@mui/material";
 import { EmptyStateWrapper } from "./style";
 
 interface EmptyStateProps {
@@ -10,10 +9,7 @@ interface EmptyStateProps {
   description?: string;
 }
 
-export const EmptyState: React.FC<EmptyStateProps> = ({
-  title,
-  description,
-}) => {
+export const EmptyState: React.FC<EmptyStateProps> = ({ title, description }) => {
   const { t } = useTranslation();
   return (
     <EmptyStateWrapper>

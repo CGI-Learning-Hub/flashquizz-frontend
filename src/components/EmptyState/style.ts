@@ -5,5 +5,5 @@ export const EmptyStateWrapper = styled(Box)({
   flexDirection: "column",
   alignItems: "center",
   float: "left",
-  width: "100%"
-})
+  width: "100%",
+});

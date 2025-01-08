@@ -1,4 +1,3 @@
-import { getResolveProvider } from "@/auth.mapper";
 import { getToken } from "next-auth/jwt";
 import type { JWT } from "next-auth/jwt";
 import type { NextAuthMiddlewareOptions, NextMiddlewareWithAuth, WithAuthArgs } from "next-auth/middleware";
@@ -6,6 +5,8 @@ import type { BuiltInProviderType, RedirectableProviderType } from "next-auth/pr
 import type { LiteralUnion } from "next-auth/react";
 import { NextResponse } from "next/server";
 import type { NextMiddleware, NextRequest } from "next/server";
+
+import { getResolveProvider } from "@/auth.mapper";
 
 interface AuthMiddlewareOptions extends NextAuthMiddlewareOptions {
   trustHost?: boolean;

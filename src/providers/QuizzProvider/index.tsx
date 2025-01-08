@@ -1,9 +1,11 @@
+import { useSearchParams } from "next/navigation";
 import { FC, createContext, useContext, useEffect, useMemo, useState } from "react";
-import { QuizzProviderContextType, QuizzProviderProps } from "./types";
+
 import { useGetQuizzQuery } from "@/services/api/quizz.service";
-import { useSearchParams } from 'next/navigation';
-import { NUMBER_MORE_USERS } from "./utils";
 import { AllQuizzResponse } from "@/types/response/AllQuizzResponse";
+
+import { QuizzProviderContextType, QuizzProviderProps } from "./types";
+import { NUMBER_MORE_USERS } from "./utils";
 
 const QuizzProviderContext = createContext<QuizzProviderContextType | null>(null);
 
@@ -22,17 +24,21 @@ export const QuizzProvider: FC<QuizzProviderProps> = ({ children }) => {
   const [page, setPage] = useState<number>(0);
   const [hasMoreQuizzes, setHasMoreQuizzes] = useState(true);
 
-  const { data: newQuizzes, isLoading, isFetching, isError, refetch } = useGetQuizzQuery(
-    {
-      search,
-      page: page.toString(),
-      limit: NUMBER_MORE_USERS.toString(),
-    }
-  );
+  const {
+    data: newQuizzes,
+    isLoading,
+    isFetching,
+    isError,
+    refetch,
+  } = useGetQuizzQuery({
+    search,
+    page: page.toString(),
+    limit: NUMBER_MORE_USERS.toString(),
+  });
 
   useEffect(() => {
     if (isError) return;
-    if (newQuizzes) setQuizzes((prev) => (page === 0 ? newQuizzes : [...prev, ...newQuizzes]));
+    if (newQuizzes) setQuizzes(prev => (page === 0 ? newQuizzes : [...prev, ...newQuizzes]));
     if (newQuizzes && newQuizzes.length < NUMBER_MORE_USERS) {
       setHasMoreQuizzes(false);
     } else {
@@ -42,7 +48,7 @@ export const QuizzProvider: FC<QuizzProviderProps> = ({ children }) => {
 
   const loadMoreQuizzes = () => {
     if (!hasMoreQuizzes || isLoading || isFetching || isError) return;
-    setPage((prev) => prev + 1);
+    setPage(prev => prev + 1);
   };
 
   const handleSearch = (newSearch: string) => {
@@ -60,10 +66,10 @@ export const QuizzProvider: FC<QuizzProviderProps> = ({ children }) => {
     setHasMoreQuizzes(true);
   };
 
-  const refetchSearch = () => {
+  const refetchSearch = async () => {
     refreshSearch();
     setPage(0);
-    refetch();
+    await refetch();
   };
 
   const value = useMemo<QuizzProviderContextType>(
@@ -76,14 +82,10 @@ export const QuizzProvider: FC<QuizzProviderProps> = ({ children }) => {
       handleSearch,
       refreshSearch,
       resetSearch,
-      refetchSearch
+      refetchSearch,
     }),
-    [quizzes, hasMoreQuizzes, isLoading, search]
+    [quizzes, hasMoreQuizzes, isLoading, search],
   );
 
-  return (
-    <QuizzProviderContext.Provider value={value}>
-      {children}
-    </QuizzProviderContext.Provider>
-  );
+  return <QuizzProviderContext.Provider value={value}>{children}</QuizzProviderContext.Provider>;
 };

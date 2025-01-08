@@ -1,12 +1,14 @@
+import { Loader } from "@cgi-learning-hub/ui";
+import QuizIcon from "@mui/icons-material/Quiz";
+import { Box } from "@mui/material";
+import Grid from "@mui/material/Grid2";
 import { FC, useCallback, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import QuizIcon from '@mui/icons-material/Quiz';
-import { Box } from "@mui/material";
-import Grid from '@mui/material/Grid2';
-import { useQuizzProvider } from "@/providers/QuizzProvider";
-import { QuizzCard } from "@/components/QuizzCard";
-import { Loader } from "@cgi-learning-hub/ui";
+
 import { EmptyState } from "@/components/EmptyState";
+import { QuizzCard } from "@/components/QuizzCard";
+import { useQuizzProvider } from "@/providers/QuizzProvider";
+
 import { GridStyle } from "./style";
 
 export const AllQuizz: FC = () => {
@@ -46,10 +48,10 @@ export const AllQuizz: FC = () => {
 
   // need scrollbar everytime
   useEffect(() => {
-    document.body.style.overflowY = 'scroll';
-    
+    document.body.style.overflowY = "scroll";
+
     return () => {
-      document.body.style.overflowY = 'auto';
+      document.body.style.overflowY = "auto";
     };
   }, []);
 
@@ -57,15 +59,15 @@ export const AllQuizz: FC = () => {
     <Box sx={{ padding: "2rem" }}>
       <Box sx={{ display: "flex", alignItems: "center" }}>
         <QuizIcon sx={{ marginRight: "10px" }} />
-        <Box component="h3" sx={{ fontSize: "1.3rem" }}>{t("flashquizz.home.quizz.title")}</Box>
+        <Box component="h3" sx={{ fontSize: "1.3rem" }}>
+          {t("flashquizz.home.quizz.title")}
+        </Box>
       </Box>
       <Box sx={GridStyle}>
         <Grid container spacing={{ xs: 2, md: 3 }} columns={{ xs: 4, sm: 8, md: 8, lg: 12 }}>
-          {quizzes?.map((quizz, index) => (
+          {quizzes?.map(quizz => (
             <Grid size={4} key={quizz.id}>
-              <QuizzCard
-                quizz={quizz}
-              />
+              <QuizzCard quizz={quizz} />
             </Grid>
           ))}
           {!quizzes?.length && !isLoading && (

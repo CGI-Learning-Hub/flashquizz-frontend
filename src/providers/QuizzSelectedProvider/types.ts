@@ -1,5 +1,6 @@
-import { AllQuizzResponse } from "@/types/response/AllQuizzResponse";
 import { ReactNode } from "react";
+
+import { AllQuizzResponse } from "@/types/response/AllQuizzResponse";
 
 export interface QuizzSelectedProviderProps {
   children: ReactNode;

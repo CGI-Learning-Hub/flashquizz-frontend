@@ -10,8 +10,7 @@ export const EmptyStateFlashquizz: FC<CustomSVGProps> = () => (
     viewBox="0 0 550.71039 567.98584"
     height="100%"
     width="100%"
-    data-name="Layer 1"
-  >
+    data-name="Layer 1">
     <path
       id="path2"
       fill="#f2f2f2"
@@ -134,13 +133,7 @@ export const EmptyStateFlashquizz: FC<CustomSVGProps> = () => (
       transform="translate(-324.64481 -166.00708)"
       d="M499.72323,296.81336l12.16793,13.51992,14.61521,27.54745-7.17925,33.96819,3.13895,15.93971,4.635,17.52209c-17.8595,9.87926-39.074-3.76443-58.5635-9.82419l-19.176,8.4722,1.014-23.32186.52-58.76042a16.46939,16.46939,0,0,1,17.73187-16.27514h0l12.84392-9.464Z"
     />
-    <circle
-      id="circle42"
-      fill="#9e616a"
-      r="25.65727"
-      cy="98.07194"
-      cx="171.67023"
-    />
+    <circle id="circle42" fill="#9e616a" r="25.65727" cy="98.07194" cx="171.67023" />
     <path
       id="path44"
       fill="#2f2e41"

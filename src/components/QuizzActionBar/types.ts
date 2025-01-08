@@ -1,7 +1,4 @@
-
-
-export interface QuizzActionBarProps {
-}
+export interface QuizzActionBarProps {}
 
 export interface ActionBarButtons {
   label: string;

@@ -1,3 +1,1 @@
-export interface Question {
-  
-}
+export interface Question {}

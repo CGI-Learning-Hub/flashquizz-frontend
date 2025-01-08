@@ -7,13 +7,13 @@ export const mainViewWrapperStyle = {
   ...columnBoxStyle,
   maxWidth: `${Breakpoints.XXL}px`,
   backgroundColor: "#FFFFFF",
-  minHeight: "calc(100vh - 3.5rem)"
+  minHeight: "calc(100vh - 3.5rem)",
 };
 
 export const HomeContainer = styled("div")(() => ({
   display: "flex",
   minHeight: "100%",
-  flex: "1"
+  flex: "1",
 }));
 
 export const QuizzContainer = styled("div")(() => ({
