@@ -1,9 +1,10 @@
-"use client"
+"use client";
 
 import { FC, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 
+import { QuizzActionBar } from "@/components/QuizzActionBar";
 import { useQuizzProvider } from "@/providers/QuizzProvider";
 import { useQuizzSelectedProvider } from "@/providers/QuizzSelectedProvider";
 import { useTabsProvider } from "@/providers/TabsProvider";
@@ -16,7 +17,6 @@ import {
 import { Quizz } from "@/types/model/Quizz.model";
 import { AllQuizzResponse } from "@/types/response/AllQuizzResponse";
 
-import { QuizzActionBar } from "@/components/QuizzActionBar";
 import { MutationResponse } from "./types";
 
 export const QuizzActionBarContainer: FC = () => {
@@ -44,7 +44,6 @@ export const QuizzActionBarContainer: FC = () => {
     if (!quizzSelected.length) {
       return;
     }
-  
     try {
       const promises = quizzSelected.map(async (quizz: AllQuizzResponse) => {
         try {
@@ -58,10 +57,10 @@ export const QuizzActionBarContainer: FC = () => {
           return { status: "rejected" as const, reason: error };
         }
       });
-  
+
       const results = await Promise.allSettled(promises);
       const rejectedResults = results.filter((result): result is PromiseRejectedResult => result.status === "rejected");
-  
+
       if (rejectedResults.length > 0) {
         toast.error(errorMessage);
       } else {
@@ -84,51 +83,73 @@ export const QuizzActionBarContainer: FC = () => {
       setModalQuizz(quizz);
       setModalOpen(true);
     },
-    duplicate: () => {
-      handleAction(
-        quizzSelected,
-        id => duplicateQuizz(id).unwrap(),
-        {
-          single: t("flashquizz.notification.success.duplicate"),
-          many: t("flashquizz.notification.success.many.duplicate"),
-        },
-        t("flashquizz.notification.error.duplicate.quizz"),
-        resetResources,
-        refreshSearch
-      );
+    duplicate: async () => {
+      try {
+        await handleAction(
+          quizzSelected,
+          id => duplicateQuizz(id).unwrap() as Promise<MutationResponse>,
+          {
+            single: t("flashquizz.notification.success.duplicate"),
+            many: t("flashquizz.notification.success.many.duplicate"),
+          },
+          t("flashquizz.notification.error.duplicate.quizz"),
+          resetResources,
+          refreshSearch,
+        );
+      } catch (e) {
+        console.error(e);
+      }
     },
-    moveTrash: () => {
-      handleAction(
-        quizzSelected,
-        id => moveTrashQuizz({ id, body: { deleted: true } }).unwrap(),
-        { single: t("flashquizz.notification.success.delete"), many: t("flashquizz.notification.success.many.delete") },
-        t("flashquizz.notification.error.delete.quizz"),
-        resetResources,
-        refreshSearch
-      );
+    moveTrash: async () => {
+      try {
+        await handleAction(
+          quizzSelected,
+          id => moveTrashQuizz({ id, body: { deleted: true } }).unwrap() as Promise<MutationResponse>,
+          {
+            single: t("flashquizz.notification.success.delete"),
+            many: t("flashquizz.notification.success.many.delete"),
+          },
+          t("flashquizz.notification.error.delete.quizz"),
+          resetResources,
+          refreshSearch,
+        );
+      } catch (e) {
+        console.error(e);
+      }
     },
-    restore: () => {
-      handleAction(
-        quizzSelected,
-        id => moveTrashQuizz({ id, body: { deleted: false } }).unwrap(),
-        {
-          single: t("flashquizz.notification.success.restore"),
-          many: t("flashquizz.notification.success.many.restore"),
-        },
-        t("flashquizz.notification.error.restore.quizz"),
-        resetResources,
-        refreshSearch
-      );
+    restore: async () => {
+      try {
+        await handleAction(
+          quizzSelected,
+          id => moveTrashQuizz({ id, body: { deleted: false } }).unwrap() as Promise<MutationResponse>,
+          {
+            single: t("flashquizz.notification.success.restore"),
+            many: t("flashquizz.notification.success.many.restore"),
+          },
+          t("flashquizz.notification.error.restore.quizz"),
+          resetResources,
+          refreshSearch,
+        );
+      } catch (e) {
+        console.error(e);
+      }
     },
-    deleteQuizz: () => {
-      handleAction(
-        quizzSelected,
-        id => deleteQuizzService(id).unwrap(),
-        { single: t("flashquizz.notification.success.delete"), many: t("flashquizz.notification.success.many.delete") },
-        t("flashquizz.notification.error.delete.quizz"),
-        resetResources,
-        refreshSearch
-      );
+    deleteQuizz: async () => {
+      try {
+        await handleAction(
+          quizzSelected,
+          id => deleteQuizzService(id).unwrap() as Promise<MutationResponse>,
+          {
+            single: t("flashquizz.notification.success.delete"),
+            many: t("flashquizz.notification.success.many.delete"),
+          },
+          t("flashquizz.notification.error.delete.quizz"),
+          resetResources,
+          refreshSearch,
+        );
+      } catch (e) {
+        console.error(e);
+      }
     },
   };
 

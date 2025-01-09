@@ -1,9 +1,11 @@
-import { Box } from "@mui/material";
-import Grid from "@mui/material/Grid2"
-import { FC, useCallback, useEffect, useRef } from "react";
-import { GridStyle } from "./style";
-import { QuizzCard } from "@/components/QuizzCard";
 import { Loader } from "@cgi-learning-hub/ui";
+import { Box } from "@mui/material";
+import Grid from "@mui/material/Grid2";
+import { FC, useCallback, useEffect, useRef } from "react";
+
+import { QuizzCard } from "@/components/QuizzCard";
+
+import { GridStyle } from "./style";
 import { AllQuizzProps } from "./types";
 
 export const AllQuizz: FC<AllQuizzProps> = ({
@@ -59,16 +61,15 @@ export const AllQuizz: FC<AllQuizzProps> = ({
               <QuizzCard quizz={quizz} />
             </Grid>
           ))}
-          {!quizzes?.length && !isLoading && !hasMoreQuizzes && (
-            EmptyStateComponent
-          )}
+          {!quizzes?.length && !isLoading && !hasMoreQuizzes && EmptyStateComponent}
         </Grid>
         <Box ref={targetRef}></Box>
-        {isLoading || hasMoreQuizzes && (
-          <Box sx={{ height: "100px" }}>
-            <Loader />
-          </Box>
-        )}
+        {isLoading ||
+          (hasMoreQuizzes && (
+            <Box sx={{ height: "100px" }}>
+              <Loader />
+            </Box>
+          ))}
       </Box>
     </Box>
   );

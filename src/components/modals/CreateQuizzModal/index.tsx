@@ -19,12 +19,12 @@ import { toast } from "react-toastify";
 import { RANK } from "@/core/enum/rank";
 import { WINNERS } from "@/core/enum/winners";
 import { useQuizzProvider } from "@/providers/QuizzProvider";
+import { useQuizzSelectedProvider } from "@/providers/QuizzSelectedProvider";
 import { useCreateQuizzMutation, useUpdateQuizzMutation } from "@/services/api/quizz.service";
 
 import { MobileLabel } from "./MobileImageLabel";
 import { ContentInput, ContentStyle, InputContainer, ModalHeaderStyle } from "./style";
 import { CreateQuizzModalProps } from "./types";
-import { useQuizzSelectedProvider } from "@/providers/QuizzSelectedProvider";
 
 export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose, quizz }) => {
   const { t } = useTranslation();

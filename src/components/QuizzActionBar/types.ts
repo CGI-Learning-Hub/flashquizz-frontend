@@ -1,6 +1,7 @@
+import { Dispatch, SetStateAction } from "react";
+
 import { Quizz } from "@/types/model/Quizz.model";
 import { AllQuizzResponse } from "@/types/response/AllQuizzResponse";
-import { Dispatch, SetStateAction } from "react";
 
 export interface QuizzActionBarProps {}
 

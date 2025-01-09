@@ -1,8 +1,10 @@
-import { Box } from "@mui/material";
 import { Button } from "@cgi-learning-hub/ui";
+import { Box } from "@mui/material";
 import { FC } from "react";
-import { ActionBarListContainer, ActionBarWrapper } from "./style";
+
 import { CreateQuizzModal } from "@/components/modals/CreateQuizzModal";
+
+import { ActionBarListContainer, ActionBarWrapper } from "./style";
 import { QuizzActionBarProps } from "./types";
 
 export const QuizzActionBar: FC<QuizzActionBarProps> = ({

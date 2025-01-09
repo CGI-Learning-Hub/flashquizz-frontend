@@ -75,9 +75,9 @@ export const QuizzProvider: FC<QuizzProviderProps> = ({ children }) => {
 
   useEffect(() => {
     if (page === 0 && !quizzes.length && hasMoreQuizzes) {
-      refetch();
+      void refetch();
     }
-  }, [page, quizzes, hasMoreQuizzes])
+  }, [page, quizzes, hasMoreQuizzes]);
 
   const value = useMemo<QuizzProviderContextType>(
     () => ({
