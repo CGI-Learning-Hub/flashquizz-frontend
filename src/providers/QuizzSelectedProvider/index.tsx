@@ -20,6 +20,7 @@ export const QuizzSelectedProvider: FC<QuizzSelectedProviderProps> = ({ children
   const [quizzSelected, setQuizzSelected] = useState<AllQuizzResponse[]>([]);
 
   const toggleQuizzSelection = (quizz: AllQuizzResponse) => {
+    console.log("selectd ", quizz)
     setQuizzSelected(prev =>
       prev.find(q => q.id === quizz.id) ? prev.filter(q => q.id !== quizz.id) : [...prev, quizz],
     );

@@ -16,6 +16,7 @@ import { getI18nProvider } from "@/i18n";
 import "@/i18n/client";
 import { QuizzProvider } from "@/providers/QuizzProvider";
 import { QuizzSelectedProvider } from "@/providers/QuizzSelectedProvider";
+import { TabsProvider } from "@/providers/TabsProvider";
 import { setToken, store } from "@/stores/store";
 
 import { ClientLayoutWrapper, LoaderWrapper } from "./style";
@@ -48,26 +49,28 @@ export const ClientLayout: FC<ClientLayoutProps> = ({ session, children }) => {
     <I18nextProvider i18n={getI18nProvider()} defaultNS="flashquizz">
       <Provider store={store}>
         <ThemeProvider themeId={"default"}>
-          <QuizzProvider>
-            <QuizzSelectedProvider>
-              <CssBaseline />
-              <ClientLayoutWrapper>
-                {children}
-                <ToastContainer
-                  position="top-right"
-                  autoClose={3000}
-                  hideProgressBar={false}
-                  newestOnTop={false}
-                  closeOnClick
-                  rtl={false}
-                  pauseOnFocusLoss
-                  draggable
-                  pauseOnHover
-                  theme="light"
-                />
-              </ClientLayoutWrapper>
-            </QuizzSelectedProvider>
-          </QuizzProvider>
+          <TabsProvider>
+            <QuizzProvider>
+              <QuizzSelectedProvider>
+                <CssBaseline />
+                <ClientLayoutWrapper>
+                  {children}
+                  <ToastContainer
+                    position="top-right"
+                    autoClose={3000}
+                    hideProgressBar={false}
+                    newestOnTop={false}
+                    closeOnClick
+                    rtl={false}
+                    pauseOnFocusLoss
+                    draggable
+                    pauseOnHover
+                    theme="light"
+                  />
+                </ClientLayoutWrapper>
+              </QuizzSelectedProvider>
+            </QuizzProvider>
+          </TabsProvider>
         </ThemeProvider>
       </Provider>
     </I18nextProvider>

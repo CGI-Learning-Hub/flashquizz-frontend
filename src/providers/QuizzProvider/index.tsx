@@ -4,6 +4,7 @@ import { FC, createContext, useContext, useEffect, useMemo, useState } from "rea
 import { useGetQuizzQuery } from "@/services/api/quizz.service";
 import { AllQuizzResponse } from "@/types/response/AllQuizzResponse";
 
+import { useTabsProvider } from "../TabsProvider";
 import { QuizzProviderContextType, QuizzProviderProps } from "./types";
 import { NUMBER_MORE_USERS } from "./utils";
 
@@ -23,6 +24,7 @@ export const QuizzProvider: FC<QuizzProviderProps> = ({ children }) => {
   const [search, setSearch] = useState<string>(searchParams.get("search") ?? "");
   const [page, setPage] = useState<number>(0);
   const [hasMoreQuizzes, setHasMoreQuizzes] = useState(true);
+  const { selectedTab } = useTabsProvider();
 
   const {
     data: newQuizzes,
@@ -34,7 +36,12 @@ export const QuizzProvider: FC<QuizzProviderProps> = ({ children }) => {
     search,
     page: page.toString(),
     limit: NUMBER_MORE_USERS.toString(),
+    deleted: selectedTab.name === "flashquizz.home.tabs.bin",
   });
+
+  useEffect(() => {
+    void refreshSearch();
+  }, [selectedTab]);
 
   useEffect(() => {
     if (isError) return;
@@ -66,11 +73,11 @@ export const QuizzProvider: FC<QuizzProviderProps> = ({ children }) => {
     setHasMoreQuizzes(true);
   };
 
-  const refetchSearch = async () => {
-    refreshSearch();
-    setPage(0);
-    await refetch();
-  };
+  useEffect(() => {
+    if (page === 0 && !quizzes.length && hasMoreQuizzes) {
+      refetch();
+    }
+  }, [page, quizzes, hasMoreQuizzes])
 
   const value = useMemo<QuizzProviderContextType>(
     () => ({
@@ -82,7 +89,6 @@ export const QuizzProvider: FC<QuizzProviderProps> = ({ children }) => {
       handleSearch,
       refreshSearch,
       resetSearch,
-      refetchSearch,
     }),
     [quizzes, hasMoreQuizzes, isLoading, search],
   );

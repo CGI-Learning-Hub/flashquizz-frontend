@@ -30,6 +30,7 @@
   "flashquizz.quizz.card.questions": "questions",
   "flashquizz.quizz.empty.state.search": "Aucun élément ne correspond à la recherche",
   "flashquizz.quizz.empty.state": "Vous n'avez pas créé de quizz",
+  "flashquizz.bin.empty.state": "Vous n'avez pas de quizz dans votre corbeille",
 
   "flashquizz.notification.create.quizz.success": "Votre quizz a bien été créé",
   "flashquizz.notification.create.quizz.error": "Une erreur est survenue lors de la création de votre quizz",
@@ -39,5 +40,12 @@
   "flashquizz.notification.success.many.duplicate": "Vos quizz ont été dupliqués",
   "flashquizz.notification.success.duplicate": "Votre quizz a été dupliqué",
   "flashquizz.notification.update.quizz.error": "Une erreur est survenue lors de la mise à jour de votre quizz",
-  "flashquizz.notification.update.quizz.success": "Votre quizz a bien été mis à jour"
+  "flashquizz.notification.update.quizz.success": "Votre quizz a bien été mis à jour",
+  "flashquizz.notification.error.delete.quizz": "Une erreur est survenue lors de la suppression de votre quizz",
+  "flashquizz.notification.success.many.delete": "Vos quizz ont bien été supprimés",
+  "flashquizz.notification.success.delete": "Votre quizz a bien été supprimé",
+  "flashquizz.notification.error.restore.quizz": "Une erreur est survenue lors de la restauration de votre quizz",
+  "flashquizz.notification.success.many.restore": "Vos quizz ont bien été restaurés",
+  "flashquizz.notification.success.restore": "Votre quizz a bien été restauré"
+
 }

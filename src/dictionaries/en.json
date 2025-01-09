@@ -30,6 +30,7 @@
   "flashquizz.quizz.card.questions": "questions",
   "flashquizz.quizz.empty.state.search": "No items match the search",
   "flashquizz.quizz.empty.state": "You have not created a quiz",
+  "flashquizz.bin.empty.state": "You don't have quizz in your bin",
 
   "flashquizz.notification.create.quizz.success": "Quizz is created",
   "flashquizz.notification.create.quizz.error": "An error occurred while creating your quizz",
@@ -39,5 +40,11 @@
   "flashquizz.notification.success.many.duplicate": "Your quizzes have been successfully duplicated",
   "flashquizz.notification.success.duplicate": "Your quizz has been successfully duplicated",
   "flashquizz.notification.update.quizz.error": "An error occured while updating your quizz",
-  "flashquizz.notification.update.quizz.success": "Your quizz has been successfully updated"
+  "flashquizz.notification.update.quizz.success": "Your quizz has been successfully updated",
+  "flashquizz.notification.error.delete.quizz": "An error occurred while deleting your quiz",
+  "flashquizz.notification.success.many.delete": "Your quizzes have been successfully deleted",
+  "flashquizz.notification.success.delete": "Your quiz has been successfully deleted",
+  "flashquizz.notification.error.restore.quizz": "An error occurred while restoring your quiz",
+  "flashquizz.notification.success.many.restore": "Your quizzes have been successfully restored",
+  "flashquizz.notification.success.restore": "Your quiz has been successfully restored"
 }

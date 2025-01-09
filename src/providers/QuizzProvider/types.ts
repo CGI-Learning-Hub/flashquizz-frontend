@@ -15,5 +15,4 @@ export type QuizzProviderContextType = {
   handleSearch: (newSearch: string) => void;
   refreshSearch: () => void;
   resetSearch: () => void;
-  refetchSearch: () => void;
 };

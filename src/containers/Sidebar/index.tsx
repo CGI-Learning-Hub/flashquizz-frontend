@@ -1,17 +1,19 @@
 import CloseIcon from "@mui/icons-material/Close";
 import { Box, Drawer, IconButton } from "@mui/material";
 import React, { FC } from "react";
+import { useTranslation } from "react-i18next";
 
 import { TabNameStyle, TabWrapper } from "@/components/Tabs/style";
-import { TabItem } from "@/components/Tabs/types";
 import { flexEndBoxStyle } from "@/core/style/boxStyles";
-import { useTabs } from "@/hooks/useTabs";
+import { useTabsProvider } from "@/providers/TabsProvider";
+import { TabItem } from "@/providers/TabsProvider/types";
 
 import { SidebarStyle } from "./style";
 import { SidebarProps } from "./types";
 
-export const Sidebar: FC<SidebarProps> = ({ open, onClose, tabs }) => {
-  const { selectedTab, handleTab } = useTabs();
+export const Sidebar: FC<SidebarProps> = ({ open, onClose }) => {
+  const { t } = useTranslation();
+  const { selectedTab, handleTab, tabs } = useTabsProvider();
 
   return (
     <Drawer anchor="left" open={open} onClose={onClose}>
@@ -25,13 +27,13 @@ export const Sidebar: FC<SidebarProps> = ({ open, onClose, tabs }) => {
           <TabWrapper
             key={`tab-wrapper-${index}`}
             onClick={() => {
-              handleTab(tab.name);
+              handleTab(tab);
               onClose();
             }}
-            isSelected={selectedTab === tab.name}>
+            isSelected={selectedTab.name === tab.name}>
             {tab.icon}
             <Box component="span" sx={TabNameStyle}>
-              {tab.name}
+              {t(tab.name)}
             </Box>
           </TabWrapper>
         ))}

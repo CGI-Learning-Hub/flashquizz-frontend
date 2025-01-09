@@ -1,6 +1,20 @@
+import { Quizz } from "@/types/model/Quizz.model";
+import { AllQuizzResponse } from "@/types/response/AllQuizzResponse";
+import { Dispatch, SetStateAction } from "react";
+
 export interface QuizzActionBarProps {}
 
-export interface ActionBarButtons {
-  label: string;
-  callback: () => void;
+export interface QuizzActionBarProps {
+  selectedTab: { name: string };
+  quizzSelected: AllQuizzResponse[];
+  modalOpen: boolean;
+  modalQuizz: Quizz | undefined;
+  setModalOpen: Dispatch<SetStateAction<boolean>>;
+  actions: {
+    edit: () => void;
+    duplicate: () => void;
+    moveTrash: () => void;
+    restore: () => void;
+    deleteQuizz: () => void;
+  };
 }

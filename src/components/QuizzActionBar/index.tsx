@@ -1,102 +1,51 @@
-"use client";
-
-import { Button } from "@cgi-learning-hub/ui";
 import { Box } from "@mui/material";
-import { FC, useState } from "react";
-import { useTranslation } from "react-i18next";
-import { toast } from "react-toastify";
-
-import { useQuizzProvider } from "@/providers/QuizzProvider";
-import { useQuizzSelectedProvider } from "@/providers/QuizzSelectedProvider";
-import { useDuplicateQuizzMutation, useGetOneQuizzQuery } from "@/services/api/quizz.service";
-import { Quizz } from "@/types/model/Quizz.model";
-import { AllQuizzResponse } from "@/types/response/AllQuizzResponse";
-
-import { CreateQuizzModal } from "../modals/CreateQuizzModal";
+import { Button } from "@cgi-learning-hub/ui";
+import { FC } from "react";
 import { ActionBarListContainer, ActionBarWrapper } from "./style";
+import { CreateQuizzModal } from "@/components/modals/CreateQuizzModal";
 import { QuizzActionBarProps } from "./types";
 
-export const QuizzActionBar: FC<QuizzActionBarProps> = () => {
-  const { t } = useTranslation();
-  const { quizzSelected, resetResources } = useQuizzSelectedProvider();
-  const [duplicateQuizz] = useDuplicateQuizzMutation();
-  const { data: quizz, isLoading } = useGetOneQuizzQuery(quizzSelected[0]?.id?.toString(), {
-    skip: !quizzSelected.length || quizzSelected.length > 1,
-  });
-  const { refreshSearch } = useQuizzProvider();
-  const [modalOpen, setModalOpen] = useState<boolean>(false);
-  const [modalQuizz, setModalQuizz] = useState<Quizz | undefined>(quizz);
-
-  const edit = () => {
-    if (!quizzSelected.length || !quizz || isLoading) {
-      toast.error(t("flashquizz.notification.error.anyResource"));
-      return;
-    }
-    setModalQuizz(quizz);
-    setModalOpen(true);
-  };
-
-  const duplicate = async () => {
-    if (!quizzSelected.length) {
-      toast.error(t("flashquizz.notification.error.anyResource"));
-      return;
-    }
-    try {
-      const promises = quizzSelected.map(async (quizz: AllQuizzResponse) => {
-        try {
-          const id = quizz?.id?.toString();
-          const response = await duplicateQuizz(id);
-          if (response?.error) {
-            throw new Error(t("flashquizz.notification.error.duplicate.quizz"));
-          }
-          return { status: "fulfilled" as const };
-        } catch (error) {
-          return { status: "rejected" as const, reason: error };
-        }
-      });
-
-      const results = await Promise.allSettled(promises);
-
-      const rejectedResults = results.filter((result): result is PromiseRejectedResult => result.status === "rejected");
-
-      if (rejectedResults.length > 0) {
-        toast.error(t("flashquizz.notification.error.duplicate.quizz"));
-      } else {
-        resetResources();
-        refreshSearch();
-        toast.success(
-          quizzSelected.length > 1
-            ? t("flashquizz.notification.success.many.duplicate")
-            : t("flashquizz.notification.success.duplicate"),
-        );
-      }
-    } catch (e) {
-      console.error(e);
-      toast.error(t("flashquizz.notification.error.duplicate.quizz"));
-    }
-  };
-
-  if (!quizzSelected?.length) return null;
-
+export const QuizzActionBar: FC<QuizzActionBarProps> = ({
+  selectedTab,
+  quizzSelected,
+  modalOpen,
+  modalQuizz,
+  setModalOpen,
+  actions,
+}) => {
   return (
     <Box sx={ActionBarWrapper}>
       <ActionBarListContainer>
-        {quizzSelected.length === 1 && (
+        {selectedTab.name === "flashquizz.home.tabs.myquizz" && (
           <>
-            <Button color="primary" sx={{ color: "common.white" }}>
-              Ouvrir
+            {quizzSelected.length === 1 && (
+              <>
+                <Button color="primary" sx={{ color: "common.white" }}>
+                  Ouvrir
+                </Button>
+                <Button color="primary" sx={{ color: "common.white" }} onClick={actions.edit}>
+                  Propriétés
+                </Button>
+              </>
+            )}
+            <Button color="primary" sx={{ color: "common.white" }} onClick={actions.duplicate}>
+              Dupliquer
             </Button>
-            <Button color="primary" sx={{ color: "common.white" }} onClick={edit}>
-              Propriétés
+            <Button color="primary" sx={{ color: "common.white" }} onClick={actions.moveTrash}>
+              Supprimer
             </Button>
           </>
         )}
-        <Button color="primary" sx={{ color: "common.white" }} onClick={duplicate}>
-          Dupliquer
-        </Button>
-        <Button color="primary" sx={{ color: "common.white" }}>
-          Supprimer
-        </Button>
+        {selectedTab.name === "flashquizz.home.tabs.bin" && (
+          <>
+            <Button color="primary" sx={{ color: "common.white" }} onClick={actions.restore}>
+              Restaurer
+            </Button>
+            <Button color="primary" sx={{ color: "common.white" }} onClick={actions.deleteQuizz}>
+              Supprimer
+            </Button>
+          </>
+        )}
       </ActionBarListContainer>
       <CreateQuizzModal open={modalOpen} onClose={() => setModalOpen(false)} onSubmit={() => {}} quizz={modalQuizz} />
     </Box>

@@ -1,34 +1,18 @@
 import { SearchInput } from "@cgi-learning-hub/ui";
-import Bin from "@mui/icons-material/DeleteForever";
-import QuizIcon from "@mui/icons-material/Quiz";
 import { Box } from "@mui/material";
 import { FC, useState } from "react";
-import { useTranslation } from "react-i18next";
 
-import { AllQuizz } from "@/components/AllQuizz";
 import { HomeHeader } from "@/components/HomeHeader";
-import { Sidebar } from "@/components/Sidebar";
+import { Sidebar } from "@/containers/Sidebar";
 import { Tabs } from "@/components/Tabs";
-import { TabItem } from "@/components/Tabs/types";
 import { useQuizzProvider } from "@/providers/QuizzProvider";
 
 import { HomeContainer, QuizzContainer, SearchContainer, mainViewWrapperStyle } from "./style";
+import { AllQuizzContainer } from "../AllQuizzContainer";
 
 export const MainView: FC = () => {
-  const { t } = useTranslation();
   const [sidebarOpen, setSidebarOpen] = useState<boolean>(false);
   const { handleSearch } = useQuizzProvider();
-
-  const tabs: TabItem[] = [
-    {
-      name: t("flashquizz.home.tabs.myquizz"),
-      icon: <QuizIcon />,
-    },
-    {
-      name: t("flashquizz.home.tabs.bin"),
-      icon: <Bin />,
-    },
-  ];
 
   const handleMenuClick = () => {
     setSidebarOpen(true);
@@ -41,9 +25,9 @@ export const MainView: FC = () => {
   return (
     <Box sx={mainViewWrapperStyle}>
       <HomeHeader onMenuClick={handleMenuClick} />
-      <Sidebar open={sidebarOpen} onClose={handleSidebarClose} tabs={tabs} />
+      <Sidebar open={sidebarOpen} onClose={handleSidebarClose} />
       <HomeContainer>
-        <Tabs tabs={tabs} />
+        <Tabs />
         <QuizzContainer>
           <SearchContainer>
             <SearchInput
@@ -51,7 +35,7 @@ export const MainView: FC = () => {
               onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleSearch(event.target.value)}
             />
           </SearchContainer>
-          <AllQuizz />
+          <AllQuizzContainer />
         </QuizzContainer>
       </HomeContainer>
     </Box>

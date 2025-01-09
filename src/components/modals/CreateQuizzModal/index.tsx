@@ -24,6 +24,7 @@ import { useCreateQuizzMutation, useUpdateQuizzMutation } from "@/services/api/q
 import { MobileLabel } from "./MobileImageLabel";
 import { ContentInput, ContentStyle, InputContainer, ModalHeaderStyle } from "./style";
 import { CreateQuizzModalProps } from "./types";
+import { useQuizzSelectedProvider } from "@/providers/QuizzSelectedProvider";
 
 export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose, quizz }) => {
   const { t } = useTranslation();
@@ -36,7 +37,8 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose, qui
   const [file, setFile] = useState<File | null>(null);
   const [createQuizz] = useCreateQuizzMutation();
   const [updateQuizz] = useUpdateQuizzMutation();
-  const { refetchSearch } = useQuizzProvider();
+  const { refreshSearch } = useQuizzProvider();
+  const { resetResources } = useQuizzSelectedProvider();
 
   useEffect(() => {
     if (quizz) {
@@ -95,7 +97,8 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose, qui
     }
     onClose();
     resetFields();
-    refetchSearch();
+    resetResources();
+    refreshSearch();
   };
 
   return (
@@ -143,7 +146,7 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose, qui
               {...(isSmallScreen && { defaultLabel: <MobileLabel /> })}
               initialFile={image ? process.env.NEXT_PUBLIC_API_SERVER + "/files/" + image : undefined}
             />
-            {!file && (
+            {!file && !image && (
               <Typography sx={{ color: theme => theme.palette.error.main, fontSize: "0.8rem", marginTop: "0.5rem" }}>
                 {t("flashquizz.modal.image.required") + " *"}
               </Typography>
@@ -250,7 +253,7 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose, qui
               padding: "0 1rem",
             }}
             onClick={onSubmit}
-            disabled={!title || !file}>
+            disabled={!title || (!file && !image)}>
             {t("flashquizz.modal.save")}
           </Button>
         </Box>
