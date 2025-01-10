@@ -15,8 +15,7 @@
     "test:watch": "jest --watchAll",
     "test:ci": "jest --ci --reporters=default --reporters=jest-junit",
     "fix": "eslint --fix src",
-    "format:write": "npx prettier --write .",
-    "prepare": "husky"
+    "format:write": "npx prettier --write ."
   },
   "dependencies": {
     "@cgi-learning-hub/icons": "develop",
@@ -27,7 +26,6 @@
     "@mui/x-date-pickers": "^7.12.1",
     "@reduxjs/toolkit": "^2.2.7",
     "dayjs": "^1.11.12",
-    "husky": "^9.1.7",
     "i18next": "^23.12.2",
     "i18next-browser-languagedetector": "^7.2.0",
     "jwt-decode": "4.0.0",
