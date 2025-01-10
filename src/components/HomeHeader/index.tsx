@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 
 import { METATITLE } from "@/core/const";
 import { flexStartBoxStyle } from "@/core/style/boxStyles";
+import { useQuizzSelectedProvider } from "@/providers/QuizzSelectedProvider";
 
 import { CreateQuizzModal } from "../modals/CreateQuizzModal";
 import { HomeHeaderWrapper, ImgStyle, MenuButtonStyle, NavLink, Title, boxButtonStyle, buttonStyle } from "./style";
@@ -14,6 +15,12 @@ import { HomeHeaderProps } from "./types";
 export const HomeHeader: FC<HomeHeaderProps> = ({ onMenuClick }) => {
   const { t } = useTranslation();
   const [modalOpen, setModalOpen] = useState<boolean>(false);
+  const { resetResources } = useQuizzSelectedProvider();
+
+  const handleCreateQuizz = () => {
+    resetResources();
+    setModalOpen(true);
+  };
 
   return (
     <Box sx={HomeHeaderWrapper}>
@@ -29,7 +36,7 @@ export const HomeHeader: FC<HomeHeaderProps> = ({ onMenuClick }) => {
         </Title>
       </Box>
       <Box sx={boxButtonStyle}>
-        <Button color="primary" onClick={() => setModalOpen(true)} sx={buttonStyle} variant="contained">
+        <Button color="primary" onClick={handleCreateQuizz} sx={buttonStyle} variant="contained">
           {t("flashquizz.home.create.quizz")}
         </Button>
       </Box>

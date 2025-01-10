@@ -20,25 +20,36 @@ import { RANK } from "@/core/enum/rank";
 import { WINNERS } from "@/core/enum/winners";
 import { useQuizzProvider } from "@/providers/QuizzProvider";
 import { useQuizzSelectedProvider } from "@/providers/QuizzSelectedProvider";
-import { useCreateQuizzMutation, useUpdateQuizzMutation } from "@/services/api/quizz.service";
+import { useCreateQuizzMutation, useGetOneQuizzQuery, useUpdateQuizzMutation } from "@/services/api/quizz.service";
 
 import { MobileLabel } from "./MobileImageLabel";
 import { ContentInput, ContentStyle, InputContainer, ModalHeaderStyle } from "./style";
 import { CreateQuizzModalProps } from "./types";
 
-export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose, quizz }) => {
+export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) => {
   const { t } = useTranslation();
+  const { quizzSelected, resetResources } = useQuizzSelectedProvider();
+  const { data: quizz, refetch: refetchOne } = useGetOneQuizzQuery(quizzSelected[0]?.id?.toString(), {
+    skip: !quizzSelected.length || quizzSelected.length > 1,
+  });
   const isSmallScreen = useMediaQuery("(max-width:599px)");
   const [title, setTitle] = useState<string>("");
   const [isPublic, setIsPublic] = useState<boolean>(false);
   const [rank, setRank] = useState<RANK>(RANK.EVERYTIME);
   const [winners, setWinners] = useState<WINNERS>(WINNERS.THREE);
-  const [image, setImage] = useState<string | null>(quizz?.image ?? null);
+  const [image, setImage] = useState<string | null>(null);
   const [file, setFile] = useState<File | null>(null);
   const [createQuizz] = useCreateQuizzMutation();
   const [updateQuizz] = useUpdateQuizzMutation();
   const { refreshSearch } = useQuizzProvider();
-  const { resetResources } = useQuizzSelectedProvider();
+
+  useEffect(() => {
+    if (!quizzSelected.length || quizzSelected.length > 1) {
+      void resetFields();
+    } else {
+      void refetchOne();
+    }
+  }, [quizzSelected]);
 
   useEffect(() => {
     if (quizz) {
@@ -96,9 +107,9 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose, qui
       console.error(error);
     }
     onClose();
-    resetFields();
     resetResources();
     refreshSearch();
+    resetFields();
   };
 
   return (
@@ -252,7 +263,10 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose, qui
             sx={{
               padding: "0 1rem",
             }}
-            onClick={onSubmit}
+            onClick={() => {
+              void onSubmit();
+              resetFields();
+            }}
             disabled={!title || (!file && !image)}>
             {t("flashquizz.modal.save")}
           </Button>

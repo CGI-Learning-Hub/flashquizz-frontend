@@ -11,7 +11,6 @@ export const QuizzActionBar: FC<QuizzActionBarProps> = ({
   selectedTab,
   quizzSelected,
   modalOpen,
-  modalQuizz,
   setModalOpen,
   actions,
 }) => {
@@ -49,7 +48,7 @@ export const QuizzActionBar: FC<QuizzActionBarProps> = ({
           </>
         )}
       </ActionBarListContainer>
-      <CreateQuizzModal open={modalOpen} onClose={() => setModalOpen(false)} onSubmit={() => {}} quizz={modalQuizz} />
+      <CreateQuizzModal open={modalOpen} onClose={() => setModalOpen(false)} onSubmit={() => {}} />
     </Box>
   );
 };

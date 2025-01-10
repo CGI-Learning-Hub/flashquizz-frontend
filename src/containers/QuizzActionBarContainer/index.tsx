@@ -11,10 +11,8 @@ import { useTabsProvider } from "@/providers/TabsProvider";
 import {
   useDeleteQuizzMutation,
   useDuplicateQuizzMutation,
-  useGetOneQuizzQuery,
   useMoveTrashQuizzMutation,
 } from "@/services/api/quizz.service";
-import { Quizz } from "@/types/model/Quizz.model";
 import { AllQuizzResponse } from "@/types/response/AllQuizzResponse";
 
 import { MutationResponse } from "./types";
@@ -26,12 +24,8 @@ export const QuizzActionBarContainer: FC = () => {
   const [duplicateQuizz] = useDuplicateQuizzMutation();
   const [moveTrashQuizz] = useMoveTrashQuizzMutation();
   const [deleteQuizzService] = useDeleteQuizzMutation();
-  const { data: quizz, isLoading } = useGetOneQuizzQuery(quizzSelected[0]?.id?.toString(), {
-    skip: !quizzSelected.length || quizzSelected.length > 1,
-  });
   const { refreshSearch } = useQuizzProvider();
   const [modalOpen, setModalOpen] = useState<boolean>(false);
-  const [modalQuizz, setModalQuizz] = useState<Quizz | undefined>(quizz);
 
   const handleAction = async (
     quizzSelected: AllQuizzResponse[],
@@ -60,12 +54,11 @@ export const QuizzActionBarContainer: FC = () => {
 
       const results = await Promise.allSettled(promises);
       const rejectedResults = results.filter((result): result is PromiseRejectedResult => result.status === "rejected");
-
       if (rejectedResults.length > 0) {
         toast.error(errorMessage);
       } else {
-        resetResources();
         refreshSearch();
+        resetResources();
         toast.success(quizzSelected.length > 1 ? successMessage.many : successMessage.single);
       }
     } catch (e) {
@@ -76,11 +69,10 @@ export const QuizzActionBarContainer: FC = () => {
 
   const actions = {
     edit: () => {
-      if (!quizzSelected.length || !quizz || isLoading) {
+      if (!quizzSelected.length) {
         toast.error(t("flashquizz.notification.error.anyResource"));
         return;
       }
-      setModalQuizz(quizz);
       setModalOpen(true);
     },
     duplicate: async () => {
@@ -104,7 +96,7 @@ export const QuizzActionBarContainer: FC = () => {
       try {
         await handleAction(
           quizzSelected,
-          id => moveTrashQuizz({ id, body: { deleted: true } }).unwrap() as Promise<MutationResponse>,
+          id => moveTrashQuizz({ id, body: true }).unwrap() as Promise<MutationResponse>,
           {
             single: t("flashquizz.notification.success.delete"),
             many: t("flashquizz.notification.success.many.delete"),
@@ -121,7 +113,7 @@ export const QuizzActionBarContainer: FC = () => {
       try {
         await handleAction(
           quizzSelected,
-          id => moveTrashQuizz({ id, body: { deleted: false } }).unwrap() as Promise<MutationResponse>,
+          id => moveTrashQuizz({ id, body: false }).unwrap() as Promise<MutationResponse>,
           {
             single: t("flashquizz.notification.success.restore"),
             many: t("flashquizz.notification.success.many.restore"),
@@ -160,7 +152,6 @@ export const QuizzActionBarContainer: FC = () => {
       selectedTab={selectedTab}
       quizzSelected={quizzSelected}
       modalOpen={modalOpen}
-      modalQuizz={modalQuizz}
       setModalOpen={setModalOpen}
       actions={actions}
     />

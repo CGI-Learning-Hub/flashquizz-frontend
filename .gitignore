@@ -8,6 +8,7 @@
 .yarn/install-state.gz
 coverage/
 pnpm-lock.yaml
+.husky/_/
 
 # pnpm
 

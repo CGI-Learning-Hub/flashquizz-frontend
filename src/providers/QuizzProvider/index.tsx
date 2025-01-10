@@ -40,7 +40,7 @@ export const QuizzProvider: FC<QuizzProviderProps> = ({ children }) => {
   });
 
   useEffect(() => {
-    void refreshSearch();
+    refreshSearch();
   }, [selectedTab]);
 
   useEffect(() => {

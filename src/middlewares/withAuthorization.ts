@@ -58,11 +58,9 @@ const handleMiddleware = async (
 
   options.secret ??= process.env.NEXTAUTH_SECRET;
   const provider = getResolveProvider(req.headers.get("host") ?? "");
-
   if (!options.secret) {
     const errorUrl = new URL(`${basePath}${errorPage}`, origin);
     errorUrl.searchParams.append("error", "Configuration");
-    console.error("missing options secret");
     return NextResponse.redirect(errorUrl);
   }
 
@@ -70,7 +68,6 @@ const handleMiddleware = async (
     const errorUrl = new URL(`${basePath}${errorPage}`, origin);
     errorUrl.searchParams.append("error", "MissingProvider");
     errorUrl.searchParams.append("message", "Host is not in env file");
-    console.error("missing provider");
     return NextResponse.redirect(errorUrl);
   }
 
@@ -80,7 +77,6 @@ const handleMiddleware = async (
     cookieName: options?.cookies?.sessionToken?.name,
     secret: options.secret,
   });
-
 
   const isAuthorized = (await options?.callbacks?.authorized?.({ req, token })) ?? !!token;
   if (isAuthorized) {
