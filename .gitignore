@@ -18,7 +18,6 @@ pnpm-lock.yaml
 # next.js
 .next/
 /out/
-.env
 # production
 /build
 
