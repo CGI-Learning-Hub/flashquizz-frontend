@@ -14,6 +14,7 @@ declare module "next-auth/jwt" {
     refresh_token: string;
     error?: string;
     roles: string[];
+    provider?: string;
   }
 }
 
@@ -54,12 +55,18 @@ const COOKIES_LIFE_TIME = 24 * 60 * 60;
 const COOKIE_PREFIX = process.env.NODE_ENV === "production" ? "__Secure-" : "";
 
 export const refreshAccessToken = async (token: JWT): Promise<RefreshAccessToken> => {
-  const url = `${process.env.KEYCLOACK_ISSUER}/protocol/openid-connect/token`;
+  const provider = token?.provider?.toUpperCase();
+  if (!provider) {
+    const error: string = "Provider is not defined in the token";
+    console.error(error);  
+    throw new Error(error);
+  }
+  const url = `${process.env[`${provider}_KEYCLOAK_ISSUER`]}/protocol/openid-connect/token`;
   const resp = await fetch(url, {
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({
-      client_id: process.env.KEYCLOACK_CLIENT_ID || "",
-      client_secret: process.env.KEYCLOACK_CLIENT_SECRET || "",
+      client_id: `${process.env[`${provider}_KEYCLOAK_CLIENT_ID`]}` || "",
+      client_secret: `${process.env[`${provider}_KEYCLOAK_CLIENT_SECRET`]}` || "",
       grant_type: "refresh_token",
       refresh_token: token.refresh_token,
     }),
@@ -67,9 +74,7 @@ export const refreshAccessToken = async (token: JWT): Promise<RefreshAccessToken
   });
   const refreshToken = (await resp.json()) as RefreshToken;
   if (!resp.ok) throw refreshToken;
-
   const tokenData = jwtDecode(refreshToken.access_token);
-
   return {
     ...token,
     access_token: refreshToken.access_token,
@@ -81,19 +86,20 @@ export const refreshAccessToken = async (token: JWT): Promise<RefreshAccessToken
 };
 
 export const authOptions: AuthOptions = {
-  // debug: true,
+  //debug: true,
   providers: (getProviders() ?? []).map(provider =>
     KeycloakProvider({
       id: provider,
       name: provider,
-      clientId: process.env[`${provider.toUpperCase()}_KEYCLOAK_ID`] ?? "",
-      clientSecret: process.env[`${provider.toUpperCase()}_KEYCLOAK_SECRET`] ?? "",
+      clientId: process.env[`${provider.toUpperCase()}_KEYCLOAK_CLIENT_ID`] ?? "",
+      clientSecret: process.env[`${provider.toUpperCase()}_KEYCLOAK_CLIENT_SECRET`] ?? "",
       issuer: process.env[`${provider.toUpperCase()}_KEYCLOAK_ISSUER`] ?? "",
       checks: "none",
     }),
   ),
   callbacks: {
     async jwt({ token, account, trigger }) {
+  
       const nowTimeStamp = dayjs();
 
       try {
@@ -110,6 +116,7 @@ export const authOptions: AuthOptions = {
             ...(tokenData.realm_access?.roles || []),
             ...(tokenData.resource_access?.console?.roles || []),
           ];
+          token.provider = account.provider;
           token.access_token = account.access_token;
           token.id_token = account.id_token;
           token.expires_at = account.expires_at;
@@ -122,6 +129,7 @@ export const authOptions: AuthOptions = {
           return await refreshAccessToken(token);
         }
       } catch (error) {
+        console.error("Error RefreshAccessTokenError: ", error);
         return { ...token, error: "RefreshAccessTokenError" };
       }
     },
@@ -130,6 +138,7 @@ export const authOptions: AuthOptions = {
         ...session,
         roles: token.roles,
         token: token.access_token,
+        provider: token.provider,
         isManager: token.isManager as boolean,
         error: token.error,
       };

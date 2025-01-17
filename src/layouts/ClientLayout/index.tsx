@@ -21,13 +21,14 @@ import { setToken, store } from "@/stores/store";
 
 import { ClientLayoutWrapper, LoaderWrapper } from "./style";
 import { ClientLayoutProps } from "./types";
+import { getHostResolver } from "@/auth.mapper";
 
 export const ClientLayout: FC<ClientLayoutProps> = ({ session, children }) => {
   const [isTokenSet, setIsTokenSet] = useState(false);
 
   useEffect(() => {
     if (session?.error === "RefreshAccessTokenError") {
-      return void signIn("keycloak", { callbackUrl: window.location.origin });
+      return void signIn(getHostResolver(window.location.hostname), { callbackUrl: window.location.origin });
     }
     if (session?.token) {
       store.dispatch(setToken(session.token));

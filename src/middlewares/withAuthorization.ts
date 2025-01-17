@@ -82,6 +82,7 @@ const handleMiddleware = async (
   if (isAuthorized) {
     return onSuccess?.(token);
   }
+
   const csrfInfo = ((await getCsrfInfo(req)) as CsrfInfo) ?? "";
 
   try {

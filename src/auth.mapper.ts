@@ -5,6 +5,10 @@ export const getResolveProvider = (host: string): string | null => {
     case "localdev:3000":
       return "localdev";
     default:
-      return host.split(".")[0].replace(/[-_]/g, "");
+      return getHostResolver(host);
   }
+};
+
+export const getHostResolver = (host: string): string => {
+  return host.split(".")[0].replace(/[-_]/g, "");
 };
