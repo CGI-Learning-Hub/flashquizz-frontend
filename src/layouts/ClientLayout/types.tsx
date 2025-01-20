@@ -6,3 +6,5 @@ export interface ClientLayoutProps {
   children: ReactNode;
   session: Session;
 }
+
+export type Theme = "default" | "campus" | "crna" | "imt";

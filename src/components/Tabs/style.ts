@@ -27,7 +27,7 @@ export const TabWrapper = styled(Box, {
     fontWeight: isSelected ? "600" : "normal",
   },
   "&:hover": {
-    backgroundColor: "#E8DEF8",
+    backgroundColor: theme.palette.primary.light,
     ".tab-name": {
       fontWeight: "600",
     },

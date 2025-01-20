@@ -1,19 +1,31 @@
-import { FC } from "react";
+import { FC, useEffect, useState } from "react";
 
 import { HeaderWrapper, Img, ImgWrapper } from "./style";
-import { HeaderProps } from "./types";
-import { HeaderItem } from "./types";
+import { ApiResponse, HeaderProps } from "./types";
 
-export const Header: FC<HeaderProps> = ({ items = [] }) => (
-  <HeaderWrapper>
-    {items.map((item: HeaderItem, index: number) => (
-      <ImgWrapper key={`header-item-${index + Date.now()}`}>
-        {typeof item === "string" ? (
-          <Img src={item} alt={`Header image ${index}`} />
-        ) : (
-          <item.component {...item.props} />
-        )}
-      </ImgWrapper>
-    ))}
-  </HeaderWrapper>
-);
+export const Header: FC<HeaderProps> = () => {
+  const [images, setImages] = useState<string[]>([]);
+
+  useEffect(() => {
+    fetch("/api/images")
+      .then(response => response.json())
+      .then((data: ApiResponse) => {
+        if ("error" in data) {
+          return;
+        }
+        setImages(data);
+      })
+      .catch(error => console.error("Erreur de récupération des images:", error));
+  }, []);
+
+  return (
+    <HeaderWrapper>
+      {images &&
+        images?.map((item: string, index: number) => (
+          <ImgWrapper key={`header-item-${index + Date.now()}`}>
+            <Img src={`/images/${process.env.NEXT_PUBLIC_THEME}/${item}`} alt={`Header image ${index}`} />
+          </ImgWrapper>
+        ))}
+    </HeaderWrapper>
+  );
+};

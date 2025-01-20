@@ -1,7 +1,6 @@
-import { SVGProp } from "../SVG/types";
+export interface HeaderProps {}
 
-export type HeaderItem = string | SVGProp;
+export type ImageData = string[];
+export type ErrorData = { error: string };
 
-export interface HeaderProps {
-  items?: HeaderItem[];
-}
+export type ApiResponse = ImageData | ErrorData;
