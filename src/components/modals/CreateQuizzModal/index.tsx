@@ -159,7 +159,7 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
             />
             {!file && !image && (
               <Typography sx={{ color: theme => theme.palette.error.main, fontSize: "0.8rem", marginTop: "0.5rem" }}>
-                {t("flashquizz.modal.image.required") + " *"}
+                {t("flashquizz.modal.image.required") + "*"}
               </Typography>
             )}
           </Box>
