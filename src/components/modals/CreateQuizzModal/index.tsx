@@ -61,6 +61,12 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
     }
   }, [quizz]);
 
+  useEffect(() => {
+    if (!open) {
+      resetFields();
+    }
+  }, [open]);
+
   const resetFields = () => {
     setTitle("");
     setIsPublic(false);
@@ -68,6 +74,10 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
     setWinners(WINNERS.THREE);
     setImage("");
     setFile(null);
+  };
+
+  const handleClose = () => {
+    onClose();
   };
 
   const handleFile = (fileEmit: File | null) => {
@@ -106,22 +116,13 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
     } catch (error) {
       console.error(error);
     }
-    onClose();
+    handleClose();
     resetResources();
     refreshSearch();
-    resetFields();
   };
 
   return (
-    <Dialog
-      open={open}
-      onClose={() => {
-        onClose();
-        resetFields();
-      }}
-      aria-labelledby="modal-quiz-creation"
-      fullWidth
-      maxWidth="md">
+    <Dialog open={open} onClose={handleClose} aria-labelledby="modal-quiz-creation" fullWidth maxWidth="md">
       <Box sx={ModalHeaderStyle}>
         <Typography
           variant="h6"
@@ -247,14 +248,7 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
             justifyContent: "flex-end",
             gap: 1,
           }}>
-          <Button
-            onClick={() => {
-              onClose();
-              resetFields();
-            }}
-            sx={{ color: "grey.dark", padding: "0 1rem" }}
-            variant="text"
-            color="inherit">
+          <Button onClick={handleClose} sx={{ color: "grey.dark", padding: "0 1rem" }} variant="text" color="inherit">
             {t("flashquizz.modal.cancel")}
           </Button>
           <Button
@@ -263,10 +257,7 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
             sx={{
               padding: "0 1rem",
             }}
-            onClick={() => {
-              void onSubmit();
-              resetFields();
-            }}
+            onClick={onSubmit}
             disabled={!title || (!file && !image)}>
             {t("flashquizz.modal.save")}
           </Button>

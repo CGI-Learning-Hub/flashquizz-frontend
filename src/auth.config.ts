@@ -58,7 +58,6 @@ export const refreshAccessToken = async (token: JWT): Promise<RefreshAccessToken
   const provider = token?.provider?.toUpperCase();
   if (!provider) {
     const error: string = "Provider is not defined in the token";
-    console.error(error);  
     throw new Error(error);
   }
   const url = `${process.env[`${provider}_KEYCLOAK_ISSUER`]}/protocol/openid-connect/token`;

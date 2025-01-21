@@ -40,7 +40,7 @@ export const HomeHeader: FC<HomeHeaderProps> = ({ onMenuClick }) => {
           {t("flashquizz.home.create.quizz")}
         </Button>
       </Box>
-      <CreateQuizzModal open={modalOpen} onClose={() => setModalOpen(false)} onSubmit={() => {}} />
+      {modalOpen && <CreateQuizzModal open={modalOpen} onClose={() => setModalOpen(false)} onSubmit={() => {}} />}
     </Box>
   );
 };

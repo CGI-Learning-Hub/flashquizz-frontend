@@ -8,9 +8,9 @@ export async function GET() {
 
   try {
     const files = await fs.promises.readdir(imagesDir);
-    const imageFiles = files.filter(file => /\.(jpg|jpeg|png|gif|svg)$/.test(file));
-    return NextResponse.json(imageFiles);
+    const imageFiles = files?.filter(file => /\.(jpg|jpeg|png|gif|svg)$/.test(file));
+    return NextResponse.json(imageFiles ?? []);
   } catch (err) {
-    return NextResponse.json({ error: "Impossible de lire le répertoire des images" }, { status: 500 });
+    return NextResponse.json([]);
   }
 }
