@@ -2,7 +2,6 @@ import { useSearchParams } from "next/navigation";
 import { FC, createContext, useContext, useEffect, useMemo, useState } from "react";
 
 import { useGetQuizzQuery } from "@/services/api/quizz.service";
-import { AllQuizzResponse } from "@/types/response/AllQuizzResponse";
 
 import { useTabsProvider } from "../TabsProvider";
 import { QuizzProviderContextType, QuizzProviderProps } from "./types";
@@ -20,78 +19,85 @@ export const useQuizzProvider = () => {
 
 export const QuizzProvider: FC<QuizzProviderProps> = ({ children }) => {
   const searchParams = useSearchParams();
-  const [quizzes, setQuizzes] = useState<AllQuizzResponse[]>([]);
   const [search, setSearch] = useState<string>(searchParams.get("search") ?? "");
   const [page, setPage] = useState<number>(0);
-  const [hasMoreQuizzes, setHasMoreQuizzes] = useState(true);
+  const [previousLength, setPreviousLength] = useState(0);
   const { selectedTab } = useTabsProvider();
 
-  const {
-    data: newQuizzes,
-    isLoading,
-    isFetching,
-    isError,
-    refetch,
-  } = useGetQuizzQuery({
+  const queryArgs = {
     search,
     page: page.toString(),
     limit: NUMBER_MORE_USERS.toString(),
     deleted: selectedTab.name === "flashquizz.home.tabs.bin",
+  };
+
+  const {
+    data: quizzes = [],
+    isLoading,
+    isFetching,
+    isError,
+    refetch,
+  } = useGetQuizzQuery(queryArgs, {
+    refetchOnMountOrArgChange: true,
   });
 
   useEffect(() => {
-    refreshSearch();
-  }, [selectedTab]);
-
-  useEffect(() => {
-    if (isError) return;
-    if (newQuizzes) setQuizzes(prev => (page === 0 ? newQuizzes : [...prev, ...newQuizzes]));
-    if (newQuizzes && newQuizzes.length < NUMBER_MORE_USERS) {
-      setHasMoreQuizzes(false);
+    if (page === 0) {
+      setPreviousLength(0);
     } else {
-      setHasMoreQuizzes(true);
+      setPreviousLength(quizzes.length);
     }
-  }, [newQuizzes]);
+  }, [page]);
+
+  const hasMoreQuizzes = useMemo(() => {
+    const receivedNewData = quizzes.length > previousLength;
+    return receivedNewData && quizzes.length >= NUMBER_MORE_USERS;
+  }, [quizzes.length, previousLength]);
 
   const loadMoreQuizzes = () => {
     if (!hasMoreQuizzes || isLoading || isFetching || isError) return;
+    if (quizzes.length === previousLength && page > 0) return;
     setPage(prev => prev + 1);
   };
 
   const handleSearch = (newSearch: string) => {
     setSearch(newSearch);
-    refreshSearch();
+    setPage(0);
   };
 
   const resetSearch = () => {
     setSearch("");
-  };
-
-  const refreshSearch = () => {
     setPage(0);
-    setQuizzes([]);
-    setHasMoreQuizzes(true);
   };
 
-  useEffect(() => {
-    if (page === 0 && !quizzes.length && hasMoreQuizzes) {
-      void refetch();
-    }
-  }, [page, quizzes, hasMoreQuizzes]);
+  const resetPage = () => {
+    window.scrollTo(0, 0);
+    setPage(prev => {
+      if (prev === 0) {
+        void refetch();
+      }
+      return 0;
+    });
+  };
 
   const value = useMemo<QuizzProviderContextType>(
     () => ({
       quizzes,
       search,
       hasMoreQuizzes,
-      isLoading,
+      isLoading: isLoading || isFetching,
       loadMoreQuizzes,
       handleSearch,
-      refreshSearch,
       resetSearch,
+      resetPage,
+      refetch,
     }),
-    [quizzes, hasMoreQuizzes, isLoading, search],
+    [quizzes, hasMoreQuizzes, isLoading, isFetching, search],
   );
 
-  return <QuizzProviderContext.Provider value={value}>{children}</QuizzProviderContext.Provider>;
+  return (
+    <QuizzProviderContext.Provider key={selectedTab.name} value={value}>
+      {children}
+    </QuizzProviderContext.Provider>
+  );
 };

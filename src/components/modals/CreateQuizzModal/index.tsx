@@ -29,6 +29,7 @@ import { CreateQuizzModalProps } from "./types";
 export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) => {
   const { t } = useTranslation();
   const { quizzSelected, resetResources } = useQuizzSelectedProvider();
+  const { resetPage } = useQuizzProvider();
   const { data: quizz, refetch: refetchOne } = useGetOneQuizzQuery(quizzSelected[0]?.id?.toString(), {
     skip: !quizzSelected.length || quizzSelected.length > 1,
   });
@@ -41,7 +42,6 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
   const [file, setFile] = useState<File | null>(null);
   const [createQuizz] = useCreateQuizzMutation();
   const [updateQuizz] = useUpdateQuizzMutation();
-  const { refreshSearch } = useQuizzProvider();
 
   useEffect(() => {
     if (!quizzSelected.length || quizzSelected.length > 1) {
@@ -116,9 +116,9 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
     } catch (error) {
       console.error(error);
     }
+    resetPage();
     handleClose();
     resetResources();
-    refreshSearch();
   };
 
   return (

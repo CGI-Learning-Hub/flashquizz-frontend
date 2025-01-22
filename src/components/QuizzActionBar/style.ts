@@ -9,7 +9,7 @@ export const ActionBarWrapper: SxProps = {
 };
 
 export const ActionBarListContainer = styled(Box)(({ theme }) => ({
-  padding: "1.6rem",
+  padding: "1.1rem",
   display: "flex",
   gap: "1rem",
   background: theme.palette.primary.main,

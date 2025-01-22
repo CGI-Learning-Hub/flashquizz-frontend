@@ -32,6 +32,12 @@
   "flashquizz.quizz.empty.state": "You have not created a quiz",
   "flashquizz.bin.empty.state": "You don't have quizz in your bin",
 
+  "flashquizz.open": "Open",
+  "flashquizz.duplicate": "Duplicate",
+  "flashquizz.property": "Property",
+  "flashquizz.delete": "Delete",
+  "flashquizz.restore": "Restore",
+
   "flashquizz.notification.create.quizz.success": "Quizz is created",
   "flashquizz.notification.create.quizz.error": "An error occurred while creating your quizz",
   "flashquizz.notification.extension.not.authorized": "Extension not authorized",

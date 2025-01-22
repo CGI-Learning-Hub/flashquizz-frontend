@@ -7,15 +7,26 @@ export const Header: FC<HeaderProps> = () => {
   const [images, setImages] = useState<string[]>([]);
 
   useEffect(() => {
-    fetch("/api/images")
-      .then(response => response.json())
-      .then((data: ApiResponse) => {
-        if ("error" in data) {
-          return;
-        }
-        setImages(data);
-      })
-      .catch(error => console.error("Erreur de récupération des images:", error));
+    const cachedImages = localStorage.getItem("headerImages");
+
+    if (cachedImages) {
+      setImages(JSON.parse(cachedImages) as string[]);
+    } else {
+      fetch("/api/images")
+        .then(response => response.json())
+        .then((data: ApiResponse) => {
+          if ("error" in data) {
+            return;
+          }
+          if (Array.isArray(data) && data.every(item => typeof item === "string")) {
+            setImages(data);
+            localStorage.setItem("headerImages", JSON.stringify(data));
+          } else {
+            console.error("Unexpected data format:", data);
+          }
+        })
+        .catch(error => console.error("Erreur de récupération des images:", error));
+    }
   }, []);
 
   return (

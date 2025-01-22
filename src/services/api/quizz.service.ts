@@ -11,21 +11,38 @@ export const quizzApi = emptySplitApi.injectEndpoints({
     getQuizz: builder.query<AllQuizzResponse[], GetQuizzPayload>({
       query: ({ search, page, limit, deleted }: GetQuizzPayload) => {
         const params = new URLSearchParams();
-        if (search?.trim()) {
-          params.append("search", search.trim());
-        }
-        if (page) {
-          params.append("page", page);
-        }
-        if (limit) {
-          params.append("limit", limit);
-        }
-        if (typeof deleted === "boolean") {
-          params.append("deleted", deleted.toString());
-        }
+        if (search?.trim()) params.append("search", search.trim());
+        if (page) params.append("page", page);
+        if (limit) params.append("limit", limit);
+        if (typeof deleted === "boolean") params.append("deleted", deleted.toString());
         return `/quizz?${params.toString()}`;
       },
-      providesTags: ["Quizz"],
+      serializeQueryArgs: ({ queryArgs }) => {
+        const tabKey = queryArgs.deleted ? "trash" : "active";
+        return `quizz-${tabKey}-${queryArgs.search ?? ""}`;
+      },
+      merge: (currentCache, newItems, { arg }) => {
+        if (arg.page === "0") {
+          return newItems;
+        }
+        if (newItems.length === 0) {
+          return currentCache;
+        }
+        const uniqueItems = [...currentCache];
+        newItems.forEach(item => {
+          if (!uniqueItems.some(existing => existing.id === item.id)) {
+            uniqueItems.push(item);
+          }
+        });
+        return uniqueItems;
+      },
+      providesTags: (result, error, arg) => [
+        { type: "Quizz", id: `LIST_${arg.search}_${arg.deleted}` },
+        ...(result?.map(quizz => ({
+          type: "Quizz" as const,
+          id: quizz.id,
+        })) ?? []),
+      ],
     }),
     getOneQuizz: builder.query<Quizz, string>({
       query: (id: string) => `/quizz/${id}`,
@@ -36,14 +53,12 @@ export const quizzApi = emptySplitApi.injectEndpoints({
         method: "POST",
         body,
       }),
-      invalidatesTags: ["Quizz"],
     }),
     duplicateQuizz: builder.mutation({
       query: (id: string) => ({
         url: `/quizz/${id}/duplicate`,
         method: "POST",
       }),
-      invalidatesTags: ["Quizz"],
     }),
     updateQuizz: builder.mutation({
       query: (payload: UpdateQuizzPayload) => ({

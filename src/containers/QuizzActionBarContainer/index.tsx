@@ -20,11 +20,11 @@ import { MutationResponse } from "./types";
 export const QuizzActionBarContainer: FC = () => {
   const { t } = useTranslation();
   const { quizzSelected, resetResources } = useQuizzSelectedProvider();
+  const { resetPage } = useQuizzProvider();
   const { selectedTab } = useTabsProvider();
   const [duplicateQuizz] = useDuplicateQuizzMutation();
   const [moveTrashQuizz] = useMoveTrashQuizzMutation();
   const [deleteQuizzService] = useDeleteQuizzMutation();
-  const { refreshSearch } = useQuizzProvider();
   const [modalOpen, setModalOpen] = useState<boolean>(false);
 
   const handleAction = async (
@@ -33,7 +33,7 @@ export const QuizzActionBarContainer: FC = () => {
     successMessage: { many: string; single: string },
     errorMessage: string,
     resetResources: () => void,
-    refreshSearch: () => void,
+    resetPage: () => void,
   ) => {
     if (!quizzSelected.length) {
       return;
@@ -57,9 +57,9 @@ export const QuizzActionBarContainer: FC = () => {
       if (rejectedResults.length > 0) {
         toast.error(errorMessage);
       } else {
-        refreshSearch();
         resetResources();
         toast.success(quizzSelected.length > 1 ? successMessage.many : successMessage.single);
+        resetPage();
       }
     } catch (e) {
       console.error(e);
@@ -86,7 +86,7 @@ export const QuizzActionBarContainer: FC = () => {
           },
           t("flashquizz.notification.error.duplicate.quizz"),
           resetResources,
-          refreshSearch,
+          resetPage,
         );
       } catch (e) {
         console.error(e);
@@ -103,7 +103,7 @@ export const QuizzActionBarContainer: FC = () => {
           },
           t("flashquizz.notification.error.delete.quizz"),
           resetResources,
-          refreshSearch,
+          resetPage,
         );
       } catch (e) {
         console.error(e);
@@ -120,7 +120,7 @@ export const QuizzActionBarContainer: FC = () => {
           },
           t("flashquizz.notification.error.restore.quizz"),
           resetResources,
-          refreshSearch,
+          resetPage,
         );
       } catch (e) {
         console.error(e);
@@ -137,7 +137,7 @@ export const QuizzActionBarContainer: FC = () => {
           },
           t("flashquizz.notification.error.delete.quizz"),
           resetResources,
-          refreshSearch,
+          resetPage,
         );
       } catch (e) {
         console.error(e);

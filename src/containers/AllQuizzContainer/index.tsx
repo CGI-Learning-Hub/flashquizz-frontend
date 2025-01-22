@@ -1,4 +1,4 @@
-import { FC } from "react";
+import { FC, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 
 import { AllQuizz } from "@/components/AllQuizz";
@@ -22,6 +22,14 @@ export const AllQuizzContainer: FC = () => {
       }
     />
   );
+
+  // scrollbar always visible
+  useEffect(() => {
+    document.body.style.overflowY = "scroll";
+    return () => {
+      document.body.style.overflowY = "auto";
+    };
+  }, []);
 
   return (
     <AllQuizz

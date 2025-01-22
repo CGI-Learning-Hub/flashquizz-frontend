@@ -13,6 +13,7 @@ export type QuizzProviderContextType = {
   isLoading: boolean;
   loadMoreQuizzes: () => void;
   handleSearch: (newSearch: string) => void;
-  refreshSearch: () => void;
   resetSearch: () => void;
+  resetPage: () => void;
+  refetch: () => void;
 };

@@ -11,6 +11,7 @@ import { Provider } from "react-redux";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
+import { getHostResolver } from "@/auth.mapper";
 import "@/core/style/globals.css";
 import { getI18nProvider } from "@/i18n";
 import "@/i18n/client";
@@ -20,7 +21,6 @@ import { TabsProvider } from "@/providers/TabsProvider";
 import { setToken, store } from "@/stores/store";
 
 import { ClientLayoutWrapper, LoaderWrapper } from "./style";
-import { getHostResolver } from "@/auth.mapper";
 import { ClientLayoutProps, Theme } from "./types";
 
 export const ClientLayout: FC<ClientLayoutProps> = ({ session, children }) => {

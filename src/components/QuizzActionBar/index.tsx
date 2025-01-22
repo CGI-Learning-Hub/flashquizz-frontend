@@ -1,6 +1,7 @@
 import { Button } from "@cgi-learning-hub/ui";
 import { Box } from "@mui/material";
 import { FC } from "react";
+import { useTranslation } from "react-i18next";
 
 import { CreateQuizzModal } from "@/components/modals/CreateQuizzModal";
 
@@ -14,6 +15,8 @@ export const QuizzActionBar: FC<QuizzActionBarProps> = ({
   setModalOpen,
   actions,
 }) => {
+  const { t } = useTranslation();
+
   return (
     <Box sx={ActionBarWrapper}>
       <ActionBarListContainer>
@@ -22,28 +25,28 @@ export const QuizzActionBar: FC<QuizzActionBarProps> = ({
             {quizzSelected.length === 1 && (
               <>
                 <Button color="primary" sx={{ color: "common.white" }}>
-                  Ouvrir
+                  {t("flashquizz.open")}
                 </Button>
                 <Button color="primary" sx={{ color: "common.white" }} onClick={actions.edit}>
-                  Propriétés
+                  {t("flashquizz.property")}
                 </Button>
               </>
             )}
             <Button color="primary" sx={{ color: "common.white" }} onClick={actions.duplicate}>
-              Dupliquer
+              {t("flashquizz.duplicate")}
             </Button>
             <Button color="primary" sx={{ color: "common.white" }} onClick={actions.moveTrash}>
-              Supprimer
+              {t("flashquizz.delete")}
             </Button>
           </>
         )}
         {selectedTab.name === "flashquizz.home.tabs.bin" && (
           <>
             <Button color="primary" sx={{ color: "common.white" }} onClick={actions.restore}>
-              Restaurer
+              {t("flashquizz.restore")}
             </Button>
             <Button color="primary" sx={{ color: "common.white" }} onClick={actions.deleteQuizz}>
-              Supprimer
+              {t("flashquizz.delete")}
             </Button>
           </>
         )}

@@ -98,7 +98,6 @@ export const authOptions: AuthOptions = {
   ),
   callbacks: {
     async jwt({ token, account, trigger }) {
-  
       const nowTimeStamp = dayjs();
 
       try {

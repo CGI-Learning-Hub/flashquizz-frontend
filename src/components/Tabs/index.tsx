@@ -12,11 +12,11 @@ import { TabsProps } from "./types";
 export const Tabs: FC<TabsProps> = () => {
   const { t } = useTranslation();
   const { selectedTab, handleTab, tabs } = useTabsProvider();
-  const { refreshSearch } = useQuizzProvider();
+  const { resetSearch } = useQuizzProvider();
 
   const handleChangeTab = (tab: TabItem) => {
+    resetSearch();
     handleTab(tab);
-    refreshSearch();
   };
 
   return (
