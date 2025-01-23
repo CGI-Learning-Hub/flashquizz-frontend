@@ -12,12 +12,14 @@ import { useQuizzSelectedProvider } from "@/providers/QuizzSelectedProvider";
 
 import { HomeHeaderWrapper, ImgStyle, MenuButtonStyle, NavLink, Title, boxButtonStyle, buttonStyle } from "./style";
 import { HomeHeaderProps } from "./types";
+import { useTabsProvider } from "@/providers/TabsProvider";
 
 export const HomeHeader: FC<HomeHeaderProps> = ({ onMenuClick }) => {
   const { t } = useTranslation();
   const { openModal } = useModalProvider();
   const { resetResources } = useQuizzSelectedProvider();
-
+  const { selectedTab } = useTabsProvider();
+ 
   const handleCreateQuizz = () => {
     resetResources();
     openModal(ModalEnum.CREATE_QUIZZ);
@@ -36,11 +38,13 @@ export const HomeHeader: FC<HomeHeaderProps> = ({ onMenuClick }) => {
           <NavLink href="/">{METATITLE}</NavLink>
         </Title>
       </Box>
-      <Box sx={boxButtonStyle}>
-        <Button color="primary" onClick={handleCreateQuizz} sx={buttonStyle} variant="contained">
-          {t("flashquizz.home.create.quizz")}
-        </Button>
-      </Box>
+      {selectedTab.name === "flashquizz.home.tabs.myquizz" && (
+        <Box sx={boxButtonStyle}>
+          <Button color="primary" onClick={handleCreateQuizz} sx={buttonStyle} variant="contained">
+            {t("flashquizz.home.create.quizz")}
+          </Button>
+        </Box>
+      )}
     </Box>
   );
 };
