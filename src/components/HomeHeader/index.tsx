@@ -9,20 +9,24 @@ import { flexStartBoxStyle } from "@/core/style/boxStyles";
 import { useModalProvider } from "@/providers/ModalProvider";
 import { ModalEnum } from "@/providers/ModalProvider/types";
 import { useQuizzSelectedProvider } from "@/providers/QuizzSelectedProvider";
+import { useTabsProvider } from "@/providers/TabsProvider";
 
 import { HomeHeaderWrapper, ImgStyle, MenuButtonStyle, NavLink, Title, boxButtonStyle, buttonStyle } from "./style";
 import { HomeHeaderProps } from "./types";
-import { useTabsProvider } from "@/providers/TabsProvider";
 
 export const HomeHeader: FC<HomeHeaderProps> = ({ onMenuClick }) => {
   const { t } = useTranslation();
   const { openModal } = useModalProvider();
   const { resetResources } = useQuizzSelectedProvider();
-  const { selectedTab } = useTabsProvider();
- 
+  const { tabs, handleTab, selectedTab } = useTabsProvider();
+
   const handleCreateQuizz = () => {
     resetResources();
     openModal(ModalEnum.CREATE_QUIZZ);
+  };
+
+  const handleClick = () => {
+    handleTab(tabs[0]);
   };
 
   return (
@@ -35,7 +39,9 @@ export const HomeHeader: FC<HomeHeaderProps> = ({ onMenuClick }) => {
       <Box sx={flexStartBoxStyle}>
         <Box component="img" src="/images/logo.svg" alt="Logo Flashquizz" sx={ImgStyle} />
         <Title>
-          <NavLink href="/">{METATITLE}</NavLink>
+          <NavLink href="/" onClick={handleClick}>
+            {METATITLE}
+          </NavLink>
         </Title>
       </Box>
       {selectedTab.name === "flashquizz.home.tabs.myquizz" && (

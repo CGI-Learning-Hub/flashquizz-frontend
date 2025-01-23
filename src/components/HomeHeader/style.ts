@@ -16,7 +16,7 @@ export const HomeHeaderWrapper: SxProps = {
 export const ImgStyle: SxProps = {
   height: "3rem",
   width: "3rem",
-  marginRight: "1rem",
+  marginRight: ".5rem",
 };
 
 export const boxButtonStyle: SxProps = {
