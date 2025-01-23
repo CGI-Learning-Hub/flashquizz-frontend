@@ -10,7 +10,10 @@ export const AllModalContainer: FC = () => {
   const { closeModal, activeModal } = useModalProvider();
   return (
     <>
-      <CreateQuizzModal onClose={closeModal} open={activeModal === ModalEnum.CREATE_QUIZZ} />
+      <CreateQuizzModal
+        onClose={closeModal}
+        open={activeModal === ModalEnum.CREATE_QUIZZ || activeModal === ModalEnum.EDIT_QUIZZ}
+      />
       <DeleteQuizzModal onClose={closeModal} open={activeModal === ModalEnum.DELETE_QUIZZ} />
       <MoveTrashQuizzModal onClose={closeModal} open={activeModal === ModalEnum.MOVE_TRASH} />
     </>

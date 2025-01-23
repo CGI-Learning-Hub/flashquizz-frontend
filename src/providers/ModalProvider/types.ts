@@ -6,6 +6,7 @@ export interface ModalProviderContextType {
 
 export enum ModalEnum {
   CREATE_QUIZZ = "createQuizz",
+  EDIT_QUIZZ = "editQuizz",
   MOVE_TRASH = "moveTrash",
   DELETE_QUIZZ = "deleteQuizz",
 }

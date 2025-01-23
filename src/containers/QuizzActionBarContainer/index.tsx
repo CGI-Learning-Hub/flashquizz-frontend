@@ -69,7 +69,7 @@ export const QuizzActionBarContainer: FC = () => {
       if (!quizzSelected.length) {
         return toast.error(t("flashquizz.notification.error.anyResource"));
       }
-      openModal(ModalEnum.CREATE_QUIZZ);
+      openModal(ModalEnum.EDIT_QUIZZ);
     },
     duplicate: async () => {
       try {

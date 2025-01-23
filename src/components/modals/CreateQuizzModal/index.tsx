@@ -9,6 +9,8 @@ import { toast } from "react-toastify";
 import { ContentStyle, ModalHeaderStyle } from "@/components/modals/style";
 import { RANK } from "@/core/enum/rank";
 import { WINNERS } from "@/core/enum/winners";
+import { useModalProvider } from "@/providers/ModalProvider";
+import { ModalEnum } from "@/providers/ModalProvider/types";
 import { useQuizzProvider } from "@/providers/QuizzProvider";
 import { useQuizzSelectedProvider } from "@/providers/QuizzSelectedProvider";
 import { useCreateQuizzMutation, useGetOneQuizzQuery, useUpdateQuizzMutation } from "@/services/api/quizz.service";
@@ -21,6 +23,7 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
   const { t } = useTranslation();
   const { quizzSelected, resetResources } = useQuizzSelectedProvider();
   const { resetPage } = useQuizzProvider();
+  const { activeModal } = useModalProvider();
   const { data: quizz, refetch: refetchOne } = useGetOneQuizzQuery(quizzSelected[0]?.id?.toString(), {
     skip: !quizzSelected.length || quizzSelected.length > 1,
   });
@@ -89,8 +92,8 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
       formData.append("image", file);
     }
     try {
-      if (quizz) {
-        const result = await updateQuizz({ id: quizz.id.toString(), body: formData });
+      if (activeModal === ModalEnum.EDIT_QUIZZ) {
+        const result = await updateQuizz({ id: quizz?.id?.toString() ?? "", body: formData });
         if (result.error) {
           toast.error(t("flashquizz.notification.update.quizz.error"));
         } else {
@@ -111,6 +114,8 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
     handleClose();
     resetResources();
   };
+
+  if (!open) return null;
 
   return (
     <Dialog open={open} onClose={handleClose} aria-labelledby="modal-quiz-creation" fullWidth maxWidth="md">
