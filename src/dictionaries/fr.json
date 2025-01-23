@@ -5,6 +5,7 @@
   "flashquizz.home.tabs.bin": "Corbeille",
   "flashquizz.home.searchbar.placeholder": "Recherche (titre, auteur, éditeur, etc.)",
   "flashquizz.home.quizz.title": "Mes quizz",
+
   "flashquizz.modal.create.quizz.title": "Créer un quizz",
   "flashquizz.modal.create.quizz.subtitle": "Propriétés du Flashquizz",
   "flashquizz.modal.create.quizz.title.placeholder": "Titre du Flashquizz",
@@ -20,6 +21,12 @@
   "flashquizz.modal.cancel": "Annuler",
   "flashquizz.modal.create": "Créer",
   "flashquizz.modal.save": "Enregistrer",
+  "flashquizz.modal.delete": "Supprimer",
+  "flashquizz.modal.trash.quizz.title": "Supprimer les Flashquizz",
+  "flashquizz.modal.trash.quizz.text": "Êtes-vous sûr(e) de vouloir mettre les Flashquizz sélectionnés à la corbeille ?",
+  "flashquizz.modal.delete.quizz.title": "Supprimer définitivement les Flashquizz",
+  "flashquizz.modal.delete.quizz.text": "Êtes-vous sûr(e) de vouloir supprimer définitivement les Flashquizz sélectionnés ?",
+
   "flashquizz.ranks.everytime": "Après chaque question",
   "flashquizz.ranks.end": "Après la fin du quizz",
   "flashquizz.ranks.never": "Jamais",
@@ -47,11 +54,12 @@
   "flashquizz.notification.success.duplicate": "Votre quizz a été dupliqué",
   "flashquizz.notification.update.quizz.error": "Une erreur est survenue lors de la mise à jour de votre quizz",
   "flashquizz.notification.update.quizz.success": "Votre quizz a bien été mis à jour",
+  "flashquizz.notification.success.trash.many": "Vos quizz ont bien été mis à la corbeille",
+  "flashquizz.notification.success.trash": "Votre quizz a bien été mis à la corbeille",
   "flashquizz.notification.error.delete.quizz": "Une erreur est survenue lors de la suppression de votre quizz",
-  "flashquizz.notification.success.many.delete": "Vos quizz ont bien été supprimés",
+  "flashquizz.notification.success.delete.many": "Vos quizz ont bien été supprimés",
   "flashquizz.notification.success.delete": "Votre quizz a bien été supprimé",
   "flashquizz.notification.error.restore.quizz": "Une erreur est survenue lors de la restauration de votre quizz",
   "flashquizz.notification.success.many.restore": "Vos quizz ont bien été restaurés",
   "flashquizz.notification.success.restore": "Votre quizz a bien été restauré"
-
 }

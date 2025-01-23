@@ -1,20 +1,11 @@
-import { Button } from "@cgi-learning-hub/ui";
-import { Box } from "@mui/material";
+import { Box, Button } from "@cgi-learning-hub/ui";
 import { FC } from "react";
 import { useTranslation } from "react-i18next";
-
-import { CreateQuizzModal } from "@/components/modals/CreateQuizzModal";
 
 import { ActionBarListContainer, ActionBarWrapper } from "./style";
 import { QuizzActionBarProps } from "./types";
 
-export const QuizzActionBar: FC<QuizzActionBarProps> = ({
-  selectedTab,
-  quizzSelected,
-  modalOpen,
-  setModalOpen,
-  actions,
-}) => {
+export const QuizzActionBar: FC<QuizzActionBarProps> = ({ selectedTab, quizzSelected, actions }) => {
   const { t } = useTranslation();
 
   return (
@@ -51,7 +42,6 @@ export const QuizzActionBar: FC<QuizzActionBarProps> = ({
           </>
         )}
       </ActionBarListContainer>
-      <CreateQuizzModal open={modalOpen} onClose={() => setModalOpen(false)} onSubmit={() => {}} />
     </Box>
   );
 };

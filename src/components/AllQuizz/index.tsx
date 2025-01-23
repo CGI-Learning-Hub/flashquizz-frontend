@@ -1,5 +1,4 @@
-import { Loader } from "@cgi-learning-hub/ui";
-import { Box } from "@mui/material";
+import { Box, Loader } from "@cgi-learning-hub/ui";
 import Grid from "@mui/material/Grid2";
 import { FC, useCallback, useEffect, useRef } from "react";
 

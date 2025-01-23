@@ -1,5 +1,6 @@
+import { Box, IconButton } from "@cgi-learning-hub/ui";
 import SearchIcon from "@mui/icons-material/Search";
-import { Box, IconButton, InputBase } from "@mui/material";
+import { InputBase } from "@mui/material";
 import React, { FC } from "react";
 import { useTranslation } from "react-i18next";
 

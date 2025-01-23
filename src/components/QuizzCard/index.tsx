@@ -1,7 +1,8 @@
+import { Box, Typography } from "@cgi-learning-hub/ui";
 import CalendarIcon from "@mui/icons-material/CalendarToday";
 import QuestionIcon from "@mui/icons-material/LiveHelp";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
-import { Box, CardContent, CardMedia, Typography } from "@mui/material";
+import { CardContent, CardMedia } from "@mui/material";
 import { forwardRef } from "react";
 import { useTranslation } from "react-i18next";
 

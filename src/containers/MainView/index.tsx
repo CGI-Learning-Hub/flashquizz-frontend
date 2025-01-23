@@ -1,5 +1,4 @@
-import { SearchInput } from "@cgi-learning-hub/ui";
-import { Box } from "@mui/material";
+import { Box, SearchInput } from "@cgi-learning-hub/ui";
 import { FC, useState } from "react";
 
 import { HomeHeader } from "@/components/HomeHeader";
@@ -7,6 +6,7 @@ import { Tabs } from "@/components/Tabs";
 import { Sidebar } from "@/containers/Sidebar";
 import { useQuizzProvider } from "@/providers/QuizzProvider";
 
+import { AllModalContainer } from "../AllModalContainer";
 import { AllQuizzContainer } from "../AllQuizzContainer";
 import { HomeContainer, QuizzContainer, SearchContainer, mainViewWrapperStyle } from "./style";
 
@@ -38,6 +38,7 @@ export const MainView: FC = () => {
           <AllQuizzContainer />
         </QuizzContainer>
       </HomeContainer>
+      <AllModalContainer />
     </Box>
   );
 };

@@ -1,4 +1,4 @@
-import { Box, SxProps, styled } from "@mui/material";
+import { Box, SxProps, styled } from "@cgi-learning-hub/ui";
 
 import { TabWrapperProps } from "./types";
 

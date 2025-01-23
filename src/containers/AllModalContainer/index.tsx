@@ -1,0 +1,18 @@
+import { FC } from "react";
+
+import { CreateQuizzModal } from "@/components/modals/CreateQuizzModal";
+import { DeleteQuizzModal } from "@/components/modals/DeleteQuizzModal";
+import { MoveTrashQuizzModal } from "@/components/modals/MoveTrashQuizzModal";
+import { useModalProvider } from "@/providers/ModalProvider";
+import { ModalEnum } from "@/providers/ModalProvider/types";
+
+export const AllModalContainer: FC = () => {
+  const { closeModal, activeModal } = useModalProvider();
+  return (
+    <>
+      <CreateQuizzModal onClose={closeModal} open={activeModal === ModalEnum.CREATE_QUIZZ} />
+      <DeleteQuizzModal onClose={closeModal} open={activeModal === ModalEnum.DELETE_QUIZZ} />
+      <MoveTrashQuizzModal onClose={closeModal} open={activeModal === ModalEnum.MOVE_TRASH} />
+    </>
+  );
+};

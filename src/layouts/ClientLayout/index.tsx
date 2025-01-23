@@ -15,6 +15,7 @@ import { getHostResolver } from "@/auth.mapper";
 import "@/core/style/globals.css";
 import { getI18nProvider } from "@/i18n";
 import "@/i18n/client";
+import { ModalProvider } from "@/providers/ModalProvider";
 import { QuizzProvider } from "@/providers/QuizzProvider";
 import { QuizzSelectedProvider } from "@/providers/QuizzSelectedProvider";
 import { TabsProvider } from "@/providers/TabsProvider";
@@ -53,22 +54,24 @@ export const ClientLayout: FC<ClientLayoutProps> = ({ session, children }) => {
           <TabsProvider>
             <QuizzProvider>
               <QuizzSelectedProvider>
-                <CssBaseline />
-                <ClientLayoutWrapper>
-                  {children}
-                  <ToastContainer
-                    position="top-right"
-                    autoClose={3000}
-                    hideProgressBar={false}
-                    newestOnTop={false}
-                    closeOnClick
-                    rtl={false}
-                    pauseOnFocusLoss
-                    draggable
-                    pauseOnHover
-                    theme="light"
-                  />
-                </ClientLayoutWrapper>
+                <ModalProvider>
+                  <CssBaseline />
+                  <ClientLayoutWrapper>
+                    {children}
+                    <ToastContainer
+                      position="top-right"
+                      autoClose={3000}
+                      hideProgressBar={false}
+                      newestOnTop={false}
+                      closeOnClick
+                      rtl={false}
+                      pauseOnFocusLoss
+                      draggable
+                      pauseOnHover
+                      theme="light"
+                    />
+                  </ClientLayoutWrapper>
+                </ModalProvider>
               </QuizzSelectedProvider>
             </QuizzProvider>
           </TabsProvider>

@@ -1,4 +1,4 @@
-import { Box, Card, SxProps, styled } from "@mui/material";
+import { Box, Card, SxProps, styled } from "@cgi-learning-hub/ui";
 
 export const ItemCard: SxProps = {
   display: "flex",

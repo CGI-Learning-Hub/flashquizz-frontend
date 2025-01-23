@@ -1,25 +1,26 @@
-import { Button } from "@cgi-learning-hub/ui";
+import { Box, Button } from "@cgi-learning-hub/ui";
 import MenuIcon from "@mui/icons-material/Menu";
-import { Box, IconButton } from "@mui/material";
-import { FC, useState } from "react";
+import { IconButton } from "@mui/material";
+import { FC } from "react";
 import { useTranslation } from "react-i18next";
 
 import { METATITLE } from "@/core/const";
 import { flexStartBoxStyle } from "@/core/style/boxStyles";
+import { useModalProvider } from "@/providers/ModalProvider";
+import { ModalEnum } from "@/providers/ModalProvider/types";
 import { useQuizzSelectedProvider } from "@/providers/QuizzSelectedProvider";
 
-import { CreateQuizzModal } from "../modals/CreateQuizzModal";
 import { HomeHeaderWrapper, ImgStyle, MenuButtonStyle, NavLink, Title, boxButtonStyle, buttonStyle } from "./style";
 import { HomeHeaderProps } from "./types";
 
 export const HomeHeader: FC<HomeHeaderProps> = ({ onMenuClick }) => {
   const { t } = useTranslation();
-  const [modalOpen, setModalOpen] = useState<boolean>(false);
+  const { openModal } = useModalProvider();
   const { resetResources } = useQuizzSelectedProvider();
 
   const handleCreateQuizz = () => {
     resetResources();
-    setModalOpen(true);
+    openModal(ModalEnum.CREATE_QUIZZ);
   };
 
   return (
@@ -40,7 +41,6 @@ export const HomeHeader: FC<HomeHeaderProps> = ({ onMenuClick }) => {
           {t("flashquizz.home.create.quizz")}
         </Button>
       </Box>
-      {modalOpen && <CreateQuizzModal open={modalOpen} onClose={() => setModalOpen(false)} onSubmit={() => {}} />}
     </Box>
   );
 };

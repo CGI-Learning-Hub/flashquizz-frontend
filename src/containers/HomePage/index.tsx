@@ -1,6 +1,6 @@
 "use client";
 
-import { Box } from "@mui/material";
+import { Box } from "@cgi-learning-hub/ui";
 import { FC } from "react";
 
 import { Header } from "@/components/Header";

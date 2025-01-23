@@ -1,0 +1,84 @@
+import { Box, Button, Dialog, Typography } from "@cgi-learning-hub/ui";
+import { FC } from "react";
+import { useTranslation } from "react-i18next";
+import { toast } from "react-toastify";
+
+import { ButtonContainerStyle, ContentStyle, ModalHeaderStyle, TitleStyle } from "@/components/modals/style";
+import { useQuizzProvider } from "@/providers/QuizzProvider";
+import { useQuizzSelectedProvider } from "@/providers/QuizzSelectedProvider";
+import { useMoveTrashQuizzMutation } from "@/services/api/quizz.service";
+import { AllQuizzResponse } from "@/types/response/AllQuizzResponse";
+
+import { MoveTrashQuizzModalProps } from "./types";
+
+export const MoveTrashQuizzModal: FC<MoveTrashQuizzModalProps> = ({ open, onClose }) => {
+  const { t } = useTranslation();
+  const { resetPage } = useQuizzProvider();
+  const { quizzSelected, resetResources } = useQuizzSelectedProvider();
+  const [moveTrash] = useMoveTrashQuizzMutation();
+
+  const onSubmit = async () => {
+    try {
+      const promises = quizzSelected.map(async (quizz: AllQuizzResponse) => {
+        try {
+          const id = quizz?.id?.toString();
+          const response = await moveTrash({ id, body: true });
+          if (response?.error) {
+            throw new Error(t("flashquizz.notification.error.delete.quizz"));
+          }
+          return { status: "fulfilled" as const };
+        } catch (error) {
+          return { status: "rejected" as const, reason: error };
+        }
+      });
+
+      const results = await Promise.allSettled(promises);
+      const rejectedResults = results.filter((result): result is PromiseRejectedResult => result.status === "rejected");
+      if (rejectedResults.length > 0) {
+        toast.error(t("flashquizz.notification.error.delete.quizz"));
+      } else {
+        resetResources();
+        toast.success(
+          quizzSelected.length > 1
+            ? t("flashquizz.notification.success.trash.many")
+            : t("flashquizz.notification.success.trash"),
+        );
+      }
+    } catch (e) {
+      console.error(e);
+      toast.error(t("flashquizz.notification.error.delete.quizz"));
+    }
+    resetPage();
+    onClose();
+  };
+
+  return (
+    <Dialog open={open} onClose={onClose} aria-labelledby="modal-quiz-trash" fullWidth maxWidth="md">
+      <Box sx={ModalHeaderStyle}>
+        <Typography variant="h6" component="h2" sx={TitleStyle}>
+          {t("flashquizz.modal.trash.quizz.title")}
+        </Typography>
+        <Typography variant="subtitle2" gutterBottom fontSize="1.1rem">
+          {t("flashquizz.modal.trash.quizz.text")}
+        </Typography>
+      </Box>
+
+      <Box sx={ContentStyle}>
+        <Box sx={ButtonContainerStyle}>
+          <Button onClick={onClose} sx={{ color: "grey.dark", padding: "0 1rem" }} variant="text" color="inherit">
+            {t("flashquizz.modal.cancel")}
+          </Button>
+          <Button
+            variant="contained"
+            color="primary"
+            sx={{
+              padding: "0 1rem",
+            }}
+            onClick={onSubmit}>
+            {t("flashquizz.modal.delete")}
+          </Button>
+        </Box>
+      </Box>
+    </Dialog>
+  );
+};

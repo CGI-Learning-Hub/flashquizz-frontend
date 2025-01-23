@@ -1,21 +1,12 @@
-import { Button, Dialog, FormControl, ImagePicker, InputLabel, TextField } from "@cgi-learning-hub/ui";
+import { Box, Button, Dialog, FormControl, ImagePicker, InputLabel, TextField, Typography } from "@cgi-learning-hub/ui";
 import InfoIcon from "@mui/icons-material/InfoOutlined";
-import {
-  Box,
-  IconButton,
-  MenuItem,
-  Select,
-  SelectChangeEvent,
-  Switch,
-  Tooltip,
-  Typography,
-  useMediaQuery,
-} from "@mui/material";
+import { IconButton, MenuItem, Select, SelectChangeEvent, Switch, Tooltip, useMediaQuery } from "@mui/material";
 import { Theme } from "node_modules/@cgi-learning-hub/theme/dist";
 import { ChangeEvent, FC, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 
+import { ContentStyle, ModalHeaderStyle } from "@/components/modals/style";
 import { RANK } from "@/core/enum/rank";
 import { WINNERS } from "@/core/enum/winners";
 import { useQuizzProvider } from "@/providers/QuizzProvider";
@@ -23,7 +14,7 @@ import { useQuizzSelectedProvider } from "@/providers/QuizzSelectedProvider";
 import { useCreateQuizzMutation, useGetOneQuizzQuery, useUpdateQuizzMutation } from "@/services/api/quizz.service";
 
 import { MobileLabel } from "./MobileImageLabel";
-import { ContentInput, ContentStyle, InputContainer, ModalHeaderStyle } from "./style";
+import { ContentInput, InputContainer } from "./style";
 import { CreateQuizzModalProps } from "./types";
 
 export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) => {

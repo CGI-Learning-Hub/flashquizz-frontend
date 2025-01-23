@@ -1,4 +1,5 @@
-import { Box, Paper, SxProps, styled } from "@mui/material";
+import { Box, Paper } from "@cgi-learning-hub/ui";
+import { SxProps, styled } from "@mui/material";
 
 import { Breakpoints } from "@/core/enum/breakpoints";
 
@@ -7,18 +8,10 @@ export const ModalWrapper = styled(Paper)(() => ({
   maxWidth: Breakpoints.MD,
 }));
 
-export const ModalHeaderStyle: SxProps = {
-  padding: "2rem 0 0 2.5rem",
-};
-
 export const IconButtonStyle: SxProps = {
   position: "absolute",
   top: "1.5rem",
   right: "1.75rem",
-};
-
-export const ContentStyle: SxProps = {
-  padding: "0 2.5rem",
 };
 
 export const TextfieldStyle: SxProps = {

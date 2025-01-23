@@ -1,5 +1,5 @@
+import { Box, Drawer, IconButton } from "@cgi-learning-hub/ui";
 import CloseIcon from "@mui/icons-material/Close";
-import { Box, Drawer, IconButton } from "@mui/material";
 import React, { FC } from "react";
 import { useTranslation } from "react-i18next";
 
