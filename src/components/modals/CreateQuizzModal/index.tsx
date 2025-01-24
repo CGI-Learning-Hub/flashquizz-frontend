@@ -148,7 +148,7 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
           <Box>
             <ImagePicker
               onFileChange={handleFile}
-              width={isSmallScreen ? "100%" : "160px"}
+              width={isSmallScreen ? "100%" : "161px"}
               height="160px"
               information={t("flashquizz.modal.image.information")}
               {...(isSmallScreen && { defaultLabel: <MobileLabel /> })}
@@ -156,7 +156,7 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
             />
             {!file && !image && (
               <Typography sx={{ color: theme => theme.palette.error.main, fontSize: "0.8rem", marginTop: "0.5rem" }}>
-                {t("flashquizz.modal.image.required") + "*"}
+                {t("flashquizz.modal.image.required") + "\u00A0*"}
               </Typography>
             )}
           </Box>
