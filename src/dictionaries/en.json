@@ -27,6 +27,8 @@
   "flashquizz.modal.delete.quizz.title": "Permanently Delete Flashquizzes",
   "flashquizz.modal.delete.quizz.text": "Are you sure you want to permanently delete the selected Flashquizzes?",
 
+  "flashquizz.quizz.public": "Public quiz",
+  
   "flashquizz.ranks.everytime": "After each question",
   "flashquizz.ranks.end": "After the end of the quiz",
   "flashquizz.ranks.never": "Never",

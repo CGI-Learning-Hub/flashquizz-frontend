@@ -28,7 +28,7 @@ export const QuizzCard = forwardRef<HTMLDivElement, QuizzCardProps>(({ quizz }, 
         <CardContent sx={{ padding: "0 16px 16px 16px" }}>
           <EllipsisWithTooltip
             typographyProps={{ fontWeight: "700", fontSize: "1.1rem" }}
-            tooltipProps={{ placement: "bottom" }}>
+            tooltipProps={{ placement: "bottom", arrow: true }}>
             {quizz.title}
           </EllipsisWithTooltip>
           <Box sx={ItemCard}>
