@@ -24,8 +24,9 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
   const { quizzSelected, resetResources } = useQuizzSelectedProvider();
   const { resetPage } = useQuizzProvider();
   const { activeModal } = useModalProvider();
-  const { data: quizz, refetch: refetchOne } = useGetOneQuizzQuery(quizzSelected[0]?.id?.toString(), {
+  const { data: quizz } = useGetOneQuizzQuery(quizzSelected[0]?.id?.toString(), {
     skip: !quizzSelected.length || quizzSelected.length > 1,
+    refetchOnMountOrArgChange: true,
   });
   const isSmallScreen = useMediaQuery("(max-width:599px)");
   const [title, setTitle] = useState<string>("");
@@ -38,22 +39,20 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
   const [updateQuizz] = useUpdateQuizzMutation();
 
   useEffect(() => {
-    if (!quizzSelected.length || quizzSelected.length > 1) {
+    if (quizzSelected.length !== 1) {
       void resetFields();
-    } else {
-      void refetchOne();
     }
   }, [quizzSelected]);
 
   useEffect(() => {
-    if (quizz) {
+    if (quizz && quizzSelected.length === 1) {
       setTitle(quizz?.title ?? "");
       setIsPublic(quizz?.public ?? false);
       setRank(quizz?.displayRanking ?? RANK.EVERYTIME);
       setWinners(quizz?.nbOfWinnersDisplayed ?? WINNERS.THREE);
       setImage(quizz?.image ?? null);
     }
-  }, [quizz]);
+  }, [quizz, quizzSelected]);
 
   useEffect(() => {
     if (!open) {
@@ -71,6 +70,7 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
   };
 
   const handleClose = () => {
+    resetResources();
     onClose();
   };
 
@@ -112,7 +112,6 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
     }
     resetPage();
     handleClose();
-    resetResources();
   };
 
   if (!open) return null;

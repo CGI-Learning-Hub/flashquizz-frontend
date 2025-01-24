@@ -1,7 +1,8 @@
-import { Box, Typography } from "@cgi-learning-hub/ui";
+import { Box, EllipsisWithTooltip, Tooltip, Typography } from "@cgi-learning-hub/ui";
 import CalendarIcon from "@mui/icons-material/CalendarToday";
 import QuestionIcon from "@mui/icons-material/LiveHelp";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
+import PublicIcon from "@mui/icons-material/Public";
 import { CardContent, CardMedia } from "@mui/material";
 import { forwardRef } from "react";
 import { useTranslation } from "react-i18next";
@@ -10,7 +11,7 @@ import { centerBoxStyle } from "@/core/style/boxStyles";
 import { useQuizzSelectedProvider } from "@/providers/QuizzSelectedProvider";
 import { formatDate } from "@/utils/dateUtils";
 
-import { ImageStyle, ItemCard, SelectedIcon, StyledCard } from "./style";
+import { ImageStyle, ItemCard, PublicIconWrapper, SelectedIcon, StyledCard } from "./style";
 import { QuizzCardProps } from "./types";
 
 export const QuizzCard = forwardRef<HTMLDivElement, QuizzCardProps>(({ quizz }, ref) => {
@@ -25,9 +26,11 @@ export const QuizzCard = forwardRef<HTMLDivElement, QuizzCardProps>(({ quizz }, 
           <CardMedia image={process.env.NEXT_PUBLIC_API_SERVER + "/files/" + quizz.image} sx={ImageStyle} />
         </Box>
         <CardContent sx={{ padding: "0 16px 16px 16px" }}>
-          <Typography color="text.primary" sx={{ fontWeight: "700", fontSize: "1.1rem" }}>
+          <EllipsisWithTooltip
+            typographyProps={{ fontWeight: "700", fontSize: "1.1rem" }}
+            tooltipProps={{ placement: "bottom" }}>
             {quizz.title}
-          </Typography>
+          </EllipsisWithTooltip>
           <Box sx={ItemCard}>
             <QuestionIcon color="primary" />
             <Box sx={{ marginLeft: "0.5rem", display: "flex" }}>
@@ -45,6 +48,13 @@ export const QuizzCard = forwardRef<HTMLDivElement, QuizzCardProps>(({ quizz }, 
               {formatDate(quizz.creationDate)}
             </Typography>
           </Box>
+          {quizz?.public && (
+            <Tooltip title={t("flashquizz.quizz.public")} placement="top" arrow>
+              <Box sx={PublicIconWrapper}>
+                <PublicIcon color="primary" />
+              </Box>
+            </Tooltip>
+          )}
         </CardContent>
         <SelectedIcon
           onClick={e => {

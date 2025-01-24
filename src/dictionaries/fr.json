@@ -26,6 +26,8 @@
   "flashquizz.modal.trash.quizz.text": "Êtes-vous sûr(e) de vouloir mettre les Flashquizz sélectionnés à la corbeille ?",
   "flashquizz.modal.delete.quizz.title": "Supprimer définitivement les Flashquizz",
   "flashquizz.modal.delete.quizz.text": "Êtes-vous sûr(e) de vouloir supprimer définitivement les Flashquizz sélectionnés ?",
+  
+  "flashquizz.quizz.public": "Ce quizz est public",
 
   "flashquizz.ranks.everytime": "Après chaque question",
   "flashquizz.ranks.end": "Après la fin du quizz",

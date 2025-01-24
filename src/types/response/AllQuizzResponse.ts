@@ -4,5 +4,6 @@ export interface AllQuizzResponse {
   creationDate: Date;
   deleted: boolean;
   image: string;
+  public: boolean;
   questions: number;
 }

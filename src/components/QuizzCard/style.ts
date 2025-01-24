@@ -58,3 +58,9 @@ export const SelectedIcon = styled(Box)<{ selected?: boolean }>(({ theme, select
     color: theme.palette.primary.main,
   },
 }));
+
+export const PublicIconWrapper: SxProps = {
+  position: "absolute",
+  bottom: "1rem",
+  right: "1rem",
+};
