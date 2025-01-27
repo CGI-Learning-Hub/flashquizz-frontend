@@ -37,7 +37,7 @@ export const HomeHeader: FC<HomeHeaderProps> = ({ onMenuClick }) => {
         </IconButton>
       </Box>
       <Box sx={flexStartBoxStyle}>
-        <Box component="img" src="/images/logo.svg" alt="Logo Flashquizz" sx={ImgStyle} />
+        <Box component="img" src="/images/logo.svg" alt="Logo Flashquizz" sx={ImgStyle} onClick={handleClick}/>
         <Title>
           <NavLink href="/" onClick={handleClick}>
             {METATITLE}
