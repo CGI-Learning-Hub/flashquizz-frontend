@@ -5,10 +5,13 @@ import { TabWrapperProps } from "./types";
 export const TabsWrapperStyle: SxProps = {
   display: "flex",
   flexDirection: "column",
-  width: "30rem",
+  width: "20rem",
   padding: "1rem",
   gap: ".5rem",
   borderRight: "1px solid #E0DAEF",
+  "@media (max-width: 900px)": {
+    width: "15rem",
+  },
   "@media (max-width: 768px)": {
     display: "none",
   },

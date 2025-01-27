@@ -25,6 +25,7 @@ export const StyledCard = styled(Card)<{ selected?: boolean }>(({ theme, selecte
 export const ImageStyle: SxProps = {
   height: 180,
   width: "calc(100% - 2rem)",
+  maxWidth: 300,
   objectFit: "cover",
   margin: "1rem",
   borderRadius: "0.5rem",
