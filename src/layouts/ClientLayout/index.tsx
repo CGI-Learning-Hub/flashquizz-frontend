@@ -22,7 +22,7 @@ import { TabsProvider } from "@/providers/TabsProvider";
 import { setToken, store } from "@/stores/store";
 
 import { ClientLayoutWrapper, LoaderWrapper } from "./style";
-import { ClientLayoutProps, Theme } from "./types";
+import { ClientLayoutProps } from "./types";
 
 export const ClientLayout: FC<ClientLayoutProps> = ({ session, children }) => {
   const [isTokenSet, setIsTokenSet] = useState(false);
@@ -50,7 +50,8 @@ export const ClientLayout: FC<ClientLayoutProps> = ({ session, children }) => {
   return (
     <I18nextProvider i18n={getI18nProvider()} defaultNS="flashquizz">
       <Provider store={store}>
-        <ThemeProvider themeId={(process.env.NEXT_PUBLIC_THEME as Theme) ?? "default"}>
+        {/* eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-explicit-any */}
+        <ThemeProvider themeId={(process.env.NEXT_PUBLIC_THEME as any) ?? "default"}>
           <TabsProvider>
             <QuizzProvider>
               <QuizzSelectedProvider>

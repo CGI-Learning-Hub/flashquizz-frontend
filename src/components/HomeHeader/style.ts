@@ -3,6 +3,7 @@ import { SxProps, styled } from "@mui/material";
 import Link from "next/link";
 
 import { centerBoxStyle } from "@/core/style/boxStyles";
+import { FlashquizzColor } from "@/core/style/colors";
 
 export const HomeHeaderWrapper: SxProps = {
   display: "flex",
@@ -17,7 +18,7 @@ export const ImgStyle: SxProps = {
   height: "3rem",
   width: "3rem",
   marginRight: ".5rem",
-  cursor: "pointer"
+  cursor: "pointer",
 };
 
 export const boxButtonStyle: SxProps = {
@@ -25,9 +26,9 @@ export const boxButtonStyle: SxProps = {
   width: "auto",
 };
 
-export const NavLink = styled(Link)(({ theme }) => ({
+export const NavLink = styled(Link)(() => ({
   fontSize: "1.5rem",
-  color: theme.palette.primary.main,
+  color: FlashquizzColor.DEFAULT,
 }));
 
 export const buttonStyle: SxProps = {
@@ -36,7 +37,7 @@ export const buttonStyle: SxProps = {
 };
 
 export const MenuButtonStyle: SxProps = {
-  "@media (min-width: 768px)": {
+  "@media (min-width: 950px)": {
     display: "none",
   },
 };

@@ -19,11 +19,8 @@ export const HomeContainer = styled("div")(() => ({
 export const QuizzContainer = styled("div")(() => ({
   display: "flex",
   flexDirection: "column",
-  width: "calc(100% - 20rem)",
-  "@media (max-width: 900px)": {
-    width: "calc(100% - 15rem)",
-  },
-  "@media (max-width: 768px)": {
+  width: "calc(100% - 15rem)",
+  "@media (max-width: 950px)": {
     width: "100%",
   },
 }));
