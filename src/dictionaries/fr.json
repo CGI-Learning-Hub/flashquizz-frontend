@@ -49,6 +49,7 @@
 
   "flashquizz.notification.create.quizz.success": "Votre quizz a bien été créé",
   "flashquizz.notification.create.quizz.error": "Une erreur est survenue lors de la création de votre quizz",
+  "flashquizz.notification.upload.large.image.error":"Attention, votre image doit faire moins de 100 Mo",
   "flashquizz.notification.extension.not.authorized": "L'extension n'est pas prise en charge",
   "flashquizz.notification.error.anyResource": "Vous n'avez selectionné aucun quizz",
   "flashquizz.notification.error.duplicate.quizz": "Une erreur est survenue lors de la duplication de votre quizz",

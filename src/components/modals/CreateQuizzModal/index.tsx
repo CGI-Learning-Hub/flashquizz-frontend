@@ -18,6 +18,7 @@ import { useCreateQuizzMutation, useGetOneQuizzQuery, useUpdateQuizzMutation } f
 import { MobileLabel } from "./MobileImageLabel";
 import { ContentInput, InputContainer } from "./style";
 import { CreateQuizzModalProps } from "./types";
+import { FileRejection, DropEvent } from "react-dropzone"
 
 export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) => {
   const { t } = useTranslation();
@@ -78,7 +79,9 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
     setFile(fileEmit);
     setImage(null);
   };
-
+  const handleError = (fileRejections: FileRejection[], event: DropEvent) => {
+     if(fileRejections.length > 0) toast.error(t("flashquizz.notification.upload.large.image.error"));
+  }
   const onSubmit = async () => {
     if (!file && !image) {
       return;
@@ -152,6 +155,8 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
               information={t("flashquizz.modal.image.information")}
               {...(isSmallScreen && { defaultLabel: <MobileLabel /> })}
               initialFile={image ? process.env.NEXT_PUBLIC_API_SERVER + "/files/" + image : undefined}
+              maxSize={Number(process.env.NEXT_PUBLIC_LIMIT_MAX_SIZE_FILE)}
+              onDropRejected={handleError}
             />
             {!file && !image && (
               <Typography sx={{ color: theme => theme.palette.error.main, fontSize: "0.8rem", marginTop: "0.5rem" }}>
