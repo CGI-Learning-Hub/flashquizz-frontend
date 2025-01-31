@@ -3,6 +3,7 @@ import InfoIcon from "@mui/icons-material/InfoOutlined";
 import { IconButton, MenuItem, Select, SelectChangeEvent, Switch, Tooltip, useMediaQuery } from "@mui/material";
 import { Theme } from "node_modules/@cgi-learning-hub/theme/dist";
 import { ChangeEvent, FC, useEffect, useState } from "react";
+import { FileRejection } from "react-dropzone";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 
@@ -18,7 +19,6 @@ import { useCreateQuizzMutation, useGetOneQuizzQuery, useUpdateQuizzMutation } f
 import { MobileLabel } from "./MobileImageLabel";
 import { ContentInput, InputContainer } from "./style";
 import { CreateQuizzModalProps } from "./types";
-import { FileRejection, DropEvent } from "react-dropzone"
 
 export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) => {
   const { t } = useTranslation();
@@ -79,9 +79,9 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
     setFile(fileEmit);
     setImage(null);
   };
-  const handleError = (fileRejections: FileRejection[], event: DropEvent) => {
-     if(fileRejections.length > 0) toast.error(t("flashquizz.notification.upload.large.image.error"));
-  }
+  const handleError = (fileRejections: FileRejection[]) => {
+    if (fileRejections.length > 0) toast.error(t("flashquizz.notification.upload.large.image.error"));
+  };
   const onSubmit = async () => {
     if (!file && !image) {
       return;
