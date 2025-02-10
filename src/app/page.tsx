@@ -21,7 +21,7 @@ function getHeaderInfos() {
     const provider = getResolveProvider(host);
     if (provider) {
       const logoKey = `${provider.toUpperCase()}_LOGO`;
-      const colorKey = `${provider.toUpperCase()}_COLOR`;
+      const colorKey = `${provider.toUpperCase()}_HEADER_COLOR`;
       logo = process.env[logoKey] || null;
       headerColor = process.env[colorKey] || null;
     }

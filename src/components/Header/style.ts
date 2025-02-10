@@ -6,7 +6,9 @@ const getThemeColor = (theme: any, path: string) => {
 };
 /* eslint-enable @typescript-eslint/no-unsafe-return, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-explicit-any */
 
-export const HeaderWrapper = styled(Box)<{ headerColor?: string }>(({ theme, headerColor }) => ({
+export const HeaderWrapper = styled(Box, {
+  shouldForwardProp: prop => prop !== "headerColor",
+})<{ headerColor?: string }>(({ theme, headerColor }) => ({
   display: "flex",
   alignItems: "center",
   padding: ".8rem 1rem",

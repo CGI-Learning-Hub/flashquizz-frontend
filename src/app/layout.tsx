@@ -17,6 +17,9 @@ export default async function RootLayout({
   const headersList = headers();
   const locale = headersList.get("x-default-locale") ?? "fr";
   const session: Session | null = await getServerSession(authOptions);
+  const theme = process.env.NEXT_PUBLIC_THEME ?? "default";
+  console.log(process.env.NEXT_PUBLIC_THEME);
+  console.log(theme);
 
   if (!session) {
     return (
@@ -31,7 +34,9 @@ export default async function RootLayout({
   return (
     <html>
       <body>
-        <ClientLayout session={session}>{children}</ClientLayout>
+        <ClientLayout session={session} theme={theme}>
+          {children}
+        </ClientLayout>
       </body>
     </html>
   );

@@ -17,7 +17,12 @@ export const renderWithProviders = (ui: React.ReactElement, { ...renderOptions }
       token: "coucou",
       isManager: true,
     };
-    return <ClientLayout session={session}>{children}</ClientLayout>;
+
+    return (
+      <ClientLayout session={session} theme={"default"}>
+        {children}
+      </ClientLayout>
+    );
   }
 
   return { ...render(ui, { wrapper: Wrapper, ...renderOptions }) };
