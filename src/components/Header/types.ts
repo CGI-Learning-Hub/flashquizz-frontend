@@ -1,7 +1,4 @@
-export interface HeaderProps {
-  logo?: string;
-  headerColor?: string;
-}
+export interface HeaderProps {}
 
 export type ImageData = string[];
 export type ErrorData = { error: string };

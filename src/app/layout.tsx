@@ -5,7 +5,9 @@ import { ReactNode } from "react";
 
 import { authOptions } from "@/auth.config";
 import { ClientLayout } from "@/layouts/ClientLayout";
+import { EnvironmentWrapper } from "@/providers/EnvironmentProvider/EnvironmentWrapper";
 import { Session } from "@/types";
+import { getHeaderInfos } from "@/utils/getHeaderInfos";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -17,9 +19,14 @@ export default async function RootLayout({
   const headersList = headers();
   const locale = headersList.get("x-default-locale") ?? "fr";
   const session: Session | null = await getServerSession(authOptions);
-  const theme = process.env.NEXT_PUBLIC_THEME ?? "default";
-  console.log(process.env.NEXT_PUBLIC_THEME);
-  console.log(theme);
+  const { logo, headerColor } = getHeaderInfos();
+
+  const environment = {
+    theme: process.env.NEXT_PUBLIC_THEME ?? "default",
+    maxSizeFile: process.env.NEXT_PUBLIC_LIMIT_MAX_SIZE_FILE ?? "100000000",
+    logo,
+    headerColor,
+  };
 
   if (!session) {
     return (
@@ -34,9 +41,9 @@ export default async function RootLayout({
   return (
     <html>
       <body>
-        <ClientLayout session={session} theme={theme}>
-          {children}
-        </ClientLayout>
+        <EnvironmentWrapper environment={environment}>
+          <ClientLayout session={session}>{children}</ClientLayout>
+        </EnvironmentWrapper>
       </body>
     </html>
   );

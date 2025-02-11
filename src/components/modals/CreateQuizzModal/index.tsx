@@ -10,6 +10,7 @@ import { toast } from "react-toastify";
 import { ContentStyle, ModalHeaderStyle } from "@/components/modals/style";
 import { RANK } from "@/core/enum/rank";
 import { WINNERS } from "@/core/enum/winners";
+import { useEnvironment } from "@/providers/EnvironmentProvider";
 import { useModalProvider } from "@/providers/ModalProvider";
 import { ModalEnum } from "@/providers/ModalProvider/types";
 import { useQuizzProvider } from "@/providers/QuizzProvider";
@@ -38,6 +39,7 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
   const [file, setFile] = useState<File | null>(null);
   const [createQuizz] = useCreateQuizzMutation();
   const [updateQuizz] = useUpdateQuizzMutation();
+  const environment = useEnvironment();
 
   useEffect(() => {
     if (quizzSelected.length !== 1) {
@@ -155,7 +157,7 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
               information={t("flashquizz.modal.image.information")}
               {...(isSmallScreen && { defaultLabel: <MobileLabel /> })}
               initialFile={image ? process.env.NEXT_PUBLIC_API_SERVER + "/files/" + image : undefined}
-              maxSize={Number(process.env.NEXT_PUBLIC_LIMIT_MAX_SIZE_FILE)}
+              maxSize={Number(environment.maxSizeFile)}
               onDropRejected={handleError}
             />
             {!file && !image && (

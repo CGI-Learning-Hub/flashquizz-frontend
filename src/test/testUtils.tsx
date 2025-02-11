@@ -18,11 +18,7 @@ export const renderWithProviders = (ui: React.ReactElement, { ...renderOptions }
       isManager: true,
     };
 
-    return (
-      <ClientLayout session={session} theme={"default"}>
-        {children}
-      </ClientLayout>
-    );
+    return <ClientLayout session={session}>{children}</ClientLayout>;
   }
 
   return { ...render(ui, { wrapper: Wrapper, ...renderOptions }) };

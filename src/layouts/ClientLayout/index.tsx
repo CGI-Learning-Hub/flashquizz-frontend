@@ -15,6 +15,7 @@ import { getHostResolver } from "@/auth.mapper";
 import "@/core/style/globals.css";
 import { getI18nProvider } from "@/i18n";
 import "@/i18n/client";
+import { useEnvironment } from "@/providers/EnvironmentProvider";
 import { ModalProvider } from "@/providers/ModalProvider";
 import { QuizzProvider } from "@/providers/QuizzProvider";
 import { QuizzSelectedProvider } from "@/providers/QuizzSelectedProvider";
@@ -24,8 +25,9 @@ import { setToken, store } from "@/stores/store";
 import { ClientLayoutWrapper, LoaderWrapper } from "./style";
 import { ClientLayoutProps } from "./types";
 
-export const ClientLayout: FC<ClientLayoutProps> = ({ theme, session, children }) => {
+export const ClientLayout: FC<ClientLayoutProps> = ({ session, children }) => {
   const [isTokenSet, setIsTokenSet] = useState(false);
+  const environment = useEnvironment();
 
   useEffect(() => {
     if (session?.error === "RefreshAccessTokenError") {
@@ -51,7 +53,7 @@ export const ClientLayout: FC<ClientLayoutProps> = ({ theme, session, children }
     <I18nextProvider i18n={getI18nProvider()} defaultNS="flashquizz">
       <Provider store={store}>
         {/* eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-explicit-any */}
-        <ThemeProvider themeId={(theme as any) ?? "default"}>
+        <ThemeProvider themeId={(environment.theme as any) ?? "default"}>
           <TabsProvider>
             <QuizzProvider>
               <QuizzSelectedProvider>

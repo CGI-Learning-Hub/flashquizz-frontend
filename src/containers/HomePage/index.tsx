@@ -9,10 +9,10 @@ import { MainView } from "@/containers/MainView";
 import { HomepageStyle, MainWrapper } from "./style";
 import { HomePageProps } from "./types";
 
-export const HomePage: FC<HomePageProps> = ({ logo, headerColor }) => {
+export const HomePage: FC<HomePageProps> = () => {
   return (
     <Box sx={HomepageStyle}>
-      <Header logo={logo} headerColor={headerColor} />
+      <Header />
       <MainWrapper>
         <MainView />
       </MainWrapper>

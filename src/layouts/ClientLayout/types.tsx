@@ -5,5 +5,4 @@ import { Session } from "@/types";
 export interface ClientLayoutProps {
   children: ReactNode;
   session: Session;
-  theme: string;
 }
