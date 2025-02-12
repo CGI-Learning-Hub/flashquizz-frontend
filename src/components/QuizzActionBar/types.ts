@@ -6,6 +6,7 @@ export interface QuizzActionBarProps {
   selectedTab: { name: string };
   quizzSelected: AllQuizzResponse[];
   actions: {
+    open: () => void;
     edit: () => void;
     duplicate: () => void;
     moveTrash: () => void;

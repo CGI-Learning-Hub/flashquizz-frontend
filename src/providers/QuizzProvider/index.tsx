@@ -94,7 +94,6 @@ export const QuizzProvider: FC<QuizzProviderProps> = ({ children }) => {
     }),
     [quizzes, hasMoreQuizzes, isLoading, isFetching, search],
   );
-
   return (
     <QuizzProviderContext.Provider key={selectedTab.name} value={value}>
       {children}

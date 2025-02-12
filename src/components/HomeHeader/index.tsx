@@ -4,30 +4,22 @@ import { IconButton } from "@mui/material";
 import { FC } from "react";
 import { useTranslation } from "react-i18next";
 
-import { METATITLE } from "@/core/const";
 import { flexStartBoxStyle } from "@/core/style/boxStyles";
-import { useModalProvider } from "@/providers/ModalProvider";
-import { ModalEnum } from "@/providers/ModalProvider/types";
-import { useQuizzSelectedProvider } from "@/providers/QuizzSelectedProvider";
-import { useTabsProvider } from "@/providers/TabsProvider";
 
 import { HomeHeaderWrapper, ImgStyle, MenuButtonStyle, NavLink, Title, boxButtonStyle, buttonStyle } from "./style";
 import { HomeHeaderProps } from "./types";
 
-export const HomeHeader: FC<HomeHeaderProps> = ({ onMenuClick }) => {
+export const HomeHeader: FC<HomeHeaderProps> = ({
+  title,
+  onMenuClick,
+  onHandleClick,
+  isVisibleButton,
+  onActionClick,
+  buttonText,
+  icon1,
+  icon2,
+}) => {
   const { t } = useTranslation();
-  const { openModal } = useModalProvider();
-  const { resetResources } = useQuizzSelectedProvider();
-  const { tabs, handleTab, selectedTab } = useTabsProvider();
-
-  const handleCreateQuizz = () => {
-    resetResources();
-    openModal(ModalEnum.CREATE_QUIZZ);
-  };
-
-  const handleClick = () => {
-    handleTab(tabs[0]);
-  };
 
   return (
     <Box sx={HomeHeaderWrapper}>
@@ -37,17 +29,18 @@ export const HomeHeader: FC<HomeHeaderProps> = ({ onMenuClick }) => {
         </IconButton>
       </Box>
       <Box sx={flexStartBoxStyle}>
-        <Box component="img" src="/images/logo.svg" alt="Logo Flashquizz" sx={ImgStyle} onClick={handleClick} />
+        <Box component="img" src="/images/logo.svg" alt="Logo Flashquizz" sx={ImgStyle} onClick={onHandleClick} />
+        {icon1}
         <Title>
-          <NavLink href="/" onClick={handleClick}>
-            {METATITLE}
+          <NavLink href="/" onClick={onHandleClick}>
+            {title}
           </NavLink>
         </Title>
       </Box>
-      {selectedTab.name === "flashquizz.home.tabs.myquizz" && (
+      {isVisibleButton && (
         <Box sx={boxButtonStyle}>
-          <Button color="primary" onClick={handleCreateQuizz} sx={buttonStyle} variant="contained">
-            {t("flashquizz.home.create.quizz")}
+          <Button color="primary" onClick={onActionClick} sx={buttonStyle} variant="contained" startIcon={icon2}>
+            {t(buttonText)}
           </Button>
         </Box>
       )}

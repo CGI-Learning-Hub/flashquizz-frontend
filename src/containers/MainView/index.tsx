@@ -4,7 +4,12 @@ import { FC, useState } from "react";
 import { HomeHeader } from "@/components/HomeHeader";
 import { Tabs } from "@/components/Tabs";
 import { Sidebar } from "@/containers/Sidebar";
+import { METATITLE } from "@/core/const";
+import { useModalProvider } from "@/providers/ModalProvider";
+import { ModalEnum } from "@/providers/ModalProvider/types";
 import { useQuizzProvider } from "@/providers/QuizzProvider";
+import { useQuizzSelectedProvider } from "@/providers/QuizzSelectedProvider";
+import { useTabsProvider } from "@/providers/TabsProvider";
 
 import { AllModalContainer } from "../AllModalContainer";
 import { AllQuizzContainer } from "../AllQuizzContainer";
@@ -13,6 +18,14 @@ import { HomeContainer, QuizzContainer, SearchContainer, mainViewWrapperStyle } 
 export const MainView: FC = () => {
   const [sidebarOpen, setSidebarOpen] = useState<boolean>(false);
   const { handleSearch } = useQuizzProvider();
+  const { tabs, handleTab, selectedTab } = useTabsProvider();
+  const { openModal } = useModalProvider();
+  const { resetResources } = useQuizzSelectedProvider();
+
+  const handleCreateQuizz = () => {
+    resetResources();
+    openModal(ModalEnum.CREATE_QUIZZ);
+  };
 
   const handleMenuClick = () => {
     setSidebarOpen(true);
@@ -22,9 +35,20 @@ export const MainView: FC = () => {
     setSidebarOpen(false);
   };
 
+  const handleClick = () => {
+    handleTab(tabs[0]);
+  };
+
   return (
     <Box sx={mainViewWrapperStyle}>
-      <HomeHeader onMenuClick={handleMenuClick} />
+      <HomeHeader
+        title={METATITLE}
+        onMenuClick={handleMenuClick}
+        onHandleClick={handleClick}
+        isVisibleButton={selectedTab.name === "flashquizz.home.tabs.myquizz"}
+        onActionClick={handleCreateQuizz}
+        buttonText={"flashquizz.home.create.quizz"}
+      />
       <Sidebar open={sidebarOpen} onClose={handleSidebarClose} />
       <HomeContainer>
         <Tabs />

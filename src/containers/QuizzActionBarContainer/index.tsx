@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { FC } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
@@ -23,6 +24,7 @@ export const QuizzActionBarContainer: FC = () => {
   const { selectedTab } = useTabsProvider();
   const [duplicateQuizz] = useDuplicateQuizzMutation();
   const [moveTrashQuizz] = useMoveTrashQuizzMutation();
+  const router = useRouter();
 
   const handleAction = async (
     quizzSelected: AllQuizzResponse[],
@@ -65,6 +67,12 @@ export const QuizzActionBarContainer: FC = () => {
   };
 
   const actions = {
+    open: () => {
+      if (!quizzSelected.length) {
+        return toast.error(t("flashquizz.notification.error.anyResource"));
+      }
+      return router.push(`/quizzies/${quizzSelected[0].id}`);
+    },
     edit: () => {
       if (!quizzSelected.length) {
         return toast.error(t("flashquizz.notification.error.anyResource"));

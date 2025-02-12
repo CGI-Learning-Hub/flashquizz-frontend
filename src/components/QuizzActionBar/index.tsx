@@ -15,7 +15,7 @@ export const QuizzActionBar: FC<QuizzActionBarProps> = ({ selectedTab, quizzSele
           <>
             {quizzSelected.length === 1 && (
               <>
-                <Button color="primary" sx={{ color: "common.white" }}>
+                <Button color="primary" sx={{ color: "common.white" }} onClick={actions.open}>
                   {t("flashquizz.open")}
                 </Button>
                 <Button color="primary" sx={{ color: "common.white" }} onClick={actions.edit}>

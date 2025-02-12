@@ -46,6 +46,7 @@
   "flashquizz.property": "Properties",
   "flashquizz.delete": "Delete",
   "flashquizz.restore": "Restore",
+  "flashquizz.presentation": "Present",
 
   "flashquizz.notification.create.quizz.success": "Your quiz has been successfully created",
   "flashquizz.notification.create.quizz.error": "An error occurred while creating your quiz",
