@@ -1,4 +1,4 @@
-import { Box, styled } from "@cgi-learning-hub/ui";
+import { Box, styled, SxProps } from "@cgi-learning-hub/ui";
 
 /* eslint-disable @typescript-eslint/no-unsafe-return, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-explicit-any */
 const getThemeColor = (theme: any, path: string) => {
@@ -11,6 +11,7 @@ export const HeaderWrapper = styled(Box, {
 })<{ headerColor?: string }>(({ theme, headerColor }) => ({
   display: "flex",
   alignItems: "center",
+  justifyContent: "center",
   padding: ".8rem 1rem",
   gap: "1rem",
   backgroundColor: headerColor ? getThemeColor(theme, headerColor) : theme.palette.primary.darker,
@@ -18,11 +19,17 @@ export const HeaderWrapper = styled(Box, {
   height: "4rem",
 }));
 
+export const HeaderImgContainer: SxProps = {
+  maxWidth: "1400px",
+  width: "100%",
+  height: "100%",
+  padding: "0 1rem",
+};
+
 export const ImgWrapper = styled(Box)(() => ({
   height: "100%",
 }));
 
 export const Img = styled("img")(() => ({
   height: "100%",
-  width: "100%",
 }));
