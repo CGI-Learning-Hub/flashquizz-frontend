@@ -6,6 +6,7 @@ import { FC, useState } from "react";
 
 import { HomeHeader } from "@/components/HomeHeader";
 import { AllSlidesContainer } from "@/containers/AllSlidesContainer";
+import { QuestionTypeContainer } from "@/containers/QuestionTypeContainer";
 import { Sidebar } from "@/containers/Sidebar";
 import { SlideContainer } from "@/containers/SlideContainer";
 import { SlidesProvider } from "@/providers/SlidesProvider";
@@ -47,6 +48,7 @@ export const QuizzView: FC<QuizzViewProps> = ({ quizz }) => {
         </Sidebar>
         <Box sx={quizzViewContainerStyle}>
           <AllSlidesContainer />
+          <QuestionTypeContainer />
           <SlideContainer />
         </Box>
       </SlidesProvider>

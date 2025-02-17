@@ -71,5 +71,10 @@
   "flashquizz.first.slide.text.generate.code": "The code will be generated at the start of the quiz.",
   "flashquizz.first.slide.url": "www.flashquizz.fr",
 
-  "flashquizz.slide.create.slide": "Add a page"
+  "flashquizz.slide.create.slide": "Add a page",
+
+  "flashquizz.question.type.presentation": "Text and Media Zone",
+  "flashquizz.question.type.multiple": "Multiple Choices",
+  "flashquizz.question.type.unique": "Simple Choice",
+  "flashquizz.question.type.boolean": "True/False"
 }

@@ -20,7 +20,8 @@ export const AllSlidesContainer: FC = () => {
               elevation={3}
               sx={questionStyle}
               role="article"
-              aria-label={t("flashquizz.slide.question") + " " + (index + 1)}></Paper>
+              aria-label={t("flashquizz.slide.question") + " " + (index + 1)}>
+            </Paper>
           </Box>
         ))}
       </Box>

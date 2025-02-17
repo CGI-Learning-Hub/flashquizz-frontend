@@ -1,5 +1,7 @@
 import { useParams } from "next/navigation";
-import { FC, createContext, useContext, useMemo, useRef } from "react";
+import { FC, createContext, useContext, useMemo, useRef, useState } from "react";
+
+import { QUESTION_TYPE } from "@/core/enum/questionType";
 
 import { SlidesProviderContextType, SlidesProviderProps } from "./types";
 import { useQuestionsWithCreation } from "./useQuestionWithCreation";
@@ -21,6 +23,8 @@ export const SlidesProvider: FC<SlidesProviderProps> = ({ children }) => {
   const quizzId = params.quizzId as string;
 
   const addSlideButtonRef = useRef<HTMLButtonElement>(null);
+  const [currentQuestionType, setCurrentQuestionType] = useState<QUESTION_TYPE>(QUESTION_TYPE.MULTIPLE);
+
   const { questions, handleCreateQuestion } = useQuestionsWithCreation(quizzId, addSlideButtonRef);
 
   const value = useMemo<SlidesProviderContextType>(
@@ -29,8 +33,10 @@ export const SlidesProvider: FC<SlidesProviderProps> = ({ children }) => {
       questions,
       handleCreateQuestion,
       addSlideButtonRef,
+      currentQuestionType,
+      setCurrentQuestionType,
     }),
-    [questions, quizzId],
+    [questions, quizzId, currentQuestionType],
   );
 
   if (!quizzId) {

@@ -10,7 +10,7 @@ export const allSlidesContainerStyle: SxProps = {
   flexShrink: "1",
   overflowY: "auto",
   "&::-webkit-scrollbar": {
-    width: "0.6rem",
+    width: "0.4rem",
     height: "0.8rem",
   },
   "&::-webkit-scrollbar-thumb": {
@@ -29,7 +29,7 @@ export const buttonStyle: SxProps = {
 export const questionStyle: SxProps = {
   marginTop: "1rem",
   minWidth: "13.7rem",
-  minHeight: "7rem",
+  minHeight: "7.7rem",
 };
 
 export const listStyle: SxProps = {
