@@ -1,4 +1,4 @@
 export const SlideContainerWrapper = {
   display: "flex",
-  flex: "2",
+  minWidth: "30rem",
 };

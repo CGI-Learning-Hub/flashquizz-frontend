@@ -65,5 +65,7 @@
   "flashquizz.notification.success.delete": "Votre quizz a bien été supprimé",
   "flashquizz.notification.error.restore.quizz": "Une erreur est survenue lors de la restauration de votre quizz",
   "flashquizz.notification.success.many.restore": "Vos quizz ont bien été restaurés",
-  "flashquizz.notification.success.restore": "Votre quizz a bien été restauré"
+  "flashquizz.notification.success.restore": "Votre quizz a bien été restauré",
+
+  "flashquizz.slide.create.slide": "Ajouter une page"
 }

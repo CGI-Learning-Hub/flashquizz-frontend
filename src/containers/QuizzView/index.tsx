@@ -5,9 +5,10 @@ import { useRouter } from "next/navigation";
 import { FC, useState } from "react";
 
 import { HomeHeader } from "@/components/HomeHeader";
-import { AllSlideContainer } from "@/containers/AllSlideContainer";
+import { AllSlidesContainer } from "@/containers/AllSlidesContainer";
 import { Sidebar } from "@/containers/Sidebar";
 import { SlideContainer } from "@/containers/SlideContainer";
+import { SlidesProvider } from "@/providers/SlidesProvider";
 import { useTabsProvider } from "@/providers/TabsProvider";
 
 import { quizzViewContainerStyle, quizzViewWrapperStyle } from "./style";
@@ -40,11 +41,13 @@ export const QuizzView: FC<QuizzViewProps> = ({ quizz }) => {
         icon1={<KeyboardArrowRightIcon sx={{ fontSize: " 2rem", color: theme => theme.palette.grey.main }} />}
         icon2={<PlayCircleIcon sx={{ mr: 1 }} />}
       />
-      <Sidebar open={sidebarOpen} onClose={handleSidebarClose} />
-      <Box sx={quizzViewContainerStyle}>
-        <AllSlideContainer />
-        <SlideContainer />
-      </Box>
+      <SlidesProvider>
+        <Sidebar open={sidebarOpen} onClose={handleSidebarClose} />
+        <Box sx={quizzViewContainerStyle}>
+          <AllSlidesContainer />
+          <SlideContainer />
+        </Box>
+      </SlidesProvider>
     </Box>
   );
 };

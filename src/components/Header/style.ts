@@ -1,4 +1,4 @@
-import { Box, styled, SxProps } from "@cgi-learning-hub/ui";
+import { Box, SxProps, styled } from "@cgi-learning-hub/ui";
 
 /* eslint-disable @typescript-eslint/no-unsafe-return, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-explicit-any */
 const getThemeColor = (theme: any, path: string) => {

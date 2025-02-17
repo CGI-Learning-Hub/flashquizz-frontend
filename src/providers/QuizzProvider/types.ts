@@ -7,7 +7,7 @@ export interface QuizzProviderProps {
 }
 
 export type QuizzProviderContextType = {
-  quizzes: AllQuizzResponse[] | undefined;
+  quizzes?: AllQuizzResponse[];
   search: string | null;
   hasMoreQuizzes: boolean;
   isLoading: boolean;

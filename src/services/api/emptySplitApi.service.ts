@@ -16,6 +16,6 @@ const baseQuery = fetchBaseQuery({
 
 export const emptySplitApi = createApi({
   baseQuery: baseQuery,
-  tagTypes: ["Quizz"],
+  tagTypes: ["Quizz", "Question"],
   endpoints: () => ({}),
 });
