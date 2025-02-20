@@ -67,5 +67,9 @@
   "flashquizz.notification.success.many.restore": "Vos quizz ont bien été restaurés",
   "flashquizz.notification.success.restore": "Votre quizz a bien été restauré",
 
+  "flashquizz.first.slide.code": "Code ",
+  "flashquizz.first.slide.text.generate.code": "Le code sera généré au lancement du quizz",
+  "flashquizz.first.slide.url": "www.flashquizz.fr",
+
   "flashquizz.slide.create.slide": "Ajouter une page"
 }

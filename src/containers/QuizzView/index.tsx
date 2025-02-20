@@ -42,7 +42,9 @@ export const QuizzView: FC<QuizzViewProps> = ({ quizz }) => {
         icon2={<PlayCircleIcon sx={{ mr: 1 }} />}
       />
       <SlidesProvider>
-        <Sidebar open={sidebarOpen} onClose={handleSidebarClose} />
+        <Sidebar open={sidebarOpen} onClose={handleSidebarClose}>
+          <AllSlidesContainer />
+        </Sidebar>
         <Box sx={quizzViewContainerStyle}>
           <AllSlidesContainer />
           <SlideContainer />

@@ -2,6 +2,7 @@ import { Box, SearchInput } from "@cgi-learning-hub/ui";
 import { FC, useState } from "react";
 
 import { HomeHeader } from "@/components/HomeHeader";
+import { ListTabs } from "@/components/ListTabs";
 import { Tabs } from "@/components/Tabs";
 import { Sidebar } from "@/containers/Sidebar";
 import { METATITLE } from "@/core/const";
@@ -49,7 +50,9 @@ export const MainView: FC = () => {
         onActionClick={handleCreateQuizz}
         buttonText={"flashquizz.home.create.quizz"}
       />
-      <Sidebar open={sidebarOpen} onClose={handleSidebarClose} />
+      <Sidebar open={sidebarOpen} onClose={handleSidebarClose}>
+        <ListTabs onClose={handleSidebarClose} />
+      </Sidebar>
       <HomeContainer>
         <Tabs />
         <QuizzContainer>

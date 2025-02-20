@@ -11,7 +11,6 @@ export const HomeHeaderWrapper: SxProps = {
   justifyContent: "space-around",
   width: "100%",
   padding: "1.5rem 1.5rem",
-  borderBottom: "1px solid #E0DAEF",
 };
 
 export const ImgStyle: SxProps = {

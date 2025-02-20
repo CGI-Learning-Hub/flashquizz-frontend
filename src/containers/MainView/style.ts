@@ -14,6 +14,7 @@ export const HomeContainer = styled("div")(() => ({
   display: "flex",
   minHeight: "100%",
   flex: "1",
+  borderTop: "1px solid #E0DAEF",
 }));
 
 export const QuizzContainer = styled("div")(() => ({

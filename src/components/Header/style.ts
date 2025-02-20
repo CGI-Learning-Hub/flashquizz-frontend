@@ -8,7 +8,7 @@ const getThemeColor = (theme: any, path: string) => {
 
 export const HeaderWrapper = styled(Box, {
   shouldForwardProp: prop => prop !== "headerColor",
-})<{ headerColor?: string }>(({ theme, headerColor }) => ({
+})<{ headerColor?: string | null }>(({ theme, headerColor }) => ({
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
