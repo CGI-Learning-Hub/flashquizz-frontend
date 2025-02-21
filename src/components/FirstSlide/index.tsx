@@ -25,7 +25,7 @@ export const FirstSlide: FC = () => {
         </Box>
         <Box sx={{ padding: "3rem", width: "60%" }}>
           <Typography variant="h1" fontSize="3vw">
-            {"  Mon Premier Quizz hcqdfqfq kkzer ekrrhrh"}
+            {" "}
           </Typography>
         </Box>
         <Card sx={cardStyle}>
@@ -35,14 +35,14 @@ export const FirstSlide: FC = () => {
             </Typography>
             <Typography
               marginLeft="1rem"
-              fontSize="0.7rem"
+              fontSize="0.7vw"
               width="40%"
               sx={{ color: theme => theme.palette.text.secondary }}>
               {t("flashquizz.first.slide.text.generate.code")}
             </Typography>
           </Box>
           <Box>
-            <Typography sx={{ color: theme => theme.palette.secondary.main }}>
+            <Typography fontSize="1vw" sx={{ color: theme => theme.palette.secondary.main }}>
               {t("flashquizz.first.slide.url")}
             </Typography>
           </Box>

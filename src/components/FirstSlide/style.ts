@@ -20,15 +20,15 @@ export const imageLogoFirstSlide = {
 
 export const titleStyle = {
   display: "flex",
-  paddingTop: "2rem",
 };
 
 export const cardStyle = {
-  padding: "2rem",
+  padding: "2rem 2rem 1rem 2rem",
   display: "flex",
   flexDirection: "column",
-  margin: "4rem 10rem",
-  width: "30%",
-  height: "25%",
+  justifyContent: "flex-end",
+  margin: "2rem 10rem",
+  width: "25vw",
+  height: "10vw",
   boxShadow: "2px 2px 10px rgba(0, 0, 0, 0.12)",
 };
