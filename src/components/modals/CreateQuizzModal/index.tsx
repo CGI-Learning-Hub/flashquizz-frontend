@@ -40,6 +40,7 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
   const [createQuizz] = useCreateQuizzMutation();
   const [updateQuizz] = useUpdateQuizzMutation();
   const environment = useEnvironment();
+  const dislayMaxSizeFile = (Number(environment.maxSizeFile) / 1000000).toString();
 
   useEffect(() => {
     if (quizzSelected.length !== 1) {
@@ -82,7 +83,8 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
     setImage(null);
   };
   const handleError = (fileRejections: FileRejection[]) => {
-    if (fileRejections.length > 0) toast.error(t("flashquizz.notification.upload.large.image.error"));
+    if (fileRejections.length > 0)
+      toast.error(t("flashquizz.notification.upload.large.image.error", { maxSizeFile: dislayMaxSizeFile }));
   };
   const onSubmit = async () => {
     if (!file && !image) {
