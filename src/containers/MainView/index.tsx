@@ -49,6 +49,7 @@ export const MainView: FC = () => {
         isVisibleButton={selectedTab.name === "flashquizz.home.tabs.myquizz"}
         onActionClick={handleCreateQuizz}
         buttonText={"flashquizz.home.create.quizz"}
+        padding="1.5rem 1.5rem"
       />
       <Sidebar open={sidebarOpen} onClose={handleSidebarClose}>
         <ListTabs onClose={handleSidebarClose} />

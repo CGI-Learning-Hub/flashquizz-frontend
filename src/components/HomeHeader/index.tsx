@@ -18,11 +18,12 @@ export const HomeHeader: FC<HomeHeaderProps> = ({
   buttonText,
   icon1,
   icon2,
+  padding,
 }) => {
   const { t } = useTranslation();
 
   return (
-    <Box sx={HomeHeaderWrapper}>
+    <HomeHeaderWrapper padding={padding}>
       <Box sx={MenuButtonStyle}>
         <IconButton edge="start" color="inherit" onClick={onMenuClick} sx={{ mr: 2 }}>
           <MenuIcon />
@@ -44,6 +45,6 @@ export const HomeHeader: FC<HomeHeaderProps> = ({
           </Button>
         </Box>
       )}
-    </Box>
+    </HomeHeaderWrapper>
   );
 };

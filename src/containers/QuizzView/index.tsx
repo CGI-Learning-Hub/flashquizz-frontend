@@ -41,6 +41,7 @@ export const QuizzView: FC<QuizzViewProps> = ({ quizz }) => {
         buttonText={"flashquizz.presentation"}
         icon1={<KeyboardArrowRightIcon sx={{ fontSize: " 2rem", color: theme => theme.palette.grey.main }} />}
         icon2={<PlayCircleIcon sx={{ mr: 1 }} />}
+        padding="0.5rem 1.5rem"
       />
       <SlidesProvider>
         <Sidebar open={sidebarOpen} onClose={handleSidebarClose}>

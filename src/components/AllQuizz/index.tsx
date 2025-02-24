@@ -4,11 +4,13 @@ import QuestionIcon from "@mui/icons-material/LiveHelp";
 import PublicIcon from "@mui/icons-material/Public";
 import { useMediaQuery } from "@mui/material";
 import Grid from "@mui/material/Grid2";
+import { useRouter } from "next/navigation";
 import { FC, useCallback, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 
 import { FlashquizzColor } from "@/core/style/colors";
 import { useQuizzSelectedProvider } from "@/providers/QuizzSelectedProvider";
+import { AllQuizzResponse } from "@/types/response/AllQuizzResponse";
 import { formatDate } from "@/utils/dateUtils";
 
 import { GridStyle } from "./style";
@@ -28,6 +30,7 @@ export const AllQuizz: FC<AllQuizzProps> = ({
   const isBetween1200And1300 = useMediaQuery("(min-width: 1200px) and (max-width: 1300px)");
   const isBetween600And710 = useMediaQuery("(min-width: 600px) and (max-width: 710px)");
   const isSmallestScreen = useMediaQuery("(max-width: 350px)");
+  const router = useRouter();
 
   const targetRef = useRef<HTMLDivElement | null>(null);
 
@@ -57,6 +60,10 @@ export const AllQuizz: FC<AllQuizzProps> = ({
       }
     };
   }, [handleObserver]);
+
+  const openQuizz = (quizz: AllQuizzResponse) => {
+    return router.push(`/quizzies/${quizz.id}`);
+  };
 
   return (
     <Box sx={{ padding: "2rem" }}>
@@ -89,6 +96,7 @@ export const AllQuizz: FC<AllQuizzProps> = ({
                 title={quizz.title}
                 isSelected={isQuizzSelected(quizz)}
                 onSelect={() => toggleQuizzSelection(quizz)}
+                onClick={() => openQuizz(quizz)}
                 propertyItems={[
                   {
                     icon: <QuestionIcon sx={{ color: FlashquizzColor.DEFAULT }} />,

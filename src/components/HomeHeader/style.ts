@@ -5,13 +5,17 @@ import Link from "next/link";
 import { centerBoxStyle } from "@/core/style/boxStyles";
 import { FlashquizzColor } from "@/core/style/colors";
 
-export const HomeHeaderWrapper: SxProps = {
+import { HomeHeaderWrapperProps } from "./types";
+
+export const HomeHeaderWrapper = styled(Box, {
+  shouldForwardProp: prop => prop !== "padding",
+})<HomeHeaderWrapperProps>(({ padding }) => ({
   display: "flex",
   flexDirection: "row",
   justifyContent: "space-around",
   width: "100%",
-  padding: "1.5rem 1.5rem",
-};
+  padding: padding,
+}));
 
 export const ImgStyle: SxProps = {
   height: "3rem",

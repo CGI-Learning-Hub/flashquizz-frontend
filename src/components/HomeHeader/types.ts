@@ -7,4 +7,9 @@ export interface HomeHeaderProps {
   buttonText: string;
   icon1?: React.ReactNode;
   icon2?: React.ReactNode;
+  padding: string;
+}
+
+export interface HomeHeaderWrapperProps {
+  padding: string;
 }
