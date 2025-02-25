@@ -81,6 +81,22 @@
   "flashquizz.question.type.multiple": "Multiple Choices",
   "flashquizz.question.type.unique": "Simple Choice",
   "flashquizz.question.type.boolean": "True/False",
-  "flashquizz.slide.presentation.media.information": "Images (JPG, PNG, JPEG, GIF), MP3, MP4", 
-  "flashquizz.slide.presentation.message.information.multimedia": " Your browser does not support the {{video}} tag."
+  "flashquizz.slide.presentation.media.information": "Images (JPG, PNG, JPEG, GIF), MP3, MP4",
+  "flashquizz.slide.presentation.message.information.multimedia": " Your browser does not support the {{video}} tag.",
+
+  "flashquizz.slide.question.label": "Statement of your question",
+  "flashquizz.slide.question.add.image": "Add an image:",
+  "flashquizz.slide.question.timer.label": "Time limit",
+  "flashquizz.slide.question.timer.twenty": "20 seconds",
+  "flashquizz.slide.question.timer.thirty": "30 seconds",
+  "flashquizz.slide.question.timer.sixty": "1 minute",
+  "flashquizz.slide.question.timer.disable": "Disabled",
+  "flashquizz.slide.question.poll": "Poll mode",
+  "flashquizz.slide.question.points": "Allow to win points",
+  "flashquizz.slide.question.media.information": "PNG, JPEG, GIF, JPG",
+
+  "flashquizz.slide.choice.label": "Answers",
+  "flashquizz.slide.choice.right.label": "Correct Answer:",
+  "flashquizz.slide.choice.add": "+ Add a new answer"
+
 }

@@ -1,5 +1,6 @@
-import { SlidePresentation } from "@/components/slides/SlidePresentation";
+import { SlideQuestion } from "@/components/slides/SlideQuestion";
+import { QUESTION_TYPE } from "@/core/enum/questionType";
 
 export const SlideContainer = () => {
-  return <SlidePresentation />;
+  return <SlideQuestion questionType={QUESTION_TYPE.UNIQUE} />;
 };

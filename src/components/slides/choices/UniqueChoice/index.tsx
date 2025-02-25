@@ -1,0 +1,75 @@
+import { Box, FormGroup, IconButton, TextField, Typography } from "@cgi-learning-hub/ui";
+import ClearIcon from "@mui/icons-material/Clear";
+import { Radio, RadioGroup } from "@mui/material";
+import { FC } from "react";
+import { useTranslation } from "react-i18next";
+
+import { useSlidesProvider } from "@/providers/SlidesProvider";
+
+import { choiceWrapperSx, choicesTitleWrapperSx, correctAnswerTextSx, formGroupSx, radioGroupSx } from "./style";
+
+export const UniqueChoice: FC = () => {
+  const { t } = useTranslation();
+  const {
+    choices,
+    newChoiceTitle,
+    setNewChoiceTitle,
+    handleAddChoice,
+    handleChoiceTitleChange,
+    handleChoiceDelete,
+    setUniqueCorrectAnswer,
+  } = useSlidesProvider();
+
+  // Optionally, add new choice when pressing Enter
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "Enter") {
+      handleAddChoice();
+    }
+  };
+  return (
+    <Box>
+      <Box sx={choicesTitleWrapperSx}>
+        <Typography gutterBottom fontSize=".9rem" fontWeight="600" color="text.secondary">
+          {t("flashquizz.slide.choice.label") + " "}
+          <Typography component="span" color="error.main">
+            {"* "}
+          </Typography>
+          {":"}
+        </Typography>
+        <Typography gutterBottom fontSize=".9rem" color="grey.dark" sx={correctAnswerTextSx}>
+          {t("flashquizz.slide.choice.right.label")}{" "}
+        </Typography>
+      </Box>
+
+      <FormGroup row sx={formGroupSx}>
+        <RadioGroup sx={radioGroupSx}>
+          {choices.map(choice => (
+            <Box key={choice.id} sx={choiceWrapperSx}>
+              <TextField
+                color="primary"
+                variant="outlined"
+                fullWidth
+                value={choice.title}
+                onChange={e => handleChoiceTitleChange(choice.id, e.target.value)}
+              />
+              <Radio value={choice.id} onClick={() => setUniqueCorrectAnswer(choice.id)} />
+              <IconButton onClick={() => handleChoiceDelete(choice.id)}>
+                <ClearIcon />
+              </IconButton>
+            </Box>
+          ))}
+        </RadioGroup>
+      </FormGroup>
+      <TextField
+        color="primary"
+        variant="outlined"
+        label={t("flashquizz.slide.choice.add")}
+        fullWidth
+        value={newChoiceTitle}
+        onChange={e => setNewChoiceTitle(e.target.value)}
+        onBlur={handleAddChoice}
+        onKeyDown={handleKeyDown}
+      />
+    </Box>
+  );
+};

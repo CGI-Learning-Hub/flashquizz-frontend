@@ -82,5 +82,22 @@
   "flashquizz.question.type.unique": "Choix Simple",
   "flashquizz.question.type.boolean": "Vrai/Faux",
   "flashquizz.slide.presentation.media.information": "Images (JPG, PNG, JPEG, GIF), MP3, MP4",
-  "flashquizz.slide.presentation.message.information.multimedia": "Votre navigateur ne prend pas en charge la balise {{media}}."
+  "flashquizz.slide.presentation.message.information.multimedia": "Votre navigateur ne prend pas en charge la balise {{media}}.",
+  
+  "flashquizz.slide.question.label": "Enoncé de votre question",
+  "flashquizz.slide.question.add.image": "Ajouter une image :",
+  "flashquizz.slide.question.timer.label": "Limite de temps",
+  "flashquizz.slide.question.timer.twenty": "20 secondes",
+  "flashquizz.slide.question.timer.thirty": "30 secondes",
+  "flashquizz.slide.question.timer.sixty": "1 minute",
+  "flashquizz.slide.question.timer.disable": "Désactivé",
+  "flashquizz.slide.question.poll": "Mode Sondage",
+  "flashquizz.slide.question.points": "Permet de gagner des points",
+  "flashquizz.slide.question.media.information": "PNG, JPEG, GIF, JPG",
+
+  "flashquizz.slide.choice.label": "Réponses",
+  "flashquizz.slide.choice.right.label": "Bonne Réponse :",
+  "flashquizz.slide.choice.add": "+ Ajouter une nouvelle réponse"
+
+  
 }

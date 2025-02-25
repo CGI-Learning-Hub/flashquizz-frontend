@@ -7,7 +7,8 @@ export const SlideWrapper = styled(Box)(({ theme }) => ({
   flexDirection: "column",
   flexGrow: 1,
   maxHeight: Breakpoints.LG,
-  padding: "2rem 2rem 0.5rem 2rem",
+  overflow: "auto",
+  padding: "2rem",
   margin: "0 1rem 2rem 0",
   borderRadius: "0.5rem",
   backgroundColor: theme.palette.background.paper,
@@ -17,7 +18,6 @@ export const SlideWrapper = styled(Box)(({ theme }) => ({
 export const slideContentStyle: SxProps = {
   display: "flex",
   flexDirection: "column",
-  height: "100%",
 };
 
 export const footerSlideStyle: SxProps = {
