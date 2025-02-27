@@ -1,3 +1,1 @@
-export interface QuizzPageProps {
-  quizzId: number;
-}
+export interface QuizzPageProps {}

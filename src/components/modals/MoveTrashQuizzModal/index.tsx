@@ -3,7 +3,7 @@ import { FC } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 
-import { ButtonContainerStyle, ContentStyle, ModalHeaderStyle, TitleStyle } from "@/components/modals/style";
+import { buttonContainerStyle, contentStyle, modalHeaderStyle, titleStyle } from "@/components/modals/style";
 import { useQuizzProvider } from "@/providers/QuizzProvider";
 import { useQuizzSelectedProvider } from "@/providers/QuizzSelectedProvider";
 import { useMoveTrashQuizzMutation } from "@/services/api/quizz.service";
@@ -54,8 +54,8 @@ export const MoveTrashQuizzModal: FC<MoveTrashQuizzModalProps> = ({ open, onClos
 
   return (
     <Dialog open={open} onClose={onClose} aria-labelledby="modal-quiz-trash" fullWidth maxWidth="md">
-      <Box sx={ModalHeaderStyle}>
-        <Typography variant="h6" component="h2" sx={TitleStyle}>
+      <Box sx={modalHeaderStyle}>
+        <Typography variant="h6" component="h2" sx={titleStyle}>
           {t("flashquizz.modal.trash.quizz.title")}
         </Typography>
         <Typography variant="subtitle2" gutterBottom fontSize="1.1rem">
@@ -63,8 +63,8 @@ export const MoveTrashQuizzModal: FC<MoveTrashQuizzModalProps> = ({ open, onClos
         </Typography>
       </Box>
 
-      <Box sx={ContentStyle}>
-        <Box sx={ButtonContainerStyle}>
+      <Box sx={contentStyle}>
+        <Box sx={buttonContainerStyle}>
           <Button onClick={onClose} sx={{ color: "grey.dark", padding: "0 1rem" }} variant="text" color="inherit">
             {t("flashquizz.modal.cancel")}
           </Button>

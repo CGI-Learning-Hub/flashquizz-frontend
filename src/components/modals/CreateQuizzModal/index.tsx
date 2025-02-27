@@ -7,7 +7,7 @@ import { FileRejection } from "react-dropzone";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 
-import { ContentStyle, ModalHeaderStyle } from "@/components/modals/style";
+import { contentStyle, modalHeaderStyle } from "@/components/modals/style";
 import { RANK } from "@/core/enum/rank";
 import { WINNERS } from "@/core/enum/winners";
 import { useEnvironment } from "@/providers/EnvironmentProvider";
@@ -125,7 +125,7 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
 
   return (
     <Dialog open={open} onClose={handleClose} aria-labelledby="modal-quiz-creation" fullWidth maxWidth="md">
-      <Box sx={ModalHeaderStyle}>
+      <Box sx={modalHeaderStyle}>
         <Typography
           variant="h6"
           component="h2"
@@ -149,7 +149,7 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
         </Typography>
       </Box>
 
-      <Box sx={ContentStyle}>
+      <Box sx={contentStyle}>
         <InputContainer>
           <Box>
             <ImagePicker

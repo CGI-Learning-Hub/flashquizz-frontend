@@ -5,7 +5,7 @@ import { columnBoxStyle } from "@/core/style/boxStyles";
 
 export const quizzViewWrapperStyle: SxProps = {
   ...columnBoxStyle,
-  maxWidth: `${Breakpoints.XXL}px`,
+  maxWidth: Breakpoints.XXL,
   height: "calc(100vh - 4rem)",
 };
 

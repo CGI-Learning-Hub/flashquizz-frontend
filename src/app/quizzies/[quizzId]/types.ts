@@ -1,5 +1,1 @@
-export interface QuizzProps {
-  params: {
-    quizzId: number;
-  };
-}
+export interface QuizzProps {}

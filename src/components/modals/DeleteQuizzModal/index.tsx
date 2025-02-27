@@ -8,7 +8,7 @@ import { useQuizzSelectedProvider } from "@/providers/QuizzSelectedProvider";
 import { useDeleteQuizzMutation } from "@/services/api/quizz.service";
 import { AllQuizzResponse } from "@/types/response/AllQuizzResponse";
 
-import { ButtonContainerStyle, ContentStyle, ModalHeaderStyle, TitleStyle } from "../style";
+import { buttonContainerStyle, contentStyle, modalHeaderStyle, titleStyle } from "../style";
 import { DeleteQuizzModalProps } from "./types";
 
 export const DeleteQuizzModal: FC<DeleteQuizzModalProps> = ({ open, onClose }) => {
@@ -54,8 +54,8 @@ export const DeleteQuizzModal: FC<DeleteQuizzModalProps> = ({ open, onClose }) =
 
   return (
     <Dialog open={open} onClose={onClose} aria-labelledby="modal-quiz-deleted" fullWidth maxWidth="md">
-      <Box sx={ModalHeaderStyle}>
-        <Typography variant="h6" component="h2" sx={TitleStyle}>
+      <Box sx={modalHeaderStyle}>
+        <Typography variant="h6" component="h2" sx={titleStyle}>
           {t("flashquizz.modal.delete.quizz.title")}
         </Typography>
         <Typography variant="subtitle2" gutterBottom fontSize="1.1rem">
@@ -63,8 +63,8 @@ export const DeleteQuizzModal: FC<DeleteQuizzModalProps> = ({ open, onClose }) =
         </Typography>
       </Box>
 
-      <Box sx={ContentStyle}>
-        <Box sx={ButtonContainerStyle}>
+      <Box sx={contentStyle}>
+        <Box sx={buttonContainerStyle}>
           <Button onClick={onClose} sx={{ color: "grey.dark", padding: "0 1rem" }} variant="text" color="inherit">
             {t("flashquizz.modal.cancel")}
           </Button>
