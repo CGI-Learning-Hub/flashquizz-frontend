@@ -5,10 +5,11 @@ import { Choice } from "./Choice.model";
 export interface Question {
   id: number;
   type: QUESTION_TYPE;
-  order: number;
+  orderNum: number;
   title: string;
   time: number;
   poll: boolean;
+  points: boolean;
   questionText: string;
   mediaFile: string;
   choices: Choice[];

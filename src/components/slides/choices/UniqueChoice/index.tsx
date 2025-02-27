@@ -11,21 +11,26 @@ import { choiceWrapperSx, choicesTitleWrapperSx, correctAnswerTextSx, formGroupS
 export const UniqueChoice: FC = () => {
   const { t } = useTranslation();
   const {
-    choices,
+    currentQuestion,
     newChoiceTitle,
     setNewChoiceTitle,
-    handleAddChoice,
+    handleAddUniqueChoice,
     handleChoiceTitleChange,
-    handleChoiceDelete,
+    handleDeleteChoice,
     setUniqueCorrectAnswer,
   } = useSlidesProvider();
 
   // Optionally, add new choice when pressing Enter
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (e.key === "Enter") {
-      handleAddChoice();
+      handleAddUniqueChoice();
     }
   };
+
+  if (!currentQuestion) {
+    return null;
+  }
+
   return (
     <Box>
       <Box sx={choicesTitleWrapperSx}>
@@ -36,14 +41,16 @@ export const UniqueChoice: FC = () => {
           </Typography>
           {":"}
         </Typography>
-        <Typography gutterBottom fontSize=".9rem" color="grey.dark" sx={correctAnswerTextSx}>
-          {t("flashquizz.slide.choice.right.label")}{" "}
-        </Typography>
+        {!currentQuestion.poll && (
+          <Typography gutterBottom fontSize=".9rem" color="grey.dark" sx={correctAnswerTextSx}>
+            {t("flashquizz.slide.choice.right.label")}{" "}
+          </Typography>
+        )}
       </Box>
 
       <FormGroup row sx={formGroupSx}>
         <RadioGroup sx={radioGroupSx}>
-          {choices.map(choice => (
+          {currentQuestion.choices.map(choice => (
             <Box key={choice.id} sx={choiceWrapperSx}>
               <TextField
                 color="primary"
@@ -52,8 +59,10 @@ export const UniqueChoice: FC = () => {
                 value={choice.title}
                 onChange={e => handleChoiceTitleChange(choice.id, e.target.value)}
               />
-              <Radio value={choice.id} onClick={() => setUniqueCorrectAnswer(choice.id)} />
-              <IconButton onClick={() => handleChoiceDelete(choice.id)}>
+              {!currentQuestion.poll && (
+                <Radio value={choice.id} checked={choice.isCorrect} onClick={() => setUniqueCorrectAnswer(choice.id)} />
+              )}
+              <IconButton onClick={() => handleDeleteChoice(choice.id)}>
                 <ClearIcon />
               </IconButton>
             </Box>
@@ -67,7 +76,7 @@ export const UniqueChoice: FC = () => {
         fullWidth
         value={newChoiceTitle}
         onChange={e => setNewChoiceTitle(e.target.value)}
-        onBlur={handleAddChoice}
+        onBlur={handleAddUniqueChoice}
         onKeyDown={handleKeyDown}
       />
     </Box>

@@ -58,6 +58,7 @@ export const QuizzView: FC<QuizzViewProps> = () => {
         <Box sx={quizzViewContainerStyle}>
           <AllSlidesContainer />
           <QuestionTypeContainer />
+
           <SlideContainer />
         </Box>
       </SlidesProvider>

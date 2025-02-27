@@ -1,7 +1,6 @@
 import { ReactNode, RefObject } from "react";
 
 import { QUESTION_TYPE } from "@/core/enum/questionType";
-import { Choice } from "@/types/model/Choice.model";
 import { Question } from "@/types/model/Question.model";
 
 export interface SlidesProviderProps {
@@ -15,12 +14,15 @@ export type SlidesProviderContextType = {
   addSlideButtonRef: RefObject<HTMLButtonElement>;
   currentQuestionType: QUESTION_TYPE;
   setCurrentQuestionType: (type: QUESTION_TYPE) => void;
-  choices: Choice[];
-  setChoices: (choices: Choice[]) => void;
   newChoiceTitle: string;
   setNewChoiceTitle: (title: string) => void;
-  handleAddChoice: () => void;
+  handleAddChoice: () => Question["choices"][number] | undefined;
+  handleAddUniqueChoice: () => void;
   handleChoiceTitleChange: (id: number, title: string) => void;
-  handleChoiceDelete: (id: number) => void;
+  handleDeleteChoice: (id: number) => void;
   setUniqueCorrectAnswer: (id: number) => void;
+  currentQuestion: Question | null;
+  currentQuestionFile: File | null;
+  setCurrentQuestionFile: (file: File | null) => void;
+  setUpdatedCurrentQuestion: (question: Question) => void;
 };

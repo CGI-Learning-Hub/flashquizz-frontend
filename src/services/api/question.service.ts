@@ -1,6 +1,8 @@
 import { Question } from "@/types/model/Question.model";
 import { CreateQuestionPayload } from "@/types/payload/CreateQuestionPayload";
 import { GetAllQuestionsPayload } from "@/types/payload/GetAllQuestionsPayload";
+import { GetQuestionByIdPayload } from "@/types/payload/GetQuestionByIdPayload";
+import { UpdateQuestionPayload } from "@/types/payload/UpdateQuestionPayload";
 
 import { emptySplitApi } from "./emptySplitApi.service";
 
@@ -13,6 +15,13 @@ export const questionApi = emptySplitApi.injectEndpoints({
       providesTags: ["Question"],
     }),
 
+    getQuestionById: builder.query<Question, GetQuestionByIdPayload>({
+      query: ({ quizzId, questionId }: GetQuestionByIdPayload) => {
+        return `/quizz/${quizzId}/questions/${questionId}`;
+      },
+      providesTags: ["Question"],
+    }),
+
     createQuestion: builder.mutation<void, CreateQuestionPayload>({
       query: ({ body, quizzId }) => ({
         url: `/quizz/${quizzId}/questions`,
@@ -21,7 +30,17 @@ export const questionApi = emptySplitApi.injectEndpoints({
       }),
       invalidatesTags: ["Question"],
     }),
+
+    updateQuestion: builder.mutation<void, UpdateQuestionPayload>({
+      query: ({ body, quizzId, questionId }) => ({
+        url: `/quizz/${quizzId}/questions/${questionId}`,
+        method: "PUT",
+        body,
+      }),
+      invalidatesTags: ["Question"],
+    }),
   }),
 });
 
-export const { useGetAllQuestionQuery, useCreateQuestionMutation } = questionApi;
+export const { useGetAllQuestionQuery, useCreateQuestionMutation, useUpdateQuestionMutation, useGetQuestionByIdQuery } =
+  questionApi;

@@ -1,12 +1,20 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
+import { QUESTION_TYPE } from "@/core/enum/questionType";
 import { useCreateQuestionMutation, useGetAllQuestionQuery } from "@/services/api/question.service";
 
-import { createInitialQuestionFormData } from "./utils";
+import { createInitialQuestionFormData } from "../utils";
 
-export const useQuestionsWithCreation = (quizzId: string, addSlideButtonRef: React.RefObject<HTMLButtonElement>) => {
+export const useQuestionsWithCreation = (
+  quizzId: string,
+  addSlideButtonRef: React.RefObject<HTMLButtonElement>,
+  currentQuestionType: QUESTION_TYPE,
+) => {
   // Fetch questions using query.
   const { data: questions = [] } = useGetAllQuestionQuery({ quizzId });
+  const sortedQuestions = useMemo(() => {
+    return [...questions].sort((a, b) => a.orderNum - b.orderNum);
+  }, [questions]);
   const [orderNum, setOrderNum] = useState<number>(0);
   const prevQuestionsLength = useRef(questions.length);
 
@@ -24,9 +32,9 @@ export const useQuestionsWithCreation = (quizzId: string, addSlideButtonRef: Rea
 
   // Handler for creating a new question.
   const handleCreateQuestion = async () => {
-    const body: FormData = createInitialQuestionFormData(orderNum);
+    const body: FormData = createInitialQuestionFormData(orderNum, currentQuestionType);
     await createQuestion({ body, quizzId });
   };
 
-  return { questions, handleCreateQuestion };
+  return { questions: sortedQuestions, handleCreateQuestion };
 };

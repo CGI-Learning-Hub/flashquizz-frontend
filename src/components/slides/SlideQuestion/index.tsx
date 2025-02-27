@@ -12,11 +12,16 @@ import {
 } from "@cgi-learning-hub/ui";
 import { Switch } from "@mui/material";
 import { FC } from "react";
+import { FileRejection } from "react-dropzone";
 import { useTranslation } from "react-i18next";
+import { toast } from "react-toastify";
 
 import { Slide } from "@/components/slides/Slide";
+import { timeOptions } from "@/core/const";
+import { useEnvironment } from "@/providers/EnvironmentProvider";
+import { useSlidesProvider } from "@/providers/SlidesProvider";
+import { Question } from "@/types/model/Question.model";
 
-import { UniqueChoice } from "../choices/UniqueChoice";
 import {
   TitleIconWrapper,
   formControlSx,
@@ -25,26 +30,64 @@ import {
   questionWrapperSx,
   titleWrapperSx,
 } from "./style";
-import { SlideQuestionProps, TimeOption } from "./types";
-import { icon } from "./utils";
-import { timeOptions } from "@/core/const";
+import { TimeOption } from "./types";
+import { icon, questionType } from "./utils";
 
-export const SlideQuestion: FC<SlideQuestionProps> = ({ questionType }) => {
+export const SlideQuestion: FC = () => {
   const { t } = useTranslation();
 
+  const { currentQuestion, setUpdatedCurrentQuestion, setCurrentQuestionFile } = useSlidesProvider();
+  const environment = useEnvironment();
+  const dislayMaxSizeFile = (Number(environment.maxSizeFile) / 1000000).toString();
+
+  if (!currentQuestion) {
+    return null;
+  }
+
+  const handleChange = <K extends keyof Question>(field: K, value: Question[K]) => {
+    setUpdatedCurrentQuestion({
+      ...currentQuestion,
+      [field]: value,
+    });
+  };
+
+  const handleFile = (fileEmit: File | null) => {
+    setUpdatedCurrentQuestion({
+      ...currentQuestion,
+    });
+    setCurrentQuestionFile(fileEmit);
+  };
+
+  const handleError = (fileRejections: FileRejection[]) => {
+    if (fileRejections.length > 0)
+      toast.error(t("flashquizz.notification.upload.large.image.error", { maxSizeFile: dislayMaxSizeFile }));
+  };
 
   return (
     <Slide hasDeleteButton={true} handleDelete={() => console.log("delete")}>
       {/* Title */}
       <Box sx={titleWrapperSx}>
-        <TitleIconWrapper>{icon(questionType)}</TitleIconWrapper>
-        <TextField color="primary" variant="standard" label={t("flashquizz.title")} fullWidth />
+        <TitleIconWrapper>{icon(currentQuestion.type)}</TitleIconWrapper>
+        <TextField
+          color="primary"
+          variant="standard"
+          label={t("flashquizz.title")}
+          fullWidth
+          defaultValue={currentQuestion.title}
+          onBlur={e => handleChange("title", e.target.value)}
+          slotProps={{ htmlInput: { maxLength: 100 } }}
+        />
       </Box>
       {/* Question param (Timer, Poll, Points) */}
       <Box sx={questionParamWrapperSx}>
         <FormControl sx={formControlSx}>
           <InputLabel id="time-select-label">{t("flashquizz.slide.question.timer.label")}</InputLabel>
-          <Select labelId="time-select-label" id="time-select" label={t("flashquizz.slide.question.timer.label")}>
+          <Select
+            labelId="time-select-label"
+            id="time-select"
+            label={t("flashquizz.slide.question.timer.label")}
+            value={currentQuestion.time}
+            onChange={e => handleChange("time", Number(e.target.value))}>
             {timeOptions.map((option: TimeOption) => (
               <MenuItem key={option.value} value={option.value}>
                 {t(option.i18nKey)}
@@ -54,20 +97,31 @@ export const SlideQuestion: FC<SlideQuestionProps> = ({ questionType }) => {
         </FormControl>
         <FormGroup row>
           <FormControlLabel
-            control={<Switch defaultChecked />}
+            control={<Switch checked={currentQuestion.poll} onChange={e => handleChange("poll", e.target.checked)} />}
             label={t("flashquizz.slide.question.poll")}
             labelPlacement="start"
           />
-          <FormControlLabel
-            control={<Switch defaultChecked />}
-            label={t("flashquizz.slide.question.points")}
-            labelPlacement="start"
-          />
+          {!currentQuestion.poll && (
+            <FormControlLabel
+              control={
+                <Switch checked={currentQuestion.points} onChange={e => handleChange("points", e.target.checked)} />
+              }
+              label={t("flashquizz.slide.question.points")}
+              labelPlacement="start"
+            />
+          )}
         </FormGroup>
       </Box>
       {/* Question */}
       <Box sx={questionWrapperSx}>
-        <TextField color="primary" variant="outlined" label={t("flashquizz.slide.question.label")} fullWidth />
+        <TextField
+          color="primary"
+          variant="outlined"
+          label={t("flashquizz.slide.question.label")}
+          fullWidth
+          defaultValue={currentQuestion.questionText}
+          onBlur={e => handleChange("questionText", e.target.value)}
+        />
       </Box>
       {/* Image Picker */}
       <Box sx={imagePickerWrapperSx}>
@@ -75,12 +129,20 @@ export const SlideQuestion: FC<SlideQuestionProps> = ({ questionType }) => {
         <Typography gutterBottom fontSize=".9rem" fontWeight="600" color="text.secondary">
           {t("flashquizz.slide.question.add.image")}
         </Typography>
-        <ImagePicker information={t("flashquizz.slide.question.media.information")} />
+        <ImagePicker
+          onFileChange={handleFile}
+          information={t("flashquizz.slide.question.media.information")}
+          initialFile={
+            currentQuestion.mediaFile
+              ? process.env.NEXT_PUBLIC_API_SERVER + "/files/" + currentQuestion.mediaFile
+              : undefined
+          }
+          maxSize={Number(environment.maxSizeFile)}
+          onDropRejected={handleError}
+        />
       </Box>
       {/* Choices */}
-      <Box>
-        <UniqueChoice />
-      </Box>
+      <Box>{questionType(currentQuestion.type)}</Box>
     </Slide>
   );
 };
