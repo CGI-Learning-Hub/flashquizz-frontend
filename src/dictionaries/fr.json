@@ -97,7 +97,8 @@
 
   "flashquizz.slide.choice.label": "Réponses",
   "flashquizz.slide.choice.right.label": "Bonne Réponse :",
-  "flashquizz.slide.choice.add": "+ Ajouter une nouvelle réponse"
-
+  "flashquizz.slide.choice.add": "+ Ajouter une nouvelle réponse",
+  "flashquizz.slide.choice.true": "Vrai",
+  "flashquizz.slide.choice.false": "Faux"
   
 }

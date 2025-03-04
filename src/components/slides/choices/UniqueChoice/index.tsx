@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 
 import { useSlidesProvider } from "@/providers/SlidesProvider";
 
-import { choiceWrapperSx, choicesTitleWrapperSx, correctAnswerTextSx, formGroupSx, radioGroupSx } from "./style";
+import { choiceWrapperSx, choicesTitleWrapperSx, correctAnswerTextSx, formGroupSx, radioGroupSx } from "../style";
 
 export const UniqueChoice: FC = () => {
   const { t } = useTranslation();

@@ -1,15 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 import { QUESTION_TYPE } from "@/core/enum/questionType";
 import { useCreateQuestionMutation, useGetAllQuestionQuery } from "@/services/api/question.service";
 
-import { createInitialQuestionFormData } from "../utils";
+import { CreateInitialQuestionFormData } from "../utils";
 
 export const useQuestionsWithCreation = (
   quizzId: string,
   addSlideButtonRef: React.RefObject<HTMLButtonElement>,
   currentQuestionType: QUESTION_TYPE,
 ) => {
+  const { t } = useTranslation();
   // Fetch questions using query.
   const { data: questions = [] } = useGetAllQuestionQuery({ quizzId });
   const sortedQuestions = useMemo(() => {
@@ -32,7 +34,7 @@ export const useQuestionsWithCreation = (
 
   // Handler for creating a new question.
   const handleCreateQuestion = async () => {
-    const body: FormData = createInitialQuestionFormData(orderNum, currentQuestionType);
+    const body: FormData = CreateInitialQuestionFormData(orderNum, currentQuestionType, t);
     await createQuestion({ body, quizzId });
   };
 

@@ -6,6 +6,7 @@ import ToggleOffIcon from "@mui/icons-material/ToggleOff";
 
 import { QUESTION_TYPE } from "@/core/enum/questionType";
 
+import { BooleanChoice } from "../choices/BooleanChoice";
 import { UniqueChoice } from "../choices/UniqueChoice";
 import { titleIconSx } from "./style";
 
@@ -31,7 +32,7 @@ export const questionType = (questionType: QUESTION_TYPE) => {
     case QUESTION_TYPE.UNIQUE:
       return <UniqueChoice />;
     case QUESTION_TYPE.BOOLEAN:
-      return <Box />;
+      return <BooleanChoice />;
     default:
       return <Box />;
   }

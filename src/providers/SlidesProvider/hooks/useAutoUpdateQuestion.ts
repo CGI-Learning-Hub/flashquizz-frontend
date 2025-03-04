@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-import { createQuestionFormData } from "@/providers/SlidesProvider/utils";
+import { CreateQuestionFormData } from "@/providers/SlidesProvider/utils";
 import { useUpdateQuestionMutation } from "@/services/api/question.service";
 import { Question } from "@/types/model/Question.model";
 
@@ -14,7 +14,7 @@ export const useAutoUpdateQuestion = (
 
   useEffect(() => {
     if (updatedCurrentQuestion && questionId) {
-      const formData = createQuestionFormData(updatedCurrentQuestion, currentQuestionFile);
+      const formData = CreateQuestionFormData(updatedCurrentQuestion, currentQuestionFile);
       void updateQuestion({
         body: formData,
         quizzId,
