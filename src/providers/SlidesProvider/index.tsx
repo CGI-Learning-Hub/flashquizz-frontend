@@ -4,9 +4,6 @@ import { FC, createContext, useContext, useMemo, useRef, useState } from "react"
 import { QUESTION_TYPE } from "@/core/enum/questionType";
 import { Question } from "@/types/model/Question.model";
 
-import { useAutoUpdateQuestion } from "./hooks/useAutoUpdateQuestion";
-import { useChoices } from "./hooks/useChoices";
-import { useInitializeCurrentQuestion } from "./hooks/useInitializeCurrentQuestion";
 import { useQuestionsWithCreation } from "./hooks/useQuestionWithCreation";
 import { SlidesProviderContextType, SlidesProviderProps } from "./types";
 
@@ -27,35 +24,16 @@ export const SlidesProvider: FC<SlidesProviderProps> = ({ children }) => {
   const quizzId = params.quizzId as string;
 
   const addSlideButtonRef = useRef<HTMLButtonElement>(null);
+  const [questions, setQuestions] = useState<Question[]>([]);
   const [currentQuestionType, setCurrentQuestionType] = useState<QUESTION_TYPE>(QUESTION_TYPE.MULTIPLE);
-  const [currentQuestion, setCurrentQuestion] = useState<Question | null>(null);
-  const [currentQuestionFile, setCurrentQuestionFile] = useState<File | null>(null);
-  const [updatedCurrentQuestion, setUpdatedCurrentQuestion] = useState<Question | null>(null);
 
   // Fetch questions and set up mutation for creating a question.
-  const { questions, handleCreateQuestion } = useQuestionsWithCreation(quizzId, addSlideButtonRef, currentQuestionType);
-
-  // Automatically initialize the current question.
-  useInitializeCurrentQuestion(
-    questions,
-    currentQuestion,
-    updatedCurrentQuestion,
-    setCurrentQuestion,
+  const { handleCreateQuestion } = useQuestionsWithCreation(
+    quizzId,
     addSlideButtonRef,
+    currentQuestionType,
+    setQuestions,
   );
-  // Auto-update the question on changes.
-  useAutoUpdateQuestion(updatedCurrentQuestion, currentQuestion?.id, quizzId, currentQuestionFile);
-
-  // Handle choices for the current question.
-  const {
-    newChoiceTitle,
-    setNewChoiceTitle,
-    handleAddChoice,
-    handleAddUniqueChoice,
-    handleChoiceTitleChange,
-    handleDeleteChoice,
-    setUniqueCorrectAnswer,
-  } = useChoices(currentQuestion, setUpdatedCurrentQuestion);
 
   const value = useMemo<SlidesProviderContextType>(
     () => ({
@@ -65,19 +43,8 @@ export const SlidesProvider: FC<SlidesProviderProps> = ({ children }) => {
       addSlideButtonRef,
       currentQuestionType,
       setCurrentQuestionType,
-      newChoiceTitle,
-      setNewChoiceTitle,
-      handleAddChoice,
-      handleAddUniqueChoice,
-      handleChoiceTitleChange,
-      handleDeleteChoice,
-      setUniqueCorrectAnswer,
-      currentQuestion,
-      currentQuestionFile,
-      setCurrentQuestionFile,
-      setUpdatedCurrentQuestion,
     }),
-    [questions, quizzId, currentQuestionType, newChoiceTitle, currentQuestion, currentQuestionFile],
+    [questions, quizzId, currentQuestionType],
   );
 
   if (!quizzId) {

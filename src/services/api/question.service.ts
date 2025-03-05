@@ -1,5 +1,6 @@
 import { Question } from "@/types/model/Question.model";
 import { CreateQuestionPayload } from "@/types/payload/CreateQuestionPayload";
+import { DeleteQuestionPayload } from "@/types/payload/DeleteQuestionPayload";
 import { GetAllQuestionsPayload } from "@/types/payload/GetAllQuestionsPayload";
 import { GetQuestionByIdPayload } from "@/types/payload/GetQuestionByIdPayload";
 import { UpdateQuestionPayload } from "@/types/payload/UpdateQuestionPayload";
@@ -39,8 +40,21 @@ export const questionApi = emptySplitApi.injectEndpoints({
       }),
       invalidatesTags: ["Question"],
     }),
+
+    deleteQuestion: builder.mutation<void, DeleteQuestionPayload>({
+      query: ({ quizzId, questionId }) => ({
+        url: `/quizz/${quizzId}/questions/${questionId}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["Question"],
+    }),
   }),
 });
 
-export const { useGetAllQuestionQuery, useCreateQuestionMutation, useUpdateQuestionMutation, useGetQuestionByIdQuery } =
-  questionApi;
+export const {
+  useGetAllQuestionQuery,
+  useCreateQuestionMutation,
+  useUpdateQuestionMutation,
+  useGetQuestionByIdQuery,
+  useDeleteQuestionMutation,
+} = questionApi;

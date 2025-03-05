@@ -28,7 +28,9 @@
   "flashquizz.modal.delete.quizz.text": "Are you sure you want to permanently delete the selected Flashquizzes?",
   "flashquizz.modal.add.zone.text": "Text Zone",
   "flashquizz.modal.add.zone.media": "Media Zone",
-
+  "flashquizz.modal.delete.question.title": "Delete question ?",
+  "flashquizz.modal.delete.question.text.1": "Content has already been created for this question.",
+  "flashquizz.modal.delete.question.text.2": "Do you really want to delete the question?",
   "flashquizz.quizz.public": "Public quiz",
   
   "flashquizz.ranks.everytime": "After each question",
@@ -69,7 +71,9 @@
   "flashquizz.notification.error.restore.quizz": "An error occurred while restoring your quiz",
   "flashquizz.notification.success.many.restore": "Your quizzes have been successfully restored",
   "flashquizz.notification.success.restore": "Your quiz has been successfully restored",
-
+  "flashquizz.notification.error.delete.question": "An error occurred while deleting your question",
+  "flashquizz.notification.success.delete.question": "Your question has been successfully deleted",
+  
   "flashquizz.first.slide.code": "Code ",
   "flashquizz.first.slide.text.generate.code": "The code will be generated at the start of the quiz.",
   "flashquizz.first.slide.url": "www.flashquizz.fr",

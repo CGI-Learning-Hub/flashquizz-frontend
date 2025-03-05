@@ -2,20 +2,15 @@ import { Box, FormGroup, Radio, RadioGroup, TextField, Typography } from "@cgi-l
 import { FC } from "react";
 import { useTranslation } from "react-i18next";
 
-import { useSlidesProvider } from "@/providers/SlidesProvider";
+import { useChoiceProvider } from "@/providers/ChoicesProvider";
+import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 
-import {
-  choiceWrapperSx,
-  choicesTitleWrapperSx,
-  correctAnswerTextSx,
-  formGroupSx,
-  radioGroupSx,
-} from "../style";
+import { choiceWrapperSx, choicesTitleWrapperSx, correctAnswerTextSx, formGroupSx, radioGroupSx } from "../style";
 
 export const BooleanChoice: FC = () => {
   const { t } = useTranslation();
-  const { currentQuestion, setUniqueCorrectAnswer } = useSlidesProvider();
-
+  const { currentQuestion } = useCurrentSlideProvider();
+  const { setUniqueCorrectAnswer } = useChoiceProvider();
   if (!currentQuestion) {
     return null;
   }

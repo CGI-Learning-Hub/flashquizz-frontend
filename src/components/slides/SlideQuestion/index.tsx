@@ -18,8 +18,8 @@ import { toast } from "react-toastify";
 
 import { Slide } from "@/components/slides/Slide";
 import { timeOptions } from "@/core/const";
+import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 import { useEnvironment } from "@/providers/EnvironmentProvider";
-import { useSlidesProvider } from "@/providers/SlidesProvider";
 import { Question } from "@/types/model/Question.model";
 
 import {
@@ -36,7 +36,7 @@ import { icon, questionType } from "./utils";
 export const SlideQuestion: FC = () => {
   const { t } = useTranslation();
 
-  const { currentQuestion, setUpdatedCurrentQuestion, setCurrentQuestionFile } = useSlidesProvider();
+  const { currentQuestion, setCurrentQuestion, setCurrentQuestionFile } = useCurrentSlideProvider();
   const environment = useEnvironment();
   const dislayMaxSizeFile = (Number(environment.maxSizeFile) / 1000000).toString();
 
@@ -45,17 +45,18 @@ export const SlideQuestion: FC = () => {
   }
 
   const handleChange = <K extends keyof Question>(field: K, value: Question[K]) => {
-    setUpdatedCurrentQuestion({
+    setCurrentQuestion({
       ...currentQuestion,
       [field]: value,
     });
   };
 
   const handleFile = (fileEmit: File | null) => {
-    setUpdatedCurrentQuestion({
-      ...currentQuestion,
-    });
     setCurrentQuestionFile(fileEmit);
+    setCurrentQuestion({
+      ...currentQuestion,
+      mediaFile: fileEmit ? fileEmit.name : "",
+    });
   };
 
   const handleError = (fileRejections: FileRejection[]) => {
@@ -64,7 +65,7 @@ export const SlideQuestion: FC = () => {
   };
 
   return (
-    <Slide hasDeleteButton={true} handleDelete={() => console.log("delete")}>
+    <Slide hasDeleteButton={true}>
       {/* Title */}
       <Box sx={titleWrapperSx}>
         <TitleIconWrapper>{icon(currentQuestion.type)}</TitleIconWrapper>

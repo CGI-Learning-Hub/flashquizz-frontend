@@ -4,21 +4,22 @@ import { Radio, RadioGroup } from "@mui/material";
 import { FC } from "react";
 import { useTranslation } from "react-i18next";
 
-import { useSlidesProvider } from "@/providers/SlidesProvider";
+import { useChoiceProvider } from "@/providers/ChoicesProvider";
+import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 
 import { choiceWrapperSx, choicesTitleWrapperSx, correctAnswerTextSx, formGroupSx, radioGroupSx } from "../style";
 
 export const UniqueChoice: FC = () => {
   const { t } = useTranslation();
+  const { currentQuestion } = useCurrentSlideProvider();
   const {
-    currentQuestion,
     newChoiceTitle,
     setNewChoiceTitle,
     handleAddUniqueChoice,
     handleChoiceTitleChange,
     handleDeleteChoice,
     setUniqueCorrectAnswer,
-  } = useSlidesProvider();
+  } = useChoiceProvider();
 
   // Optionally, add new choice when pressing Enter
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {

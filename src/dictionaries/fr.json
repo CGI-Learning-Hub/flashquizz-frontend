@@ -28,6 +28,9 @@
   "flashquizz.modal.delete.quizz.text": "Êtes-vous sûr(e) de vouloir supprimer définitivement les Flashquizz sélectionnés ?",
   "flashquizz.modal.add.zone.text": "Zone de texte",
   "flashquizz.modal.add.zone.media": "Zone multimédia",
+  "flashquizz.modal.delete.question.title": "Supprimer la question ?",
+  "flashquizz.modal.delete.question.text.1": "Du contenu a déjà été crée sur cette question.", 
+  "flashquizz.modal.delete.question.text.2": "Voulez-vous vraiment supprimer la question ?",
   
   "flashquizz.quizz.public": "Quiz public",
 
@@ -69,6 +72,8 @@
   "flashquizz.notification.error.restore.quizz": "Une erreur est survenue lors de la restauration de votre quizz",
   "flashquizz.notification.success.many.restore": "Vos quizz ont bien été restaurés",
   "flashquizz.notification.success.restore": "Votre quizz a bien été restauré",
+  "flashquizz.notification.error.delete.question": "Une erreur est survenue lors de la suppression de votre question",
+  "flashquizz.notification.success.delete.question": "Votre question a bien été supprimée",
 
   "flashquizz.first.slide.code": "Code ",
   "flashquizz.first.slide.text.generate.code": "Le code sera généré au lancement du quizz",

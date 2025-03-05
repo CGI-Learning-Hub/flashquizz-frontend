@@ -4,6 +4,10 @@ export const contentStyle: SxProps = {
   padding: "0 2.5rem",
 };
 
+export const contentTextStyle: SxProps = {
+  marginBottom: "1rem",
+};
+
 export const modalHeaderStyle: SxProps = {
   padding: "2rem 0 0 2.5rem",
 };
@@ -39,4 +43,13 @@ export const addZoneItemStyle: SxProps = {
   padding: "1rem",
   width: "15rem",
   height: "7rem",
+};
+
+export const cancelBtnStyle: SxProps = {
+  color: "grey.dark",
+  padding: "0 1rem",
+};
+
+export const actionBtnStyle: SxProps = {
+  padding: "0 1rem",
 };

@@ -2,10 +2,7 @@ import { useState } from "react";
 
 import { Question } from "@/types/model/Question.model";
 
-export const useChoices = (
-  currentQuestion: Question | null,
-  setUpdatedCurrentQuestion: (question: Question) => void,
-) => {
+export const useChoices = (currentQuestion: Question | null, setCurrentQuestion: (question: Question) => void) => {
   const [newChoiceTitle, setNewChoiceTitle] = useState("");
 
   const handleAddChoice = (): Question["choices"][number] | undefined => {
@@ -18,7 +15,7 @@ export const useChoices = (
         isCorrect: false,
       };
       const updatedChoices = [...currentQuestion.choices, newChoice];
-      setUpdatedCurrentQuestion({
+      setCurrentQuestion({
         ...currentQuestion,
         choices: updatedChoices,
       });
@@ -36,7 +33,7 @@ export const useChoices = (
         isCorrect: true,
       };
       const updatedChoices = [...currentQuestion.choices.map(choice => ({ ...choice, isCorrect: false })), newChoice];
-      setUpdatedCurrentQuestion({
+      setCurrentQuestion({
         ...currentQuestion,
         choices: updatedChoices,
       });
@@ -47,7 +44,7 @@ export const useChoices = (
   const handleChoiceTitleChange = (id: number, title: string) => {
     if (!currentQuestion) return;
     const updatedChoices = currentQuestion.choices.map(choice => (choice.id === id ? { ...choice, title } : choice));
-    setUpdatedCurrentQuestion({
+    setCurrentQuestion({
       ...currentQuestion,
       choices: updatedChoices,
     });
@@ -56,7 +53,7 @@ export const useChoices = (
   const handleDeleteChoice = (id: number) => {
     if (!currentQuestion) return;
     const updatedChoices = currentQuestion.choices.filter(choice => choice.id !== id);
-    setUpdatedCurrentQuestion({
+    setCurrentQuestion({
       ...currentQuestion,
       choices: updatedChoices,
     });
@@ -68,7 +65,19 @@ export const useChoices = (
       ...choice,
       isCorrect: choice.id === id,
     }));
-    setUpdatedCurrentQuestion({
+    setCurrentQuestion({
+      ...currentQuestion,
+      choices: updatedChoices,
+    });
+  };
+
+  const setMultipleCorrectAnswer = (id: number) => {
+    if (!currentQuestion) return;
+    const updatedChoices = currentQuestion.choices.map(choice => ({
+      ...choice,
+      isCorrect: choice.id === id ? !choice.isCorrect : choice.isCorrect,
+    }));
+    setCurrentQuestion({
       ...currentQuestion,
       choices: updatedChoices,
     });
@@ -82,5 +91,6 @@ export const useChoices = (
     handleChoiceTitleChange,
     handleDeleteChoice,
     setUniqueCorrectAnswer,
+    setMultipleCorrectAnswer,
   };
 };

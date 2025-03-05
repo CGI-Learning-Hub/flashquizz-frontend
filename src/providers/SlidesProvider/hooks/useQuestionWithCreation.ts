@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
 import { useTranslation } from "react-i18next";
 
 import { QUESTION_TYPE } from "@/core/enum/questionType";
 import { useCreateQuestionMutation, useGetAllQuestionQuery } from "@/services/api/question.service";
+import { Question } from "@/types/model/Question.model";
 
 import { CreateInitialQuestionFormData } from "../utils";
 
@@ -10,33 +11,39 @@ export const useQuestionsWithCreation = (
   quizzId: string,
   addSlideButtonRef: React.RefObject<HTMLButtonElement>,
   currentQuestionType: QUESTION_TYPE,
+  setQuestions: (questions: Question[]) => void,
 ) => {
   const { t } = useTranslation();
-  // Fetch questions using query.
+  // Fetch all questions for the quizz.
   const { data: questions = [] } = useGetAllQuestionQuery({ quizzId });
+
+  // Sort the questions by orderNum.
   const sortedQuestions = useMemo(() => {
     return [...questions].sort((a, b) => a.orderNum - b.orderNum);
   }, [questions]);
-  const [orderNum, setOrderNum] = useState<number>(0);
-  const prevQuestionsLength = useRef(questions.length);
 
-  // Update orderNum whenever questions change.
   useEffect(() => {
-    setOrderNum(questions.length);
-    if (prevQuestionsLength.current < orderNum) {
+    setQuestions(sortedQuestions);
+  }, [sortedQuestions, setQuestions]);
+
+  const prevQuestionsLength = useRef(sortedQuestions.length);
+
+  // Scroll the add slide button into view if a new question has been added.
+  useEffect(() => {
+    if (prevQuestionsLength.current < sortedQuestions.length) {
       addSlideButtonRef.current?.scrollIntoView({ behavior: "smooth" });
     }
-    prevQuestionsLength.current = orderNum;
-  }, [questions]);
+    prevQuestionsLength.current = sortedQuestions.length;
+  }, [sortedQuestions, addSlideButtonRef]);
 
-  // Set up mutation for creating a question.
   const [createQuestion] = useCreateQuestionMutation();
 
-  // Handler for creating a new question.
-  const handleCreateQuestion = async () => {
-    const body: FormData = CreateInitialQuestionFormData(orderNum, currentQuestionType, t);
-    await createQuestion({ body, quizzId });
-  };
+  // Create a new question using the current number of questions as orderNum.
+  const handleCreateQuestion = useCallback(async () => {
+    const orderNum = sortedQuestions.length;
+    const formData: FormData = CreateInitialQuestionFormData(orderNum, currentQuestionType, t);
+    await createQuestion({ body: formData, quizzId });
+  }, [sortedQuestions.length, currentQuestionType, quizzId, createQuestion]);
 
-  return { questions: sortedQuestions, handleCreateQuestion };
+  return { handleCreateQuestion };
 };

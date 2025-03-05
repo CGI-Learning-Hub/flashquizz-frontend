@@ -9,6 +9,8 @@ import { AllSlidesContainer } from "@/containers/AllSlidesContainer";
 import { QuestionTypeContainer } from "@/containers/QuestionTypeContainer";
 import { Sidebar } from "@/containers/Sidebar";
 import { SlideContainer } from "@/containers/SlideContainer";
+import { ChoiceProvider } from "@/providers/ChoicesProvider";
+import { CurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 import { SlidesProvider } from "@/providers/SlidesProvider";
 import { useTabsProvider } from "@/providers/TabsProvider";
 import { useGetOneQuizzQuery } from "@/services/api/quizz.service";
@@ -52,15 +54,19 @@ export const QuizzView: FC<QuizzViewProps> = () => {
         padding="0.5rem 1.5rem"
       />
       <SlidesProvider>
-        <Sidebar open={sidebarOpen} onClose={handleSidebarClose}>
-          <AllSlidesContainer />
-        </Sidebar>
-        <Box sx={quizzViewContainerStyle}>
-          <AllSlidesContainer />
-          <QuestionTypeContainer />
+        <CurrentSlideProvider>
+          <ChoiceProvider>
+            <Sidebar open={sidebarOpen} onClose={handleSidebarClose}>
+              <AllSlidesContainer />
+            </Sidebar>
+            <Box sx={quizzViewContainerStyle}>
+              <AllSlidesContainer />
+              <QuestionTypeContainer />
 
-          <SlideContainer />
-        </Box>
+              <SlideContainer />
+            </Box>
+          </ChoiceProvider>
+        </CurrentSlideProvider>
       </SlidesProvider>
     </Box>
   );

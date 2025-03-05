@@ -10,7 +10,6 @@ import { allSlidesContainerStyle, buttonStyle, listStyle, questionStyle } from "
 export const AllSlidesContainer: FC = () => {
   const { t } = useTranslation();
   const { questions, handleCreateQuestion, addSlideButtonRef } = useSlidesProvider();
-
   return (
     <Paper sx={allSlidesContainerStyle}>
       <Box component="ul" sx={listStyle}>
