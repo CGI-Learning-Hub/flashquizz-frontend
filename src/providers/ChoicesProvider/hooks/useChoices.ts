@@ -1,8 +1,15 @@
+import { TFunction } from "i18next";
 import { useState } from "react";
 
+import { QUESTION_TYPE } from "@/core/enum/questionType";
 import { Question } from "@/types/model/Question.model";
 
-export const useChoices = (currentQuestion: Question | null, setCurrentQuestion: (question: Question) => void) => {
+export const useChoices = (
+  currentQuestion: Question | null,
+  setCurrentQuestion: (question: Question) => void,
+  setCurrentQuestionType: (type: QUESTION_TYPE) => void,
+  t: TFunction,
+) => {
   const [newChoiceTitle, setNewChoiceTitle] = useState("");
 
   const handleAddChoice = (): Question["choices"][number] | undefined => {
@@ -59,6 +66,36 @@ export const useChoices = (currentQuestion: Question | null, setCurrentQuestion:
     });
   };
 
+  const handleChangeQuestionType = (newType: QUESTION_TYPE) => {
+    setCurrentQuestionType(newType);
+
+    if (currentQuestion) {
+      const updatedQuestion = {
+        ...currentQuestion,
+        type: newType,
+        choices:
+          newType === QUESTION_TYPE.BOOLEAN
+            ? [
+                {
+                  title: t("flashquizz.slide.choice.true"),
+                  isCorrect: true,
+                  id: Date.now(),
+                  questionId: currentQuestion.id,
+                },
+                {
+                  title: t("flashquizz.slide.choice.false"),
+                  isCorrect: false,
+                  id: Date.now() + 1,
+                  questionId: currentQuestion.id,
+                },
+              ]
+            : [],
+      };
+
+      setCurrentQuestion(updatedQuestion);
+    }
+  };
+
   const setUniqueCorrectAnswer = (id: number) => {
     if (!currentQuestion) return;
     const updatedChoices = currentQuestion.choices.map(choice => ({
@@ -90,6 +127,7 @@ export const useChoices = (currentQuestion: Question | null, setCurrentQuestion:
     handleAddUniqueChoice,
     handleChoiceTitleChange,
     handleDeleteChoice,
+    handleChangeQuestionType,
     setUniqueCorrectAnswer,
     setMultipleCorrectAnswer,
   };

@@ -10,8 +10,7 @@ import { QuestionTypeContainer } from "@/containers/QuestionTypeContainer";
 import { Sidebar } from "@/containers/Sidebar";
 import { SlideContainer } from "@/containers/SlideContainer";
 import { ChoiceProvider } from "@/providers/ChoicesProvider";
-import { CurrentSlideProvider } from "@/providers/CurrentSlideProvider";
-import { SlidesProvider } from "@/providers/SlidesProvider";
+import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 import { useTabsProvider } from "@/providers/TabsProvider";
 import { useGetOneQuizzQuery } from "@/services/api/quizz.service";
 
@@ -21,6 +20,7 @@ import { QuizzViewProps } from "./types";
 export const QuizzView: FC<QuizzViewProps> = () => {
   const [sidebarOpen, setSidebarOpen] = useState<boolean>(false);
   const { tabs, handleTab } = useTabsProvider();
+  const { showFirstSlide } = useCurrentSlideProvider();
   const route = useRouter();
   const params = useParams();
   const { data: quizz } = useGetOneQuizzQuery(params.quizzId as string);
@@ -53,21 +53,16 @@ export const QuizzView: FC<QuizzViewProps> = () => {
         icon2={<PlayCircleIcon sx={{ mr: 1 }} />}
         padding="0.5rem 1.5rem"
       />
-      <SlidesProvider>
-        <CurrentSlideProvider>
-          <ChoiceProvider>
-            <Sidebar open={sidebarOpen} onClose={handleSidebarClose}>
-              <AllSlidesContainer />
-            </Sidebar>
-            <Box sx={quizzViewContainerStyle}>
-              <AllSlidesContainer />
-              <QuestionTypeContainer />
-
-              <SlideContainer />
-            </Box>
-          </ChoiceProvider>
-        </CurrentSlideProvider>
-      </SlidesProvider>
+      <ChoiceProvider>
+        <Sidebar open={sidebarOpen} onClose={handleSidebarClose}>
+          <AllSlidesContainer />
+        </Sidebar>
+        <Box sx={quizzViewContainerStyle}>
+          <AllSlidesContainer />
+          {!showFirstSlide && <QuestionTypeContainer />}
+          <SlideContainer />
+        </Box>
+      </ChoiceProvider>
     </Box>
   );
 };

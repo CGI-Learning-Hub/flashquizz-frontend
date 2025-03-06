@@ -13,7 +13,7 @@ export const titleIconSx: SxProps = {
 };
 
 export const TitleIconWrapper = styled(Box)(({ theme }) => ({
-  color: theme.palette.primary.main,
+  color: theme.palette.secondary.main,
 }));
 
 export const questionParamWrapperSx: SxProps = {

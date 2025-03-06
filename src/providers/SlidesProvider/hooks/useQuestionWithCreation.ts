@@ -15,7 +15,15 @@ export const useQuestionsWithCreation = (
 ) => {
   const { t } = useTranslation();
   // Fetch all questions for the quizz.
-  const { data: questions = [] } = useGetAllQuestionQuery({ quizzId });
+  const { data: questions = [], isLoading: questionsLoading } = useGetAllQuestionQuery({ quizzId });
+
+  useEffect(() => {
+    if (!questionsLoading && questions.length === 0) {
+      handleCreateQuestion().catch(error => {
+        console.error("Failed to create question:", error);
+      });
+    }
+  }, [questionsLoading, questions]);
 
   // Sort the questions by orderNum.
   const sortedQuestions = useMemo(() => {
@@ -45,5 +53,5 @@ export const useQuestionsWithCreation = (
     await createQuestion({ body: formData, quizzId });
   }, [sortedQuestions.length, currentQuestionType, quizzId, createQuestion]);
 
-  return { handleCreateQuestion };
+  return { handleCreateQuestion, questionsLoading };
 };

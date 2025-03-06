@@ -1,5 +1,6 @@
 import { ReactNode } from "react";
 
+import { QUESTION_TYPE } from "@/core/enum/questionType";
 import { Question } from "@/types/model/Question.model";
 
 export interface ChoiceProviderProps {
@@ -13,6 +14,7 @@ export type ChoiceProviderContextType = {
   handleAddUniqueChoice: () => void;
   handleChoiceTitleChange: (id: number, title: string) => void;
   handleDeleteChoice: (id: number) => void;
+  handleChangeQuestionType: (type: QUESTION_TYPE) => void;
   setUniqueCorrectAnswer: (id: number) => void;
   setMultipleCorrectAnswer: (id: number) => void;
 };

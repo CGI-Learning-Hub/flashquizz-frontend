@@ -11,7 +11,7 @@ import {
   Typography,
 } from "@cgi-learning-hub/ui";
 import { Switch } from "@mui/material";
-import { FC } from "react";
+import { FC, useEffect, useState } from "react";
 import { FileRejection } from "react-dropzone";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
@@ -39,6 +39,14 @@ export const SlideQuestion: FC = () => {
   const { currentQuestion, setCurrentQuestion, setCurrentQuestionFile } = useCurrentSlideProvider();
   const environment = useEnvironment();
   const dislayMaxSizeFile = (Number(environment.maxSizeFile) / 1000000).toString();
+
+  const [localTitle, setLocalTitle] = useState<string>(currentQuestion?.title ?? "");
+  const [localQuestionText, setLocalQuestionText] = useState(currentQuestion?.questionText ?? "");
+
+  useEffect(() => {
+    setLocalTitle(currentQuestion?.title ?? "");
+    setLocalQuestionText(currentQuestion?.questionText ?? "");
+  }, [currentQuestion]);
 
   if (!currentQuestion) {
     return null;
@@ -74,8 +82,9 @@ export const SlideQuestion: FC = () => {
           variant="standard"
           label={t("flashquizz.title")}
           fullWidth
-          defaultValue={currentQuestion.title}
-          onBlur={e => handleChange("title", e.target.value)}
+          value={localTitle}
+          onChange={e => setLocalTitle(e.target.value)}
+          onBlur={() => handleChange("title", localTitle)}
           slotProps={{ htmlInput: { maxLength: 100 } }}
         />
       </Box>
@@ -120,8 +129,9 @@ export const SlideQuestion: FC = () => {
           variant="outlined"
           label={t("flashquizz.slide.question.label")}
           fullWidth
-          defaultValue={currentQuestion.questionText}
-          onBlur={e => handleChange("questionText", e.target.value)}
+          value={localQuestionText}
+          onChange={e => setLocalQuestionText(e.target.value)}
+          onBlur={() => handleChange("questionText", localQuestionText)}
         />
       </Box>
       {/* Image Picker */}

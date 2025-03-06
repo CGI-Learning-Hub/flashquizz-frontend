@@ -1,4 +1,4 @@
-import { FC, createContext, useContext, useMemo, useState } from "react";
+import { FC, createContext, useContext, useEffect, useMemo, useState } from "react";
 
 import { Question } from "@/types/model/Question.model";
 
@@ -22,10 +22,17 @@ export const useCurrentSlideProvider = () => {
 export const CurrentSlideProvider: FC<CurrentSlideProviderProps> = ({ children }) => {
   const [currentQuestion, setCurrentQuestion] = useState<Question | null>(null);
   const [currentQuestionFile, setCurrentQuestionFile] = useState<File | null>(null);
+  const [showFirstSlide, setShowFirstSlide] = useState<boolean>(false);
   const { quizzId, questions } = useSlidesProvider();
 
   useInitializeCurrentQuestion(questions, currentQuestion, setCurrentQuestion);
   useAutoUpdateQuestion(currentQuestion, currentQuestion?.id, quizzId, currentQuestionFile, questions);
+
+  useEffect(() => {
+    if (showFirstSlide) {
+      setCurrentQuestion(null);
+    }
+  }, [showFirstSlide]);
 
   const value = useMemo<CurrentSlideProviderContextType>(
     () => ({
@@ -33,6 +40,8 @@ export const CurrentSlideProvider: FC<CurrentSlideProviderProps> = ({ children }
       setCurrentQuestion,
       currentQuestionFile,
       setCurrentQuestionFile,
+      showFirstSlide,
+      setShowFirstSlide,
     }),
     [currentQuestion, currentQuestionFile],
   );

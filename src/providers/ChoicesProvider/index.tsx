@@ -1,4 +1,7 @@
 import { FC, createContext, useContext, useMemo } from "react";
+import { useTranslation } from "react-i18next";
+
+import { useSlidesProvider } from "@/providers/SlidesProvider";
 
 import { useCurrentSlideProvider } from "../CurrentSlideProvider";
 import { useChoices } from "./hooks/useChoices";
@@ -18,6 +21,8 @@ export const useChoiceProvider = () => {
 
 export const ChoiceProvider: FC<ChoiceProviderProps> = ({ children }) => {
   const { currentQuestion, setCurrentQuestion } = useCurrentSlideProvider();
+  const { setCurrentQuestionType } = useSlidesProvider();
+  const { t } = useTranslation();
 
   const {
     newChoiceTitle,
@@ -26,9 +31,10 @@ export const ChoiceProvider: FC<ChoiceProviderProps> = ({ children }) => {
     handleAddUniqueChoice,
     handleChoiceTitleChange,
     handleDeleteChoice,
+    handleChangeQuestionType,
     setUniqueCorrectAnswer,
     setMultipleCorrectAnswer,
-  } = useChoices(currentQuestion, setCurrentQuestion);
+  } = useChoices(currentQuestion, setCurrentQuestion, setCurrentQuestionType, t);
 
   const value = useMemo<ChoiceProviderContextType>(
     () => ({
@@ -38,6 +44,7 @@ export const ChoiceProvider: FC<ChoiceProviderProps> = ({ children }) => {
       handleAddUniqueChoice,
       handleChoiceTitleChange,
       handleDeleteChoice,
+      handleChangeQuestionType,
       setUniqueCorrectAnswer,
       setMultipleCorrectAnswer,
     }),

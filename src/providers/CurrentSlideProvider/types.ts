@@ -11,4 +11,6 @@ export type CurrentSlideProviderContextType = {
   setCurrentQuestion: (question: Question | null) => void;
   currentQuestionFile: File | null;
   setCurrentQuestionFile: (file: File | null) => void;
+  showFirstSlide: boolean;
+  setShowFirstSlide: (show: boolean) => void;
 };

@@ -1,4 +1,4 @@
-import { SxProps } from "@mui/material";
+import { Box, Paper, SxProps, styled } from "@cgi-learning-hub/ui";
 
 export const allSlidesContainerStyle: SxProps = {
   display: "flex",
@@ -26,14 +26,33 @@ export const buttonStyle: SxProps = {
   whiteSpace: "nowrap",
 };
 
-export const questionStyle: SxProps = {
+interface QuestionItemProps {
+  isActive: boolean;
+}
+
+export const QuestionItem = styled(Paper, {
+  shouldForwardProp: prop => prop !== "isActive",
+})<QuestionItemProps>(({ theme, isActive }) => ({
   marginTop: "1rem",
-  minWidth: "13.7rem",
-  minHeight: "7.7rem",
-};
+  width: "13.7rem",
+  height: "7.7rem",
+  border: `3px solid ${isActive ? theme.palette.secondary.main : "transparent"}`,
+  cursor: "pointer",
+  position: "relative",
+}));
 
 export const listStyle: SxProps = {
   listStyleType: "none",
   margin: "0",
   padding: "0",
 };
+
+export const SlideIconWrapper = styled(Box)(({ theme }) => ({
+  color: theme.palette.secondary.main,
+  position: "absolute",
+  top: "0.5rem",
+  left: "0.5rem",
+  ".MuiSvgIcon-root": {
+    fontSize: "1.5rem",
+  },
+}));

@@ -3,13 +3,15 @@ import { FC } from "react";
 import { useTranslation } from "react-i18next";
 
 import { QuestionTypeButton } from "@/components/QuestionTypeButton";
-import { useSlidesProvider } from "@/providers/SlidesProvider";
+import { useChoiceProvider } from "@/providers/ChoicesProvider";
+import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 
 import { buttonListSx, dividerSx, selectorSx, zoneContainerSx } from "./style";
 import { questionTypeButtons } from "./types";
 
 export const QuestionTypeContainer: FC = () => {
-  const { currentQuestionType, setCurrentQuestionType } = useSlidesProvider();
+  const { currentQuestion } = useCurrentSlideProvider();
+  const { handleChangeQuestionType } = useChoiceProvider();
   const sortedButtons = [...questionTypeButtons].sort((a, b) => a.zone - b.zone);
   const { t } = useTranslation();
 
@@ -23,8 +25,8 @@ export const QuestionTypeContainer: FC = () => {
             <QuestionTypeButton
               label={t(btn.i18nKey)}
               icon={btn.icon}
-              selected={btn.type === currentQuestionType}
-              onClick={() => setCurrentQuestionType(btn.type)}
+              selected={btn.type === currentQuestion?.type}
+              onClick={() => handleChangeQuestionType(btn.type)}
             />
           </Box>
         ))}
