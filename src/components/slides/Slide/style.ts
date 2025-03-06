@@ -1,8 +1,8 @@
-import { Box, SxProps, styled } from "@cgi-learning-hub/ui";
+import { Paper, SxProps, styled } from "@cgi-learning-hub/ui";
 
 import { Breakpoints } from "@/core/enum/breakpoints";
 
-export const SlideWrapper = styled(Box)(({ theme }) => ({
+export const SlideWrapper = styled(Paper)(({ theme }) => ({
   display: "flex",
   flexDirection: "column",
   flexGrow: 1,
@@ -12,7 +12,6 @@ export const SlideWrapper = styled(Box)(({ theme }) => ({
   margin: "0 1rem 2rem 0",
   borderRadius: "0.5rem",
   backgroundColor: theme.palette.background.paper,
-  boxShadow: "0 0 1rem rgba(0, 0, 0, 0.1)",
 }));
 
 export const slideContentStyle: SxProps = {
@@ -24,7 +23,7 @@ export const footerSlideStyle: SxProps = {
   display: "flex",
   justifyContent: "flex-end",
   alignItems: "center",
-  padding: "0.5rem",
+  padding: "1rem 0 .5rem 0",
   marginTop: "auto",
   zIndex: 1,
 };

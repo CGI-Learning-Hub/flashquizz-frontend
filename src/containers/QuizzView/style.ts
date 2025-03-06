@@ -13,4 +13,5 @@ export const quizzViewContainerStyle: SxProps = {
   display: "flex",
   flex: "1",
   overflowY: "hidden",
+  padding: ".5rem .5rem 0 .5rem",
 };

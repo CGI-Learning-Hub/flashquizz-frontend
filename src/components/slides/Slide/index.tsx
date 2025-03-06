@@ -22,7 +22,7 @@ export const Slide: FC<SlideProps> = ({ children, hasDeleteButton = false, handl
 
   return (
     <>
-      <SlideWrapper>
+      <SlideWrapper elevation={4}>
         <Box sx={slideContentStyle}>{children}</Box>
         {hasDeleteButton && (
           <Box sx={footerSlideStyle}>

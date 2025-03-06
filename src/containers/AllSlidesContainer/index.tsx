@@ -15,7 +15,7 @@ export const AllSlidesContainer: FC = () => {
   const { currentQuestion, setCurrentQuestion, showFirstSlide, setShowFirstSlide } = useCurrentSlideProvider();
 
   return (
-    <Paper sx={allSlidesContainerStyle}>
+    <Paper sx={allSlidesContainerStyle} elevation={4}>
       <Box component="ul" sx={listStyle}>
         <Box component="li">
           <QuestionItem

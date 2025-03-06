@@ -16,7 +16,7 @@ export const QuestionTypeContainer: FC = () => {
   const { t } = useTranslation();
 
   return (
-    <Paper sx={selectorSx}>
+    <Paper sx={selectorSx} elevation={4}>
       <Box component="ul" sx={buttonListSx}>
         {sortedButtons.map((btn, index) => (
           <Box key={btn.type} sx={zoneContainerSx}>
