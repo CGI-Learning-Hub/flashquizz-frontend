@@ -6,7 +6,8 @@ import { useTranslation } from "react-i18next";
 import { useChoiceProvider } from "@/providers/ChoicesProvider";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 
-import { choiceWrapperSx, choicesTitleWrapperSx, correctAnswerTextSx } from "./style";
+import { choicesTitleWrapperSx, correctAnswerTextSx } from "./style";
+import { formGroupSx, radioGroupSx, choiceWrapperSx } from "../style";
 
 export const MultipleChoice: FC = () => {
   const { t } = useTranslation();
@@ -48,29 +49,34 @@ export const MultipleChoice: FC = () => {
         )}
       </Box>
 
-      <FormGroup row>
-        {currentQuestion.choices.map(choice => (
-          <Box key={choice.id} sx={choiceWrapperSx}>
-            <TextField
-              color="primary"
-              variant="outlined"
-              fullWidth
-              value={choice.title}
-              onChange={e => handleChoiceTitleChange(choice.id, e.target.value)}
-            />
-            {!currentQuestion.poll && (
-              <Checkbox
-                value={choice.id}
-                checked={choice.isCorrect}
-                onChange={() => setMultipleCorrectAnswer(choice.id)}
+      <FormGroup row sx={formGroupSx}>
+        <FormGroup sx={radioGroupSx}>
+          {currentQuestion.choices.map(choice => (
+            <Box key={choice.id} sx={choiceWrapperSx}>
+              <TextField
+                color="primary"
+                variant="outlined"
+                fullWidth
+                value={choice.title}
+                onChange={e => handleChoiceTitleChange(choice.id, e.target.value)}
               />
-            )}
-            <IconButton onClick={() => handleDeleteChoice(choice.id)}>
-              <ClearIcon />
-            </IconButton>
-          </Box>
-        ))}
+              {!currentQuestion.poll && (
+                <Checkbox
+                  value={choice.id}
+                  checked={choice.isCorrect}
+                  onChange={() => setMultipleCorrectAnswer(choice.id)}
+                />
+              )}
+              {currentQuestion.choices.length > 1 && ( 
+                <IconButton onClick={() => handleDeleteChoice(choice.id)}>
+                  <ClearIcon />
+                </IconButton>
+              )}
+            </Box>
+          ))}
+        </FormGroup>
       </FormGroup>
+      {currentQuestion.choices.length < 8 && (
       <TextField
         color="primary"
         variant="outlined"
@@ -80,7 +86,7 @@ export const MultipleChoice: FC = () => {
         onChange={e => setNewChoiceTitle(e.target.value)}
         onBlur={handleAddChoice}
         onKeyDown={handleKeyDown}
-      />
+      />)}
     </Box>
   );
 };

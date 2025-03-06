@@ -16,3 +16,10 @@ export const choiceWrapperSx: SxProps = {
   gap: "1rem",
   marginBottom: "1rem",
 };
+
+export const formGroupSx: SxProps = {
+  marginBottom: "1rem",
+  width: "100%",
+  display: "flex",
+  gap: "1rem",
+};

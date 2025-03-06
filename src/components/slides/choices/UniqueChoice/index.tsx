@@ -63,13 +63,16 @@ export const UniqueChoice: FC = () => {
               {!currentQuestion.poll && (
                 <Radio value={choice.id} checked={choice.isCorrect} onClick={() => setUniqueCorrectAnswer(choice.id)} />
               )}
+              {currentQuestion.choices.length > 1 && ( 
               <IconButton onClick={() => handleDeleteChoice(choice.id)}>
                 <ClearIcon />
               </IconButton>
+              )}
             </Box>
           ))}
         </RadioGroup>
       </FormGroup>
+      {currentQuestion.choices.length < 8 && (
       <TextField
         color="primary"
         variant="outlined"
@@ -79,7 +82,7 @@ export const UniqueChoice: FC = () => {
         onChange={e => setNewChoiceTitle(e.target.value)}
         onBlur={handleAddUniqueChoice}
         onKeyDown={handleKeyDown}
-      />
+      />)}
     </Box>
   );
 };

@@ -33,11 +33,21 @@ export const CreateInitialQuestionFormData = (
   form.append(FIELD_QUESTION_TEXT, "");
   if (currentQuestionType === QUESTION_TYPE.BOOLEAN) {
     form.append(
-      "choices",
+      FIELD_CHOICES,
       JSON.stringify({
         choices: [
           { title: t("flashquizz.slide.choice.true"), isCorrect: true },
           { title: t("flashquizz.slide.choice.false"), isCorrect: false },
+        ],
+      }),
+    );
+  }
+  if (currentQuestionType === QUESTION_TYPE.MULTIPLE || currentQuestionType === QUESTION_TYPE.UNIQUE) {
+    form.append(
+      FIELD_CHOICES,
+      JSON.stringify({
+        choices: [
+          { title: t("flashquizz.slide.choice.default"), isCorrect: currentQuestionType === QUESTION_TYPE.UNIQUE },
         ],
       }),
     );
