@@ -18,6 +18,9 @@ export const TitleIconWrapper = styled(Box)(({ theme }) => ({
 
 export const questionParamWrapperSx: SxProps = {
   display: "flex",
+  "@media (max-width: 950px)": {
+    flexDirection: "column",
+  },
   gap: "1rem",
   marginBottom: "1rem",
 };

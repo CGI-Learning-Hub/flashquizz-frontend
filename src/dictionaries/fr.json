@@ -78,6 +78,7 @@
   "flashquizz.first.slide.code": "Code ",
   "flashquizz.first.slide.text.generate.code": "Le code sera généré au lancement du quizz",
   "flashquizz.first.slide.url": "www.flashquizz.fr",
+  "flashquizz.first.slide.text": "Cette diapositive sera affichée en début de quiz lorsque vous lancerez le mode présentation.",
   "flashquizz.slide.first.slide": "Page d'accueil",
 
   "flashquizz.slide.create.slide": "Ajouter une page",

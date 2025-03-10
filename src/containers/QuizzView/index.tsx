@@ -16,6 +16,7 @@ import { useGetOneQuizzQuery } from "@/services/api/quizz.service";
 
 import { quizzViewContainerStyle, quizzViewWrapperStyle } from "./style";
 import { QuizzViewProps } from "./types";
+import { flex1BoxStyle } from "@/core/style/boxStyles";
 
 export const QuizzView: FC<QuizzViewProps> = () => {
   const [sidebarOpen, setSidebarOpen] = useState<boolean>(false);
@@ -59,8 +60,10 @@ export const QuizzView: FC<QuizzViewProps> = () => {
         </Sidebar>
         <Box sx={quizzViewContainerStyle}>
           <AllSlidesContainer />
-          {!showFirstSlide && <QuestionTypeContainer />}
-          <SlideContainer />
+          <Box sx={flex1BoxStyle}>
+            {!showFirstSlide && <QuestionTypeContainer />}
+            <SlideContainer title={quizz?.title} />
+          </Box>
         </Box>
       </ChoiceProvider>
     </Box>

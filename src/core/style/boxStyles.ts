@@ -45,3 +45,9 @@ export const columnBoxStyle = {
   display: "flex",
   flexDirection: "column",
 };
+
+export const flex1BoxStyle = {
+  flex: 1,
+  display: "flex",
+  flexDirection: "row",
+};
