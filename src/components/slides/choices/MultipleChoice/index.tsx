@@ -7,8 +7,8 @@ import { useChoiceProvider } from "@/providers/ChoicesProvider";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 
 import { ChoiceInput } from "../ChoiceInput";
-import { choiceWrapperSx, formGroupSx, radioGroupSx } from "../style";
-import { choicesTitleWrapperSx, correctAnswerTextSx } from "./style";
+import { FormGroupChoices, choiceWrapperSx, radioGroupSx } from "../style";
+import { choicesTitleWrapperSx } from "./style";
 
 export const MultipleChoice: FC = () => {
   const { t } = useTranslation();
@@ -63,7 +63,7 @@ export const MultipleChoice: FC = () => {
         )}
       </Box>
 
-      <FormGroup row sx={formGroupSx}>
+      <FormGroupChoices row marginChoice={currentQuestion.choices.length > 0}>
         <FormGroup sx={radioGroupSx}>
           {currentQuestion.choices.map(choice => (
             <Box key={choice.id} sx={choiceWrapperSx}>
@@ -83,7 +83,7 @@ export const MultipleChoice: FC = () => {
             </Box>
           ))}
         </FormGroup>
-      </FormGroup>
+      </FormGroupChoices>
       {currentQuestion.choices.length < 8 && (
         <TextField
           color="primary"

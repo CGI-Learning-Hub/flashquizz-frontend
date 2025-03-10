@@ -8,7 +8,7 @@ export const SlideWrapper = styled(Paper)(({ theme }) => ({
   flexGrow: 1,
   maxHeight: Breakpoints.LG,
   overflow: "auto",
-  padding: "2rem",
+  padding: "1rem 2rem 2rem 2rem",
   margin: "0 1rem 2rem 0",
   backgroundColor: theme.palette.background.paper,
 }));

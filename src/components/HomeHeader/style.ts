@@ -26,6 +26,7 @@ export const ImgStyle: SxProps = {
 export const boxButtonStyle: SxProps = {
   ...centerBoxStyle,
   width: "auto",
+  marginLeft: "1rem",
 };
 
 export const NavLink = styled(Link)(() => ({

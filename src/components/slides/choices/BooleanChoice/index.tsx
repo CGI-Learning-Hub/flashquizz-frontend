@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { useChoiceProvider } from "@/providers/ChoicesProvider";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 
-import { choiceWrapperSx, choicesTitleWrapperSx, correctAnswerTextSx, formGroupSx, radioGroupSx } from "../style";
+import { choiceWrapperSx, choicesTitleWrapperSx, correctAnswerTextSx, radioGroupSx } from "../style";
 
 export const BooleanChoice: FC = () => {
   const { t } = useTranslation();
@@ -31,7 +31,7 @@ export const BooleanChoice: FC = () => {
           </Typography>
         )}
       </Box>
-      <FormGroup row sx={formGroupSx}>
+      <FormGroup row sx={{ marginBottom: "1rem"}}>
         <RadioGroup sx={radioGroupSx}>
           {currentQuestion.choices.map(choice => (
             <Box key={choice.id} sx={choiceWrapperSx}>

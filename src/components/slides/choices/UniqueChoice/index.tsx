@@ -1,4 +1,4 @@
-import { Box, FormGroup, IconButton, TextField, Typography } from "@cgi-learning-hub/ui";
+import { Box, IconButton, TextField, Typography } from "@cgi-learning-hub/ui";
 import ClearIcon from "@mui/icons-material/Clear";
 import { Radio, RadioGroup } from "@mui/material";
 import { FC } from "react";
@@ -8,7 +8,7 @@ import { useChoiceProvider } from "@/providers/ChoicesProvider";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 
 import { ChoiceInput } from "../ChoiceInput";
-import { choiceWrapperSx, choicesTitleWrapperSx, correctAnswerTextSx, formGroupSx, radioGroupSx } from "../style";
+import { FormGroupChoices, choiceWrapperSx, choicesTitleWrapperSx, radioGroupSx } from "../style";
 
 export const UniqueChoice: FC = () => {
   const { t } = useTranslation();
@@ -54,7 +54,7 @@ export const UniqueChoice: FC = () => {
         )}
       </Box>
 
-      <FormGroup row sx={formGroupSx}>
+      <FormGroupChoices row marginChoice={currentQuestion.choices.length > 0}>
         <RadioGroup sx={radioGroupSx}>
           {currentQuestion.choices.map(choice => (
             <Box key={choice.id} sx={choiceWrapperSx}>
@@ -70,7 +70,7 @@ export const UniqueChoice: FC = () => {
             </Box>
           ))}
         </RadioGroup>
-      </FormGroup>
+      </FormGroupChoices>
       {currentQuestion.choices.length < 8 && (
         <TextField
           color="primary"

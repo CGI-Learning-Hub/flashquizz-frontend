@@ -5,7 +5,7 @@ export const titleWrapperSx: SxProps = {
   display: "flex",
   alignItems: "flex-end",
   gap: "0.5rem",
-  marginBottom: "1rem",
+  marginBottom: "2rem",
 };
 
 export const titleIconSx: SxProps = {
