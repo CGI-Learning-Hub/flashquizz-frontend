@@ -10,7 +10,6 @@ export const SlideWrapper = styled(Paper)(({ theme }) => ({
   overflow: "auto",
   padding: "2rem",
   margin: "0 1rem 2rem 0",
-  borderRadius: "0.5rem",
   backgroundColor: theme.palette.background.paper,
 }));
 
