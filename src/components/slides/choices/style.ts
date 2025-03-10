@@ -6,7 +6,7 @@ export const choicesTitleWrapperSx: SxProps = {
 };
 
 export const correctAnswerTextSx: SxProps = {
-  marginRight: "6rem",
+  marginRight: "2rem",
 };
 
 export const formGroupSx: SxProps = {

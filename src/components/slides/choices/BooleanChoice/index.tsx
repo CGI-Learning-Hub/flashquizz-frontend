@@ -27,7 +27,7 @@ export const BooleanChoice: FC = () => {
         </Typography>
         {!currentQuestion.poll && (
           <Typography gutterBottom fontSize=".9rem" color="grey.dark" sx={correctAnswerTextSx}>
-            {t("flashquizz.slide.choice.right.label")}{" "}
+            {t("flashquizz.slide.choice.right.label")}
           </Typography>
         )}
       </Box>

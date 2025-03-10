@@ -9,6 +9,7 @@ import { AllSlidesContainer } from "@/containers/AllSlidesContainer";
 import { QuestionTypeContainer } from "@/containers/QuestionTypeContainer";
 import { Sidebar } from "@/containers/Sidebar";
 import { SlideContainer } from "@/containers/SlideContainer";
+import { flex1BoxStyle } from "@/core/style/boxStyles";
 import { ChoiceProvider } from "@/providers/ChoicesProvider";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 import { useTabsProvider } from "@/providers/TabsProvider";
@@ -16,7 +17,6 @@ import { useGetOneQuizzQuery } from "@/services/api/quizz.service";
 
 import { quizzViewContainerStyle, quizzViewWrapperStyle } from "./style";
 import { QuizzViewProps } from "./types";
-import { flex1BoxStyle } from "@/core/style/boxStyles";
 
 export const QuizzView: FC<QuizzViewProps> = () => {
   const [sidebarOpen, setSidebarOpen] = useState<boolean>(false);

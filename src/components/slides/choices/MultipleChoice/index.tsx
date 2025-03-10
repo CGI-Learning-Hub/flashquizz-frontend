@@ -1,13 +1,13 @@
 import { Box, Checkbox, FormGroup, IconButton, TextField, Typography } from "@cgi-learning-hub/ui";
 import ClearIcon from "@mui/icons-material/Clear";
-import { FC } from "react";
+import { FC, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
 import { useChoiceProvider } from "@/providers/ChoicesProvider";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 
-import { choicesTitleWrapperSx, correctAnswerTextSx } from "./style";
-import { formGroupSx, radioGroupSx, choiceWrapperSx } from "../style";
+import { choiceWrapperSx, formGroupSx, radioGroupSx } from "../style";
+import { choicesTitleWrapperSx } from "./style";
 
 export const MultipleChoice: FC = () => {
   const { t } = useTranslation();
@@ -20,6 +20,13 @@ export const MultipleChoice: FC = () => {
     handleDeleteChoice,
     setMultipleCorrectAnswer,
   } = useChoiceProvider();
+
+  const correctAnswersCount = useMemo(() => {
+    if (!currentQuestion?.choices) {
+      return 0;
+    }
+    return currentQuestion.choices.filter(choice => choice.isCorrect).length;
+  }, [currentQuestion?.choices]);
 
   // Optionally, add new choice when pressing Enter
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
@@ -42,9 +49,15 @@ export const MultipleChoice: FC = () => {
           </Typography>
           {":"}
         </Typography>
-        {!currentQuestion.poll && (
-          <Typography gutterBottom fontSize=".9rem" color="grey.dark" sx={correctAnswerTextSx}>
-            {t("flashquizz.slide.choice.right.label")}{" "}
+        {!currentQuestion.poll && currentQuestion.choices.length > 0 && (
+          <Typography
+            gutterBottom
+            fontSize=".9rem"
+            marginRight={currentQuestion.choices.length > 1 ? "5.5rem" : "2rem"}
+            color="grey.dark">
+            {correctAnswersCount > 1
+              ? t("flashquizz.slide.choice.right.label.many")
+              : t("flashquizz.slide.choice.right.label")}
           </Typography>
         )}
       </Box>
@@ -67,7 +80,7 @@ export const MultipleChoice: FC = () => {
                   onChange={() => setMultipleCorrectAnswer(choice.id)}
                 />
               )}
-              {currentQuestion.choices.length > 1 && ( 
+              {currentQuestion.choices.length > 1 && (
                 <IconButton onClick={() => handleDeleteChoice(choice.id)}>
                   <ClearIcon />
                 </IconButton>
@@ -77,16 +90,17 @@ export const MultipleChoice: FC = () => {
         </FormGroup>
       </FormGroup>
       {currentQuestion.choices.length < 8 && (
-      <TextField
-        color="primary"
-        variant="outlined"
-        label={t("flashquizz.slide.choice.add")}
-        fullWidth
-        value={newChoiceTitle}
-        onChange={e => setNewChoiceTitle(e.target.value)}
-        onBlur={handleAddChoice}
-        onKeyDown={handleKeyDown}
-      />)}
+        <TextField
+          color="primary"
+          variant="outlined"
+          label={t("flashquizz.slide.choice.add")}
+          fullWidth
+          value={newChoiceTitle}
+          onChange={e => setNewChoiceTitle(e.target.value)}
+          onBlur={handleAddChoice}
+          onKeyDown={handleKeyDown}
+        />
+      )}
     </Box>
   );
 };

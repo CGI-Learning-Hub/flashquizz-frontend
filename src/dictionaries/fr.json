@@ -103,7 +103,8 @@
   "flashquizz.slide.question.media.information": "PNG, JPEG, GIF, JPG",
 
   "flashquizz.slide.choice.label": "Réponses",
-  "flashquizz.slide.choice.right.label": "Bonne Réponse :",
+  "flashquizz.slide.choice.right.label": "Bonne réponse :",
+  "flashquizz.slide.choice.right.label.many": "Bonnes réponses :",
   "flashquizz.slide.choice.add": "+ Ajouter une nouvelle réponse",
   "flashquizz.slide.choice.true": "Vrai",
   "flashquizz.slide.choice.false": "Faux",

@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 import { useChoiceProvider } from "@/providers/ChoicesProvider";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 
-import { choiceWrapperSx, choicesTitleWrapperSx, correctAnswerTextSx, formGroupSx, radioGroupSx } from "../style";
+import { choiceWrapperSx, choicesTitleWrapperSx, formGroupSx, radioGroupSx } from "../style";
 
 export const UniqueChoice: FC = () => {
   const { t } = useTranslation();
@@ -42,9 +42,13 @@ export const UniqueChoice: FC = () => {
           </Typography>
           {":"}
         </Typography>
-        {!currentQuestion.poll && (
-          <Typography gutterBottom fontSize=".9rem" color="grey.dark" sx={correctAnswerTextSx}>
-            {t("flashquizz.slide.choice.right.label")}{" "}
+        {!currentQuestion.poll && currentQuestion.choices.length > 0 && (
+          <Typography
+            gutterBottom
+            fontSize=".9rem"
+            color="grey.dark"
+            marginRight={currentQuestion.choices.length > 1 ? "5.5rem" : "2rem"}>
+            {t("flashquizz.slide.choice.right.label")}
           </Typography>
         )}
       </Box>
@@ -63,26 +67,27 @@ export const UniqueChoice: FC = () => {
               {!currentQuestion.poll && (
                 <Radio value={choice.id} checked={choice.isCorrect} onClick={() => setUniqueCorrectAnswer(choice.id)} />
               )}
-              {currentQuestion.choices.length > 1 && ( 
-              <IconButton onClick={() => handleDeleteChoice(choice.id)}>
-                <ClearIcon />
-              </IconButton>
+              {currentQuestion.choices.length > 1 && (
+                <IconButton onClick={() => handleDeleteChoice(choice.id)}>
+                  <ClearIcon />
+                </IconButton>
               )}
             </Box>
           ))}
         </RadioGroup>
       </FormGroup>
       {currentQuestion.choices.length < 8 && (
-      <TextField
-        color="primary"
-        variant="outlined"
-        label={t("flashquizz.slide.choice.add")}
-        fullWidth
-        value={newChoiceTitle}
-        onChange={e => setNewChoiceTitle(e.target.value)}
-        onBlur={handleAddUniqueChoice}
-        onKeyDown={handleKeyDown}
-      />)}
+        <TextField
+          color="primary"
+          variant="outlined"
+          label={t("flashquizz.slide.choice.add")}
+          fullWidth
+          value={newChoiceTitle}
+          onChange={e => setNewChoiceTitle(e.target.value)}
+          onBlur={handleAddUniqueChoice}
+          onKeyDown={handleKeyDown}
+        />
+      )}
     </Box>
   );
 };

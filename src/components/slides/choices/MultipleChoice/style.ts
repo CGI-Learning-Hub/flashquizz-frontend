@@ -5,10 +5,6 @@ export const choicesTitleWrapperSx: SxProps = {
   justifyContent: "space-between",
 };
 
-export const correctAnswerTextSx: SxProps = {
-  marginRight: "6rem",
-};
-
 export const choiceWrapperSx: SxProps = {
   width: "100%",
   display: "flex",

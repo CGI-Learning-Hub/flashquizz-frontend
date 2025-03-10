@@ -30,7 +30,14 @@ export const HomeHeader: FC<HomeHeaderProps> = ({
         </IconButton>
       </Box>
       <Box sx={flexStartBoxStyle}>
-        <Box component="img" src="/images/logo.svg" alt="Logo Flashquizz" sx={ImgStyle} onClick={onHandleClick} />
+        <Box
+          component="img"
+          src="/images/logo.svg"
+          alt="Logo Flashquizz"
+          marginRight={icon1 ? "none" : ".5rem"}
+          sx={ImgStyle}
+          onClick={onHandleClick}
+        />
         {icon1}
         <Title>
           <NavLink href="/" onClick={onHandleClick}>

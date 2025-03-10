@@ -20,7 +20,6 @@ export const HomeHeaderWrapper = styled(Box, {
 export const ImgStyle: SxProps = {
   height: "3rem",
   width: "3rem",
-  marginRight: ".5rem",
   cursor: "pointer",
 };
 
