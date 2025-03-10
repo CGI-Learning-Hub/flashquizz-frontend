@@ -6,8 +6,9 @@ import { useTranslation } from "react-i18next";
 import { useChoiceProvider } from "@/providers/ChoicesProvider";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 
+import { ChoiceInput } from "../ChoiceInput";
 import { choiceWrapperSx, formGroupSx, radioGroupSx } from "../style";
-import { choicesTitleWrapperSx } from "./style";
+import { choicesTitleWrapperSx, correctAnswerTextSx } from "./style";
 
 export const MultipleChoice: FC = () => {
   const { t } = useTranslation();
@@ -66,13 +67,7 @@ export const MultipleChoice: FC = () => {
         <FormGroup sx={radioGroupSx}>
           {currentQuestion.choices.map(choice => (
             <Box key={choice.id} sx={choiceWrapperSx}>
-              <TextField
-                color="primary"
-                variant="outlined"
-                fullWidth
-                value={choice.title}
-                onChange={e => handleChoiceTitleChange(choice.id, e.target.value)}
-              />
+              <ChoiceInput choice={choice} handleChoiceTitleChange={handleChoiceTitleChange} />
               {!currentQuestion.poll && (
                 <Checkbox
                   value={choice.id}

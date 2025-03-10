@@ -7,7 +7,8 @@ import { useTranslation } from "react-i18next";
 import { useChoiceProvider } from "@/providers/ChoicesProvider";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 
-import { choiceWrapperSx, choicesTitleWrapperSx, formGroupSx, radioGroupSx } from "../style";
+import { ChoiceInput } from "../ChoiceInput";
+import { choiceWrapperSx, choicesTitleWrapperSx, correctAnswerTextSx, formGroupSx, radioGroupSx } from "../style";
 
 export const UniqueChoice: FC = () => {
   const { t } = useTranslation();
@@ -57,13 +58,7 @@ export const UniqueChoice: FC = () => {
         <RadioGroup sx={radioGroupSx}>
           {currentQuestion.choices.map(choice => (
             <Box key={choice.id} sx={choiceWrapperSx}>
-              <TextField
-                color="primary"
-                variant="outlined"
-                fullWidth
-                value={choice.title}
-                onChange={e => handleChoiceTitleChange(choice.id, e.target.value)}
-              />
+              <ChoiceInput choice={choice} handleChoiceTitleChange={handleChoiceTitleChange} />
               {!currentQuestion.poll && (
                 <Radio value={choice.id} checked={choice.isCorrect} onClick={() => setUniqueCorrectAnswer(choice.id)} />
               )}
