@@ -9,14 +9,6 @@ export const allSlidesContainerStyle: SxProps = {
   minWidth: "0",
   flexShrink: "1",
   overflowY: "auto",
-  "&::-webkit-scrollbar": {
-    width: "0.4rem",
-    height: "0.8rem",
-  },
-  "&::-webkit-scrollbar-thumb": {
-    backgroundColor: "divider",
-    borderRadius: "0.3rem",
-  },
 };
 
 export const buttonStyle: SxProps = {
