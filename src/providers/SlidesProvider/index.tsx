@@ -26,13 +26,18 @@ export const SlidesProvider: FC<SlidesProviderProps> = ({ children }) => {
   const addSlideButtonRef = useRef<HTMLButtonElement>(null);
   const [questions, setQuestions] = useState<Question[]>([]);
   const [currentQuestionType, setCurrentQuestionType] = useState<QUESTION_TYPE>(QUESTION_TYPE.MULTIPLE);
+  const lastCreatedOrderNumRef = useRef<number | null>(null);
+
+  const markQuestionForSelection = (orderNum: number | null) => {
+    lastCreatedOrderNumRef.current = orderNum;
+  };
 
   // Fetch questions and set up mutation for creating a question.
   const { handleCreateQuestion } = useQuestionsWithCreation(
     quizzId,
-    addSlideButtonRef,
     currentQuestionType,
     setQuestions,
+    markQuestionForSelection,
   );
 
   const value = useMemo<SlidesProviderContextType>(
@@ -43,8 +48,10 @@ export const SlidesProvider: FC<SlidesProviderProps> = ({ children }) => {
       addSlideButtonRef,
       currentQuestionType,
       setCurrentQuestionType,
+      lastCreatedOrderNumRef,
+      markQuestionForSelection,
     }),
-    [questions, quizzId, currentQuestionType],
+    [questions, quizzId, currentQuestionType, lastCreatedOrderNumRef],
   );
 
   if (!quizzId) {

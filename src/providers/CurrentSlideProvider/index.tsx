@@ -23,7 +23,8 @@ export const CurrentSlideProvider: FC<CurrentSlideProviderProps> = ({ children }
   const [currentQuestion, setCurrentQuestion] = useState<Question | null>(null);
   const [currentQuestionFile, setCurrentQuestionFile] = useState<File | null>(null);
   const [showFirstSlide, setShowFirstSlide] = useState<boolean>(false);
-  const { quizzId, questions } = useSlidesProvider();
+  const { quizzId, questions, lastCreatedOrderNumRef, markQuestionForSelection, addSlideButtonRef } =
+    useSlidesProvider();
 
   useInitializeCurrentQuestion(questions, currentQuestion, setCurrentQuestion);
   useAutoUpdateQuestion(currentQuestion, currentQuestion?.id, quizzId, currentQuestionFile, questions);
@@ -33,6 +34,26 @@ export const CurrentSlideProvider: FC<CurrentSlideProviderProps> = ({ children }
       setCurrentQuestion(null);
     }
   }, [showFirstSlide]);
+
+  useEffect(() => {
+    if (lastCreatedOrderNumRef.current !== null && questions.length > 0) {
+      const newQuestion = questions.find(q => q.orderNum === lastCreatedOrderNumRef.current);
+      if (newQuestion) {
+        setCurrentQuestion(newQuestion);
+        setShowFirstSlide(false);
+        markQuestionForSelection(null);
+
+        setTimeout(() => {
+          if (addSlideButtonRef.current) {
+            addSlideButtonRef.current.scrollIntoView({
+              behavior: "smooth",
+              block: "center",
+            });
+          }
+        }, 100); // wait for the slide to be added and all composants are mounted
+      }
+    }
+  }, [questions]);
 
   const value = useMemo<CurrentSlideProviderContextType>(
     () => ({

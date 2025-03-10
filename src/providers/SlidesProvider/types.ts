@@ -14,4 +14,6 @@ export type SlidesProviderContextType = {
   addSlideButtonRef: RefObject<HTMLButtonElement>;
   currentQuestionType: QUESTION_TYPE;
   setCurrentQuestionType: (type: QUESTION_TYPE) => void;
+  lastCreatedOrderNumRef: RefObject<number | null>;
+  markQuestionForSelection: (orderNum: number | null) => void;
 };
