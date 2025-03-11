@@ -12,5 +12,6 @@ export interface Question {
   points: boolean;
   questionText: string;
   mediaFile: string;
+  mediaType: string;
   choices: Choice[];
 }

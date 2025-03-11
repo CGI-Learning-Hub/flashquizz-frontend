@@ -16,6 +16,7 @@ export const SlideWrapper = styled(Paper)(({ theme }) => ({
 export const slideContentStyle: SxProps = {
   display: "flex",
   flexDirection: "column",
+  height: "100%",
 };
 
 export const footerSlideStyle: SxProps = {

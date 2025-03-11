@@ -1,5 +1,7 @@
+import { Question } from "@/types/model/Question.model";
+
 export interface PreviewFileProps {
-  file: File | null;
+  question: Question | null;
   previewUrl: string | null;
   onReset: () => void;
 }

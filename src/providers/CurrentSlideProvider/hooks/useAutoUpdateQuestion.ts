@@ -1,4 +1,6 @@
 import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
+import { toast } from "react-toastify";
 
 import { CreateQuestionFormData } from "@/providers/SlidesProvider/utils";
 import { useUpdateQuestionMutation } from "@/services/api/question.service";
@@ -12,8 +14,11 @@ export const useAutoUpdateQuestion = (
   quizzId: string,
   currentQuestionFile: File | null,
   questions: Question[],
+  setCurrentQuestionFile: (file: File | null) => void,
+  setCurrentQuestion: (currentQuestion: Question | null) => void,
 ) => {
   const [updateQuestion] = useUpdateQuestionMutation();
+  const { t } = useTranslation();
 
   useEffect(() => {
     if (currentQuestion && questionId) {
@@ -30,7 +35,18 @@ export const useAutoUpdateQuestion = (
         body: formData,
         quizzId,
         questionId: questionId.toString(),
-      });
+      })
+        .unwrap()
+        .catch(error => {
+          console.error("Erreur lors de la sauvegarde de la question:", error);
+          setCurrentQuestionFile(null);
+          setCurrentQuestion({
+            ...currentQuestion,
+            mediaFile: "",
+            mediaType: "",
+          });
+          toast.error(t("flashquizz.notification.drop.file.question"));
+        });
     }
-  }, [currentQuestion]);
+  }, [currentQuestion, currentQuestionFile, updateQuestion]);
 };

@@ -26,6 +26,7 @@
   "flashquizz.modal.trash.quizz.text": "Are you sure you want to move the selected Flashquizzes to the trash?",
   "flashquizz.modal.delete.quizz.title": "Permanently Delete Flashquizzes",
   "flashquizz.modal.delete.quizz.text": "Are you sure you want to permanently delete the selected Flashquizzes?",
+   "flashquizz.modal.add.zone": "Add a zone",
   "flashquizz.modal.add.zone.text": "Text Zone",
   "flashquizz.modal.add.zone.media": "Media Zone",
   "flashquizz.modal.delete.question.title": "Delete question ?",
@@ -73,6 +74,7 @@
   "flashquizz.notification.success.restore": "Your quiz has been successfully restored",
   "flashquizz.notification.error.delete.question": "An error occurred while deleting your question",
   "flashquizz.notification.success.delete.question": "Your question has been successfully deleted",
+  "flashquizz.notification.drop.file.question": "An error occurred while saving your file.",
   
   "flashquizz.first.slide.code": "Code ",
   "flashquizz.first.slide.text.generate.code": "The code will be generated at the start of the quiz.",
@@ -100,6 +102,7 @@
   "flashquizz.slide.question.poll": "Poll mode",
   "flashquizz.slide.question.points": "Allow to win points",
   "flashquizz.slide.question.media.information": "PNG, JPEG, GIF, JPG",
+  "flashquizz.slide.question.characters": "characters",
 
   "flashquizz.slide.choice.label": "Answers",
   "flashquizz.slide.choice.right.label": "Correct answer :",

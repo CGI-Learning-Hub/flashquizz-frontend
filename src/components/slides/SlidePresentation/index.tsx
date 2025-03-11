@@ -1,23 +1,58 @@
 import { Box, Button, Dropzone, IconButton, TextField } from "@cgi-learning-hub/ui";
 import AddCircleIcon from "@mui/icons-material/AddCircle";
 import CloseIcon from "@mui/icons-material/Close";
-import { FC, useEffect, useState } from "react";
+import { FC, useState } from "react";
+import { FileRejection } from "react-dropzone";
 import { useTranslation } from "react-i18next";
+import { toast } from "react-toastify";
 
 import { PreviewFile } from "@/components/PreviewFile";
 import { ChooseZoneModal } from "@/components/modals/ChooseZoneModal";
 import { Slide } from "@/components/slides/Slide";
+import { MAX_CHARACTERS_QUESTION_TEXT } from "@/core/const";
+import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
+import { useEnvironment } from "@/providers/EnvironmentProvider";
+import { Question } from "@/types/model/Question.model";
 
-import { addZoneStyle } from "./style";
+import { TitleIconWrapper, titleWrapperSx } from "../SlideQuestion/style";
+import { icon } from "../SlideQuestion/utils";
+import { addZoneStyle, mediaStyle } from "./style";
 import { SlidePresentationProps } from "./types";
 
 export const SlidePresentation: FC<SlidePresentationProps> = () => {
   const { t } = useTranslation();
+  const {
+    currentQuestion,
+    hasTextZone,
+    hasMediaZone,
+    setCurrentQuestion,
+    setCurrentQuestionFile,
+    setHasTextZone,
+    setHasMediaZone,
+  } = useCurrentSlideProvider();
   const [openModal, setOpenModal] = useState(false);
-  const [hasTextZone, setHasTextZone] = useState(false);
-  const [hasMediaZone, setHasMediaZone] = useState(false);
-  const [file, setFile] = useState<File | null>(null);
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const environment = useEnvironment();
+  const dislayMaxSizeFile = (Number(environment.maxSizeFile) / 1000000).toString();
+
+  if (!currentQuestion) {
+    return null;
+  }
+
+  const handleChange = <K extends keyof Question>(field: K, value: Question[K]) => {
+    if (field === "questionText" && typeof value === "string") {
+      if (value.length <= MAX_CHARACTERS_QUESTION_TEXT) {
+        setCurrentQuestion({
+          ...currentQuestion,
+          [field]: value,
+        });
+      }
+    } else {
+      setCurrentQuestion({
+        ...currentQuestion,
+        [field]: value,
+      });
+    }
+  };
 
   const createMediaZone = () => {
     setHasMediaZone(true);
@@ -26,6 +61,7 @@ export const SlidePresentation: FC<SlidePresentationProps> = () => {
 
   const deleteMediaZone = () => {
     setHasMediaZone(false);
+    onReset();
   };
 
   const createTextZone = () => {
@@ -35,33 +71,49 @@ export const SlidePresentation: FC<SlidePresentationProps> = () => {
 
   const deleteTextZone = () => {
     setHasTextZone(false);
+    setCurrentQuestion({
+      ...currentQuestion,
+      questionText: "",
+    });
   };
 
-  const handleDrop = (files: File[]) => {
-    if (files.length > 0) {
-      const file = files[0];
-      setFile(file);
-      const objectUrl = URL.createObjectURL(file);
-      setPreviewUrl(objectUrl);
+  const handleDrop = (file: File | null) => {
+    if (file) {
+      setCurrentQuestion({
+        ...currentQuestion,
+        mediaFile: file ? file.name : "",
+        mediaType: file ? file.type : "",
+      });
+      setCurrentQuestionFile(file);
     }
   };
 
-  const onReset = () => {
-    setFile(null);
-    setPreviewUrl(null);
+  const handleErrorSizeFile = (fileRejections: FileRejection[]) => {
+    if (fileRejections.length > 0)
+      toast.error(t("flashquizz.notification.upload.large.image.error", { maxSizeFile: dislayMaxSizeFile }));
   };
 
-  useEffect(() => {
-    return () => {
-      if (previewUrl) {
-        URL.revokeObjectURL(previewUrl);
-      }
-    };
-  }, [previewUrl]);
-
+  const onReset = () => {
+    setCurrentQuestion({
+      ...currentQuestion,
+      mediaFile: "",
+      mediaType: "",
+    });
+    setCurrentQuestionFile(null);
+  };
   return (
-    <Slide hasDeleteButton={true} handleDelete={() => console.log("delete")}>
-      <TextField color="primary" variant="standard" label={t("flashquizz.title")} fullWidth />
+    <Slide hasDeleteButton={true}>
+      <Box sx={titleWrapperSx}>
+        <TitleIconWrapper>{icon(currentQuestion.type)}</TitleIconWrapper>
+        <TextField
+          color="primary"
+          variant="standard"
+          label={t("flashquizz.title")}
+          fullWidth
+          defaultValue={currentQuestion.title}
+          onBlur={e => handleChange("title", e.target.value)}
+        />
+      </Box>
       {!hasTextZone && !hasMediaZone && (
         <Box sx={addZoneStyle}>
           <Button color="primary" variant="contained" startIcon={<AddCircleIcon />} onClick={() => setOpenModal(true)}>
@@ -76,8 +128,13 @@ export const SlidePresentation: FC<SlidePresentationProps> = () => {
             label={t("flashquizz.modal.add.zone.text")}
             fullWidth
             multiline
-            rows={6}
+            minRows={6}
+            maxRows={20}
             sx={{ mt: 2 }}
+            value={currentQuestion?.questionText || ""}
+            defaultValue={currentQuestion.questionText}
+            onChange={e => handleChange("questionText", e.target.value)}
+            helperText={t(`${currentQuestion?.questionText?.length || 0}/${MAX_CHARACTERS_QUESTION_TEXT} caractères `)}
           />
           <IconButton
             onClick={deleteTextZone}
@@ -90,25 +147,17 @@ export const SlidePresentation: FC<SlidePresentationProps> = () => {
         </Box>
       )}
       {hasMediaZone && (
-        <Box
-          sx={{
-            mt: 2,
-            flexGrow: 1,
-            display: "flex",
-            width: "100%",
-            height: "100%",
-            overflow: "visible",
-            alignItems: "flex-start",
-          }}>
-          {!file || !previewUrl ? (
+        <Box sx={mediaStyle}>
+          {!currentQuestion.mediaFile ? (
             <>
               <Dropzone
                 information={t("flashquizz.slide.presentation.media.information")}
-                onDrop={handleDrop}
+                onDrop={files => handleDrop(files[0])}
                 multiple={false}
-                maxSize={5000000000}
+                maxSize={Number(environment.maxSizeFile)}
                 width="100%"
                 height="100%"
+                onDropRejected={handleErrorSizeFile}
               />
               <IconButton
                 onClick={deleteMediaZone}
@@ -121,7 +170,15 @@ export const SlidePresentation: FC<SlidePresentationProps> = () => {
               </IconButton>
             </>
           ) : (
-            <PreviewFile file={file} previewUrl={previewUrl} onReset={onReset} />
+            <PreviewFile
+              question={currentQuestion}
+              previewUrl={
+                currentQuestion?.mediaFile
+                  ? process.env.NEXT_PUBLIC_API_SERVER + "/files/" + currentQuestion.mediaFile
+                  : null
+              }
+              onReset={onReset}
+            />
           )}
         </Box>
       )}

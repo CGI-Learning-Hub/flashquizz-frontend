@@ -1,5 +1,6 @@
 import { FC, createContext, useContext, useEffect, useMemo, useState } from "react";
 
+import { QUESTION_TYPE } from "@/core/enum/questionType";
 import { Question } from "@/types/model/Question.model";
 
 import { useSlidesProvider } from "../SlidesProvider";
@@ -25,9 +26,19 @@ export const CurrentSlideProvider: FC<CurrentSlideProviderProps> = ({ children }
   const [showFirstSlide, setShowFirstSlide] = useState<boolean>(false);
   const { quizzId, questions, lastCreatedOrderNumRef, markQuestionForSelection, addSlideButtonRef } =
     useSlidesProvider();
+  const [hasTextZone, setHasTextZone] = useState(false);
+  const [hasMediaZone, setHasMediaZone] = useState(false);
 
   useInitializeCurrentQuestion(questions, currentQuestion, setCurrentQuestion);
-  useAutoUpdateQuestion(currentQuestion, currentQuestion?.id, quizzId, currentQuestionFile, questions);
+  useAutoUpdateQuestion(
+    currentQuestion,
+    currentQuestion?.id,
+    quizzId,
+    currentQuestionFile,
+    questions,
+    setCurrentQuestionFile,
+    setCurrentQuestion,
+  );
 
   useEffect(() => {
     if (showFirstSlide) {
@@ -55,6 +66,17 @@ export const CurrentSlideProvider: FC<CurrentSlideProviderProps> = ({ children }
     }
   }, [questions]);
 
+  useEffect(() => {
+    if (currentQuestion?.type === QUESTION_TYPE.PRESENTATION) {
+      setHasTextZone(currentQuestion?.questionText !== "");
+      if (currentQuestion?.mediaFile === "") {
+        setHasMediaZone(true);
+      } else {
+        setHasMediaZone(currentQuestion?.questionText === "" && !!currentQuestion?.mediaFile);
+      }
+    }
+  }, [currentQuestion]);
+
   const value = useMemo<CurrentSlideProviderContextType>(
     () => ({
       currentQuestion,
@@ -63,8 +85,12 @@ export const CurrentSlideProvider: FC<CurrentSlideProviderProps> = ({ children }
       setCurrentQuestionFile,
       showFirstSlide,
       setShowFirstSlide,
+      hasTextZone,
+      hasMediaZone,
+      setHasTextZone,
+      setHasMediaZone,
     }),
-    [currentQuestion, currentQuestionFile],
+    [hasTextZone, hasMediaZone, currentQuestion, currentQuestionFile],
   );
 
   return <CurrentSlideProviderContext.Provider value={value}>{children}</CurrentSlideProviderContext.Provider>;

@@ -13,3 +13,14 @@ export const previewContainerStyle: SxProps = {
   minHeight: 0,
   overflow: "hidden",
 };
+
+export const mediaStyle: SxProps = {
+  mt: 2,
+  flexGrow: 1,
+  display: "flex",
+  width: "100%",
+  height: "100%",
+  overflow: "visible",
+  alignItems: "center",
+  justifyContent: "center",
+};
