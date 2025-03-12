@@ -8,6 +8,7 @@ export const useInitializeCurrentQuestion = (
   questions: Question[],
   currentQuestion: Question | null,
   setCurrentQuestion: (question: Question | null) => void,
+  setHasUploadFile: (hasUploadFile: boolean) => void,
 ) => {
   useEffect(() => {
     // If no questions available, reset current question to null
@@ -17,6 +18,8 @@ export const useInitializeCurrentQuestion = (
       }
       return;
     }
+
+    setHasUploadFile(false);
 
     const firstQuestion = questions[0];
 

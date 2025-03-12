@@ -26,7 +26,7 @@ export const FIELD_MEDIA_FILE: string = "mediaFile";
 // Valeurs par défaut
 export const DEFAULT_TIME: string = "30";
 export const DEFAULT_TRUE: string = "true";
-export const DEFAULT_POINTS: string = "true";
+export const DEFAULT_FALSE: string = "false";
 
 //Limit
 export const MAX_CHARACTERS_QUESTION_TEXT: number = 1700;

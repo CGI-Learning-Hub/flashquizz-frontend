@@ -33,7 +33,7 @@ export const PreviewFile: FC<PreviewFileProps> = ({ question, previewUrl, onRese
                 objectFit: "contain",
                 height: "100%",
                 position: "absolute",
-                width: "100%",
+                width: "auto",
               }}
             />
             <IconButton onClick={onReset} disableRipple={true} sx={iconButtonStyle}>

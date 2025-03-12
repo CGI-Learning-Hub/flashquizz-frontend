@@ -17,4 +17,6 @@ export type CurrentSlideProviderContextType = {
   hasMediaZone: boolean;
   setHasTextZone: (value: SetStateAction<boolean>) => void;
   setHasMediaZone: (value: SetStateAction<boolean>) => void;
+  hasUploadFile: boolean;
+  setHasUploadFile: (value: SetStateAction<boolean>) => void;
 };

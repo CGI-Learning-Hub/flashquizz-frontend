@@ -5,7 +5,7 @@ export const firstSlideStyle: SxProps = {
   alignItems: "center",
   flexGrow: 1,
   height: "calc(100% - 1rem)",
-  margin: "0 0 1rem 1rem",
+  margin: "0 1rem 1rem 1rem",
 };
 
 export const PaperStyled = styled(Paper, {

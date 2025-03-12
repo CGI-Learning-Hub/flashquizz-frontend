@@ -26,10 +26,13 @@ export const CurrentSlideProvider: FC<CurrentSlideProviderProps> = ({ children }
   const [showFirstSlide, setShowFirstSlide] = useState<boolean>(false);
   const { quizzId, questions, lastCreatedOrderNumRef, markQuestionForSelection, addSlideButtonRef } =
     useSlidesProvider();
-  const [hasTextZone, setHasTextZone] = useState(false);
-  const [hasMediaZone, setHasMediaZone] = useState(false);
+  const [hasTextZone, setHasTextZone] = useState(currentQuestion?.questionText !== "");
+  const [hasMediaZone, setHasMediaZone] = useState(
+    currentQuestion?.questionText === "" && !!currentQuestion?.mediaFile,
+  );
+  const [hasUploadFile, setHasUploadFile] = useState(false);
 
-  useInitializeCurrentQuestion(questions, currentQuestion, setCurrentQuestion);
+  useInitializeCurrentQuestion(questions, currentQuestion, setCurrentQuestion, setHasUploadFile);
   useAutoUpdateQuestion(
     currentQuestion,
     currentQuestion?.id,
@@ -69,11 +72,7 @@ export const CurrentSlideProvider: FC<CurrentSlideProviderProps> = ({ children }
   useEffect(() => {
     if (currentQuestion?.type === QUESTION_TYPE.PRESENTATION) {
       setHasTextZone(currentQuestion?.questionText !== "");
-      if (currentQuestion?.mediaFile === "") {
-        setHasMediaZone(true);
-      } else {
-        setHasMediaZone(currentQuestion?.questionText === "" && !!currentQuestion?.mediaFile);
-      }
+      setHasMediaZone(currentQuestion?.questionText === "" && !!currentQuestion?.mediaFile);
     }
   }, [currentQuestion]);
 
@@ -89,8 +88,10 @@ export const CurrentSlideProvider: FC<CurrentSlideProviderProps> = ({ children }
       hasMediaZone,
       setHasTextZone,
       setHasMediaZone,
+      hasUploadFile,
+      setHasUploadFile,
     }),
-    [hasTextZone, hasMediaZone, currentQuestion, currentQuestionFile],
+    [hasTextZone, hasMediaZone, currentQuestion, currentQuestionFile, hasUploadFile],
   );
 
   return <CurrentSlideProviderContext.Provider value={value}>{children}</CurrentSlideProviderContext.Provider>;

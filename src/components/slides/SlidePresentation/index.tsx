@@ -1,4 +1,4 @@
-import { Box, Button, Dropzone, IconButton, TextField } from "@cgi-learning-hub/ui";
+import { Box, Button, Dropzone, IconButton, Loader, TextField } from "@cgi-learning-hub/ui";
 import AddCircleIcon from "@mui/icons-material/AddCircle";
 import CloseIcon from "@mui/icons-material/Close";
 import { FC, useState } from "react";
@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 
 import { PreviewFile } from "@/components/PreviewFile";
+import { iconButtonStyle } from "@/components/PreviewFile/style";
 import { ChooseZoneModal } from "@/components/modals/ChooseZoneModal";
 import { Slide } from "@/components/slides/Slide";
 import { MAX_CHARACTERS_QUESTION_TEXT } from "@/core/const";
@@ -25,10 +26,12 @@ export const SlidePresentation: FC<SlidePresentationProps> = () => {
     currentQuestion,
     hasTextZone,
     hasMediaZone,
+    hasUploadFile,
     setCurrentQuestion,
     setCurrentQuestionFile,
     setHasTextZone,
     setHasMediaZone,
+    setHasUploadFile,
   } = useCurrentSlideProvider();
   const [openModal, setOpenModal] = useState(false);
   const environment = useEnvironment();
@@ -79,6 +82,7 @@ export const SlidePresentation: FC<SlidePresentationProps> = () => {
 
   const handleDrop = (file: File | null) => {
     if (file) {
+      setHasUploadFile(true);
       setCurrentQuestion({
         ...currentQuestion,
         mediaFile: file ? file.name : "",
@@ -94,6 +98,7 @@ export const SlidePresentation: FC<SlidePresentationProps> = () => {
   };
 
   const onReset = () => {
+    setHasMediaZone(false);
     setCurrentQuestion({
       ...currentQuestion,
       mediaFile: "",
@@ -159,17 +164,11 @@ export const SlidePresentation: FC<SlidePresentationProps> = () => {
                 height="100%"
                 onDropRejected={handleErrorSizeFile}
               />
-              <IconButton
-                onClick={deleteMediaZone}
-                disableRipple={true}
-                sx={{
-                  right: "-32px",
-                  alignSelf: "flex-start",
-                }}>
+              <IconButton onClick={deleteMediaZone} disableRipple={true} sx={iconButtonStyle}>
                 <CloseIcon />
               </IconButton>
             </>
-          ) : (
+          ) : !hasUploadFile && currentQuestion.mediaFile !== "" ? (
             <PreviewFile
               question={currentQuestion}
               previewUrl={
@@ -179,6 +178,8 @@ export const SlidePresentation: FC<SlidePresentationProps> = () => {
               }
               onReset={onReset}
             />
+          ) : (
+            <Loader />
           )}
         </Box>
       )}

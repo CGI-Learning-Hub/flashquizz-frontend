@@ -12,8 +12,8 @@ export const containerPreviewStyle: SxProps = {
 
 export const iconButtonStyle: SxProps = {
   position: "absolute",
-  alignSelf: "flex-start",
-  right: "-32px",
+  right: "-36px",
+  top: "-10px",
 };
 
 export const videoStyle: CSSProperties = {

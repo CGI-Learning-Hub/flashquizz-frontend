@@ -1,7 +1,7 @@
 import { TFunction } from "i18next";
 
 import {
-  DEFAULT_POINTS,
+  DEFAULT_FALSE,
   DEFAULT_TIME,
   DEFAULT_TRUE,
   FIELD_CHOICES,
@@ -28,8 +28,8 @@ export const CreateInitialQuestionFormData = (
   form.append(FIELD_QUESTION_TYPE, currentQuestionType);
   form.append(FIELD_ORDER_NUM, orderNum.toString());
   form.append(FIELD_TIME, DEFAULT_TIME);
-  form.append(FIELD_POLL, DEFAULT_TRUE);
-  form.append(FIELD_POINTS, DEFAULT_POINTS);
+  form.append(FIELD_POLL, DEFAULT_FALSE);
+  form.append(FIELD_POINTS, DEFAULT_TRUE);
   form.append(FIELD_QUESTION_TEXT, "");
   if (currentQuestionType === QUESTION_TYPE.BOOLEAN) {
     form.append(

@@ -1,5 +1,5 @@
+import { SxProps, styled } from "@cgi-learning-hub/ui";
 import { FormGroup } from "@mui/material";
-import { styled, SxProps } from "@cgi-learning-hub/ui";
 
 export const choicesTitleWrapperSx: SxProps = {
   display: "flex",
@@ -10,7 +10,9 @@ export const correctAnswerTextSx: SxProps = {
   marginRight: "2rem",
 };
 
-export const FormGroupChoices = styled(FormGroup)<{ marginChoice?: boolean }>(({ marginChoice }) => ({
+export const FormGroupChoices = styled(FormGroup, {
+  shouldForwardProp: prop => prop !== "marginChoice",
+})<{ marginChoice?: boolean }>(({ marginChoice }) => ({
   marginBottom: marginChoice ? "1rem" : "none",
 }));
 

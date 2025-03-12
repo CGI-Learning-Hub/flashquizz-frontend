@@ -23,4 +23,5 @@ export const mediaStyle: SxProps = {
   overflow: "visible",
   alignItems: "center",
   justifyContent: "center",
+  position: "relative",
 };
