@@ -3,6 +3,7 @@ import ClearIcon from "@mui/icons-material/Clear";
 import { FC, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
+import { MAX_LENGTH_QUESTION } from "@/core/const";
 import { useChoiceProvider } from "@/providers/ChoicesProvider";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 
@@ -94,6 +95,9 @@ export const MultipleChoice: FC = () => {
           onChange={e => setNewChoiceTitle(e.target.value)}
           onBlur={handleAddChoice}
           onKeyDown={handleKeyDown}
+          slotProps={{
+            htmlInput: { maxLength: MAX_LENGTH_QUESTION },
+          }}
         />
       )}
     </Box>

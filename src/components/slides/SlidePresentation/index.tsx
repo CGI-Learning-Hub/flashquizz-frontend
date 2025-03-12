@@ -36,25 +36,17 @@ export const SlidePresentation: FC<SlidePresentationProps> = () => {
   const [openModal, setOpenModal] = useState(false);
   const environment = useEnvironment();
   const dislayMaxSizeFile = (Number(environment.maxSizeFile) / 1000000).toString();
+  const [localText, setLocalText] = useState<string>(currentQuestion?.questionText || "");
 
   if (!currentQuestion) {
     return null;
   }
 
   const handleChange = <K extends keyof Question>(field: K, value: Question[K]) => {
-    if (field === "questionText" && typeof value === "string") {
-      if (value.length <= MAX_CHARACTERS_QUESTION_TEXT) {
-        setCurrentQuestion({
-          ...currentQuestion,
-          [field]: value,
-        });
-      }
-    } else {
-      setCurrentQuestion({
-        ...currentQuestion,
-        [field]: value,
-      });
-    }
+    setCurrentQuestion({
+      ...currentQuestion,
+      [field]: value,
+    });
   };
 
   const createMediaZone = () => {
@@ -127,7 +119,7 @@ export const SlidePresentation: FC<SlidePresentationProps> = () => {
         </Box>
       )}
       {hasTextZone && (
-        <Box>
+        <Box sx={{ position: "relative" }}>
           <TextField
             color="primary"
             label={t("flashquizz.modal.add.zone.text")}
@@ -135,18 +127,18 @@ export const SlidePresentation: FC<SlidePresentationProps> = () => {
             multiline
             minRows={6}
             maxRows={20}
-            sx={{ mt: 2 }}
-            value={currentQuestion?.questionText || ""}
-            defaultValue={currentQuestion.questionText}
-            onChange={e => handleChange("questionText", e.target.value)}
-            helperText={t(`${currentQuestion?.questionText?.length || 0}/${MAX_CHARACTERS_QUESTION_TEXT} caractères `)}
+            value={localText}
+            onChange={event => setLocalText(event.target.value)}
+            onBlur={() => handleChange("questionText", localText)}
+            helperText={t("flashquizz.slide.presentation.text.info", {
+              nbCharacters: localText.length,
+              maxCharacters: MAX_CHARACTERS_QUESTION_TEXT,
+            })}
+            slotProps={{
+              htmlInput: { maxLength: MAX_CHARACTERS_QUESTION_TEXT },
+            }}
           />
-          <IconButton
-            onClick={deleteTextZone}
-            disableRipple={true}
-            sx={{
-              position: "absolute",
-            }}>
+          <IconButton onClick={deleteTextZone} disableRipple={true} sx={iconButtonStyle}>
             <CloseIcon />
           </IconButton>
         </Box>

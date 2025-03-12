@@ -26,7 +26,7 @@ export const CurrentSlideProvider: FC<CurrentSlideProviderProps> = ({ children }
   const [showFirstSlide, setShowFirstSlide] = useState<boolean>(false);
   const { quizzId, questions, lastCreatedOrderNumRef, markQuestionForSelection, addSlideButtonRef } =
     useSlidesProvider();
-  const [hasTextZone, setHasTextZone] = useState(currentQuestion?.questionText !== "");
+  const [hasTextZone, setHasTextZone] = useState(!!currentQuestion?.questionText);
   const [hasMediaZone, setHasMediaZone] = useState(
     currentQuestion?.questionText === "" && !!currentQuestion?.mediaFile,
   );
@@ -71,7 +71,7 @@ export const CurrentSlideProvider: FC<CurrentSlideProviderProps> = ({ children }
 
   useEffect(() => {
     if (currentQuestion?.type === QUESTION_TYPE.PRESENTATION) {
-      setHasTextZone(currentQuestion?.questionText !== "");
+      setHasTextZone(prev => prev || currentQuestion?.questionText !== "");
       setHasMediaZone(currentQuestion?.questionText === "" && !!currentQuestion?.mediaFile);
     }
   }, [currentQuestion]);

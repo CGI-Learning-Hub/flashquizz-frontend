@@ -4,6 +4,7 @@ import { Radio, RadioGroup } from "@mui/material";
 import { FC } from "react";
 import { useTranslation } from "react-i18next";
 
+import { MAX_LENGTH_QUESTION } from "@/core/const";
 import { useChoiceProvider } from "@/providers/ChoicesProvider";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 
@@ -81,6 +82,9 @@ export const UniqueChoice: FC = () => {
           onChange={e => setNewChoiceTitle(e.target.value)}
           onBlur={handleAddUniqueChoice}
           onKeyDown={handleKeyDown}
+          slotProps={{
+            htmlInput: { maxLength: MAX_LENGTH_QUESTION },
+          }}
         />
       )}
     </Box>

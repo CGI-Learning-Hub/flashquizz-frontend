@@ -31,7 +31,7 @@ export const BooleanChoice: FC = () => {
           </Typography>
         )}
       </Box>
-      <FormGroup row sx={{ marginBottom: "1rem"}}>
+      <FormGroup row sx={{ marginBottom: "1rem" }}>
         <RadioGroup sx={radioGroupSx}>
           {currentQuestion.choices.map(choice => (
             <Box key={choice.id} sx={choiceWrapperSx}>
