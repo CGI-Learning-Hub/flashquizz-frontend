@@ -23,6 +23,9 @@ export const ChoiceInput: FC<ChoiceInputProps> = ({ choice, handleChoiceTitleCha
       slotProps={{
         htmlInput: { maxLength: MAX_LENGTH_QUESTION },
       }}
+      onFocus={event => {
+        event.target.select();
+      }}
     />
   );
 };

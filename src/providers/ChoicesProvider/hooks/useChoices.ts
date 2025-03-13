@@ -92,6 +92,15 @@ export const useChoices = (
                   questionId: currentQuestion.id,
                 },
               ]
+            : newType === QUESTION_TYPE.MULTIPLE || newType === QUESTION_TYPE.UNIQUE
+              ? [
+                {
+                  title: t("flashquizz.slide.choice.default"),
+                  isCorrect: newType === QUESTION_TYPE.UNIQUE,
+                  id: Date.now(),
+                  questionId: currentQuestion.id,
+                },
+              ]
             : [],
         ...(newType === QUESTION_TYPE.PRESENTATION && {
           questionText: "",
