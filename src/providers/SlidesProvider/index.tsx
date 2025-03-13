@@ -35,7 +35,7 @@ export const SlidesProvider: FC<SlidesProviderProps> = ({ children }) => {
   // Fetch questions and set up mutation for creating a question.
   const { handleCreateQuestion } = useQuestionsWithCreation(
     quizzId,
-    currentQuestionType,
+    QUESTION_TYPE.MULTIPLE,
     setQuestions,
     markQuestionForSelection,
   );
