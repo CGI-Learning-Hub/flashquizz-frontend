@@ -20,7 +20,7 @@ export const useChoiceProvider = () => {
 };
 
 export const ChoiceProvider: FC<ChoiceProviderProps> = ({ children }) => {
-  const { currentQuestion, setCurrentQuestion } = useCurrentSlideProvider();
+  const { currentQuestion, setCurrentQuestion, setCurrentQuestionFile } = useCurrentSlideProvider();
   const { setCurrentQuestionType } = useSlidesProvider();
   const { t } = useTranslation();
 
@@ -34,7 +34,7 @@ export const ChoiceProvider: FC<ChoiceProviderProps> = ({ children }) => {
     handleChangeQuestionType,
     setUniqueCorrectAnswer,
     setMultipleCorrectAnswer,
-  } = useChoices(currentQuestion, setCurrentQuestion, setCurrentQuestionType, t);
+  } = useChoices(currentQuestion, setCurrentQuestion, setCurrentQuestionType, setCurrentQuestionFile, t);
 
   const value = useMemo<ChoiceProviderContextType>(
     () => ({

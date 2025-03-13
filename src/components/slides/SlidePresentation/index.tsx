@@ -1,7 +1,7 @@
 import { Box, Button, Dropzone, IconButton, Loader, TextField } from "@cgi-learning-hub/ui";
 import AddCircleIcon from "@mui/icons-material/AddCircle";
 import CloseIcon from "@mui/icons-material/Close";
-import { FC, useState } from "react";
+import { FC, useEffect, useState } from "react";
 import { FileRejection } from "react-dropzone";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
@@ -10,7 +10,8 @@ import { PreviewFile } from "@/components/PreviewFile";
 import { iconButtonStyle } from "@/components/PreviewFile/style";
 import { ChooseZoneModal } from "@/components/modals/ChooseZoneModal";
 import { Slide } from "@/components/slides/Slide";
-import { MAX_CHARACTERS_QUESTION_TEXT } from "@/core/const";
+import { MAX_CHARACTERS_QUESTION_TEXT, MAX_LENGTH_QUESTION } from "@/core/const";
+import { QUESTION_TYPE } from "@/core/enum/questionType";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 import { useEnvironment } from "@/providers/EnvironmentProvider";
 import { Question } from "@/types/model/Question.model";
@@ -22,21 +23,26 @@ import { SlidePresentationProps } from "./types";
 
 export const SlidePresentation: FC<SlidePresentationProps> = () => {
   const { t } = useTranslation();
-  const {
-    currentQuestion,
-    hasTextZone,
-    hasMediaZone,
-    hasUploadFile,
-    setCurrentQuestion,
-    setCurrentQuestionFile,
-    setHasTextZone,
-    setHasMediaZone,
-    setHasUploadFile,
-  } = useCurrentSlideProvider();
+  const { currentQuestion, hasUploadFile, setCurrentQuestion, setCurrentQuestionFile, setHasUploadFile } =
+    useCurrentSlideProvider();
   const [openModal, setOpenModal] = useState(false);
   const environment = useEnvironment();
   const dislayMaxSizeFile = (Number(environment.maxSizeFile) / 1000000).toString();
   const [localText, setLocalText] = useState<string>(currentQuestion?.questionText || "");
+  const [localTitle, setLocalTitle] = useState<string>(currentQuestion?.title || "");
+  const [hasTextZone, setHasTextZone] = useState<boolean>(!!currentQuestion?.questionText);
+  const [hasMediaZone, setHasMediaZone] = useState<boolean>(
+    currentQuestion?.questionText === "" && !!currentQuestion?.mediaFile,
+  );
+
+  useEffect(() => {
+    if (currentQuestion?.type === QUESTION_TYPE.PRESENTATION) {
+      setLocalTitle(currentQuestion?.title ?? "");
+      setLocalText(currentQuestion?.questionText ?? "");
+      setHasTextZone(currentQuestion?.questionText !== "");
+      setHasMediaZone(currentQuestion?.questionText === "" && !!currentQuestion?.mediaFile);
+    }
+  }, [currentQuestion]);
 
   if (!currentQuestion) {
     return null;
@@ -69,6 +75,7 @@ export const SlidePresentation: FC<SlidePresentationProps> = () => {
     setCurrentQuestion({
       ...currentQuestion,
       questionText: "",
+      mediaType: null,
     });
   };
 
@@ -93,11 +100,12 @@ export const SlidePresentation: FC<SlidePresentationProps> = () => {
     setHasMediaZone(false);
     setCurrentQuestion({
       ...currentQuestion,
-      mediaFile: "",
-      mediaType: "",
+      mediaFile: null,
+      mediaType: null,
     });
     setCurrentQuestionFile(null);
   };
+
   return (
     <Slide hasDeleteButton={true}>
       <Box sx={titleWrapperSx}>
@@ -107,8 +115,12 @@ export const SlidePresentation: FC<SlidePresentationProps> = () => {
           variant="standard"
           label={t("flashquizz.title")}
           fullWidth
-          defaultValue={currentQuestion.title}
+          value={localTitle}
+          onChange={event => setLocalTitle(event.target.value)}
           onBlur={e => handleChange("title", e.target.value)}
+          slotProps={{
+            htmlInput: { maxLength: MAX_LENGTH_QUESTION },
+          }}
         />
       </Box>
       {!hasTextZone && !hasMediaZone && (
@@ -160,7 +172,7 @@ export const SlidePresentation: FC<SlidePresentationProps> = () => {
                 <CloseIcon />
               </IconButton>
             </>
-          ) : !hasUploadFile && currentQuestion.mediaFile !== "" ? (
+          ) : !hasUploadFile && currentQuestion.mediaFile ? (
             <PreviewFile
               question={currentQuestion}
               previewUrl={

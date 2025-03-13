@@ -25,7 +25,7 @@ export const Slide: FC<SlideProps> = ({ children, hasDeleteButton = false, handl
 
   return (
     <>
-      <SlideWrapper elevation={4} allowScroll={currentQuestion?.type !== QUESTION_TYPE.PRESENTATION}>
+      <SlideWrapper elevation={4} slidePresentation={currentQuestion?.type === QUESTION_TYPE.PRESENTATION}>
         <Box
           sx={{ ...slideContentStyle, height: currentQuestion?.type === QUESTION_TYPE.PRESENTATION ? "100%" : "none" }}>
           {children}

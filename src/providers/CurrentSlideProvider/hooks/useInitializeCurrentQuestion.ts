@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 
+import { QUESTION_TYPE } from "@/core/enum/questionType";
 import { Question } from "@/types/model/Question.model";
 
 import { areQuestionsEqual } from "../utils";
@@ -19,8 +20,6 @@ export const useInitializeCurrentQuestion = (
       return;
     }
 
-    setHasUploadFile(false);
-
     const firstQuestion = questions[0];
 
     // If no question is currently selected, select the first one
@@ -34,6 +33,9 @@ export const useInitializeCurrentQuestion = (
     // Si la question a changé ou a été mise à jour, on la met à jour
     if (!areQuestionsEqual(currentQuestion, updatedQuestion)) {
       setCurrentQuestion(updatedQuestion);
+      if (updatedQuestion.type === QUESTION_TYPE.PRESENTATION) {
+        setHasUploadFile(false);
+      }
     }
   }, [questions]);
 };

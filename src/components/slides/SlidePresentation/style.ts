@@ -15,7 +15,6 @@ export const previewContainerStyle: SxProps = {
 };
 
 export const mediaStyle: SxProps = {
-  mt: 2,
   flexGrow: 1,
   display: "flex",
   width: "100%",

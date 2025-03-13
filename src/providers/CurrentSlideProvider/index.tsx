@@ -1,6 +1,5 @@
 import { FC, createContext, useContext, useEffect, useMemo, useState } from "react";
 
-import { QUESTION_TYPE } from "@/core/enum/questionType";
 import { Question } from "@/types/model/Question.model";
 
 import { useSlidesProvider } from "../SlidesProvider";
@@ -26,11 +25,7 @@ export const CurrentSlideProvider: FC<CurrentSlideProviderProps> = ({ children }
   const [showFirstSlide, setShowFirstSlide] = useState<boolean>(false);
   const { quizzId, questions, lastCreatedOrderNumRef, markQuestionForSelection, addSlideButtonRef } =
     useSlidesProvider();
-  const [hasTextZone, setHasTextZone] = useState(!!currentQuestion?.questionText);
-  const [hasMediaZone, setHasMediaZone] = useState(
-    currentQuestion?.questionText === "" && !!currentQuestion?.mediaFile,
-  );
-  const [hasUploadFile, setHasUploadFile] = useState(false);
+  const [hasUploadFile, setHasUploadFile] = useState<boolean>(false);
 
   useInitializeCurrentQuestion(questions, currentQuestion, setCurrentQuestion, setHasUploadFile);
   useAutoUpdateQuestion(
@@ -69,13 +64,6 @@ export const CurrentSlideProvider: FC<CurrentSlideProviderProps> = ({ children }
     }
   }, [questions]);
 
-  useEffect(() => {
-    if (currentQuestion?.type === QUESTION_TYPE.PRESENTATION) {
-      setHasTextZone(prev => prev || currentQuestion?.questionText !== "");
-      setHasMediaZone(currentQuestion?.questionText === "" && !!currentQuestion?.mediaFile);
-    }
-  }, [currentQuestion]);
-
   const value = useMemo<CurrentSlideProviderContextType>(
     () => ({
       currentQuestion,
@@ -84,14 +72,10 @@ export const CurrentSlideProvider: FC<CurrentSlideProviderProps> = ({ children }
       setCurrentQuestionFile,
       showFirstSlide,
       setShowFirstSlide,
-      hasTextZone,
-      hasMediaZone,
-      setHasTextZone,
-      setHasMediaZone,
       hasUploadFile,
       setHasUploadFile,
     }),
-    [hasTextZone, hasMediaZone, currentQuestion, currentQuestionFile, hasUploadFile],
+    [currentQuestion, currentQuestionFile, hasUploadFile],
   );
 
   return <CurrentSlideProviderContext.Provider value={value}>{children}</CurrentSlideProviderContext.Provider>;

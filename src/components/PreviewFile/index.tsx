@@ -14,7 +14,7 @@ export const PreviewFile: FC<PreviewFileProps> = ({ question, previewUrl, onRese
 
   if (!question || !previewUrl || question.mediaFile === "" || question.mediaType === "") return null;
 
-  const fileType = question.mediaType.split("/")[0] as FILE_TYPE;
+  const fileType = question?.mediaType?.split("/")[0] as FILE_TYPE ?? "image";
   const isImage = fileType === FILE_TYPE.IMAGE;
   const isVideo = fileType === FILE_TYPE.VIDEO;
   const isAudio = fileType === FILE_TYPE.AUDIO;
@@ -44,7 +44,7 @@ export const PreviewFile: FC<PreviewFileProps> = ({ question, previewUrl, onRese
         {isVideo && (
           <>
             <video controls style={videoStyle}>
-              <source src={previewUrl} type={question.mediaType} />
+              <source src={previewUrl} type={question?.mediaType ?? "video/mp4"} />
               {t("flashquizz.slide.presentation.message.information.multimedia", { media: "video" })}
             </video>
             <IconButton onClick={onReset} disableRipple={true} sx={iconButtonStyle}>
@@ -55,7 +55,7 @@ export const PreviewFile: FC<PreviewFileProps> = ({ question, previewUrl, onRese
         {isAudio && (
           <>
             <audio controls style={{ width: "60%" }}>
-              <source src={previewUrl} type={question.mediaType} />
+              <source src={previewUrl} type={question.mediaType ?? "audio/mpeg"} />
               {t("flashquizz.slide.presentation.message.information.multimedia", { media: "audio" })}
             </audio>
             <IconButton onClick={onReset} disableRipple={true}>

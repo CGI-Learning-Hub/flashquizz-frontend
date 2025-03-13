@@ -5,6 +5,7 @@ import {
   FormGroup,
   ImagePicker,
   InputLabel,
+  Loader,
   MenuItem,
   Select,
   TextField,
@@ -36,16 +37,31 @@ import { icon, questionType } from "./utils";
 export const SlideQuestion: FC = () => {
   const { t } = useTranslation();
 
-  const { currentQuestion, setCurrentQuestion, setCurrentQuestionFile } = useCurrentSlideProvider();
+  const { currentQuestion, setCurrentQuestion, setCurrentQuestionFile, hasUploadFile, setHasUploadFile } =
+    useCurrentSlideProvider();
   const environment = useEnvironment();
   const dislayMaxSizeFile = (Number(environment.maxSizeFile) / 1000000).toString();
 
   const [localTitle, setLocalTitle] = useState<string>(currentQuestion?.title ?? "");
   const [localQuestionText, setLocalQuestionText] = useState(currentQuestion?.questionText ?? "");
+  const [mediaUrl, setMediaUrl] = useState<string | null | undefined>(
+    currentQuestion?.mediaFile ? process.env.NEXT_PUBLIC_API_SERVER + "/files/" + currentQuestion.mediaFile : undefined,
+  );
 
   useEffect(() => {
     setLocalTitle(currentQuestion?.title ?? "");
     setLocalQuestionText(currentQuestion?.questionText ?? "");
+    if (currentQuestion?.mediaFile?.startsWith("resteasy-reactive")) {
+      setMediaUrl(
+        currentQuestion?.mediaFile
+          ? process.env.NEXT_PUBLIC_API_SERVER + "/files/" + currentQuestion.mediaFile
+          : undefined,
+      );
+      setHasUploadFile(false);
+    } else {
+      setMediaUrl(currentQuestion?.mediaFile);
+      setHasUploadFile(false);
+    }
   }, [currentQuestion]);
 
   if (!currentQuestion) {
@@ -60,6 +76,7 @@ export const SlideQuestion: FC = () => {
   };
 
   const handleFile = (fileEmit: File | null) => {
+    setHasUploadFile(true);
     setCurrentQuestionFile(fileEmit);
     setCurrentQuestion({
       ...currentQuestion,
@@ -140,17 +157,19 @@ export const SlideQuestion: FC = () => {
         <Typography gutterBottom fontSize=".9rem" fontWeight="600" color="text.secondary">
           {t("flashquizz.slide.question.add.image")}
         </Typography>
-        <ImagePicker
-          onFileChange={handleFile}
-          information={t("flashquizz.slide.question.media.information")}
-          initialFile={
-            currentQuestion.mediaFile
-              ? process.env.NEXT_PUBLIC_API_SERVER + "/files/" + currentQuestion.mediaFile
-              : undefined
-          }
-          maxSize={Number(environment.maxSizeFile)}
-          onDropRejected={handleError}
-        />
+        {!hasUploadFile ? (
+          <ImagePicker
+            onFileChange={handleFile}
+            information={t("flashquizz.slide.question.media.information")}
+            initialFile={mediaUrl ?? ""}
+            maxSize={Number(environment.maxSizeFile)}
+            onDropRejected={handleError}
+          />
+        ) : (
+          <Box height="160px" width="160px" display="flex" justifyContent="center" alignItems="center">
+            <Loader />
+          </Box>
+        )}
       </Box>
       {/* Choices */}
       <Box>{questionType(currentQuestion.type)}</Box>

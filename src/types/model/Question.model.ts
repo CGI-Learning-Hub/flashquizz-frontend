@@ -11,7 +11,7 @@ export interface Question {
   poll: boolean;
   points: boolean;
   questionText: string;
-  mediaFile: string;
-  mediaType: string;
+  mediaFile: string | null;
+  mediaType: string | null;
   choices: Choice[];
 }

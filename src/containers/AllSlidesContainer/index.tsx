@@ -12,7 +12,8 @@ import { QuestionItem, SlideIconWrapper, allSlidesContainerStyle, buttonStyle, l
 export const AllSlidesContainer: FC = () => {
   const { t } = useTranslation();
   const { questions, handleCreateQuestion, addSlideButtonRef } = useSlidesProvider();
-  const { currentQuestion, setCurrentQuestion, showFirstSlide, setShowFirstSlide } = useCurrentSlideProvider();
+  const { currentQuestion, setCurrentQuestion, showFirstSlide, setShowFirstSlide, setCurrentQuestionFile } =
+    useCurrentSlideProvider();
 
   return (
     <Paper sx={allSlidesContainerStyle} elevation={4}>
@@ -35,6 +36,7 @@ export const AllSlidesContainer: FC = () => {
               aria-label={t("flashquizz.slide.question") + " " + (index + 1)}
               onClick={() => {
                 setShowFirstSlide(false);
+                setCurrentQuestionFile(null);
                 setCurrentQuestion(question);
               }}
               isActive={question.id === currentQuestion?.id}>

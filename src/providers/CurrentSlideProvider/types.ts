@@ -13,10 +13,6 @@ export type CurrentSlideProviderContextType = {
   setCurrentQuestionFile: (file: File | null) => void;
   showFirstSlide: boolean;
   setShowFirstSlide: (show: boolean) => void;
-  hasTextZone: boolean;
-  hasMediaZone: boolean;
-  setHasTextZone: (value: SetStateAction<boolean>) => void;
-  setHasMediaZone: (value: SetStateAction<boolean>) => void;
   hasUploadFile: boolean;
   setHasUploadFile: (value: SetStateAction<boolean>) => void;
 };

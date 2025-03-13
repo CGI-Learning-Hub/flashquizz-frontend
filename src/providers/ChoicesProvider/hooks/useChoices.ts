@@ -8,6 +8,7 @@ export const useChoices = (
   currentQuestion: Question | null,
   setCurrentQuestion: (question: Question) => void,
   setCurrentQuestionType: (type: QUESTION_TYPE) => void,
+  setCurrentQuestionFile: (file: File | null) => void,
   t: TFunction,
 ) => {
   const [newChoiceTitle, setNewChoiceTitle] = useState("");
@@ -68,11 +69,13 @@ export const useChoices = (
 
   const handleChangeQuestionType = (newType: QUESTION_TYPE) => {
     setCurrentQuestionType(newType);
+    setCurrentQuestionFile(null);
 
     if (currentQuestion) {
       const updatedQuestion = {
         ...currentQuestion,
         type: newType,
+        mediaFile: "",
         choices:
           newType === QUESTION_TYPE.BOOLEAN
             ? [
@@ -90,6 +93,11 @@ export const useChoices = (
                 },
               ]
             : [],
+        ...(newType === QUESTION_TYPE.PRESENTATION && {
+          questionText: "",
+          mediaLink: "",
+          mediaType: "",
+        }),
       };
 
       setCurrentQuestion(updatedQuestion);
