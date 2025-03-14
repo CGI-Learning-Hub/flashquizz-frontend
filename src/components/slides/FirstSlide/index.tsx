@@ -1,4 +1,4 @@
-import { Box, Typography, useMediaQuery } from "@cgi-learning-hub/ui";
+import { Box, EllipsisWithTooltip, Typography, useMediaQuery } from "@cgi-learning-hub/ui";
 import { FC } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -39,9 +39,11 @@ export const FirstSlide: FC<FirstSlideProps> = ({ title }) => {
             </Box>
           </Box>
           <Box sx={{ padding: "2rem", width: "60%", marginBottom: "auto" }}>
-            <Typography variant="h1" fontSize={isLower1250 ? "1.5rem" : "2rem"}>
+            <EllipsisWithTooltip
+              typographyProps={{ fontSize: isLower1250 ? "1.5rem" : "2rem" }}
+              tooltipProps={{ placement: "bottom", arrow: true }}>
               {title}
-            </Typography>
+            </EllipsisWithTooltip>
           </Box>
           <CodeWrapper elevation={4} isLower1250={isLower1250}>
             <Box sx={{ display: "flex", alignItems: "center" }}>

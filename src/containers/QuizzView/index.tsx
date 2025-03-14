@@ -24,7 +24,9 @@ export const QuizzView: FC<QuizzViewProps> = () => {
   const { showFirstSlide } = useCurrentSlideProvider();
   const route = useRouter();
   const params = useParams();
-  const { data: quizz } = useGetOneQuizzQuery(params.quizzId as string);
+  const { data: quizz } = useGetOneQuizzQuery(params.quizzId as string, {
+    refetchOnMountOrArgChange: true,
+  });
 
   const handleMenuClick = () => {
     setSidebarOpen(true);
