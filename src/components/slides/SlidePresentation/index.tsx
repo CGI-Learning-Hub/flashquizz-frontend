@@ -138,7 +138,7 @@ export const SlidePresentation: FC<SlidePresentationProps> = () => {
             fullWidth
             multiline
             minRows={6}
-            maxRows={20}
+            maxRows={10}
             value={localText}
             onChange={event => setLocalText(event.target.value)}
             onBlur={() => handleChange("questionText", localText)}
@@ -147,7 +147,13 @@ export const SlidePresentation: FC<SlidePresentationProps> = () => {
               maxCharacters: MAX_CHARACTERS_QUESTION_TEXT,
             })}
             slotProps={{
-              htmlInput: { maxLength: MAX_CHARACTERS_QUESTION_TEXT },
+              htmlInput: {
+                maxLength: MAX_CHARACTERS_QUESTION_TEXT,
+                style: {
+                  flexGrow: 1, // prend la hauteur de son parent
+                  overflowY: "auto", // active le scroll lorsque le contenu dépasse la hauteur
+                },
+              },
             }}
           />
           <IconButton onClick={deleteTextZone} disableRipple={true} sx={iconButtonStyle}>

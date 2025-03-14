@@ -14,7 +14,6 @@ export const SlideWrapper = styled(Paper, {
   backgroundColor: theme.palette.background.paper,
   overflowY: "auto",
   ...(slidePresentation && {
-    overflowY: "visible",
     maxHeight: "530px",
     "@media (max-width: 1200px)": {
       maxHeight: "400px",
