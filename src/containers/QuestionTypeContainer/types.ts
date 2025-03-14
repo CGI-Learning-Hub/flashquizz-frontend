@@ -14,8 +14,8 @@ export interface QuestionTypeButtonConfig {
 }
 
 export const questionTypeButtons: QuestionTypeButtonConfig[] = [
+  { i18nKey: "flashquizz.question.type.multiple", icon: CheckBoxIcon, type: QUESTION_TYPE.MULTIPLE, zone: 1 },
+  { i18nKey: "flashquizz.question.type.unique", icon: RadioButtonCheckedIcon, type: QUESTION_TYPE.UNIQUE, zone: 1 },
+  { i18nKey: "flashquizz.question.type.boolean", icon: ToggleOffIcon, type: QUESTION_TYPE.BOOLEAN, zone: 1 },
   { i18nKey: "flashquizz.question.type.presentation", icon: TextFieldsIcon, type: QUESTION_TYPE.PRESENTATION, zone: 1 },
-  { i18nKey: "flashquizz.question.type.multiple", icon: CheckBoxIcon, type: QUESTION_TYPE.MULTIPLE, zone: 2 },
-  { i18nKey: "flashquizz.question.type.unique", icon: RadioButtonCheckedIcon, type: QUESTION_TYPE.UNIQUE, zone: 2 },
-  { i18nKey: "flashquizz.question.type.boolean", icon: ToggleOffIcon, type: QUESTION_TYPE.BOOLEAN, zone: 2 },
 ];

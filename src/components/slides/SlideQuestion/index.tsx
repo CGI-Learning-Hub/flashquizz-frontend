@@ -44,22 +44,11 @@ export const SlideQuestion: FC = () => {
 
   const [localTitle, setLocalTitle] = useState<string>(currentQuestion?.title ?? "");
   const [localQuestionText, setLocalQuestionText] = useState(currentQuestion?.questionText ?? "");
-  const [mediaUrl, setMediaUrl] = useState<string | null | undefined>(
-    currentQuestion?.mediaFile ? process.env.NEXT_PUBLIC_API_SERVER + "/files/" + currentQuestion.mediaFile : undefined,
-  );
 
   useEffect(() => {
     setLocalTitle(currentQuestion?.title ?? "");
     setLocalQuestionText(currentQuestion?.questionText ?? "");
     if (currentQuestion?.mediaFile?.startsWith("resteasy-reactive")) {
-      setMediaUrl(
-        currentQuestion?.mediaFile
-          ? process.env.NEXT_PUBLIC_API_SERVER + "/files/" + currentQuestion.mediaFile
-          : undefined,
-      );
-      setHasUploadFile(false);
-    } else {
-      setMediaUrl(currentQuestion?.mediaFile);
       setHasUploadFile(false);
     }
   }, [currentQuestion]);
@@ -76,7 +65,9 @@ export const SlideQuestion: FC = () => {
   };
 
   const handleFile = (fileEmit: File | null) => {
-    setHasUploadFile(true);
+    if (fileEmit) {
+      setHasUploadFile(true);
+    }
     setCurrentQuestionFile(fileEmit);
     setCurrentQuestion({
       ...currentQuestion,
@@ -122,7 +113,7 @@ export const SlideQuestion: FC = () => {
             ))}
           </Select>
         </FormControl>
-        <FormGroup row>
+        <FormGroup row sx={{ display: "flex" }}>
           <FormControlLabel
             control={<Switch checked={currentQuestion.poll} onChange={e => handleChange("poll", e.target.checked)} />}
             label={t("flashquizz.slide.question.poll")}
@@ -139,40 +130,48 @@ export const SlideQuestion: FC = () => {
           )}
         </FormGroup>
       </Box>
-      {/* Question */}
-      <Box sx={questionWrapperSx}>
-        <TextField
-          color="primary"
-          variant="outlined"
-          label={t("flashquizz.slide.question.label")}
-          fullWidth
-          value={localQuestionText}
-          onChange={e => setLocalQuestionText(e.target.value)}
-          onBlur={() => handleChange("questionText", localQuestionText)}
-        />
-      </Box>
       {/* Image Picker */}
-      <Box sx={imagePickerWrapperSx}>
-        {/* label */}
-        <Typography gutterBottom fontSize=".9rem" fontWeight="600" color="text.secondary">
-          {t("flashquizz.slide.question.add.image")}
-        </Typography>
-        {!hasUploadFile ? (
-          <ImagePicker
-            onFileChange={handleFile}
-            information={t("flashquizz.slide.question.media.information")}
-            initialFile={mediaUrl ?? ""}
-            maxSize={Number(environment.maxSizeFile)}
-            onDropRejected={handleError}
-          />
-        ) : (
-          <Box height="160px" width="160px" display="flex" justifyContent="center" alignItems="center">
-            <Loader />
+      <Box display="flex">
+        <Box sx={imagePickerWrapperSx}>
+          {/* label */}
+          <Typography gutterBottom fontSize=".9rem" fontWeight="600" color="text.secondary">
+            {t("flashquizz.slide.question.add.image")}
+          </Typography>
+          {!hasUploadFile ? (
+            <ImagePicker
+              onFileChange={handleFile}
+              information={t("flashquizz.slide.question.media.information")}
+              initialFile={
+                currentQuestion?.mediaFile
+                  ? process.env.NEXT_PUBLIC_API_SERVER + "/files/" + currentQuestion.mediaFile
+                  : undefined
+              }
+              maxSize={Number(environment.maxSizeFile)}
+              onDropRejected={handleError}
+            />
+          ) : (
+            <Box height="160px" width="160px" display="flex" justifyContent="center" alignItems="center">
+              <Loader />
+            </Box>
+          )}
+        </Box>
+        {/* Question */}
+        <Box display="flex" flexDirection="column" ml={2} flexGrow={1} marginTop="1.7rem">
+          <Box sx={questionWrapperSx}>
+            <TextField
+              color="primary"
+              variant="outlined"
+              label={t("flashquizz.slide.question.label")}
+              fullWidth
+              value={localQuestionText}
+              onChange={e => setLocalQuestionText(e.target.value)}
+              onBlur={() => handleChange("questionText", localQuestionText)}
+            />
           </Box>
-        )}
+          {/* Choices */}
+          <Box>{questionType(currentQuestion.type)}</Box>
+        </Box>
       </Box>
-      {/* Choices */}
-      <Box>{questionType(currentQuestion.type)}</Box>
     </Slide>
   );
 };

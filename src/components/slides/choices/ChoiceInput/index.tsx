@@ -14,6 +14,7 @@ export const ChoiceInput: FC<ChoiceInputProps> = ({ choice, handleChoiceTitleCha
 
   return (
     <TextField
+      id={`choice-input-${choice.id}`}
       color="primary"
       variant="outlined"
       fullWidth
