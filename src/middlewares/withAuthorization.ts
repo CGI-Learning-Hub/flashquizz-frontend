@@ -6,20 +6,17 @@ import type { LiteralUnion } from "next-auth/react";
 import { NextResponse } from "next/server";
 import type { NextMiddleware, NextRequest } from "next/server";
 
-import { getResolveProvider } from "@/auth.mapper";
+import { getHost, getResolveProvider } from "@/auth.mapper";
 
 interface AuthMiddlewareOptions extends NextAuthMiddlewareOptions {
   trustHost?: boolean;
 }
 
-const getHost = (req: NextRequest): string => {
-  return process.env.NEXTAUTH_URL ?? req.headers?.get("x-forwarded-host") ?? "http://localhost:3000";
-};
-
 type CsrfInfo = {
   csrfToken: string;
   setCookies: string[];
 };
+
 export const getCsrfInfo = async (req: NextRequest): Promise<CsrfInfo | null> => {
   try {
     const response = await fetch(`${getHost(req)}/api/auth/csrf`, {
@@ -54,9 +51,10 @@ const handleMiddleware = async (
 
   const errorPage = options?.pages?.error ?? "/api/auth/error";
 
-  options.trustHost ??= !!(process.env.NEXTAUTH_URL ?? process.env.AUTH_TRUST_HOST);
+  options.trustHost ??= !!(process.env[`${getResolveProvider(req.headers.get("host") ?? "")?.toUpperCase() ?? ""}_URL`] ?? process.env.AUTH_TRUST_HOST);
 
   options.secret ??= process.env.NEXTAUTH_SECRET;
+  
   const provider = getResolveProvider(req.headers.get("host") ?? "");
   if (!options.secret) {
     const errorUrl = new URL(`${basePath}${errorPage}`, origin);
@@ -124,6 +122,7 @@ export declare type WithAuthProviderArgs = [
 ];
 
 export const withAuth = (...args: WithAuthProviderArgs) => {
+
   if (!args.length || args[0] instanceof Request) {
     return handleMiddleware(...(args as Parameters<typeof handleMiddleware>));
   }
@@ -141,6 +140,7 @@ export const withAuth = (...args: WithAuthProviderArgs) => {
 
   const options: AuthMiddlewareOptions = args[0] as AuthMiddlewareOptions;
   return async (...args: Parameters<NextMiddleware>) => {
+    process.env.NEXTAUTH_URL = getHost(args[0]);
     return await handleMiddleware(args[0], options);
   };
 };

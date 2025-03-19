@@ -1,15 +1,18 @@
 import NextAuth from "next-auth";
-import type { NextAuthOptions } from "next-auth";
-import type { NextRequest } from "next/server";
 
 import { authOptions } from "@/auth.config";
+import { NextRequest } from "next/server";
+import { getHost } from "@/auth.mapper";
 
-type NextAuthAppRouteHandler = (request: NextRequest) => Promise<Response>;
+interface RouteHandlerContext {
+  params: { nextauth: string[] }
+}
 
-const createHandler = (options: NextAuthOptions): NextAuthAppRouteHandler => {
-  return NextAuth(options) as unknown as NextAuthAppRouteHandler;
-};
+// NextAuth from next-auth only returns 'any' so we bypass it
+/* eslint-disable @typescript-eslint/no-unsafe-return */
+async function auth(req: NextRequest, context: RouteHandlerContext) {
+  process.env.NEXTAUTH_URL = `${getHost(req)}`;
+  return await NextAuth(req, context, authOptions);
+}
 
-const handler = createHandler(authOptions);
-
-export { handler as GET, handler as POST };
+export { auth as GET, auth as POST };
