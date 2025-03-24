@@ -84,7 +84,6 @@ export const refreshAccessToken = async (token: JWT): Promise<RefreshAccessToken
   };
 };
 
-
 export const authOptions: AuthOptions = {
   debug: true,
   providers: (getProviders() ?? []).map(provider =>

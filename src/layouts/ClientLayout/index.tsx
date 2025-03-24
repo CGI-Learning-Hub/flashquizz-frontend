@@ -31,7 +31,10 @@ export const ClientLayout: FC<ClientLayoutProps> = ({ session, children }) => {
 
   useEffect(() => {
     if (session?.error === "RefreshAccessTokenError") {
-      return void signIn(getHostResolver(window.location.hostname), {  redirect: false, callbackUrl: window.location.origin });
+      return void signIn(getHostResolver(window.location.hostname), {
+        redirect: false,
+        callbackUrl: window.location.origin,
+      });
     }
     if (session?.token) {
       store.dispatch(setToken(session.token));

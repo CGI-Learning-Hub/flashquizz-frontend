@@ -1,11 +1,11 @@
 import NextAuth from "next-auth";
+import { NextRequest } from "next/server";
 
 import { authOptions } from "@/auth.config";
-import { NextRequest } from "next/server";
 import { getHost } from "@/auth.mapper";
 
 interface RouteHandlerContext {
-  params: { nextauth: string[] }
+  params: { nextauth: string[] };
 }
 
 // NextAuth from next-auth only returns 'any' so we bypass it

@@ -14,7 +14,7 @@ export const PreviewFile: FC<PreviewFileProps> = ({ question, previewUrl, onRese
 
   if (!question || !previewUrl || question.mediaFile === "" || question.mediaType === "") return null;
 
-  const fileType = question?.mediaType?.split("/")[0] as FILE_TYPE ?? "image";
+  const fileType = (question?.mediaType?.split("/")[0] as FILE_TYPE) ?? "image";
   const isImage = fileType === FILE_TYPE.IMAGE;
   const isVideo = fileType === FILE_TYPE.VIDEO;
   const isAudio = fileType === FILE_TYPE.AUDIO;

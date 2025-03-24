@@ -16,5 +16,9 @@ export const getHostResolver = (host: string): string => {
 };
 
 export const getHost = (req: NextRequest): string => {
-  return process.env[`${getResolveProvider(req.headers.get("host") ?? "")?.toUpperCase() ?? ""}_URL`] ?? req.headers?.get("x-forwarded-host") ?? "http://localhost:3000";
+  return (
+    process.env[`${getResolveProvider(req.headers.get("host") ?? "")?.toUpperCase() ?? ""}_URL`] ??
+    req.headers?.get("x-forwarded-host") ??
+    "http://localhost:3000"
+  );
 };

@@ -22,6 +22,7 @@
   "flashquizz.modal.create": "Créer",
   "flashquizz.modal.save": "Enregistrer",
   "flashquizz.modal.delete": "Supprimer",
+  "flashquizz.modal.confirm": "Confirmer",
   "flashquizz.modal.trash.quizz.title": "Supprimer les Flashquizz",
   "flashquizz.modal.trash.quizz.text": "Êtes-vous sûr(e) de vouloir mettre les Flashquizz sélectionnés à la corbeille ?",
   "flashquizz.modal.delete.quizz.title": "Supprimer définitivement les Flashquizz",
@@ -32,6 +33,9 @@
   "flashquizz.modal.delete.question.title": "Supprimer la question ?",
   "flashquizz.modal.delete.question.text.1": "Du contenu a déjà été crée sur cette question.", 
   "flashquizz.modal.delete.question.text.2": "Voulez-vous vraiment supprimer la question ?",
+  "flashquizz.modal.change.question.type.title": "Changer de type de question",
+  "flashquizz.modal.change.question.type.text.1": "Du contenu a déjà été crée sur cette question. Changer le type de question risque de risque de perdre du contenu.",
+  "flashquizz.modal.change.question.type.text.2": "Confirmez-vous le changement de type ?",
   
   "flashquizz.quizz.public": "Quiz public",
 

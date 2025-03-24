@@ -4,6 +4,8 @@ import { useState } from "react";
 import { QUESTION_TYPE } from "@/core/enum/questionType";
 import { Question } from "@/types/model/Question.model";
 
+import { createBooleanChoices, createChoices, resetMediaAndText } from "./utils";
+
 export const useChoices = (
   currentQuestion: Question | null,
   setCurrentQuestion: (question: Question) => void,
@@ -68,48 +70,69 @@ export const useChoices = (
   };
 
   const handleChangeQuestionType = (newType: QUESTION_TYPE) => {
+    if (!currentQuestion) return;
+
     setCurrentQuestionType(newType);
-    setCurrentQuestionFile(null);
 
-    if (currentQuestion) {
-      const updatedQuestion = {
-        ...currentQuestion,
-        type: newType,
-        mediaFile: "",
-        choices:
-          newType === QUESTION_TYPE.BOOLEAN
-            ? [
-                {
-                  title: t("flashquizz.slide.choice.true"),
-                  isCorrect: true,
-                  id: Date.now(),
-                  questionId: currentQuestion.id,
-                },
-                {
-                  title: t("flashquizz.slide.choice.false"),
-                  isCorrect: false,
-                  id: Date.now() + 1,
-                  questionId: currentQuestion.id,
-                },
-              ]
-            : newType === QUESTION_TYPE.MULTIPLE || newType === QUESTION_TYPE.UNIQUE
-              ? [
-                  {
-                    title: t("flashquizz.slide.choice.default"),
-                    isCorrect: newType === QUESTION_TYPE.UNIQUE,
-                    id: Date.now(),
-                    questionId: currentQuestion.id,
-                  },
-                ]
-              : [],
-        ...(newType === QUESTION_TYPE.PRESENTATION && {
-          questionText: "",
-          mediaLink: "",
-          mediaType: "",
-        }),
-      };
+    if (currentQuestion.type === QUESTION_TYPE.PRESENTATION) setCurrentQuestionFile(null);
+    switch (newType) {
+      case QUESTION_TYPE.MULTIPLE: {
+        const updatedQuestionMultiple = {
+          ...currentQuestion,
+          type: newType,
+          ...((currentQuestion.type === QUESTION_TYPE.BOOLEAN ||
+            currentQuestion.type === QUESTION_TYPE.PRESENTATION) && {
+            choices: createChoices(currentQuestion, false, t("flashquizz.slide.choice.default")),
+          }),
+          ...(currentQuestion.type === QUESTION_TYPE.PRESENTATION && resetMediaAndText()),
+        };
+        setCurrentQuestion(updatedQuestionMultiple);
+        break;
+      }
 
-      setCurrentQuestion(updatedQuestion);
+      case QUESTION_TYPE.BOOLEAN: {
+        const updatedQuestionBoolean = {
+          ...currentQuestion,
+          type: newType,
+          choices: createBooleanChoices(currentQuestion, t),
+          ...(currentQuestion.type === QUESTION_TYPE.PRESENTATION && resetMediaAndText()),
+        };
+        setCurrentQuestion(updatedQuestionBoolean);
+        break;
+      }
+
+      case QUESTION_TYPE.PRESENTATION: {
+        setCurrentQuestionFile(null);
+        const updatedQuestionPresentation = {
+          ...currentQuestion,
+          type: newType,
+          ...resetMediaAndText(),
+          choices: [],
+        };
+        setCurrentQuestion(updatedQuestionPresentation);
+        break;
+      }
+
+      case QUESTION_TYPE.UNIQUE: {
+        const updatedQuestionUnique = {
+          ...currentQuestion,
+          type: newType,
+          ...((currentQuestion.type === QUESTION_TYPE.BOOLEAN ||
+            currentQuestion.type === QUESTION_TYPE.PRESENTATION) && {
+            choices: createChoices(
+              currentQuestion,
+              newType === QUESTION_TYPE.UNIQUE,
+              t("flashquizz.slide.choice.default"),
+            ),
+          }),
+          ...(currentQuestion.type === QUESTION_TYPE.PRESENTATION && resetMediaAndText()),
+        };
+        setCurrentQuestion(updatedQuestionUnique);
+        break;
+      }
+
+      default:
+        break;
     }
   };
 
