@@ -47,7 +47,11 @@ export const CreateInitialQuestionFormData = (
       FIELD_CHOICES,
       JSON.stringify({
         choices: [
-          { title: t("flashquizz.slide.choice.default"), isCorrect: currentQuestionType === QUESTION_TYPE.UNIQUE },
+          {
+            title: `${t("flashquizz.slide.choice.default")} 1`,
+            isCorrect: currentQuestionType === QUESTION_TYPE.UNIQUE,
+          },
+          { title: `${t("flashquizz.slide.choice.default")} 2`, isCorrect: false },
         ],
       }),
     );
@@ -64,7 +68,7 @@ export const CreateQuestionFormData = (question: Question, questionFile: File | 
   formData.append(FIELD_POLL, question.poll.toString());
   formData.append(FIELD_POINTS, question.points.toString());
   formData.append(FIELD_QUESTION_TEXT, question.questionText);
-  if (!questionFile) {
+  if (!questionFile && !question.mediaFile) {
     formData.append(FIELD_DELETE_MEDIA_FILE, DEFAULT_TRUE);
   } else if (questionFile) {
     formData.append(FIELD_MEDIA_FILE, questionFile);

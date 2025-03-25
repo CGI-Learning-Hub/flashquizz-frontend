@@ -51,11 +51,11 @@ export const MultipleChoice: FC = () => {
           </Typography>
           {":"}
         </Typography>
-        {!currentQuestion.poll && currentQuestion.choices.length > 0 && (
+        {!currentQuestion.poll && !!currentQuestion.choices.length && !!correctAnswersCount && (
           <Typography
             gutterBottom
             fontSize=".9rem"
-            marginRight={currentQuestion.choices.length > 1 ? "5.5rem" : "2rem"}
+            marginRight={currentQuestion.choices.length > 2 ? "5.5rem" : "2rem"}
             color="grey.dark">
             {correctAnswersCount > 1
               ? t("flashquizz.slide.choice.right.label.many")
@@ -66,9 +66,9 @@ export const MultipleChoice: FC = () => {
 
       <FormGroupChoices row marginChoice={currentQuestion.choices.length > 0}>
         <FormGroup sx={radioGroupSx}>
-          {currentQuestion.choices.map(choice => (
+          {currentQuestion.choices.map((choice, index) => (
             <Box key={choice.id} sx={choiceWrapperSx}>
-              <ChoiceInput choice={choice} handleChoiceTitleChange={handleChoiceTitleChange} />
+              <ChoiceInput index={index} choice={choice} handleChoiceTitleChange={handleChoiceTitleChange} />
               {!currentQuestion.poll && (
                 <Checkbox
                   value={choice.id}
@@ -76,7 +76,7 @@ export const MultipleChoice: FC = () => {
                   onChange={() => setMultipleCorrectAnswer(choice.id)}
                 />
               )}
-              {currentQuestion.choices.length > 1 && (
+              {currentQuestion.choices.length > 2 && (
                 <IconButton onClick={() => handleDeleteChoice(choice.id)}>
                   <ClearIcon />
                 </IconButton>

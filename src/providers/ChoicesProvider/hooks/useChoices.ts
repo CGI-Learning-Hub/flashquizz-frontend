@@ -4,7 +4,7 @@ import { useState } from "react";
 import { QUESTION_TYPE } from "@/core/enum/questionType";
 import { Question } from "@/types/model/Question.model";
 
-import { createBooleanChoices, createChoices, resetMediaAndText } from "./utils";
+import { createBooleanChoices, createChoice, resetMediaAndText } from "./utils";
 
 export const useChoices = (
   currentQuestion: Question | null,
@@ -33,6 +33,7 @@ export const useChoices = (
       return newChoice;
     }
   };
+
   const handleAddUniqueChoice = () => {
     const trimmedTitle = newChoiceTitle.trim();
     if (trimmedTitle && currentQuestion) {
@@ -82,10 +83,15 @@ export const useChoices = (
           type: newType,
           ...((currentQuestion.type === QUESTION_TYPE.BOOLEAN ||
             currentQuestion.type === QUESTION_TYPE.PRESENTATION) && {
-            choices: createChoices(currentQuestion, false, t("flashquizz.slide.choice.default")),
+            choices: [
+              createChoice(currentQuestion, false, `${t("flashquizz.slide.choice.default")} 1`),
+              createChoice(currentQuestion, false, `${t("flashquizz.slide.choice.default")} 2`),
+            ],
           }),
-          ...(currentQuestion.type === QUESTION_TYPE.PRESENTATION && resetMediaAndText()),
         };
+        if (currentQuestion.type === QUESTION_TYPE.PRESENTATION) {
+          resetMediaAndText();
+        }
         setCurrentQuestion(updatedQuestionMultiple);
         break;
       }
@@ -95,8 +101,10 @@ export const useChoices = (
           ...currentQuestion,
           type: newType,
           choices: createBooleanChoices(currentQuestion, t),
-          ...(currentQuestion.type === QUESTION_TYPE.PRESENTATION && resetMediaAndText()),
         };
+        if (currentQuestion.type === QUESTION_TYPE.PRESENTATION) {
+          resetMediaAndText();
+        }
         setCurrentQuestion(updatedQuestionBoolean);
         break;
       }
@@ -106,9 +114,9 @@ export const useChoices = (
         const updatedQuestionPresentation = {
           ...currentQuestion,
           type: newType,
-          ...resetMediaAndText(),
           choices: [],
         };
+        resetMediaAndText();
         setCurrentQuestion(updatedQuestionPresentation);
         break;
       }
@@ -119,14 +127,15 @@ export const useChoices = (
           type: newType,
           ...((currentQuestion.type === QUESTION_TYPE.BOOLEAN ||
             currentQuestion.type === QUESTION_TYPE.PRESENTATION) && {
-            choices: createChoices(
-              currentQuestion,
-              newType === QUESTION_TYPE.UNIQUE,
-              t("flashquizz.slide.choice.default"),
-            ),
+            choices: [
+              createChoice(currentQuestion, false, `${t("flashquizz.slide.choice.default")} 1`),
+              createChoice(currentQuestion, false, `${t("flashquizz.slide.choice.default")} 2`),
+            ],
           }),
-          ...(currentQuestion.type === QUESTION_TYPE.PRESENTATION && resetMediaAndText()),
         };
+        if (currentQuestion.type === QUESTION_TYPE.PRESENTATION) {
+          resetMediaAndText();
+        }
         setCurrentQuestion(updatedQuestionUnique);
         break;
       }

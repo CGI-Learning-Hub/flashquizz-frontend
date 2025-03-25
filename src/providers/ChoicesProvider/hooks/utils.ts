@@ -8,14 +8,12 @@ export const resetMediaAndText = () => ({
   mediaType: null,
 });
 
-export const createChoices = (question: Question, isCorrect: boolean, title: string) => [
-  {
-    id: Date.now(),
-    title: title,
-    questionId: question.id,
-    isCorrect,
-  },
-];
+export const createChoice = (question: Question, isCorrect: boolean, title: string) => ({
+  id: Date.now(),
+  title: title,
+  questionId: question.id,
+  isCorrect,
+});
 
 export const createBooleanChoices = (question: Question, t: TFunction) => [
   {

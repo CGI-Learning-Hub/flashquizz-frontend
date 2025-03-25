@@ -44,12 +44,12 @@ export const UniqueChoice: FC = () => {
           </Typography>
           {":"}
         </Typography>
-        {!currentQuestion.poll && currentQuestion.choices.length > 0 && (
+        {!currentQuestion.poll && !!currentQuestion.choices.length && (
           <Typography
             gutterBottom
             fontSize=".9rem"
             color="grey.dark"
-            marginRight={currentQuestion.choices.length > 1 ? "5.5rem" : "2rem"}>
+            marginRight={currentQuestion.choices.length > 2 ? "5.5rem" : "2rem"}>
             {t("flashquizz.slide.choice.right.label")}
           </Typography>
         )}
@@ -57,13 +57,13 @@ export const UniqueChoice: FC = () => {
 
       <FormGroupChoices row marginChoice={currentQuestion.choices.length > 0}>
         <RadioGroup sx={radioGroupSx}>
-          {currentQuestion.choices.map(choice => (
-            <Box key={choice.id} sx={choiceWrapperSx}>
-              <ChoiceInput choice={choice} handleChoiceTitleChange={handleChoiceTitleChange} />
+          {currentQuestion.choices.map((choice, index) => (
+            <Box key={crypto.randomUUID()} sx={choiceWrapperSx}>
+              <ChoiceInput index={index} choice={choice} handleChoiceTitleChange={handleChoiceTitleChange} />
               {!currentQuestion.poll && (
                 <Radio value={choice.id} checked={choice.isCorrect} onClick={() => setUniqueCorrectAnswer(choice.id)} />
               )}
-              {currentQuestion.choices.length > 1 && (
+              {currentQuestion.choices.length > 2 && (
                 <IconButton onClick={() => handleDeleteChoice(choice.id)}>
                   <ClearIcon />
                 </IconButton>

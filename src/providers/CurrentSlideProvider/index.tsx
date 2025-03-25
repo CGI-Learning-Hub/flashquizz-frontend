@@ -45,8 +45,9 @@ export const CurrentSlideProvider: FC<CurrentSlideProviderProps> = ({ children }
   }, [showFirstSlide]);
 
   useEffect(() => {
-    if (lastCreatedOrderNumRef.current !== null && questions.length > 0) {
-      const newQuestion = questions.find(q => q.orderNum === lastCreatedOrderNumRef.current);
+    const lastCreatedOrderNum = lastCreatedOrderNumRef.current;
+    if (lastCreatedOrderNum !== null && questions.length > 0) {
+      const newQuestion = questions.find(q => q.orderNum > lastCreatedOrderNum);
       if (newQuestion) {
         setCurrentQuestion(newQuestion);
         setShowFirstSlide(false);
