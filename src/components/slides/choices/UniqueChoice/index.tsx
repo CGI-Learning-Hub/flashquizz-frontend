@@ -58,13 +58,28 @@ export const UniqueChoice: FC = () => {
       <FormGroupChoices row marginChoice={currentQuestion.choices.length > 0}>
         <RadioGroup sx={radioGroupSx}>
           {currentQuestion.choices.map((choice, index) => (
-            <Box key={crypto.randomUUID()} sx={choiceWrapperSx}>
+            <Box key={index} sx={choiceWrapperSx}>
               <ChoiceInput index={index} choice={choice} handleChoiceTitleChange={handleChoiceTitleChange} />
               {!currentQuestion.poll && (
-                <Radio value={choice.id} checked={choice.isCorrect} onClick={() => setUniqueCorrectAnswer(choice.id)} />
+                <Radio
+                  value={choice.id}
+                  checked={choice.isCorrect}
+                  onClick={() => setUniqueCorrectAnswer(choice.id)}
+                  onKeyDown={event => {
+                    if (event.key === "Enter") {
+                      setUniqueCorrectAnswer(choice.id);
+                    }
+                  }}
+                />
               )}
               {currentQuestion.choices.length > 2 && (
-                <IconButton onClick={() => handleDeleteChoice(choice.id)}>
+                <IconButton
+                  onClick={() => handleDeleteChoice(choice.id)}
+                  onKeyDown={event => {
+                    if (event.key === "Enter") {
+                      handleDeleteChoice(choice.id);
+                    }
+                  }}>
                   <ClearIcon />
                 </IconButton>
               )}

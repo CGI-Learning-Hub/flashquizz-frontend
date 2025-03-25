@@ -33,8 +33,8 @@ export const BooleanChoice: FC = () => {
       </Box>
       <FormGroup row sx={{ marginBottom: "1rem" }}>
         <RadioGroup sx={radioGroupSx}>
-          {currentQuestion.choices.map(choice => (
-            <Box key={choice.id} sx={choiceWrapperSx}>
+          {currentQuestion.choices.map((choice, index) => (
+            <Box key={index} sx={choiceWrapperSx}>
               <TextField
                 color="primary"
                 variant="outlined"
@@ -47,7 +47,16 @@ export const BooleanChoice: FC = () => {
                 }}
               />
               {!currentQuestion.poll && (
-                <Radio value={choice.id} checked={choice.isCorrect} onClick={() => setUniqueCorrectAnswer(choice.id)} />
+                <Radio
+                  value={choice.id}
+                  checked={choice.isCorrect}
+                  onClick={() => setUniqueCorrectAnswer(choice.id)}
+                  onKeyDown={event => {
+                    if (event.key === "Enter") {
+                      setUniqueCorrectAnswer(choice.id);
+                    }
+                  }}
+                />
               )}
             </Box>
           ))}

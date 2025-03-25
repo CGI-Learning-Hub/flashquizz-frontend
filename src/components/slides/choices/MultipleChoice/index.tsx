@@ -30,7 +30,6 @@ export const MultipleChoice: FC = () => {
     return currentQuestion.choices.filter(choice => choice.isCorrect).length;
   }, [currentQuestion?.choices]);
 
-  // Optionally, add new choice when pressing Enter
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (e.key === "Enter") {
       handleAddChoice();
@@ -67,17 +66,28 @@ export const MultipleChoice: FC = () => {
       <FormGroupChoices row marginChoice={currentQuestion.choices.length > 0}>
         <FormGroup sx={radioGroupSx}>
           {currentQuestion.choices.map((choice, index) => (
-            <Box key={choice.id} sx={choiceWrapperSx}>
+            <Box key={index} sx={choiceWrapperSx}>
               <ChoiceInput index={index} choice={choice} handleChoiceTitleChange={handleChoiceTitleChange} />
               {!currentQuestion.poll && (
                 <Checkbox
                   value={choice.id}
                   checked={choice.isCorrect}
                   onChange={() => setMultipleCorrectAnswer(choice.id)}
+                  onKeyDown={event => {
+                    if (event.key === "Enter") {
+                      setMultipleCorrectAnswer(choice.id);
+                    }
+                  }}
                 />
               )}
               {currentQuestion.choices.length > 2 && (
-                <IconButton onClick={() => handleDeleteChoice(choice.id)}>
+                <IconButton
+                  onClick={() => handleDeleteChoice(choice.id)}
+                  onKeyDown={event => {
+                    if (event.key === "Enter") {
+                      handleDeleteChoice(choice.id);
+                    }
+                  }}>
                   <ClearIcon />
                 </IconButton>
               )}
