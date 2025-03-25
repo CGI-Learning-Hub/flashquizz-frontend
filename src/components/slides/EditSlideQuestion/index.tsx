@@ -17,24 +17,18 @@ import { FileRejection } from "react-dropzone";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 
-import { Slide } from "@/components/slides/Slide";
+import { QuestionIcon } from "@/components/QuestionIcon";
+import { EditSlide } from "@/components/slides/EditSlide";
 import { timeOptions } from "@/core/const";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 import { useEnvironment } from "@/providers/EnvironmentProvider";
 import { Question } from "@/types/model/Question.model";
 
-import {
-  TitleIconWrapper,
-  formControlSx,
-  imagePickerWrapperSx,
-  questionParamWrapperSx,
-  questionWrapperSx,
-  titleWrapperSx,
-} from "./style";
+import { formControlSx, questionParamWrapperSx, questionWrapperSx, titleWrapperSx } from "./style";
 import { TimeOption } from "./types";
-import { icon, questionType } from "./utils";
+import { questionType } from "./utils";
 
-export const SlideQuestion: FC = () => {
+export const EditSlideQuestion: FC = () => {
   const { t } = useTranslation();
 
   const { currentQuestion, setCurrentQuestion, setCurrentQuestionFile, hasUploadFile, setHasUploadFile } =
@@ -81,10 +75,10 @@ export const SlideQuestion: FC = () => {
   };
 
   return (
-    <Slide hasDeleteButton={true}>
+    <EditSlide hasDeleteButton={true}>
       {/* Title */}
       <Box sx={titleWrapperSx}>
-        <TitleIconWrapper>{icon(currentQuestion.type)}</TitleIconWrapper>
+        <QuestionIcon questionType={currentQuestion.type} color="secondary" />
         <TextField
           color="primary"
           variant="standard"
@@ -130,48 +124,44 @@ export const SlideQuestion: FC = () => {
           )}
         </FormGroup>
       </Box>
-      {/* Image Picker */}
-      <Box display="flex">
-        <Box sx={imagePickerWrapperSx}>
-          {/* label */}
-          <Typography gutterBottom fontSize=".9rem" fontWeight="600" color="text.secondary">
-            {t("flashquizz.slide.question.add.image")}
-          </Typography>
-          {!hasUploadFile ? (
-            <ImagePicker
-              onFileChange={handleFile}
-              information={t("flashquizz.slide.question.media.information")}
-              initialFile={
-                currentQuestion?.mediaFile
-                  ? process.env.NEXT_PUBLIC_API_SERVER + "/files/" + currentQuestion.mediaFile
-                  : undefined
-              }
-              maxSize={Number(environment.maxSizeFile)}
-              onDropRejected={handleError}
-            />
-          ) : (
-            <Box height="160px" width="160px" display="flex" justifyContent="center" alignItems="center">
-              <Loader />
-            </Box>
-          )}
+      <Box display="flex" flexDirection="column">
+        <Box sx={questionWrapperSx}>
+          <TextField
+            color="primary"
+            variant="outlined"
+            label={t("flashquizz.slide.question.label")}
+            fullWidth
+            value={localQuestionText}
+            onChange={e => setLocalQuestionText(e.target.value)}
+            onBlur={() => handleChange("questionText", localQuestionText)}
+          />
         </Box>
-        {/* Question */}
-        <Box display="flex" flexDirection="column" ml={2} flexGrow={1} marginTop="1.7rem">
-          <Box sx={questionWrapperSx}>
-            <TextField
-              color="primary"
-              variant="outlined"
-              label={t("flashquizz.slide.question.label")}
-              fullWidth
-              value={localQuestionText}
-              onChange={e => setLocalQuestionText(e.target.value)}
-              onBlur={() => handleChange("questionText", localQuestionText)}
-            />
+        <Box display="flex" gap="2rem" flexGrow={1}>
+          <Box>
+            <Typography gutterBottom fontSize=".9rem" fontWeight="600" color="text.secondary">
+              {t("flashquizz.slide.question.add.image")}
+            </Typography>
+            {!hasUploadFile ? (
+              <ImagePicker
+                onFileChange={handleFile}
+                information={t("flashquizz.slide.question.media.information")}
+                initialFile={
+                  currentQuestion?.mediaFile
+                    ? process.env.NEXT_PUBLIC_API_SERVER + "/files/" + currentQuestion.mediaFile
+                    : undefined
+                }
+                maxSize={Number(environment.maxSizeFile)}
+                onDropRejected={handleError}
+              />
+            ) : (
+              <Box height="160px" width="160px" display="flex" justifyContent="center" alignItems="center">
+                <Loader />
+              </Box>
+            )}
           </Box>
-          {/* Choices */}
-          <Box>{questionType(currentQuestion.type)}</Box>
+          <Box flex="1">{questionType(currentQuestion.type)}</Box>
         </Box>
       </Box>
-    </Slide>
+    </EditSlide>
   );
 };

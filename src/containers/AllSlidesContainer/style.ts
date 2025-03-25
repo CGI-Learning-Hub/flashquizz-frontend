@@ -18,19 +18,29 @@ export const buttonStyle: SxProps = {
   whiteSpace: "nowrap",
 };
 
-interface QuestionItemProps {
+interface SlidePreviewItemProps {
   isActive: boolean;
 }
 
-export const QuestionItem = styled(Paper, {
+export const SlidePreviewItem = styled(Paper, {
   shouldForwardProp: prop => prop !== "isActive",
-})<QuestionItemProps>(({ theme, isActive }) => ({
+})<SlidePreviewItemProps>(({ theme, isActive }) => ({
   marginTop: "1rem",
-  width: "13.7rem",
-  height: "7.7rem",
-  border: `3px solid ${isActive ? theme.palette.secondary.main : "transparent"}`,
+  width: "13.6rem",
+  height: "7.65rem",
   cursor: "pointer",
   position: "relative",
+  "&::after": {
+    content: '""',
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    border: isActive ? `3px solid ${theme.palette.secondary.main}` : "none",
+    borderRadius: "4px",
+    pointerEvents: "none",
+  },
 }));
 
 export const listStyle: SxProps = {

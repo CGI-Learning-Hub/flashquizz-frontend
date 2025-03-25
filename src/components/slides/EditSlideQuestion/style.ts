@@ -8,10 +8,6 @@ export const titleWrapperSx: SxProps = {
   marginBottom: "2rem",
 };
 
-export const titleIconSx: SxProps = {
-  fontSize: "2rem",
-};
-
 export const TitleIconWrapper = styled(Box)(({ theme }) => ({
   color: theme.palette.secondary.main,
 }));
@@ -23,10 +19,6 @@ export const questionParamWrapperSx: SxProps = {
 };
 
 export const questionWrapperSx: SxProps = {
-  marginBottom: "1rem",
-};
-
-export const imagePickerWrapperSx: SxProps = {
   marginBottom: "1rem",
 };
 

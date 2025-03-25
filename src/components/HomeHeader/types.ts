@@ -1,3 +1,5 @@
+import { ReactNode } from "react";
+
 export interface HomeHeaderProps {
   title: string;
   onMenuClick: () => void;
@@ -5,8 +7,8 @@ export interface HomeHeaderProps {
   isVisibleButton: boolean;
   onActionClick: () => void;
   buttonText: string;
-  icon1?: React.ReactNode;
-  icon2?: React.ReactNode;
+  separatorIcon?: ReactNode;
+  buttonIcon?: ReactNode;
   padding: string;
 }
 

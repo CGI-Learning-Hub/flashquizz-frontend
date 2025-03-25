@@ -1,4 +1,4 @@
-import { TimeOption } from "@/components/slides/SlideQuestion/types";
+import { TimeOption } from "@/components/slides/EditSlideQuestion/types";
 
 export const METATITLE: string = "FlashQuizz";
 export const IMAGE_NOUVELLE_AQUITAINE: string = "images/logo_CRNA.png";

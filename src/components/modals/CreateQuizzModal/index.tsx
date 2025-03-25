@@ -1,7 +1,7 @@
+import { Theme } from "@cgi-learning-hub/theme";
 import { Box, Button, Dialog, FormControl, ImagePicker, InputLabel, TextField, Typography } from "@cgi-learning-hub/ui";
 import InfoIcon from "@mui/icons-material/InfoOutlined";
 import { IconButton, MenuItem, Select, SelectChangeEvent, Switch, Tooltip, useMediaQuery } from "@mui/material";
-import { Theme } from "node_modules/@cgi-learning-hub/theme/dist";
 import { ChangeEvent, FC, useEffect, useState } from "react";
 import { FileRejection } from "react-dropzone";
 import { useTranslation } from "react-i18next";

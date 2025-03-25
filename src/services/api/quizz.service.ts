@@ -4,6 +4,7 @@ import { MoveTrashPayload } from "@/types/payload/MoveTrashPayload";
 import { UpdateQuizzPayload } from "@/types/payload/UpdateQuizzPayload";
 import { AllQuizzResponse } from "@/types/response/AllQuizzResponse";
 
+import { Tags } from "../enum";
 import { emptySplitApi } from "./emptySplitApi.service";
 
 export const quizzApi = emptySplitApi.injectEndpoints({
@@ -37,9 +38,9 @@ export const quizzApi = emptySplitApi.injectEndpoints({
         return uniqueItems;
       },
       providesTags: (result, error, arg) => [
-        { type: "Quizz", id: `LIST_${arg.search}_${arg.deleted}` },
+        { type: Tags.QUIZZ, id: `LIST_${arg.search}_${arg.deleted}` },
         ...(result?.map(quizz => ({
-          type: "Quizz" as const,
+          type: Tags.QUIZZ as const,
           id: quizz.id,
         })) ?? []),
       ],

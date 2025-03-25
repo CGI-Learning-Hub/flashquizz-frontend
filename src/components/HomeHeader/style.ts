@@ -12,7 +12,7 @@ export const HomeHeaderWrapper = styled(Box, {
 })<HomeHeaderWrapperProps>(({ padding }) => ({
   display: "flex",
   flexDirection: "row",
-  justifyContent: "space-around",
+  justifyContent: "space-between",
   width: "100%",
   padding: padding,
 }));

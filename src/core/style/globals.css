@@ -18,7 +18,6 @@
 
   --toastify-text-color-light: var(--theme-palette-text-primary);
   --toastify-text-color-dark: var(--theme-palette-common-white);
-  
 }
 
 @font-face {

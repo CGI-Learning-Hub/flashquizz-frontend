@@ -1,24 +1,30 @@
+import { Box } from "@cgi-learning-hub/ui";
 import { FC } from "react";
 
+import { EditSlidePresentation } from "@/components/slides/EditSlidePresentation";
+import { EditSlideQuestion } from "@/components/slides/EditSlideQuestion";
 import { FirstSlide } from "@/components/slides/FirstSlide";
-import { SlidePresentation } from "@/components/slides/SlidePresentation";
-import { SlideQuestion } from "@/components/slides/SlideQuestion";
 import { QUESTION_TYPE } from "@/core/enum/questionType";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 
+import { firstSlideStyle } from "./style";
 import { SlideContainerProps } from "./types";
 
 export const SlideContainer: FC<SlideContainerProps> = ({ title }) => {
   const { currentQuestion, showFirstSlide } = useCurrentSlideProvider();
 
   if (showFirstSlide) {
-    return <FirstSlide title={title} />;
+    return (
+      <Box sx={firstSlideStyle}>
+        <FirstSlide title={title} />
+      </Box>
+    );
   }
 
   switch (currentQuestion?.type) {
     case QUESTION_TYPE.PRESENTATION:
-      return <SlidePresentation />;
+      return <EditSlidePresentation />;
     default:
-      return <SlideQuestion />;
+      return <EditSlideQuestion />;
   }
 };

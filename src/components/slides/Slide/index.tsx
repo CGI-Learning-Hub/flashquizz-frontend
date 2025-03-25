@@ -1,45 +1,58 @@
-import { Box, Button } from "@cgi-learning-hub/ui";
-import DeleteIcon from "@mui/icons-material/Delete";
-import { FC } from "react";
-import { useTranslation } from "react-i18next";
+import { Box, Typography } from "@cgi-learning-hub/ui";
+import { FC, useRef } from "react";
 
-import { AllModalContainer } from "@/containers/AllModalContainer";
-import { QUESTION_TYPE } from "@/core/enum/questionType";
-import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
-import { useModalProvider } from "@/providers/ModalProvider";
-import { ModalEnum } from "@/providers/ModalProvider/types";
+import { FilePreview } from "@/components/FilePreview";
+import { QuestionIcon } from "@/components/QuestionIcon";
+import { BackgroundSlide } from "@/components/SVG/BackgroundSlide";
 
-import { SlideWrapper, footerSlideStyle, slideContentStyle } from "./style";
+import { PaperStyled, QuestionIconContainer, fileStyle } from "./style";
 import { SlideProps } from "./types";
+import { useTransformedSizes } from "./useTransformedSizes";
 
-export const Slide: FC<SlideProps> = ({ children, hasDeleteButton = false, handleDelete }) => {
-  const { openModal } = useModalProvider();
-  const { currentQuestion } = useCurrentSlideProvider();
-  const { t } = useTranslation();
+export const Slide: FC<SlideProps> = ({ question }) => {
+  const parentSlideRef = useRef<HTMLDivElement>(null);
 
-  const defaultHandleDelete = () => {
-    openModal(ModalEnum.DELETE_QUESTION);
-  };
-
-  const onDelete = handleDelete ?? defaultHandleDelete;
+  const { slidePadding, titleFontSize, questionFontSize, questionIconSize } = useTransformedSizes(parentSlideRef);
 
   return (
-    <>
-      <SlideWrapper elevation={4} slidePresentation={currentQuestion?.type === QUESTION_TYPE.PRESENTATION}>
-        <Box
-          sx={{ ...slideContentStyle, height: currentQuestion?.type === QUESTION_TYPE.PRESENTATION ? "100%" : "none" }}
-          width={currentQuestion?.type === QUESTION_TYPE.PRESENTATION ? "calc(100% - 5px)" : "none"}>
-          {children}
+    <Box width="100%" height="100%" ref={parentSlideRef} position="absolute">
+      <PaperStyled elevation={4} padding={slidePadding}>
+        <Box display="flex" gap="2%" flexDirection="row" alignItems="center" height="fit-content">
+          <QuestionIconContainer iconSize={questionIconSize}>
+            <QuestionIcon width="100%" height="100%" questionType={question.type} color="secondary" />
+          </QuestionIconContainer>
+          <Typography variant="h1" fontSize={titleFontSize} color="secondary">
+            {question.title}
+          </Typography>
+          {/* <Box width="40px" height="40px" position="absolute" right="0" bottom="0" zIndex={1}>
+            <CircleTimer
+              size={timerSize}
+              strokeWidth={timerStrokeWidth}
+              fontSize={timerFontSize}
+              duration={question.time}
+              onComplete={() => {}}
+            />
+          </Box> */}
         </Box>
-        {hasDeleteButton && (
-          <Box sx={footerSlideStyle}>
-            <Button variant="outlined" color="primary" startIcon={<DeleteIcon />} onClick={onDelete}>
-              {t("flashquizz.delete")}
-            </Button>
+        <Box width="100%" display="flex" justifyContent="center" flex="1">
+          <Box
+            display="flex"
+            flexDirection="column"
+            alignContent="center"
+            alignItems="center"
+            justifyContent="space-evenly"
+            width="80%"
+            height="100%">
+            {question.questionText && <Typography fontSize={questionFontSize}>{question.questionText}</Typography>}
+            {question.mediaFile && (
+              <Box sx={fileStyle}>
+                <FilePreview question={question} isIntoSlidePreview />
+              </Box>
+            )}
           </Box>
-        )}
-      </SlideWrapper>
-      <AllModalContainer />
-    </>
+        </Box>
+        <BackgroundSlide width="20%" />
+      </PaperStyled>
+    </Box>
   );
 };

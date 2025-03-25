@@ -1,5 +1,24 @@
-export interface SlideProps {
-  children: React.ReactNode;
-  hasDeleteButton?: boolean;
-  handleDelete?: () => void;
-}
+import { Question } from "@/types/model/Question.model";
+
+export type SlideProps = {
+  question: Question;
+};
+
+export type PaperStyledProps = {
+  padding: number;
+};
+
+export type AllTransformedSizes = {
+  slidePadding: number;
+  titleFontSize: number;
+  questionFontSize: number;
+  questionIconSize: number;
+  flashQuizzFontSize: number;
+  timerSize: number;
+  timerStrokeWidth: number;
+  timerFontSize: number;
+};
+
+export type QuestionIconContainerProps = {
+  iconSize: number;
+};

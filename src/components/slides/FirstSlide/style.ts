@@ -1,45 +1,43 @@
-import { Card, Paper, SxProps, styled } from "@cgi-learning-hub/ui";
+import { Card, EllipsisWithTooltip, Paper, Stack, styled } from "@cgi-learning-hub/ui";
 
-export const firstSlideStyle: SxProps = {
-  display: "flex",
-  alignItems: "center",
-  flexGrow: 1,
-  height: "calc(100% - 1rem)",
-  margin: "0 1rem 1rem 1rem",
-};
+import { CodeWrapperProps, PaperStyledProps } from "./types";
 
 export const PaperStyled = styled(Paper, {
-  shouldForwardProp: prop => prop !== "themeGlobal",
-})<{ themeGlobal?: string }>(({ theme, themeGlobal }) => ({
+  shouldForwardProp: prop => prop !== "isFullWidth" && prop !== "padding",
+})<PaperStyledProps>(({ theme, isFullWidth, padding }) => ({
   display: "flex",
-  padding: "2rem",
-  width: "100%",
+  padding: padding,
+  width: isFullWidth ? "100%" : "auto",
+  height: isFullWidth ? "auto" : "100%",
   aspectRatio: "16 / 9",
-  maxHeight: "100%",
   position: "relative",
-  background: `url(/images/${themeGlobal}/slide_background.svg)`,
-  backgroundSize: "cover",
-  backgroundPosition: "center",
   backgroundColor: theme.palette.background.paper,
+  overflow: "hidden",
 }));
 
-export const imageLogoFirstSlide: SxProps = {
-  width: "6rem",
-  height: "6rem",
-};
-
-export const titleStyle = {
-  display: "flex",
-};
-
 export const CodeWrapper = styled(Card, {
-  shouldForwardProp: prop => prop !== "isLower1250",
-})<{ isLower1250?: boolean }>(({ isLower1250 }) => ({
-  padding: isLower1250 ? "1rem" : "2rem 2rem 1rem 2rem",
-  margin: "0 0 5% 5%",
+  shouldForwardProp: prop => prop !== "width" && prop !== "height" && prop !== "padding" && prop !== "marginLeft",
+})<CodeWrapperProps>(({ width, height, padding, marginLeft }) => ({
+  padding: padding,
+  marginLeft: marginLeft,
   display: "flex",
-  width: isLower1250 ? "200px" : "400px",
-  height: "auto",
+  minWidth: width,
+  maxWidth: width,
+  minHeight: height,
+  maxHeight: height,
   flexDirection: "column",
   justifyContent: "flex-end",
+}));
+
+export const QuizzTitle = styled(EllipsisWithTooltip)<{ fontSize: number }>(({ fontSize }) => ({
+  fontSize: fontSize,
+  lineHeight: "1.1",
+  display: "-webkit-box",
+  WebkitLineClamp: 2,
+  WebkitBoxOrient: "vertical",
+  paddingLeft: "1rem",
+}));
+
+export const Test = styled(Stack)<{ paddingLeft: number }>(({ paddingLeft }) => ({
+  paddingLeft: paddingLeft,
 }));

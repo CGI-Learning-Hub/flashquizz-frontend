@@ -2,6 +2,8 @@ import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
 import { RootState } from "@/stores/store";
 
+import { Tags } from "../enum";
+
 const baseUrl = process.env.NEXT_PUBLIC_API_SERVER;
 const baseQuery = fetchBaseQuery({
   baseUrl: baseUrl,
@@ -16,6 +18,6 @@ const baseQuery = fetchBaseQuery({
 
 export const emptySplitApi = createApi({
   baseQuery: baseQuery,
-  tagTypes: ["Quizz", "Question"],
+  tagTypes: Object.values(Tags),
   endpoints: () => ({}),
 });

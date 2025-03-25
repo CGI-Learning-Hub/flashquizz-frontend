@@ -1,3 +1,4 @@
+import { Tags } from "@/services/enum";
 import { Question } from "@/types/model/Question.model";
 import { CreateQuestionPayload } from "@/types/payload/CreateQuestionPayload";
 import { DeleteQuestionPayload } from "@/types/payload/DeleteQuestionPayload";
@@ -5,7 +6,8 @@ import { GetAllQuestionsPayload } from "@/types/payload/GetAllQuestionsPayload";
 import { GetQuestionByIdPayload } from "@/types/payload/GetQuestionByIdPayload";
 import { UpdateQuestionPayload } from "@/types/payload/UpdateQuestionPayload";
 
-import { emptySplitApi } from "./emptySplitApi.service";
+import { emptySplitApi } from "../emptySplitApi.service";
+import { transformQuestion, transformQuestions } from "./utils";
 
 export const questionApi = emptySplitApi.injectEndpoints({
   endpoints: builder => ({
@@ -13,14 +15,16 @@ export const questionApi = emptySplitApi.injectEndpoints({
       query: ({ quizzId }: GetAllQuestionsPayload) => {
         return `/quizz/${quizzId}/questions`;
       },
-      providesTags: ["Question"],
+      transformResponse: transformQuestions,
+      providesTags: [Tags.QUESTION],
     }),
 
     getQuestionById: builder.query<Question, GetQuestionByIdPayload>({
       query: ({ quizzId, questionId }: GetQuestionByIdPayload) => {
         return `/quizz/${quizzId}/questions/${questionId}`;
       },
-      providesTags: ["Question"],
+      transformResponse: transformQuestion,
+      providesTags: [Tags.QUESTION],
     }),
 
     createQuestion: builder.mutation<void, CreateQuestionPayload>({
@@ -29,7 +33,7 @@ export const questionApi = emptySplitApi.injectEndpoints({
         method: "POST",
         body,
       }),
-      invalidatesTags: ["Question"],
+      invalidatesTags: [Tags.QUESTION],
     }),
 
     updateQuestion: builder.mutation<void, UpdateQuestionPayload>({
@@ -38,7 +42,7 @@ export const questionApi = emptySplitApi.injectEndpoints({
         method: "PUT",
         body,
       }),
-      invalidatesTags: ["Question"],
+      invalidatesTags: [Tags.QUESTION],
     }),
 
     deleteQuestion: builder.mutation<void, DeleteQuestionPayload>({
@@ -46,7 +50,7 @@ export const questionApi = emptySplitApi.injectEndpoints({
         url: `/quizz/${quizzId}/questions/${questionId}`,
         method: "DELETE",
       }),
-      invalidatesTags: ["Question"],
+      invalidatesTags: [Tags.QUESTION],
     }),
   }),
 });

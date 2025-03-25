@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
 import { QUESTION_TYPE } from "@/core/enum/questionType";
-import { useCreateQuestionMutation, useGetAllQuestionQuery } from "@/services/api/question.service";
+import { useCreateQuestionMutation, useGetAllQuestionQuery } from "@/services/api/questions";
 import { Question } from "@/types/model/Question.model";
 
 import { CreateInitialQuestionFormData } from "../utils";

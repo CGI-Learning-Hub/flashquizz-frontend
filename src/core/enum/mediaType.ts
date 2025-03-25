@@ -1,4 +1,4 @@
-export enum FILE_TYPE {
+export enum MEDIA_TYPE {
   IMAGE = "image",
   VIDEO = "video",
   AUDIO = "audio",

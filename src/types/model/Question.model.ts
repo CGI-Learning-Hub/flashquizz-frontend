@@ -1,3 +1,4 @@
+import { MEDIA_TYPE } from "@/core/enum/mediaType";
 import { QUESTION_TYPE } from "@/core/enum/questionType";
 
 import { Choice } from "./Choice.model";
@@ -12,6 +13,7 @@ export interface Question {
   points: boolean;
   questionText: string;
   mediaFile: string | null;
-  mediaType: string | null;
+  mediaType: MEDIA_TYPE | null;
+  completeMediaType: string | null;
   choices: Choice[];
 }

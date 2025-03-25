@@ -1,78 +1,98 @@
-import { Box, EllipsisWithTooltip, Typography, useMediaQuery } from "@cgi-learning-hub/ui";
-import { FC } from "react";
+import { Box, EllipsisWithTooltip, Stack, Typography } from "@cgi-learning-hub/ui";
+import { FC, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { BackgroundSlide } from "@/components/SVG/BackgroundSlide";
+import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
 import { METATITLE } from "@/core/const";
 import { columnBoxStyle } from "@/core/style/boxStyles";
 import { FlashquizzColor } from "@/core/style/colors";
-import { useEnvironment } from "@/providers/EnvironmentProvider";
 
-import { CodeWrapper, PaperStyled, firstSlideStyle, imageLogoFirstSlide, titleStyle } from "./style";
+import { CodeWrapper, PaperStyled, Test } from "./style";
 import { FirstSlideProps } from "./types";
+import { useTransformedSizes } from "./useTransformedSizes";
 
-export const FirstSlide: FC<FirstSlideProps> = ({ title }) => {
+export const FirstSlide: FC<FirstSlideProps> = ({ title, isPreview = false }) => {
   const { t } = useTranslation();
-  const enviroment = useEnvironment();
-  const isLower1250 = useMediaQuery("(max-width: 1250px)");
+  const parentSlideRef = useRef<HTMLDivElement>(null);
+  const [isFullWidth, setIsFullWidth] = useState<boolean>(true);
+  const {
+    slidePadding,
+    logoSize,
+    flashQuizzFontSize,
+    quizzFontSize,
+    quizzWidth,
+    quizzPadding,
+    codeWrapperWidth,
+    codeWrapperHeight,
+    codeWrapperPadding,
+    codeWrapperMarginLeft,
+    codeWrapperCodeFontSize,
+    codeWrapperTextFontSize,
+    codeWrapperUrlFontSize,
+    textInfoFontSize,
+  } = useTransformedSizes(parentSlideRef, setIsFullWidth);
+
   return (
-    <Box sx={firstSlideStyle}>
-      <PaperStyled elevation={4} themeGlobal={enviroment.theme}>
+    <Box width="100%" height="100%" ref={parentSlideRef} position="relative">
+      <PaperStyled elevation={4} isFullWidth={isFullWidth} padding={slidePadding}>
         <Box sx={{ ...columnBoxStyle, justifyContent: "space-between" }}>
-          <Box sx={titleStyle}>
-            <Box
-              component="img"
-              sx={{
-                ...imageLogoFirstSlide,
-                width: isLower1250 ? "4rem" : "6rem",
-                height: isLower1250 ? "4rem" : "6rem",
-              }}
-              src="/images/logo.svg"
-              alt="FlashQuizz"
-            />
-            <Box sx={{ display: "flex", flexDirection: "column", justifyContent: "flex-end" }}>
-              <Typography
-                component="h2"
-                fontSize={`clamp(2rem, 1.5vw + 1.5rem, 2.5rem)`}
-                color={FlashquizzColor.DEFAULT}>
+          <Box display="flex">
+            <Stack width={logoSize} height={logoSize}>
+              <FlashQuizzLogo />
+            </Stack>
+            <Stack display="flex" flexDirection="column" justifyContent="flex-end">
+              <Typography component="h2" fontSize={flashQuizzFontSize} color={FlashquizzColor.DEFAULT}>
                 {METATITLE}
               </Typography>
-            </Box>
+            </Stack>
           </Box>
-          <Box sx={{ padding: "2rem", width: "60%", marginBottom: "auto" }}>
+          <Test width={quizzWidth} paddingLeft={quizzPadding}>
             <EllipsisWithTooltip
-              typographyProps={{ fontSize: isLower1250 ? "1.5rem" : "2rem" }}
+              typographyProps={{
+                whiteSpace: "wrap",
+                lineHeight: "1.1",
+                fontSize: quizzFontSize,
+                display: "-webkit-box",
+                sx: {
+                  display: "-webkit-box",
+                  WebkitLineClamp: 3,
+                  WebkitBoxOrient: "vertical",
+                },
+              }}
               tooltipProps={{ placement: "bottom", arrow: true }}>
               {title}
             </EllipsisWithTooltip>
-          </Box>
-          <CodeWrapper elevation={4} isLower1250={isLower1250}>
+          </Test>
+          <CodeWrapper
+            elevation={4}
+            width={codeWrapperWidth}
+            height={codeWrapperHeight}
+            padding={codeWrapperPadding}
+            marginLeft={codeWrapperMarginLeft}>
             <Box sx={{ display: "flex", alignItems: "center" }}>
-              <Typography fontSize={isLower1250 ? "1.2rem" : "2rem"} noWrap={true} width="50%" color="secondary.main">
+              <Typography fontSize={codeWrapperCodeFontSize} noWrap={true} width="50%" color="secondary.main">
                 {t("flashquizz.first.slide.code") + "\u00A0:"}
               </Typography>
-              <Typography
-                marginLeft="1rem"
-                fontSize={isLower1250 ? ".5rem" : ".7rem"}
-                width="50%"
-                color="text.secondary">
+              <Typography marginLeft="1rem" fontSize={codeWrapperTextFontSize} width="50%" color="text.secondary">
                 {t("flashquizz.first.slide.text.generate.code")}
               </Typography>
             </Box>
             <Box>
-              <Typography fontSize={isLower1250 ? ".5rem" : "1rem"} color="secondary.main">
+              <Typography fontSize={codeWrapperUrlFontSize} color="secondary.main">
                 {t("flashquizz.first.slide.url")}
               </Typography>
             </Box>
           </CodeWrapper>
-          <Box
-            width="40%"
-            borderRadius="0.5rem"
-            sx={{
-              backgroundColor: theme => theme.palette.background.paper,
-            }}>
-            <Typography fontSize={isLower1250 ? ".5rem" : "1rem"}>{t("flashquizz.first.slide.text")}</Typography>
+          <Box width="50%">
+            {!isPreview && (
+              <Typography fontStyle="italic" fontSize={textInfoFontSize}>
+                {t("flashquizz.first.slide.text")}
+              </Typography>
+            )}
           </Box>
         </Box>
+        <BackgroundSlide />
       </PaperStyled>
     </Box>
   );

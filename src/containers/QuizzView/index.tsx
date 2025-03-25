@@ -52,8 +52,8 @@ export const QuizzView: FC<QuizzViewProps> = () => {
         isVisibleButton={true}
         onActionClick={handlePresentationQuizz}
         buttonText={"flashquizz.presentation"}
-        icon1={<KeyboardArrowRightIcon sx={{ fontSize: " 2rem", color: theme => theme.palette.grey.main }} />}
-        icon2={<PlayCircleIcon sx={{ mr: 1 }} />}
+        separatorIcon={<KeyboardArrowRightIcon sx={{ fontSize: " 2rem", color: theme => theme.palette.grey.main }} />}
+        buttonIcon={<PlayCircleIcon sx={{ mr: 1 }} />}
         padding="0.5rem 1.5rem"
       />
       <ChoiceProvider>
@@ -61,7 +61,7 @@ export const QuizzView: FC<QuizzViewProps> = () => {
           <AllSlidesContainer />
         </Sidebar>
         <Box sx={quizzViewContainerStyle}>
-          <AllSlidesContainer />
+          <AllSlidesContainer quizzTitle={quizz?.title} />
           <Box sx={flex1BoxStyle}>
             {!showFirstSlide && <QuestionTypeContainer />}
             <SlideContainer title={quizz?.title} />

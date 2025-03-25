@@ -22,5 +22,10 @@ export const mediaStyle: SxProps = {
   overflow: "visible",
   alignItems: "center",
   justifyContent: "center",
-  position: "relative",
+};
+
+export const iconButtonStyle: SxProps = {
+  position: "absolute",
+  right: "-36px",
+  top: "-10px",
 };

@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
-import { useDeleteQuestionMutation } from "@/services/api/question.service";
+import { useDeleteQuestionMutation } from "@/services/api/questions";
 
 import {
   actionBtnStyle,

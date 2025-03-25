@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 
 import { CreateQuestionFormData } from "@/providers/SlidesProvider/utils";
-import { useUpdateQuestionMutation } from "@/services/api/question.service";
+import { useUpdateQuestionMutation } from "@/services/api/questions";
 import { Question } from "@/types/model/Question.model";
 
 import { areQuestionsEqual } from "../utils";
@@ -42,8 +42,8 @@ export const useAutoUpdateQuestion = (
           setCurrentQuestionFile(null);
           setCurrentQuestion({
             ...currentQuestion,
-            mediaFile: "",
-            mediaType: "",
+            mediaFile: null,
+            mediaType: null,
           });
           toast.error(t("flashquizz.notification.drop.file.question"));
         });

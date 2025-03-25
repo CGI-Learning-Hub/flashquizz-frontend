@@ -7,3 +7,12 @@ export const slideContainerStyle: SxProps = {
   minWidth: "30rem",
   marginBottom: "2rem",
 };
+
+export const firstSlideStyle: SxProps = {
+  display: "flex",
+  alignItems: "flex-start",
+  flexGrow: 1,
+  height: "calc(100% - 1rem)",
+  width: "100%",
+  margin: "0 1rem 1rem 1rem",
+};

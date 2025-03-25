@@ -6,22 +6,21 @@ import { FileRejection } from "react-dropzone";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 
-import { PreviewFile } from "@/components/PreviewFile";
-import { iconButtonStyle } from "@/components/PreviewFile/style";
+import { FilePreview } from "@/components/FilePreview";
+import { QuestionIcon } from "@/components/QuestionIcon";
 import { ChooseZoneModal } from "@/components/modals/ChooseZoneModal";
-import { Slide } from "@/components/slides/Slide";
+import { EditSlide } from "@/components/slides/EditSlide";
 import { MAX_CHARACTERS_QUESTION_TEXT, MAX_LENGTH_QUESTION } from "@/core/const";
 import { QUESTION_TYPE } from "@/core/enum/questionType";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 import { useEnvironment } from "@/providers/EnvironmentProvider";
 import { Question } from "@/types/model/Question.model";
 
-import { TitleIconWrapper, titleWrapperSx } from "../SlideQuestion/style";
-import { icon } from "../SlideQuestion/utils";
-import { addZoneStyle, mediaStyle } from "./style";
-import { SlidePresentationProps } from "./types";
+import { titleWrapperSx } from "../EditSlideQuestion/style";
+import { addZoneStyle, iconButtonStyle, mediaStyle } from "./style";
+import { EditSlidePresentationProps } from "./types";
 
-export const SlidePresentation: FC<SlidePresentationProps> = () => {
+export const EditSlidePresentation: FC<EditSlidePresentationProps> = () => {
   const { t } = useTranslation();
   const { currentQuestion, hasUploadFile, setCurrentQuestion, setCurrentQuestionFile, setHasUploadFile } =
     useCurrentSlideProvider();
@@ -62,7 +61,7 @@ export const SlidePresentation: FC<SlidePresentationProps> = () => {
 
   const deleteMediaZone = () => {
     setHasMediaZone(false);
-    onReset();
+    handleReset();
   };
 
   const createTextZone = () => {
@@ -84,8 +83,8 @@ export const SlidePresentation: FC<SlidePresentationProps> = () => {
       setHasUploadFile(true);
       setCurrentQuestion({
         ...currentQuestion,
-        mediaFile: file ? file.name : "",
-        mediaType: file ? file.type : "",
+        mediaFile: file ? file.name : null,
+        completeMediaType: file ? file.type : null,
       });
       setCurrentQuestionFile(file);
     }
@@ -96,7 +95,7 @@ export const SlidePresentation: FC<SlidePresentationProps> = () => {
       toast.error(t("flashquizz.notification.upload.large.image.error", { maxSizeFile: dislayMaxSizeFile }));
   };
 
-  const onReset = () => {
+  const handleReset = () => {
     setHasMediaZone(false);
     setCurrentQuestion({
       ...currentQuestion,
@@ -107,9 +106,9 @@ export const SlidePresentation: FC<SlidePresentationProps> = () => {
   };
 
   return (
-    <Slide hasDeleteButton={true}>
+    <EditSlide hasDeleteButton={true}>
       <Box sx={titleWrapperSx}>
-        <TitleIconWrapper>{icon(currentQuestion.type)}</TitleIconWrapper>
+        <QuestionIcon questionType={currentQuestion.type} color="secondary" />
         <TextField
           color="primary"
           variant="standard"
@@ -179,15 +178,7 @@ export const SlidePresentation: FC<SlidePresentationProps> = () => {
               </IconButton>
             </>
           ) : !hasUploadFile && currentQuestion.mediaFile ? (
-            <PreviewFile
-              question={currentQuestion}
-              previewUrl={
-                currentQuestion?.mediaFile
-                  ? process.env.NEXT_PUBLIC_API_SERVER + "/files/" + currentQuestion.mediaFile
-                  : null
-              }
-              onReset={onReset}
-            />
+            <FilePreview question={currentQuestion} handleReset={handleReset} />
           ) : (
             <Loader />
           )}
@@ -200,6 +191,6 @@ export const SlidePresentation: FC<SlidePresentationProps> = () => {
         createTextZone={createTextZone}
         createMediaZone={createMediaZone}
       />
-    </Slide>
+    </EditSlide>
   );
 };

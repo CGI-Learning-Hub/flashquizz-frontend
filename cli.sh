@@ -75,12 +75,16 @@ lint() {
   docker-compose run --rm -u "$USER_UID:$GROUP_GID" app pnpm run lint
 }
 
+checkTypes() {
+  docker-compose run --rm -u "$USER_UID:$GROUP_GID" app pnpm run check-types
+}
+
 fixLint() {
   docker-compose run --rm -u "$USER_UID:$GROUP_GID" app pnpm run fix
 }
 
 format() {
-  docker-compose run --rm -u "$USER_UID:$GROUP_GID" app pnpm run format
+  docker-compose run --rm -u "$USER_UID:$GROUP_GID" app pnpm run format:write
 }
 
 for param in "$@"
@@ -121,6 +125,9 @@ do
       ;;
     lint)
       lint
+      ;;
+    checkTypes)
+      checkTypes
       ;;
     format)
       format

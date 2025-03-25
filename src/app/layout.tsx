@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { ReactNode } from "react";
 
 import { authOptions } from "@/auth.config";
+import { Theme } from "@/core/types";
 import { ClientLayout } from "@/layouts/ClientLayout";
 import { EnvironmentWrapper } from "@/providers/EnvironmentProvider/EnvironmentWrapper";
 import { Session } from "@/types";
@@ -22,7 +23,7 @@ export default async function RootLayout({
   const { logo, headerColor } = getHeaderInfos();
 
   const environment = {
-    theme: process.env.NEXT_PUBLIC_THEME ?? "default",
+    theme: (process.env.NEXT_PUBLIC_THEME ?? "default") as Theme,
     maxSizeFile: process.env.NEXT_PUBLIC_LIMIT_MAX_SIZE_FILE ?? "100000000",
     logo,
     headerColor,

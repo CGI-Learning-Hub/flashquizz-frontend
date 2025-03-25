@@ -3,13 +3,15 @@ import AddCircleIcon from "@mui/icons-material/AddCircle";
 import { FC } from "react";
 import { useTranslation } from "react-i18next";
 
-import { icon } from "@/components/slides/SlideQuestion/utils";
+import { FirstSlide } from "@/components/slides/FirstSlide";
+import { Slide } from "@/components/slides/Slide";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 import { useSlidesProvider } from "@/providers/SlidesProvider";
 
-import { QuestionItem, SlideIconWrapper, allSlidesContainerStyle, buttonStyle, listStyle } from "./style";
+import { SlidePreviewItem, allSlidesContainerStyle, buttonStyle, listStyle } from "./style";
+import { AllSlidesContainerProps } from "./types";
 
-export const AllSlidesContainer: FC = () => {
+export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle }) => {
   const { t } = useTranslation();
   const { questions, handleCreateQuestion, addSlideButtonRef } = useSlidesProvider();
   const { currentQuestion, setCurrentQuestion, showFirstSlide, setShowFirstSlide, setCurrentQuestionFile } =
@@ -19,18 +21,18 @@ export const AllSlidesContainer: FC = () => {
     <Paper sx={allSlidesContainerStyle} elevation={4}>
       <Box component="ul" sx={listStyle}>
         <Box component="li">
-          <QuestionItem
+          <SlidePreviewItem
             elevation={3}
             role="article"
             isActive={showFirstSlide}
             aria-label={t("flashquizz.slide.first.slide")}
             onClick={() => setShowFirstSlide(true)}>
-            FIRST SLIDE
-          </QuestionItem>
+            <FirstSlide title={quizzTitle} isPreview />
+          </SlidePreviewItem>
         </Box>
         {questions?.map((question, index) => (
           <Box component="li" key={question.id}>
-            <QuestionItem
+            <SlidePreviewItem
               elevation={3}
               role="article"
               aria-label={t("flashquizz.slide.question") + " " + (index + 1)}
@@ -40,8 +42,8 @@ export const AllSlidesContainer: FC = () => {
                 setCurrentQuestion(question);
               }}
               isActive={question.id === currentQuestion?.id}>
-              <SlideIconWrapper>{icon(question.type)}</SlideIconWrapper>
-            </QuestionItem>
+              <Slide question={question.id === currentQuestion?.id ? currentQuestion : question} />
+            </SlidePreviewItem>
           </Box>
         ))}
       </Box>
