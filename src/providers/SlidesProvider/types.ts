@@ -9,6 +9,7 @@ export interface SlidesProviderProps {
 
 export type SlidesProviderContextType = {
   questions: Question[];
+  setQuestions: (questions: Question[]) => void;
   quizzId: string;
   handleCreateQuestion: () => void;
   addSlideButtonRef: RefObject<HTMLButtonElement>;

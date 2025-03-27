@@ -7,9 +7,8 @@ import { Header } from "@/components/Header";
 import { MainView } from "@/containers/MainView";
 
 import { HomepageStyle, MainWrapper } from "./style";
-import { HomePageProps } from "./types";
 
-export const HomePage: FC<HomePageProps> = () => {
+export const HomePage: FC = () => {
   return (
     <Box sx={HomepageStyle}>
       <Header />

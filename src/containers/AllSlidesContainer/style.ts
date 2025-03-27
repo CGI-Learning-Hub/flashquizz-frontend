@@ -20,31 +20,6 @@ export const buttonStyle: SxProps = {
   whiteSpace: "nowrap",
 };
 
-interface SlidePreviewItemProps {
-  isActive: boolean;
-}
-
-export const SlidePreviewItem = styled(Paper, {
-  shouldForwardProp: prop => prop !== "isActive",
-})<SlidePreviewItemProps>(({ theme, isActive }) => ({
-  marginTop: "1rem",
-  width: "13.6rem",
-  height: "7.65rem",
-  cursor: "pointer",
-  position: "relative",
-  "&::after": {
-    content: '""',
-    position: "absolute",
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    border: isActive ? `3px solid ${theme.palette.secondary.main}` : "none",
-    borderRadius: "4px",
-    pointerEvents: "none",
-  },
-}));
-
 export const listStyle: SxProps = {
   listStyleType: "none",
   margin: "0",
@@ -60,3 +35,13 @@ export const SlideIconWrapper = styled(Box)(({ theme }) => ({
     fontSize: "1.5rem",
   },
 }));
+
+export const boxNumberAndSlide: SxProps = {
+  display: "flex",
+};
+
+export const numberStyle: SxProps = {
+  marginTop: "1rem",
+  width: "2.5rem",
+  textAlign: "center",
+};

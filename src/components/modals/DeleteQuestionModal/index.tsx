@@ -39,6 +39,7 @@ export const DeleteQuestionModal: FC<DeleteQuestionModalProps> = ({ open, onClos
       setCurrentQuestion(null);
     } catch (error) {
       toast.error(t("flashquizz.notification.error.delete.question"));
+      console.error("erreur lors de la suppression", error);
     }
     onClose();
   };

@@ -16,9 +16,8 @@ import { useTabsProvider } from "@/providers/TabsProvider";
 import { useGetOneQuizzQuery } from "@/services/api/quizz.service";
 
 import { SlideContainerWrapper, quizzViewContainerStyle, quizzViewWrapperStyle } from "./style";
-import { QuizzViewProps } from "./types";
 
-export const QuizzView: FC<QuizzViewProps> = () => {
+export const QuizzView: FC = () => {
   const [sidebarOpen, setSidebarOpen] = useState<boolean>(false);
   const { tabs, handleTab } = useTabsProvider();
   const { showFirstSlide } = useCurrentSlideProvider();

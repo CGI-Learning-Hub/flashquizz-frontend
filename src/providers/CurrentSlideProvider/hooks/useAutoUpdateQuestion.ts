@@ -1,3 +1,5 @@
+import { SerializedError } from "@reduxjs/toolkit";
+import { FetchBaseQueryError } from "@reduxjs/toolkit/query";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
@@ -37,7 +39,7 @@ export const useAutoUpdateQuestion = (
         questionId: questionId.toString(),
       })
         .unwrap()
-        .catch(error => {
+        .catch((error: FetchBaseQueryError | SerializedError) => {
           console.error("Erreur lors de la sauvegarde de la question:", error);
           setCurrentQuestionFile(null);
           setCurrentQuestion({

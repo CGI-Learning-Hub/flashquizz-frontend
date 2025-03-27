@@ -80,6 +80,7 @@
   "flashquizz.notification.error.delete.question": "An error occurred while deleting your question",
   "flashquizz.notification.success.delete.question": "Your question has been successfully deleted",
   "flashquizz.notification.drop.file.question": "An error occurred while saving your file.",
+  "flashquizz.notification.drag.and.drop.questions.list": "An error occurred while saving the new order of your questions.",
   
   "flashquizz.first.slide.code": "Code ",
   "flashquizz.first.slide.text.generate.code": "The code will be generated at the start of the quiz.",

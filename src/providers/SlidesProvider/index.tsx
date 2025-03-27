@@ -44,6 +44,7 @@ export const SlidesProvider: FC<SlidesProviderProps> = ({ children }) => {
     () => ({
       quizzId: quizzId,
       questions,
+      setQuestions,
       handleCreateQuestion,
       addSlideButtonRef,
       currentQuestionType,

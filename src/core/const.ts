@@ -31,3 +31,5 @@ export const DEFAULT_FALSE: string = "false";
 //Limit
 export const MAX_CHARACTERS_QUESTION_TEXT: number = 1700;
 export const MAX_LENGTH_QUESTION: number = 140;
+
+export const ONE = 1;

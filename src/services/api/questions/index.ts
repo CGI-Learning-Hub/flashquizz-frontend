@@ -5,6 +5,7 @@ import { DeleteQuestionPayload } from "@/types/payload/DeleteQuestionPayload";
 import { GetAllQuestionsPayload } from "@/types/payload/GetAllQuestionsPayload";
 import { GetQuestionByIdPayload } from "@/types/payload/GetQuestionByIdPayload";
 import { UpdateQuestionPayload } from "@/types/payload/UpdateQuestionPayload";
+import { UpdateQuestionsOrderPayload } from "@/types/payload/UpdateQuestionsOrderPayload";
 
 import { emptySplitApi } from "../emptySplitApi.service";
 import { transformQuestion, transformQuestions } from "./utils";
@@ -52,6 +53,15 @@ export const questionApi = emptySplitApi.injectEndpoints({
       }),
       invalidatesTags: [Tags.QUESTION],
     }),
+
+    updateQuestionsOrder: builder.mutation<void, UpdateQuestionsOrderPayload>({
+      query: ({ quizzId, questionId, newOrder }) => ({
+        url: `/quizz/${quizzId}/questions/${questionId}/order/`,
+        method: "POST",
+        body: newOrder,
+      }),
+      invalidatesTags: [Tags.QUESTION],
+    }),
   }),
 });
 
@@ -61,4 +71,5 @@ export const {
   useUpdateQuestionMutation,
   useGetQuestionByIdQuery,
   useDeleteQuestionMutation,
+  useUpdateQuestionsOrderMutation,
 } = questionApi;

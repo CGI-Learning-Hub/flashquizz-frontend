@@ -80,6 +80,7 @@
   "flashquizz.notification.error.delete.question": "Une erreur est survenue lors de la suppression de votre question",
   "flashquizz.notification.success.delete.question": "Votre question a bien été supprimée",
   "flashquizz.notification.drop.file.question": "Une erreur est survenue lors de l'enregistrement de votre fichier",
+  "flashquizz.notification.drag.and.drop.questions.list": "Une erreur est survenue lors de l'enregistrement du nouvel ordre de vos questions",
 
   "flashquizz.first.slide.code": "Code ",
   "flashquizz.first.slide.text.generate.code": "Le code sera généré au lancement du quiz",

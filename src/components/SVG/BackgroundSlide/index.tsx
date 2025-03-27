@@ -40,7 +40,7 @@ export const BackgroundSlide: FC<BackgroundSlideProps> = ({ width }) => {
         </g>
         <path d="M1203 318.116V0L671.809 470.108L1203 318.116Z" fill={main} />
         <g opacity="0.763963" filter="url(#filter1_f_1579_2235)">
-          <path d="M912.066 41.9951H1212.36L707.496 459.132L912.066 41.9951Z" fill="#0B0714" fill-opacity="0.316076" />
+          <path d="M912.066 41.9951H1212.36L707.496 459.132L912.066 41.9951Z" fill="#0B0714" fillOpacity="0.316076" />
         </g>
         <path d="M887.045 0H1203L671.809 470.108L887.045 0Z" fill={light} />
       </g>
@@ -52,8 +52,8 @@ export const BackgroundSlide: FC<BackgroundSlideProps> = ({ width }) => {
           width="614.886"
           height="523.514"
           filterUnits="userSpaceOnUse"
-          color-interpolation-filters="sRGB">
-          <feFlood flood-opacity="0" result="BackgroundImageFix" />
+          colorInterpolationFilters="sRGB">
+          <feFlood floodOpacity="0" result="BackgroundImageFix" />
           <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
           <feGaussianBlur stdDeviation="29.5151" result="effect1_foregroundBlur_1579_2235" />
         </filter>
@@ -64,8 +64,8 @@ export const BackgroundSlide: FC<BackgroundSlideProps> = ({ width }) => {
           width="640.203"
           height="552.471"
           filterUnits="userSpaceOnUse"
-          color-interpolation-filters="sRGB">
-          <feFlood flood-opacity="0" result="BackgroundImageFix" />
+          colorInterpolationFilters="sRGB">
+          <feFlood floodOpacity="0" result="BackgroundImageFix" />
           <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
           <feGaussianBlur stdDeviation="33.8336" result="effect1_foregroundBlur_1579_2235" />
         </filter>

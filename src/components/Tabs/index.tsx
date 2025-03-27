@@ -7,9 +7,8 @@ import { useTabsProvider } from "@/providers/TabsProvider";
 import { TabItem } from "@/providers/TabsProvider/types";
 
 import { TabNameStyle, TabWrapper, TabsWrapperStyle } from "./style";
-import { TabsProps } from "./types";
 
-export const Tabs: FC<TabsProps> = () => {
+export const Tabs: FC = () => {
   const { t } = useTranslation();
   const { selectedTab, handleTab, tabs } = useTabsProvider();
   const { resetSearch } = useQuizzProvider();

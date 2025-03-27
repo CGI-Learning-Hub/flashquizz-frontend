@@ -1,7 +1,7 @@
 import { Box, IconButton } from "@cgi-learning-hub/ui";
 import SearchIcon from "@mui/icons-material/Search";
 import { InputBase } from "@mui/material";
-import React, { FC } from "react";
+import { FC } from "react";
 import { useTranslation } from "react-i18next";
 
 import { SearchStyle, StyledInputBase } from "./style";

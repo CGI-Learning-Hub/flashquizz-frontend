@@ -45,22 +45,24 @@ export const CurrentSlideProvider: FC<CurrentSlideProviderProps> = ({ children }
   }, [showFirstSlide]);
 
   useEffect(() => {
-    const lastCreatedOrderNum = lastCreatedOrderNumRef.current;
-    if (lastCreatedOrderNum !== null && questions.length > 0) {
-      const newQuestion = questions.find(q => q.orderNum > lastCreatedOrderNum);
-      if (newQuestion) {
-        setCurrentQuestion(newQuestion);
-        setShowFirstSlide(false);
-        markQuestionForSelection(null);
+    if (questions.length > 0) {
+      const lastCreatedOrderNum = lastCreatedOrderNumRef.current;
+      if (lastCreatedOrderNum !== null && questions.length > 0) {
+        const newQuestion = questions.find(q => q.orderNum > lastCreatedOrderNum);
+        if (newQuestion) {
+          setCurrentQuestion(newQuestion);
+          setShowFirstSlide(false);
+          markQuestionForSelection(null);
 
-        setTimeout(() => {
-          if (addSlideButtonRef.current) {
-            addSlideButtonRef.current.scrollIntoView({
-              behavior: "smooth",
-              block: "center",
-            });
-          }
-        }, 100); // wait for the slide to be added and all composants are mounted
+          setTimeout(() => {
+            if (addSlideButtonRef.current) {
+              addSlideButtonRef.current.scrollIntoView({
+                behavior: "smooth",
+                block: "center",
+              });
+            }
+          }, 100); // wait for the slide to be added and all composants are mounted
+        }
       }
     }
   }, [questions]);

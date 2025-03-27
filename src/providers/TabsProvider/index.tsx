@@ -1,6 +1,6 @@
 import Bin from "@mui/icons-material/DeleteForever";
 import QuizIcon from "@mui/icons-material/Quiz";
-import React, { FC, createContext, useContext, useMemo, useState } from "react";
+import { FC, createContext, useContext, useMemo, useState } from "react";
 
 import { TabItem, TabsContextType, TabsProviderProps } from "./types";
 

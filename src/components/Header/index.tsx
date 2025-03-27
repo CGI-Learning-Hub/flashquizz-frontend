@@ -4,9 +4,8 @@ import { FC } from "react";
 import { useEnvironment } from "@/providers/EnvironmentProvider";
 
 import { HeaderImgContainer, HeaderWrapper, Img, ImgWrapper } from "./style";
-import { HeaderProps } from "./types";
 
-export const Header: FC<HeaderProps> = () => {
+export const Header: FC = () => {
   const environment = useEnvironment();
 
   return (

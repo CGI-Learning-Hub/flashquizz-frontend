@@ -18,9 +18,8 @@ import { Question } from "@/types/model/Question.model";
 
 import { titleWrapperSx } from "../EditSlideQuestion/style";
 import { addZoneStyle, iconButtonStyle, mediaStyle } from "./style";
-import { EditSlidePresentationProps } from "./types";
 
-export const EditSlidePresentation: FC<EditSlidePresentationProps> = () => {
+export const EditSlidePresentation: FC = () => {
   const { t } = useTranslation();
   const { currentQuestion, hasUploadFile, setCurrentQuestion, setCurrentQuestionFile, setHasUploadFile } =
     useCurrentSlideProvider();

@@ -9,9 +9,8 @@ import { SlidesProvider } from "@/providers/SlidesProvider";
 
 import { QuizzView } from "../QuizzView";
 import { quizzPageStyle } from "./style";
-import { QuizzPageProps } from "./types";
 
-export const QuizzPage: FC<QuizzPageProps> = () => {
+export const QuizzPage: FC = () => {
   return (
     <Box sx={quizzPageStyle}>
       <Header />

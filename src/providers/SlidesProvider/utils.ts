@@ -18,15 +18,10 @@ import {
 import { QUESTION_TYPE } from "@/core/enum/questionType";
 import { Question } from "@/types/model/Question.model";
 
-export const CreateInitialQuestionFormData = (
-  orderNum: number,
-  currentQuestionType: QUESTION_TYPE,
-  t: TFunction,
-): FormData => {
+export const CreateInitialQuestionFormData = (currentQuestionType: QUESTION_TYPE, t: TFunction): FormData => {
   const form = new FormData();
   form.append(FIELD_TITLE, "");
   form.append(FIELD_QUESTION_TYPE, currentQuestionType);
-  form.append(FIELD_ORDER_NUM, orderNum.toString());
   form.append(FIELD_TIME, DEFAULT_TIME);
   form.append(FIELD_POLL, DEFAULT_FALSE);
   form.append(FIELD_POINTS, DEFAULT_TRUE);

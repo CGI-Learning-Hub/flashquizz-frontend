@@ -11,7 +11,7 @@ import { ClientLayout } from "@/layouts/ClientLayout";
 const defaultTheme = createTheme();
 
 export const renderWithProviders = (ui: React.ReactElement, { ...renderOptions } = {}) => {
-  function Wrapper({ children }: PropsWithChildren<{}>) {
+  function Wrapper({ children }: PropsWithChildren) {
     const session = {
       user: { name: "", email: "", image: undefined },
       token: "coucou",
@@ -25,7 +25,7 @@ export const renderWithProviders = (ui: React.ReactElement, { ...renderOptions }
 };
 
 export const renderWithTheme = (ui: React.ReactElement, { ...renderOptions } = {}) => {
-  function Wrapper({ children }: PropsWithChildren<{}>) {
+  function Wrapper({ children }: PropsWithChildren) {
     return (
       <I18nextProvider i18n={getI18nProvider()} defaultNS="swarm">
         <ThemeProvider theme={defaultTheme}>
