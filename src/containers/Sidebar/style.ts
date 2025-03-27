@@ -1,7 +1,7 @@
 import { SxProps } from "@mui/material";
 
 export const SidebarStyle: SxProps = {
-  width: 250,
+  width: 300,
   padding: 2,
   display: "flex",
   flexDirection: "column",

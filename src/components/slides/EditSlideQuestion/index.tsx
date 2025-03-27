@@ -11,7 +11,7 @@ import {
   TextField,
   Typography,
 } from "@cgi-learning-hub/ui";
-import { Switch } from "@mui/material";
+import { Switch, useMediaQuery } from "@mui/material";
 import { FC, useEffect, useState } from "react";
 import { FileRejection } from "react-dropzone";
 import { useTranslation } from "react-i18next";
@@ -24,7 +24,7 @@ import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 import { useEnvironment } from "@/providers/EnvironmentProvider";
 import { Question } from "@/types/model/Question.model";
 
-import { formControlSx, questionParamWrapperSx, questionWrapperSx, titleWrapperSx } from "./style";
+import { formControlSx, questionWrapperSx, titleWrapperSx } from "./style";
 import { TimeOption } from "./types";
 import { questionType } from "./utils";
 
@@ -35,6 +35,7 @@ export const EditSlideQuestion: FC = () => {
     useCurrentSlideProvider();
   const environment = useEnvironment();
   const dislayMaxSizeFile = (Number(environment.maxSizeFile) / 1000000).toString();
+  const isSmallestScreen = useMediaQuery("(max-width: 950px)");
 
   const [localTitle, setLocalTitle] = useState<string>(currentQuestion?.title ?? "");
   const [localQuestionText, setLocalQuestionText] = useState(currentQuestion?.questionText ?? "");
@@ -91,7 +92,7 @@ export const EditSlideQuestion: FC = () => {
         />
       </Box>
       {/* Question param (Timer, Poll, Points) */}
-      <Box sx={questionParamWrapperSx}>
+      <Box sx={questionWrapperSx}>
         <FormControl sx={formControlSx}>
           <InputLabel id="time-select-label">{t("flashquizz.slide.question.timer.label")}</InputLabel>
           <Select
@@ -107,11 +108,18 @@ export const EditSlideQuestion: FC = () => {
             ))}
           </Select>
         </FormControl>
-        <FormGroup row sx={{ display: "flex" }}>
+        <FormGroup
+          row
+          sx={{
+            display: "flex",
+            flexDirection: isSmallestScreen ? "column" : "row",
+            alignItems: isSmallestScreen ? "flex-start" : "center",
+          }}>
           <FormControlLabel
             control={<Switch checked={currentQuestion.poll} onChange={e => handleChange("poll", e.target.checked)} />}
             label={t("flashquizz.slide.question.poll")}
             labelPlacement="start"
+            sx={{ ...(isSmallestScreen && { marginLeft: "0", flexWrap: "wrap" }) }}
           />
           {!currentQuestion.poll && (
             <FormControlLabel
@@ -120,6 +128,7 @@ export const EditSlideQuestion: FC = () => {
               }
               label={t("flashquizz.slide.question.points")}
               labelPlacement="start"
+              sx={{ ...(isSmallestScreen && { marginLeft: "0", flexWrap: "wrap" }) }}
             />
           )}
         </FormGroup>
@@ -136,7 +145,7 @@ export const EditSlideQuestion: FC = () => {
             onBlur={() => handleChange("questionText", localQuestionText)}
           />
         </Box>
-        <Box display="flex" gap="2rem" flexGrow={1}>
+        <Box display="flex" gap="2rem" flexGrow={1} flexDirection={isSmallestScreen ? "column" : "row"}>
           <Box>
             <Typography gutterBottom fontSize=".9rem" fontWeight="600" color="text.secondary">
               {t("flashquizz.slide.question.add.image")}

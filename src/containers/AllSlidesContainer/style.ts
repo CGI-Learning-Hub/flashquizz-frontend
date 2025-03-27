@@ -1,15 +1,17 @@
 import { Box, Paper, SxProps, styled } from "@cgi-learning-hub/ui";
 
-export const allSlidesContainerStyle: SxProps = {
+export const AllSlidesPaper = styled(Paper, {
+  shouldForwardProp: prop => prop !== "isSmallestScreen",
+})<{ isSmallestScreen: boolean }>(({ isSmallestScreen }) => ({
   display: "flex",
   flexDirection: "column",
-  width: "17.7rem",
+  width: isSmallestScreen ? "100%" : "17.7rem",
   alignItems: "center",
   maxHeight: "100%",
   minWidth: "0",
   flexShrink: "1",
   overflowY: "auto",
-};
+}));
 
 export const buttonStyle: SxProps = {
   marginTop: "1rem",

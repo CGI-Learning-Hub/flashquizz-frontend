@@ -1,5 +1,7 @@
 import { Box, SxProps, styled } from "@cgi-learning-hub/ui";
 
+import { Breakpoints } from "@/core/enum/breakpoints";
+
 /* eslint-disable @typescript-eslint/no-unsafe-return, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-explicit-any */
 const getThemeColor = (theme: any, path: string) => {
   return path.split(".").reduce((acc, part) => acc[part], theme.palette);
@@ -20,7 +22,7 @@ export const HeaderWrapper = styled(Box, {
 }));
 
 export const HeaderImgContainer: SxProps = {
-  maxWidth: "1400px",
+  maxWidth: Breakpoints.LARGE,
   width: "100%",
   height: "100%",
   padding: "0 1rem",

@@ -1,4 +1,4 @@
-import { Box, Button, Paper } from "@cgi-learning-hub/ui";
+import { Box, Button, useMediaQuery } from "@cgi-learning-hub/ui";
 import AddCircleIcon from "@mui/icons-material/AddCircle";
 import React, { FC, KeyboardEvent, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
@@ -12,7 +12,7 @@ import { ModalEnum } from "@/providers/ModalProvider/types";
 import { useSlidesProvider } from "@/providers/SlidesProvider";
 import { Question } from "@/types/model/Question.model";
 
-import { SlidePreviewItem, allSlidesContainerStyle, buttonStyle, listStyle } from "./style";
+import { AllSlidesPaper, SlidePreviewItem, buttonStyle, listStyle } from "./style";
 import { AllSlidesContainerProps } from "./types";
 
 export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle }) => {
@@ -22,6 +22,7 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle }) 
     useCurrentSlideProvider();
   const slideItemsRef = useRef<(HTMLElement | null)[]>([]);
   const { openModal } = useModalProvider();
+  const isSmallestScreen = useMediaQuery("(max-width: 950px)");
 
   useEffect(() => {
     slideItemsRef.current = new Array(questions.length + 1).fill(null) as (HTMLElement | null)[];
@@ -69,7 +70,7 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle }) 
   };
 
   return (
-    <Paper sx={allSlidesContainerStyle} elevation={4}>
+    <AllSlidesPaper isSmallestScreen={isSmallestScreen} elevation={isSmallestScreen ? 0 : 4}>
       <Box component="ul" sx={listStyle}>
         <Box
           component="li"
@@ -126,6 +127,6 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle }) 
           {t("flashquizz.slide.create.slide")}
         </Button>
       </Box>
-    </Paper>
+    </AllSlidesPaper>
   );
 };

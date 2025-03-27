@@ -1,4 +1,4 @@
-import { Box, Divider, Paper } from "@cgi-learning-hub/ui";
+import { Box, Divider, useMediaQuery } from "@cgi-learning-hub/ui";
 import { FC, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -8,7 +8,7 @@ import { QUESTION_TYPE } from "@/core/enum/questionType";
 import { useChoiceProvider } from "@/providers/ChoicesProvider";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 
-import { buttonListSx, dividerSx, selectorSx, zoneContainerSx } from "./style";
+import { ButtonList, SelectorQuestionType, dividerSx } from "./style";
 import { questionTypeButtons } from "./types";
 import { areFieldsFilled } from "./utils";
 
@@ -18,6 +18,7 @@ export const QuestionTypeContainer: FC = () => {
   const { handleChangeQuestionType } = useChoiceProvider();
   const [selectedQuestionType, setSelectedQuestionType] = useState<QUESTION_TYPE | null>(null);
   const [openModal, setOpenModal] = useState(false);
+  const isSmallestScreen = useMediaQuery("(max-width: 950px)");
   if (!currentQuestion) {
     return null;
   }
@@ -32,10 +33,10 @@ export const QuestionTypeContainer: FC = () => {
   const sortedButtons = [...questionTypeButtons].sort((a, b) => a.zone - b.zone);
 
   return (
-    <Paper sx={selectorSx} elevation={4}>
-      <Box component="ul" sx={buttonListSx}>
+    <SelectorQuestionType isSmallestScreen={isSmallestScreen} elevation={4}>
+      <ButtonList isSmallestScreen={isSmallestScreen}>
         {sortedButtons.map((btn, index) => (
-          <Box key={btn.type} sx={zoneContainerSx}>
+          <Box key={btn.type}>
             {/* Insert divider if zone changes */}
             {index > 0 && sortedButtons[index - 1].zone !== btn.zone && <Divider sx={dividerSx} />}
             <QuestionTypeButton
@@ -46,8 +47,8 @@ export const QuestionTypeContainer: FC = () => {
             />
           </Box>
         ))}
-      </Box>
+      </ButtonList>
       <ChangeQuestionTypeModal onClose={() => setOpenModal(false)} open={openModal} newType={selectedQuestionType} />
-    </Paper>
+    </SelectorQuestionType>
   );
 };

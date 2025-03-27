@@ -26,5 +26,4 @@ export const listElementSx: SxProps = {
   display: "flex",
   flexDirection: "column",
   alignItems: "center",
-  width: "100%",
 };

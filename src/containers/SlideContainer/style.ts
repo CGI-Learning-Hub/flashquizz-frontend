@@ -14,5 +14,5 @@ export const firstSlideStyle: SxProps = {
   flexGrow: 1,
   height: "calc(100% - 1rem)",
   width: "100%",
-  margin: "0 1rem 1rem 1rem",
+  padding: "0 1rem 1rem 1rem",
 };

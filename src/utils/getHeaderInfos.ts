@@ -12,6 +12,6 @@ export function getHeaderInfos() {
   if (!provider) return { logo: null, headerColor: null };
 
   const logo = process.env[`${provider.toUpperCase()}_LOGO`] || null;
-  const headerColor = process.env[`${provider.toUpperCase()}_COLOR`] || null;
+  const headerColor = process.env[`${provider.toUpperCase()}_HEADER_COLOR`] || null;
   return { logo, headerColor };
 }

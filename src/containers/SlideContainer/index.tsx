@@ -21,10 +21,8 @@ export const SlideContainer: FC<SlideContainerProps> = ({ title }) => {
     );
   }
 
-  switch (currentQuestion?.type) {
-    case QUESTION_TYPE.PRESENTATION:
-      return <EditSlidePresentation />;
-    default:
-      return <EditSlideQuestion />;
+  if (currentQuestion?.type === QUESTION_TYPE.PRESENTATION) {
+    return <EditSlidePresentation />;
   }
+  return <EditSlideQuestion />;
 };

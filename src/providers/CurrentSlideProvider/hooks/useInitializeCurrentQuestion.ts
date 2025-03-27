@@ -28,7 +28,7 @@ export const useInitializeCurrentQuestion = (
       return;
     }
     // On cherche la question courante dans la liste, avec un fallback sur la première question
-    const updatedQuestion = questions.find(q => q.id === currentQuestion.id) || firstQuestion;
+    const updatedQuestion = questions.find(q => q.id === currentQuestion.id) ?? firstQuestion;
 
     // Si la question a changé ou a été mise à jour, on la met à jour
     if (!areQuestionsEqual(currentQuestion, updatedQuestion)) {

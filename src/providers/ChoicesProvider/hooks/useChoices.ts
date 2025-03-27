@@ -2,6 +2,7 @@ import { TFunction } from "i18next";
 import { useState } from "react";
 
 import { QUESTION_TYPE } from "@/core/enum/questionType";
+import { Choice } from "@/types/model/Choice.model";
 import { Question } from "@/types/model/Question.model";
 
 import { createBooleanChoices, createChoice, resetMediaAndText } from "./utils";
@@ -125,13 +126,16 @@ export const useChoices = (
         const updatedQuestionUnique = {
           ...currentQuestion,
           type: newType,
-          ...((currentQuestion.type === QUESTION_TYPE.BOOLEAN ||
-            currentQuestion.type === QUESTION_TYPE.PRESENTATION) && {
-            choices: [
-              createChoice(currentQuestion, false, `${t("flashquizz.slide.choice.default")} 1`),
-              createChoice(currentQuestion, false, `${t("flashquizz.slide.choice.default")} 2`),
-            ],
-          }),
+          ...(currentQuestion.type === QUESTION_TYPE.BOOLEAN || currentQuestion.type === QUESTION_TYPE.PRESENTATION
+            ? {
+                choices: [
+                  createChoice(currentQuestion, true, `${t("flashquizz.slide.choice.default")} 1`),
+                  createChoice(currentQuestion, false, `${t("flashquizz.slide.choice.default")} 2`),
+                ],
+              }
+            : {
+                choices: chooseUniqueCorrectChoice(currentQuestion?.choices ?? []),
+              }),
         };
         if (currentQuestion.type === QUESTION_TYPE.PRESENTATION) {
           resetMediaAndText();
@@ -167,6 +171,19 @@ export const useChoices = (
       ...currentQuestion,
       choices: updatedChoices,
     });
+  };
+
+  const chooseUniqueCorrectChoice = (choices: Choice[]) => {
+    const firstCorrectIndex = choices.findIndex(choice => choice.isCorrect);
+
+    const correctIndex = firstCorrectIndex !== -1 ? firstCorrectIndex : 0;
+
+    return choices.map((choice, index) => ({
+      id: choice.id,
+      questionId: choice.questionId,
+      title: choice.title,
+      isCorrect: index === correctIndex,
+    }));
   };
 
   return {

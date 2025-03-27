@@ -5,4 +5,5 @@ export enum Breakpoints {
   LG = 992,
   XL = 1200,
   XXL = 1400,
+  LARGE = 1800,
 }

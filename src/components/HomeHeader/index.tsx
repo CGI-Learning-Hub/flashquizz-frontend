@@ -1,6 +1,6 @@
 import { Box, Button, Stack } from "@cgi-learning-hub/ui";
 import MenuIcon from "@mui/icons-material/Menu";
-import { IconButton } from "@mui/material";
+import { IconButton, useMediaQuery } from "@mui/material";
 import { FC } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -20,6 +20,7 @@ export const HomeHeader: FC<HomeHeaderProps> = ({
   padding,
 }) => {
   const { t } = useTranslation();
+  const isSmallestScreen = useMediaQuery("(max-width: 950px)");
 
   return (
     <HomeHeaderWrapper padding={padding}>
@@ -30,8 +31,8 @@ export const HomeHeader: FC<HomeHeaderProps> = ({
       </Box>
       <Stack display="flex" flexDirection="row" alignItems="center" gap=".5rem">
         <FlashQuizzLogo width="3rem" height="3rem" onClick={onHandleClick} />
-        {separatorIcon}
-        <Title>
+        {!isSmallestScreen && <>{separatorIcon}</>}
+        <Title sx={{ flex: 1 }}>
           <NavLink href="/" onClick={onHandleClick}>
             {title}
           </NavLink>

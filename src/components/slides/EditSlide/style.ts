@@ -1,24 +1,28 @@
 import { Paper, SxProps, styled } from "@cgi-learning-hub/ui";
 
-import { Breakpoints } from "@/core/enum/breakpoints";
-
 export const SlideWrapper = styled(Paper, {
-  shouldForwardProp: prop => prop !== "slidePresentation",
-})<{ slidePresentation?: boolean }>(({ theme, slidePresentation }) => ({
+  shouldForwardProp: prop => prop !== "isSlidePresentation",
+})<{ isSlidePresentation?: boolean }>(({ theme, isSlidePresentation }) => ({
   display: "flex",
   flexDirection: "column",
   flexGrow: 1,
-  maxHeight: Breakpoints.MD,
   padding: "1rem 2rem 2rem 2rem",
   margin: "0 1rem 2rem 0",
   backgroundColor: theme.palette.background.paper,
   overflowY: "auto",
-  ...(slidePresentation && {
+  ...(isSlidePresentation && {
     maxHeight: "530px",
     "@media (max-width: 1200px)": {
       maxHeight: "400px",
     },
   }),
+  ...(!isSlidePresentation && {
+    height: "fit-content",
+    maxHeight: "calc(100% - 2rem)",
+  }),
+  "@media (min-width: 950px)": {
+    marginInline: "1rem",
+  },
 }));
 
 export const slideContentStyle: SxProps = {

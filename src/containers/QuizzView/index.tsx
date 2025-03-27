@@ -1,6 +1,6 @@
 import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import PlayCircleIcon from "@mui/icons-material/PlayCircle";
-import { Box } from "@mui/material";
+import { Box, useMediaQuery } from "@mui/material";
 import { useParams, useRouter } from "next/navigation";
 import { FC, useState } from "react";
 
@@ -9,13 +9,12 @@ import { AllSlidesContainer } from "@/containers/AllSlidesContainer";
 import { QuestionTypeContainer } from "@/containers/QuestionTypeContainer";
 import { Sidebar } from "@/containers/Sidebar";
 import { SlideContainer } from "@/containers/SlideContainer";
-import { flex1BoxStyle } from "@/core/style/boxStyles";
 import { ChoiceProvider } from "@/providers/ChoicesProvider";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 import { useTabsProvider } from "@/providers/TabsProvider";
 import { useGetOneQuizzQuery } from "@/services/api/quizz.service";
 
-import { quizzViewContainerStyle, quizzViewWrapperStyle } from "./style";
+import { SlideContainerWrapper, quizzViewContainerStyle, quizzViewWrapperStyle } from "./style";
 import { QuizzViewProps } from "./types";
 
 export const QuizzView: FC<QuizzViewProps> = () => {
@@ -27,6 +26,7 @@ export const QuizzView: FC<QuizzViewProps> = () => {
   const { data: quizz } = useGetOneQuizzQuery(params.quizzId as string, {
     refetchOnMountOrArgChange: true,
   });
+  const isSmallestScreen = useMediaQuery("(max-width: 950px)");
 
   const handleMenuClick = () => {
     setSidebarOpen(true);
@@ -61,11 +61,11 @@ export const QuizzView: FC<QuizzViewProps> = () => {
           <AllSlidesContainer />
         </Sidebar>
         <Box sx={quizzViewContainerStyle}>
-          <AllSlidesContainer quizzTitle={quizz?.title} />
-          <Box sx={flex1BoxStyle}>
+          {!isSmallestScreen && <AllSlidesContainer quizzTitle={quizz?.title} />}
+          <SlideContainerWrapper isSmallestScreen={isSmallestScreen}>
             {!showFirstSlide && <QuestionTypeContainer />}
             <SlideContainer title={quizz?.title} />
-          </Box>
+          </SlideContainerWrapper>
         </Box>
       </ChoiceProvider>
     </Box>

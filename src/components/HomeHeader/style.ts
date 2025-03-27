@@ -40,6 +40,8 @@ export const buttonStyle: SxProps = {
 };
 
 export const MenuButtonStyle: SxProps = {
+  display: "flex",
+  alignItems: "center",
   "@media (min-width: 950px)": {
     display: "none",
   },

@@ -16,6 +16,9 @@ export const questionParamWrapperSx: SxProps = {
   display: "flex",
   gap: "1rem",
   marginBottom: "1rem",
+  "@media (min-width: 950px)": {
+    flexDirection: "column",
+  },
 };
 
 export const questionWrapperSx: SxProps = {
