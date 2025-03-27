@@ -11,6 +11,7 @@ import { Sidebar } from "@/containers/Sidebar";
 import { SlideContainer } from "@/containers/SlideContainer";
 import { ChoiceProvider } from "@/providers/ChoicesProvider";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
+import { useQuizzProvider } from "@/providers/QuizzProvider";
 import { useTabsProvider } from "@/providers/TabsProvider";
 import { useGetOneQuizzQuery } from "@/services/api/quizz.service";
 
@@ -23,6 +24,7 @@ export const QuizzView: FC<QuizzViewProps> = () => {
   const { showFirstSlide } = useCurrentSlideProvider();
   const route = useRouter();
   const params = useParams();
+  const { refetch } = useQuizzProvider();
   const { data: quizz } = useGetOneQuizzQuery(params.quizzId as string, {
     refetchOnMountOrArgChange: true,
   });
@@ -38,6 +40,7 @@ export const QuizzView: FC<QuizzViewProps> = () => {
 
   const handleClick = () => {
     handleTab(tabs[0]);
+    refetch();
     route.push("/");
   };
 
