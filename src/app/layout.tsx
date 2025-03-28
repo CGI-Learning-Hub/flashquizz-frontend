@@ -8,7 +8,7 @@ import { Theme } from "@/core/types";
 import { ClientLayout } from "@/layouts/ClientLayout";
 import { EnvironmentWrapper } from "@/providers/EnvironmentProvider/EnvironmentWrapper";
 import { Session } from "@/types";
-import { getHeaderInfos } from "@/utils/getHeaderInfos";
+import { getPlatformInfos } from "@/utils/getPlatformInfos";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -20,10 +20,10 @@ export default async function RootLayout({
   const headersList = headers();
   const locale = headersList.get("x-default-locale") ?? "fr";
   const session: Session | null = await getServerSession(authOptions);
-  const { logo, headerColor } = getHeaderInfos();
+  const { logo, headerColor, theme } = getPlatformInfos();
 
   const environment = {
-    theme: (process.env.NEXT_PUBLIC_THEME ?? "default") as Theme,
+    theme: theme as Theme,
     maxSizeFile: process.env.NEXT_PUBLIC_LIMIT_MAX_SIZE_FILE ?? "100000000",
     logo,
     headerColor,
