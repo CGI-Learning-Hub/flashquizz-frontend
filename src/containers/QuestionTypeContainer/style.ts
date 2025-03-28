@@ -1,20 +1,18 @@
-import { Paper, SxProps, styled } from "@cgi-learning-hub/ui";
+import { SxProps, styled } from "@cgi-learning-hub/ui";
 
-export const SelectorQuestionType = styled(Paper, {
-  shouldForwardProp: prop => prop !== "isSmallestScreen",
-})<{ isSmallestScreen: boolean }>(({ isSmallestScreen }) => ({
+export const paperStyle: SxProps = {
   display: "flex",
-  flexDirection: isSmallestScreen ? "row" : "column",
+  flexDirection: "row",
   alignItems: "center",
-  marginInline: "1rem",
-  maxWidth: "5rem",
+  justifyContent: "center",
+  minWidth: "5rem",
+  width: "5rem",
   height: "fit-content",
-  maxHeight: "100%",
-  ...(isSmallestScreen && {
-    marginBottom: "1rem",
-    maxWidth: "100%",
-  }),
-}));
+  "@media (max-width: 950px)": {
+    flexDirection: "column",
+    width: "100%",
+  },
+};
 
 export const ButtonList = styled("ul", {
   shouldForwardProp: prop => prop !== "isSmallestScreen",

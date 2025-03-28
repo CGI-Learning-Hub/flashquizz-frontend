@@ -17,6 +17,19 @@ import {
   FIRST_SLIDE_MAX_QUIZZ_WIDTH,
   FIRST_SLIDE_MAX_TEXT_INFO_FONT_SIZE,
   FIRST_SLIDE_MAX_WIDTH,
+  FIRST_SLIDE_PREVIEW_CODE_WRAPPER_CODE_FONT_SIZE,
+  FIRST_SLIDE_PREVIEW_CODE_WRAPPER_HEIGHT,
+  FIRST_SLIDE_PREVIEW_CODE_WRAPPER_MARGIN_LEFT,
+  FIRST_SLIDE_PREVIEW_CODE_WRAPPER_PADDING,
+  FIRST_SLIDE_PREVIEW_CODE_WRAPPER_TEXT_FONT_SIZE,
+  FIRST_SLIDE_PREVIEW_CODE_WRAPPER_URL_FONT_SIZE,
+  FIRST_SLIDE_PREVIEW_CODE_WRAPPER_WIDTH,
+  FIRST_SLIDE_PREVIEW_FLASH_QUIZZ_FONTSIZE,
+  FIRST_SLIDE_PREVIEW_LOGO_SIZE,
+  FIRST_SLIDE_PREVIEW_PADDING,
+  FIRST_SLIDE_PREVIEW_QUIZZ_FONTSIZE,
+  FIRST_SLIDE_PREVIEW_QUIZZ_PADDING,
+  FIRST_SLIDE_PREVIEW_QUIZZ_WIDTH,
   FIRST_SLIDE_RATIO,
 } from "./const";
 import { AllTransformedSizes } from "./types";
@@ -26,6 +39,7 @@ const transfomSize = (size: number, ratio: number): number => size * ratio;
 export const useTransformedSizes = (
   parentSlideRef: RefObject<HTMLDivElement>,
   setIsFullWidth: Dispatch<SetStateAction<boolean>>,
+  isPreview: boolean,
 ): AllTransformedSizes => {
   const [parentWidth, setParentWidth] = useState<number>(FIRST_SLIDE_MAX_WIDTH);
   const [parentHeight, setParentHeight] = useState<number>(FIRST_SLIDE_MAX_HEIGHT);
@@ -59,19 +73,41 @@ export const useTransformedSizes = (
   }, [parentWidth, parentHeight]);
 
   return {
-    slidePadding: transfomSize(FIRST_SLIDE_MAX_PADDING, sizeRatioToMaxWidth),
-    logoSize: transfomSize(FIRST_SLIDE_MAX_LOGO_SIZE, sizeRatioToMaxWidth),
-    flashQuizzFontSize: transfomSize(FIRST_SLIDE_MAX_FLASH_QUIZZ_FONTSIZE, sizeRatioToMaxWidth),
-    quizzFontSize: transfomSize(FIRST_SLIDE_MAX_QUIZZ_FONTSIZE, sizeRatioToMaxWidth),
-    quizzWidth: transfomSize(FIRST_SLIDE_MAX_QUIZZ_WIDTH, sizeRatioToMaxWidth),
-    quizzPadding: transfomSize(FIRST_SLIDE_MAX_QUIZZ_PADDING, sizeRatioToMaxWidth),
-    codeWrapperWidth: transfomSize(FIRST_SLIDE_MAX_CODE_WRAPPER_WIDTH, sizeRatioToMaxWidth),
-    codeWrapperHeight: transfomSize(FIRST_SLIDE_MAX_CODE_WRAPPER_HEIGHT, sizeRatioToMaxWidth),
-    codeWrapperPadding: transfomSize(FIRST_SLIDE_MAX_CODE_WRAPPER_PADDING, sizeRatioToMaxWidth),
-    codeWrapperMarginLeft: transfomSize(FIRST_SLIDE_MAX_CODE_WRAPPER_MARGIN_LEFT, sizeRatioToMaxWidth),
-    codeWrapperCodeFontSize: transfomSize(FIRST_SLIDE_MAX_CODE_WRAPPER_CODE_FONT_SIZE, sizeRatioToMaxWidth),
-    codeWrapperTextFontSize: transfomSize(FIRST_SLIDE_MAX_CODE_WRAPPER_TEXT_FONT_SIZE, sizeRatioToMaxWidth),
-    codeWrapperUrlFontSize: transfomSize(FIRST_SLIDE_MAX_CODE_WRAPPER_URL_FONT_SIZE, sizeRatioToMaxWidth),
+    slidePadding: isPreview ? FIRST_SLIDE_PREVIEW_PADDING : transfomSize(FIRST_SLIDE_MAX_PADDING, sizeRatioToMaxWidth),
+    logoSize: isPreview ? FIRST_SLIDE_PREVIEW_LOGO_SIZE : transfomSize(FIRST_SLIDE_MAX_LOGO_SIZE, sizeRatioToMaxWidth),
+    flashQuizzFontSize: isPreview
+      ? FIRST_SLIDE_PREVIEW_FLASH_QUIZZ_FONTSIZE
+      : transfomSize(FIRST_SLIDE_MAX_FLASH_QUIZZ_FONTSIZE, sizeRatioToMaxWidth),
+    quizzFontSize: isPreview
+      ? FIRST_SLIDE_PREVIEW_QUIZZ_FONTSIZE
+      : transfomSize(FIRST_SLIDE_MAX_QUIZZ_FONTSIZE, sizeRatioToMaxWidth),
+    quizzWidth: isPreview
+      ? FIRST_SLIDE_PREVIEW_QUIZZ_WIDTH
+      : transfomSize(FIRST_SLIDE_MAX_QUIZZ_WIDTH, sizeRatioToMaxWidth),
+    quizzPadding: isPreview
+      ? FIRST_SLIDE_PREVIEW_QUIZZ_PADDING
+      : transfomSize(FIRST_SLIDE_MAX_QUIZZ_PADDING, sizeRatioToMaxWidth),
+    codeWrapperWidth: isPreview
+      ? FIRST_SLIDE_PREVIEW_CODE_WRAPPER_WIDTH
+      : transfomSize(FIRST_SLIDE_MAX_CODE_WRAPPER_WIDTH, sizeRatioToMaxWidth),
+    codeWrapperHeight: isPreview
+      ? FIRST_SLIDE_PREVIEW_CODE_WRAPPER_HEIGHT
+      : transfomSize(FIRST_SLIDE_MAX_CODE_WRAPPER_HEIGHT, sizeRatioToMaxWidth),
+    codeWrapperPadding: isPreview
+      ? FIRST_SLIDE_PREVIEW_CODE_WRAPPER_PADDING
+      : transfomSize(FIRST_SLIDE_MAX_CODE_WRAPPER_PADDING, sizeRatioToMaxWidth),
+    codeWrapperMarginLeft: isPreview
+      ? FIRST_SLIDE_PREVIEW_CODE_WRAPPER_MARGIN_LEFT
+      : transfomSize(FIRST_SLIDE_MAX_CODE_WRAPPER_MARGIN_LEFT, sizeRatioToMaxWidth),
+    codeWrapperCodeFontSize: isPreview
+      ? FIRST_SLIDE_PREVIEW_CODE_WRAPPER_CODE_FONT_SIZE
+      : transfomSize(FIRST_SLIDE_MAX_CODE_WRAPPER_CODE_FONT_SIZE, sizeRatioToMaxWidth),
+    codeWrapperTextFontSize: isPreview
+      ? FIRST_SLIDE_PREVIEW_CODE_WRAPPER_TEXT_FONT_SIZE
+      : transfomSize(FIRST_SLIDE_MAX_CODE_WRAPPER_TEXT_FONT_SIZE, sizeRatioToMaxWidth),
+    codeWrapperUrlFontSize: isPreview
+      ? FIRST_SLIDE_PREVIEW_CODE_WRAPPER_URL_FONT_SIZE
+      : transfomSize(FIRST_SLIDE_MAX_CODE_WRAPPER_URL_FONT_SIZE, sizeRatioToMaxWidth),
     textInfoFontSize: transfomSize(FIRST_SLIDE_MAX_TEXT_INFO_FONT_SIZE, sizeRatioToMaxWidth),
   };
 };

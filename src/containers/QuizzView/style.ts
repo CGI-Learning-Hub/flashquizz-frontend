@@ -1,4 +1,3 @@
-import { Box, styled } from "@cgi-learning-hub/ui";
 import { SxProps } from "@mui/material";
 
 import { Breakpoints } from "@/core/enum/breakpoints";
@@ -13,14 +12,20 @@ export const quizzViewWrapperStyle: SxProps = {
 export const quizzViewContainerStyle: SxProps = {
   display: "flex",
   flex: "1",
+  gap: "1rem",
+  padding: "1.5rem",
   overflowY: "hidden",
-  padding: ".5rem .5rem 0 .5rem",
+  "@media (max-width: 950px)": {
+    overflowY: "auto",
+  },
 };
 
-export const SlideContainerWrapper = styled(Box, {
-  shouldForwardProp: prop => prop !== "isSmallestScreen",
-})<{ isSmallestScreen: boolean }>(({ isSmallestScreen }) => ({
+export const containerWrapperStyle: SxProps = {
   flex: 1,
   display: "flex",
-  flexDirection: isSmallestScreen ? "column" : "row",
-}));
+  flexDirection: "row",
+  gap: "1rem",
+  "@media (max-width: 950px)": {
+    flexDirection: "column",
+  },
+};

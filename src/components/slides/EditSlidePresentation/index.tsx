@@ -1,6 +1,7 @@
-import { Box, Button, Dropzone, IconButton, Loader, TextField } from "@cgi-learning-hub/ui";
+import { Box, Button, Dropzone, IconButton, Loader, Paper, TextField } from "@cgi-learning-hub/ui";
 import AddCircleIcon from "@mui/icons-material/AddCircle";
 import CloseIcon from "@mui/icons-material/Close";
+import DeleteIcon from "@mui/icons-material/Delete";
 import { FC, useEffect, useState } from "react";
 import { FileRejection } from "react-dropzone";
 import { useTranslation } from "react-i18next";
@@ -9,21 +10,23 @@ import { toast } from "react-toastify";
 import { FilePreview } from "@/components/FilePreview";
 import { QuestionIcon } from "@/components/QuestionIcon";
 import { ChooseZoneModal } from "@/components/modals/ChooseZoneModal";
-import { EditSlide } from "@/components/slides/EditSlide";
+import { AllModalContainer } from "@/containers/AllModalContainer";
 import { MAX_CHARACTERS_QUESTION_TEXT, MAX_LENGTH_QUESTION } from "@/core/const";
 import { QUESTION_TYPE } from "@/core/enum/questionType";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 import { useEnvironment } from "@/providers/EnvironmentProvider";
+import { useModalProvider } from "@/providers/ModalProvider";
+import { ModalEnum } from "@/providers/ModalProvider/types";
 import { Question } from "@/types/model/Question.model";
 
-import { titleWrapperSx } from "../EditSlideQuestion/style";
-import { addZoneStyle, iconButtonStyle, mediaStyle } from "./style";
+import { addZoneStyle, iconButtonStyle, mediaStyle, paperStyle } from "./style";
 
 export const EditSlidePresentation: FC = () => {
   const { t } = useTranslation();
   const { currentQuestion, hasUploadFile, setCurrentQuestion, setCurrentQuestionFile, setHasUploadFile } =
     useCurrentSlideProvider();
-  const [openModal, setOpenModal] = useState(false);
+  const { openModal } = useModalProvider();
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const environment = useEnvironment();
   const dislayMaxSizeFile = (Number(environment.maxSizeFile) / 1000000).toString();
   const [localText, setLocalText] = useState<string>(currentQuestion?.questionText || "");
@@ -55,7 +58,7 @@ export const EditSlidePresentation: FC = () => {
 
   const createMediaZone = () => {
     setHasMediaZone(true);
-    setOpenModal(false);
+    setIsModalOpen(false);
   };
 
   const deleteMediaZone = () => {
@@ -65,7 +68,7 @@ export const EditSlidePresentation: FC = () => {
 
   const createTextZone = () => {
     setHasTextZone(true);
-    setOpenModal(false);
+    setIsModalOpen(false);
   };
 
   const deleteTextZone = () => {
@@ -104,9 +107,13 @@ export const EditSlidePresentation: FC = () => {
     setCurrentQuestionFile(null);
   };
 
+  const handleDeleteQuestion = () => {
+    openModal(ModalEnum.DELETE_QUESTION);
+  };
+
   return (
-    <EditSlide hasDeleteButton={true}>
-      <Box sx={titleWrapperSx}>
+    <Paper elevation={4} sx={paperStyle}>
+      <Box display="flex" alignItems="flex-end" gap="0.5rem">
         <QuestionIcon questionType={currentQuestion.type} color="secondary" />
         <TextField
           color="primary"
@@ -123,7 +130,11 @@ export const EditSlidePresentation: FC = () => {
       </Box>
       {!hasTextZone && !hasMediaZone && (
         <Box sx={addZoneStyle}>
-          <Button color="primary" variant="contained" startIcon={<AddCircleIcon />} onClick={() => setOpenModal(true)}>
+          <Button
+            color="primary"
+            variant="contained"
+            startIcon={<AddCircleIcon />}
+            onClick={() => setIsModalOpen(true)}>
             {t("flashquizz.slide.create.zone")}
           </Button>
         </Box>
@@ -183,13 +194,18 @@ export const EditSlidePresentation: FC = () => {
           )}
         </Box>
       )}
-
+      <Box display="flex" justifyContent="flex-end">
+        <Button variant="outlined" color="primary" startIcon={<DeleteIcon />} onClick={handleDeleteQuestion}>
+          {t("flashquizz.delete")}
+        </Button>
+      </Box>
+      <AllModalContainer />
       <ChooseZoneModal
-        open={openModal}
-        onClose={() => setOpenModal(false)}
+        open={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
         createTextZone={createTextZone}
         createMediaZone={createMediaZone}
       />
-    </EditSlide>
+    </Paper>
   );
 };

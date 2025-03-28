@@ -11,12 +11,19 @@ import {
   SLIDE_MAX_TIMER_STROKE_WIDTH,
   SLIDE_MAX_TITLE_FONT_SIZE,
   SLIDE_MAX_WIDTH,
+  SLIDE_PREVIEW_PADDING,
+  SLIDE_PREVIEW_QUESTION_FONT_SIZE,
+  SLIDE_PREVIEW_QUESTION_ICON_SIZE,
+  SLIDE_PREVIEW_TITLE_FONT_SIZE,
 } from "./const";
 import { AllTransformedSizes } from "./types";
 
 const transfomSize = (size: number, ratio: number): number => size * ratio;
 
-export const useTransformedSizes = (parentSlideRef: RefObject<HTMLDivElement>): AllTransformedSizes => {
+export const useTransformedSizes = (
+  parentSlideRef: RefObject<HTMLDivElement>,
+  isPreview: boolean,
+): AllTransformedSizes => {
   const [parentWidth, setParentWidth] = useState<number>(SLIDE_MAX_WIDTH);
   const [parentHeight, setParentHeight] = useState<number>(SLIDE_MAX_HEIGHT);
 
@@ -48,10 +55,16 @@ export const useTransformedSizes = (parentSlideRef: RefObject<HTMLDivElement>): 
   }, [parentWidth, parentHeight]);
 
   return {
-    slidePadding: transfomSize(SLIDE_MAX_PADDING, sizeRatioToMaxWidth),
-    titleFontSize: transfomSize(SLIDE_MAX_TITLE_FONT_SIZE, sizeRatioToMaxWidth),
-    questionFontSize: transfomSize(SLIDE_MAX_QUESTION_FONT_SIZE, sizeRatioToMaxWidth),
-    questionIconSize: transfomSize(SLIDE_MAX_QUESTION_ICON_SIZE, sizeRatioToMaxWidth),
+    slidePadding: isPreview ? SLIDE_PREVIEW_PADDING : transfomSize(SLIDE_MAX_PADDING, sizeRatioToMaxWidth),
+    titleFontSize: isPreview
+      ? SLIDE_PREVIEW_TITLE_FONT_SIZE
+      : transfomSize(SLIDE_MAX_TITLE_FONT_SIZE, sizeRatioToMaxWidth),
+    questionFontSize: isPreview
+      ? SLIDE_PREVIEW_QUESTION_FONT_SIZE
+      : transfomSize(SLIDE_MAX_QUESTION_FONT_SIZE, sizeRatioToMaxWidth),
+    questionIconSize: isPreview
+      ? SLIDE_PREVIEW_QUESTION_ICON_SIZE
+      : transfomSize(SLIDE_MAX_QUESTION_ICON_SIZE, sizeRatioToMaxWidth),
     flashQuizzFontSize: transfomSize(SLIDE_MAX_FLASH_QUIZZ_LOGO_SIZE, sizeRatioToMaxWidth),
     timerSize: transfomSize(SLIDE_MAX_TIMER_SIZE, sizeRatioToMaxWidth),
     timerStrokeWidth: transfomSize(SLIDE_MAX_TIMER_STROKE_WIDTH, sizeRatioToMaxWidth),

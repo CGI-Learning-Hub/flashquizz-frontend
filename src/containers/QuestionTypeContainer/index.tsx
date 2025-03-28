@@ -1,4 +1,4 @@
-import { Box, Divider, useMediaQuery } from "@cgi-learning-hub/ui";
+import { Box, Divider, Paper, useMediaQuery } from "@cgi-learning-hub/ui";
 import { FC, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -8,7 +8,7 @@ import { QUESTION_TYPE } from "@/core/enum/questionType";
 import { useChoiceProvider } from "@/providers/ChoicesProvider";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 
-import { ButtonList, SelectorQuestionType, dividerSx } from "./style";
+import { ButtonList, dividerSx, paperStyle } from "./style";
 import { questionTypeButtons } from "./types";
 import { areFieldsFilled } from "./utils";
 
@@ -33,7 +33,7 @@ export const QuestionTypeContainer: FC = () => {
   const sortedButtons = [...questionTypeButtons].sort((a, b) => a.zone - b.zone);
 
   return (
-    <SelectorQuestionType isSmallestScreen={isSmallestScreen} elevation={4}>
+    <Paper sx={paperStyle} elevation={4}>
       <ButtonList isSmallestScreen={isSmallestScreen}>
         {sortedButtons.map((btn, index) => (
           <Box key={btn.type}>
@@ -49,6 +49,6 @@ export const QuestionTypeContainer: FC = () => {
         ))}
       </ButtonList>
       <ChangeQuestionTypeModal onClose={() => setOpenModal(false)} open={openModal} newType={selectedQuestionType} />
-    </SelectorQuestionType>
+    </Paper>
   );
 };

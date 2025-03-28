@@ -37,7 +37,7 @@ export const SortableQuestionItem: FC<SortableQuestionItemProps> = ({
           setCurrentQuestionFile(null);
           setCurrentQuestion(question);
         }}>
-        <Slide question={question.id === currentQuestion?.id ? currentQuestion : question} />
+        <Slide question={question.id === currentQuestion?.id ? currentQuestion : question} isPreview />
       </SlidePreviewItem>
     </Box>
   );

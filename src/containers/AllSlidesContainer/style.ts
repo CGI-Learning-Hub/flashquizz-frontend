@@ -8,7 +8,6 @@ export const AllSlidesPaper = styled(Paper, {
   width: isSmallestScreen ? "100%" : "17.7rem",
   alignItems: "center",
   maxHeight: "100%",
-  minWidth: "0",
   flexShrink: "1",
   overflowY: "auto",
 }));

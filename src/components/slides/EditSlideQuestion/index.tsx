@@ -1,5 +1,6 @@
 import {
   Box,
+  Button,
   FormControl,
   FormControlLabel,
   FormGroup,
@@ -7,24 +8,28 @@ import {
   InputLabel,
   Loader,
   MenuItem,
+  Paper,
   Select,
+  Switch,
   TextField,
   Typography,
 } from "@cgi-learning-hub/ui";
-import { Switch, useMediaQuery } from "@mui/material";
+import DeleteIcon from "@mui/icons-material/Delete";
 import { FC, useEffect, useState } from "react";
 import { FileRejection } from "react-dropzone";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 
 import { QuestionIcon } from "@/components/QuestionIcon";
-import { EditSlide } from "@/components/slides/EditSlide";
+import { AllModalContainer } from "@/containers/AllModalContainer";
 import { timeOptions } from "@/core/const";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 import { useEnvironment } from "@/providers/EnvironmentProvider";
+import { useModalProvider } from "@/providers/ModalProvider";
+import { ModalEnum } from "@/providers/ModalProvider/types";
 import { Question } from "@/types/model/Question.model";
 
-import { formControlSx, questionWrapperSx, titleWrapperSx } from "./style";
+import { formControlSx, imageAndResponsesContainerStyle, paperStyle } from "./style";
 import { TimeOption } from "./types";
 import { questionType } from "./utils";
 
@@ -33,9 +38,9 @@ export const EditSlideQuestion: FC = () => {
 
   const { currentQuestion, setCurrentQuestion, setCurrentQuestionFile, hasUploadFile, setHasUploadFile } =
     useCurrentSlideProvider();
+  const { openModal } = useModalProvider();
   const environment = useEnvironment();
   const dislayMaxSizeFile = (Number(environment.maxSizeFile) / 1000000).toString();
-  const isSmallestScreen = useMediaQuery("(max-width: 950px)");
 
   const [localTitle, setLocalTitle] = useState<string>(currentQuestion?.title ?? "");
   const [localQuestionText, setLocalQuestionText] = useState(currentQuestion?.questionText ?? "");
@@ -75,10 +80,13 @@ export const EditSlideQuestion: FC = () => {
       toast.error(t("flashquizz.notification.upload.large.image.error", { maxSizeFile: dislayMaxSizeFile }));
   };
 
+  const handleDelete = () => {
+    openModal(ModalEnum.DELETE_QUESTION);
+  };
+
   return (
-    <EditSlide hasDeleteButton={true}>
-      {/* Title */}
-      <Box sx={titleWrapperSx}>
+    <Paper elevation={4} sx={paperStyle}>
+      <Box display="flex" alignItems="flex-end" gap="0.5rem">
         <QuestionIcon questionType={currentQuestion.type} color="secondary" />
         <TextField
           color="primary"
@@ -91,8 +99,7 @@ export const EditSlideQuestion: FC = () => {
           slotProps={{ htmlInput: { maxLength: 100 } }}
         />
       </Box>
-      {/* Question param (Timer, Poll, Points) */}
-      <Box sx={questionWrapperSx}>
+      <Box display="flex" gap={2} alignItems="center" flexWrap="wrap">
         <FormControl sx={formControlSx}>
           <InputLabel id="time-select-label">{t("flashquizz.slide.question.timer.label")}</InputLabel>
           <Select
@@ -101,26 +108,18 @@ export const EditSlideQuestion: FC = () => {
             label={t("flashquizz.slide.question.timer.label")}
             value={currentQuestion.time}
             onChange={e => handleChange("time", Number(e.target.value))}>
-            {timeOptions.map((option: TimeOption) => (
-              <MenuItem key={option.value} value={option.value}>
-                {t(option.i18nKey)}
+            {timeOptions.map((time: TimeOption) => (
+              <MenuItem key={time.value} value={time.value}>
+                {t(time.i18nKey)}
               </MenuItem>
             ))}
           </Select>
         </FormControl>
-        <FormGroup
-          row
-          sx={{
-            display: "flex",
-            marginTop: "1rem",
-            flexDirection: isSmallestScreen ? "column" : "row",
-            alignItems: isSmallestScreen ? "flex-start" : "center",
-          }}>
+        <FormGroup row>
           <FormControlLabel
             control={<Switch checked={currentQuestion.poll} onChange={e => handleChange("poll", e.target.checked)} />}
             label={t("flashquizz.slide.question.poll")}
             labelPlacement="start"
-            sx={{ ...(isSmallestScreen && { marginLeft: "0", flexWrap: "wrap" }) }}
           />
           {!currentQuestion.poll && (
             <FormControlLabel
@@ -129,49 +128,52 @@ export const EditSlideQuestion: FC = () => {
               }
               label={t("flashquizz.slide.question.points")}
               labelPlacement="start"
-              sx={{ ...(isSmallestScreen && { marginLeft: "0", flexWrap: "wrap" }) }}
             />
           )}
         </FormGroup>
       </Box>
-      <Box display="flex" flexDirection="column">
-        <Box sx={questionWrapperSx}>
-          <TextField
-            color="primary"
-            variant="outlined"
-            label={t("flashquizz.slide.question.label")}
-            fullWidth
-            value={localQuestionText}
-            onChange={e => setLocalQuestionText(e.target.value)}
-            onBlur={() => handleChange("questionText", localQuestionText)}
-          />
-        </Box>
-        <Box display="flex" gap="2rem" flexGrow={1} flexDirection={isSmallestScreen ? "column" : "row"}>
-          <Box>
-            <Typography gutterBottom fontSize=".9rem" fontWeight="600" color="text.secondary">
-              {t("flashquizz.slide.question.add.image")}
-            </Typography>
-            {!hasUploadFile ? (
-              <ImagePicker
-                onFileChange={handleFile}
-                information={t("flashquizz.slide.question.media.information")}
-                initialFile={
-                  currentQuestion?.mediaFile
-                    ? process.env.NEXT_PUBLIC_API_SERVER + "/files/" + currentQuestion.mediaFile
-                    : undefined
-                }
-                maxSize={Number(environment.maxSizeFile)}
-                onDropRejected={handleError}
-              />
-            ) : (
-              <Box height="160px" width="160px" display="flex" justifyContent="center" alignItems="center">
-                <Loader />
-              </Box>
-            )}
-          </Box>
-          <Box flex="1">{questionType(currentQuestion.type)}</Box>
-        </Box>
+      <Box>
+        <TextField
+          color="primary"
+          variant="outlined"
+          label={t("flashquizz.slide.question.label")}
+          fullWidth
+          value={localQuestionText}
+          onChange={e => setLocalQuestionText(e.target.value)}
+          onBlur={() => handleChange("questionText", localQuestionText)}
+        />
       </Box>
-    </EditSlide>
+      <Box sx={imageAndResponsesContainerStyle}>
+        <Box>
+          <Typography gutterBottom fontSize=".9rem" fontWeight="600" color="text.secondary">
+            {t("flashquizz.slide.question.add.image")}
+          </Typography>
+          {!hasUploadFile ? (
+            <ImagePicker
+              onFileChange={handleFile}
+              information={t("flashquizz.slide.question.media.information")}
+              initialFile={
+                currentQuestion?.mediaFile
+                  ? process.env.NEXT_PUBLIC_API_SERVER + "/files/" + currentQuestion.mediaFile
+                  : undefined
+              }
+              maxSize={Number(environment.maxSizeFile)}
+              onDropRejected={handleError}
+            />
+          ) : (
+            <Box height={10} width={10} display="flex" justifyContent="center" alignItems="center">
+              <Loader />
+            </Box>
+          )}
+        </Box>
+        <Box flex="1">{questionType(currentQuestion.type)}</Box>
+      </Box>
+      <Box display="flex" justifyContent="flex-end">
+        <Button variant="outlined" color="primary" startIcon={<DeleteIcon />} onClick={handleDelete}>
+          {t("flashquizz.delete")}
+        </Button>
+      </Box>
+      <AllModalContainer />
+    </Paper>
   );
 };

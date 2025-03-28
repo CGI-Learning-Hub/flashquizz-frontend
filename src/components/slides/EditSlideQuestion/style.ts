@@ -1,30 +1,27 @@
-import { Box } from "@cgi-learning-hub/ui";
-import { SxProps, styled } from "@mui/material";
-
-export const titleWrapperSx: SxProps = {
-  display: "flex",
-  alignItems: "flex-end",
-  gap: "0.5rem",
-  marginBottom: "2rem",
-};
-
-export const TitleIconWrapper = styled(Box)(({ theme }) => ({
-  color: theme.palette.secondary.main,
-}));
-
-export const questionParamWrapperSx: SxProps = {
-  display: "flex",
-  gap: "1rem",
-  marginBottom: "1rem",
-  "@media (min-width: 950px)": {
-    flexDirection: "column",
-  },
-};
-
-export const questionWrapperSx: SxProps = {
-  marginBottom: "1rem",
-};
+import { SxProps } from "@mui/material";
 
 export const formControlSx: SxProps = {
   width: "16rem",
+};
+
+export const paperStyle: SxProps = {
+  display: "flex",
+  flexDirection: "column",
+  flexGrow: 1,
+  padding: "2rem",
+  marginBottom: "2rem",
+  backgroundColor: "background.paper",
+  overflowY: "auto",
+  gap: "2rem",
+  height: "fit-content",
+  maxHeight: "calc(100vh - 10rem)",
+};
+
+export const imageAndResponsesContainerStyle: SxProps = {
+  display: "flex",
+  gap: "2rem  ",
+  flexDirection: "row",
+  "@media (max-width: 950px)": {
+    flexDirection: "column",
+  },
 };

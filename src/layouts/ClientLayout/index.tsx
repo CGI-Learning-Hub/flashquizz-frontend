@@ -55,8 +55,7 @@ export const ClientLayout: FC<ClientLayoutProps> = ({ session, children }) => {
   return (
     <I18nextProvider i18n={getI18nProvider()} defaultNS="flashquizz">
       <Provider store={store}>
-        {/* eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-explicit-any */}
-        <ThemeProvider themeId={(environment.theme as any) ?? "default"}>
+        <ThemeProvider themeId={environment.theme}>
           <TabsProvider>
             <QuizzProvider>
               <QuizzSelectedProvider>

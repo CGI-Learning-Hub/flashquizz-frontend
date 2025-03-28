@@ -9,10 +9,13 @@ import { PaperStyled, QuestionIconContainer, fileStyle } from "./style";
 import { SlideProps } from "./types";
 import { useTransformedSizes } from "./useTransformedSizes";
 
-export const Slide: FC<SlideProps> = ({ question }) => {
+export const Slide: FC<SlideProps> = ({ question, isPreview = false }) => {
   const parentSlideRef = useRef<HTMLDivElement>(null);
 
-  const { slidePadding, titleFontSize, questionFontSize, questionIconSize } = useTransformedSizes(parentSlideRef);
+  const { slidePadding, titleFontSize, questionFontSize, questionIconSize } = useTransformedSizes(
+    parentSlideRef,
+    isPreview,
+  );
 
   return (
     <Box width="100%" height="100%" ref={parentSlideRef} position="absolute">
@@ -34,7 +37,7 @@ export const Slide: FC<SlideProps> = ({ question }) => {
             />
           </Box> */}
         </Box>
-        <Box width="100%" display="flex" justifyContent="center" flex="1">
+        <Box width="100%" height="80%" display="flex" justifyContent="center" flex="1">
           <Box
             display="flex"
             flexDirection="column"

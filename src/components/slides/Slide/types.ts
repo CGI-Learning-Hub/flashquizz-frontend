@@ -2,6 +2,7 @@ import { Question } from "@/types/model/Question.model";
 
 export type SlideProps = {
   question: Question;
+  isPreview?: boolean;
 };
 
 export type PaperStyledProps = {

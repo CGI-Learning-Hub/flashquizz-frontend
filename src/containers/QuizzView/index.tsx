@@ -15,7 +15,7 @@ import { useQuizzProvider } from "@/providers/QuizzProvider";
 import { useTabsProvider } from "@/providers/TabsProvider";
 import { useGetOneQuizzQuery } from "@/services/api/quizz.service";
 
-import { SlideContainerWrapper, quizzViewContainerStyle, quizzViewWrapperStyle } from "./style";
+import { containerWrapperStyle, quizzViewContainerStyle, quizzViewWrapperStyle } from "./style";
 
 export const QuizzView: FC = () => {
   const [sidebarOpen, setSidebarOpen] = useState<boolean>(false);
@@ -64,10 +64,10 @@ export const QuizzView: FC = () => {
         </Sidebar>
         <Box sx={quizzViewContainerStyle}>
           {!isSmallestScreen && <AllSlidesContainer quizzTitle={quizz?.title} />}
-          <SlideContainerWrapper isSmallestScreen={isSmallestScreen}>
+          <Box sx={containerWrapperStyle}>
             {!showFirstSlide && <QuestionTypeContainer />}
             <SlideContainer title={quizz?.title} />
-          </SlideContainerWrapper>
+          </Box>
         </Box>
       </ChoiceProvider>
     </Box>

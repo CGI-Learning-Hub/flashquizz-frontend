@@ -31,7 +31,7 @@ export const FirstSlide: FC<FirstSlideProps> = ({ title, isPreview = false }) =>
     codeWrapperTextFontSize,
     codeWrapperUrlFontSize,
     textInfoFontSize,
-  } = useTransformedSizes(parentSlideRef, setIsFullWidth);
+  } = useTransformedSizes(parentSlideRef, setIsFullWidth, isPreview);
 
   return (
     <Box width="100%" height="100%" ref={parentSlideRef} position="relative">
