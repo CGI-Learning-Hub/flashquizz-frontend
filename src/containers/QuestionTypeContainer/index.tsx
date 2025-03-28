@@ -23,7 +23,7 @@ export const QuestionTypeContainer: FC = () => {
     return null;
   }
   const handleChange = (btnType: QUESTION_TYPE) => {
-    if (currentQuestion && areFieldsFilled(currentQuestion, btnType, t("flashquizz.slide.choice.default"))) {
+    if (currentQuestion && areFieldsFilled(currentQuestion, btnType)) {
       setOpenModal(true);
       setSelectedQuestionType(btnType);
     } else {

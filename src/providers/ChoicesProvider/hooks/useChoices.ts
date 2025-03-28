@@ -5,7 +5,7 @@ import { QUESTION_TYPE } from "@/core/enum/questionType";
 import { Choice } from "@/types/model/Choice.model";
 import { Question } from "@/types/model/Question.model";
 
-import { createBooleanChoices, createChoice, resetMediaAndText } from "./utils";
+import { createBooleanChoices, createChoice } from "./utils";
 
 export const useChoices = (
   currentQuestion: Question | null,
@@ -89,10 +89,12 @@ export const useChoices = (
               createChoice(currentQuestion, false, `${t("flashquizz.slide.choice.default")} 2`),
             ],
           }),
+          ...(currentQuestion.type === QUESTION_TYPE.PRESENTATION && {
+            questionText: "",
+            mediaFile: null,
+            mediaType: null,
+          }),
         };
-        if (currentQuestion.type === QUESTION_TYPE.PRESENTATION) {
-          resetMediaAndText();
-        }
         setCurrentQuestion(updatedQuestionMultiple);
         break;
       }
@@ -102,10 +104,13 @@ export const useChoices = (
           ...currentQuestion,
           type: newType,
           choices: createBooleanChoices(currentQuestion, t),
+          ...(currentQuestion.type === QUESTION_TYPE.PRESENTATION && {
+            questionText: "",
+            mediaFile: null,
+            mediaType: null,
+          }),
         };
-        if (currentQuestion.type === QUESTION_TYPE.PRESENTATION) {
-          resetMediaAndText();
-        }
+
         setCurrentQuestion(updatedQuestionBoolean);
         break;
       }
@@ -116,8 +121,10 @@ export const useChoices = (
           ...currentQuestion,
           type: newType,
           choices: [],
+          questionText: "",
+          mediaFile: null,
+          mediaType: null,
         };
-        resetMediaAndText();
         setCurrentQuestion(updatedQuestionPresentation);
         break;
       }
@@ -136,10 +143,12 @@ export const useChoices = (
             : {
                 choices: chooseUniqueCorrectChoice(currentQuestion?.choices ?? []),
               }),
+          ...(currentQuestion.type === QUESTION_TYPE.PRESENTATION && {
+            questionText: "",
+            mediaFile: null,
+            mediaType: null,
+          }),
         };
-        if (currentQuestion.type === QUESTION_TYPE.PRESENTATION) {
-          resetMediaAndText();
-        }
         setCurrentQuestion(updatedQuestionUnique);
         break;
       }

@@ -2,12 +2,6 @@ import { TFunction } from "i18next";
 
 import { Question } from "@/types/model/Question.model";
 
-export const resetMediaAndText = () => ({
-  questionText: "",
-  mediaFile: null,
-  mediaType: null,
-});
-
 export const createChoice = (question: Question, isCorrect: boolean, title: string) => ({
   id: Date.now(),
   title: title,
