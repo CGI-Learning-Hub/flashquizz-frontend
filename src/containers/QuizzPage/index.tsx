@@ -12,13 +12,13 @@ import { quizzPageStyle } from "./style";
 
 export const QuizzPage: FC = () => {
   return (
-    <Box sx={quizzPageStyle}>
-      <Header />
-      <SlidesProvider>
-        <CurrentSlideProvider>
+    <SlidesProvider>
+      <CurrentSlideProvider>
+        <Box sx={quizzPageStyle}>
+          <Header />
           <QuizzView />
-        </CurrentSlideProvider>
-      </SlidesProvider>
-    </Box>
+        </Box>
+      </CurrentSlideProvider>
+    </SlidesProvider>
   );
 };

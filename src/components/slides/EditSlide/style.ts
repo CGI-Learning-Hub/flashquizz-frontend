@@ -20,7 +20,7 @@ export const SlideWrapper = styled(Paper, {
     height: "fit-content",
     maxHeight: "calc(100% - 2rem)",
   }),
-  "@media (min-width: 950px)": {
+  "@media (max-width: 950px)": {
     marginInline: "1rem",
   },
 }));

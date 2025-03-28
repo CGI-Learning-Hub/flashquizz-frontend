@@ -11,6 +11,7 @@ import AddCircleIcon from "@mui/icons-material/AddCircle";
 import { useParams } from "next/navigation";
 import { FC, KeyboardEvent, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { toast } from "react-toastify";
 
 import { SortableQuestionItem } from "@/components/SortableQuestionItem";
 import { SlidePreviewItem } from "@/components/SortableQuestionItem/style";
@@ -26,7 +27,6 @@ import { Question } from "@/types/model/Question.model";
 
 import { AllSlidesPaper, boxNumberAndSlide, buttonStyle, listStyle, numberStyle } from "./style";
 import { AllSlidesContainerProps } from "./types";
-import { toast } from "react-toastify";
 
 export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle }) => {
   const { t } = useTranslation();
@@ -126,7 +126,7 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle }) 
 
       await updateQuestionsOrder({ quizzId, questionId, newOrder }).unwrap();
     } catch {
-      toast.error(t("flashquizz.notification.drag.and.drop.questions.list"))
+      toast.error(t("flashquizz.notification.drag.and.drop.questions.list"));
       setQuestions(oldQuestions);
     }
   };

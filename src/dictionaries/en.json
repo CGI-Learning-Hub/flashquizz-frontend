@@ -117,6 +117,13 @@
   "flashquizz.slide.choice.add": "+ Add a new answer",
   "flashquizz.slide.choice.true": "True",
   "flashquizz.slide.choice.false": "False",
-  "flashquizz.slide.choice.default": "Option"
+  "flashquizz.slide.choice.default": "Option",
+
+  "flashquizz.error.page.not.found": "Page not found",
+  "flashquizz.error.page.dont.exist": "The page you are looking for does not exist.",
+  "flashquizz.error.quizz.dont.exist": "Quizz not found",
+  "flashquizz.error.quizz.dont.exist.description": "The quiz you are looking for does not exist or has been deleted.",
+  "flashquizz.error.quizz.unauthorized": "This quiz is not yours",
+  "flashquizz.error.quizz.unauthorized.description": "You are not allowed to access this quiz"
 
 }

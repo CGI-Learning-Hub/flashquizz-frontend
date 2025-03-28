@@ -1,4 +1,6 @@
-import { useCallback, useEffect, useMemo } from "react";
+import { SerializedError } from "@reduxjs/toolkit";
+import { FetchBaseQueryError } from "@reduxjs/toolkit/query";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { QUESTION_TYPE } from "@/core/enum/questionType";
@@ -7,6 +9,15 @@ import { Question } from "@/types/model/Question.model";
 
 import { CreateInitialQuestionFormData } from "../utils";
 
+const getErrorCode = (error: FetchBaseQueryError | SerializedError | undefined) => {
+  if (error) {
+    if ("originalStatus" in error) return error?.originalStatus?.toString() ?? "";
+    if ("code" in error) return error.code ?? "";
+    if ("status" in error) return error?.status?.toString() ?? "";
+    return "0";
+  }
+};
+
 export const useQuestionsWithCreation = (
   quizzId: string,
   currentQuestionType: QUESTION_TYPE,
@@ -14,16 +25,10 @@ export const useQuestionsWithCreation = (
   markQuestionForSelection: (orderNum: number | null) => void,
 ) => {
   const { t } = useTranslation();
+  const [errorCode, setErrorCode] = useState<string | null>(null);
+  const [createQuestion] = useCreateQuestionMutation();
   // Fetch all questions for the quizz.
-  const { data: questions = [], isLoading: questionsLoading } = useGetAllQuestionQuery({ quizzId });
-
-  useEffect(() => {
-    if (!questionsLoading && questions.length === 0) {
-      handleCreateQuestion().catch(error => {
-        console.error("Failed to create question:", error);
-      });
-    }
-  }, [questionsLoading, questions]);
+  const { data: questions = [], isLoading: questionsLoading, error } = useGetAllQuestionQuery({ quizzId });
 
   // Sort the questions by orderNum.
   const sortedQuestions = useMemo(() => {
@@ -31,10 +36,19 @@ export const useQuestionsWithCreation = (
   }, [questions]);
 
   useEffect(() => {
-    setQuestions(sortedQuestions);
-  }, [sortedQuestions, setQuestions]);
+    if (!error && !errorCode && !questionsLoading) {
+      setQuestions(sortedQuestions);
+    }
+  }, [sortedQuestions]);
 
-  const [createQuestion] = useCreateQuestionMutation();
+  useEffect(() => {
+    if (error) {
+      const code = getErrorCode(error);
+      if (code && code !== errorCode) {
+        setErrorCode(code);
+      }
+    }
+  }, [error]);
 
   // Create a new question using the current number of questions as orderNum.
   const handleCreateQuestion = useCallback(async () => {
@@ -42,7 +56,15 @@ export const useQuestionsWithCreation = (
     markQuestionForSelection(orderNum);
     const formData: FormData = CreateInitialQuestionFormData(currentQuestionType, t);
     await createQuestion({ body: formData, quizzId });
-  }, [sortedQuestions.length, currentQuestionType, quizzId, createQuestion]);
+  }, [sortedQuestions.length, currentQuestionType, quizzId, createQuestion, markQuestionForSelection]);
 
-  return { handleCreateQuestion, questionsLoading };
+  useEffect(() => {
+    if (!questionsLoading && questions.length === 0 && !errorCode && !error) {
+      handleCreateQuestion().catch(error => {
+        console.error("Failed to create question:", error);
+      });
+    }
+  }, [questionsLoading, questions, errorCode, error, handleCreateQuestion]);
+
+  return { handleCreateQuestion, questionsLoading, errorCode };
 };

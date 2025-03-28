@@ -1,6 +1,9 @@
+import { Loader } from "@cgi-learning-hub/ui";
 import { useParams } from "next/navigation";
-import { FC, createContext, useContext, useMemo, useRef, useState } from "react";
+import { FC, createContext, useCallback, useContext, useMemo, useRef, useState } from "react";
 
+import { CustomError } from "@/components/CustomError";
+import { ErrorCode } from "@/core/enum/errorCode";
 import { QUESTION_TYPE } from "@/core/enum/questionType";
 import { Question } from "@/types/model/Question.model";
 
@@ -28,12 +31,12 @@ export const SlidesProvider: FC<SlidesProviderProps> = ({ children }) => {
   const [currentQuestionType, setCurrentQuestionType] = useState<QUESTION_TYPE>(QUESTION_TYPE.MULTIPLE);
   const lastCreatedOrderNumRef = useRef<number | null>(null);
 
-  const markQuestionForSelection = (orderNum: number | null) => {
+  const markQuestionForSelection = useCallback((orderNum: number | null) => {
     lastCreatedOrderNumRef.current = orderNum;
-  };
+  }, []);
 
   // Fetch questions and set up mutation for creating a question.
-  const { handleCreateQuestion } = useQuestionsWithCreation(
+  const { handleCreateQuestion, questionsLoading, errorCode } = useQuestionsWithCreation(
     quizzId,
     QUESTION_TYPE.MULTIPLE,
     setQuestions,
@@ -57,6 +60,34 @@ export const SlidesProvider: FC<SlidesProviderProps> = ({ children }) => {
 
   if (!quizzId) {
     return null;
+  }
+
+  if (!questionsLoading && errorCode) {
+    if (errorCode === (ErrorCode.ERROR404 as string)) {
+      return (
+        <CustomError
+          titleI18nKey="flashquizz.error.quizz.dont.exist"
+          descriptionI18nKey="flashquizz.error.quizz.dont.exist.description"
+        />
+      );
+    } else if (errorCode === (ErrorCode.ERROR401 as string)) {
+      return (
+        <CustomError
+          titleI18nKey="flashquizz.error.quizz.unauthorized"
+          descriptionI18nKey="flashquizz.error.quizz.unauthorized.description"
+        />
+      );
+    }
+    return (
+      <CustomError
+        titleI18nKey="flashquizz.error.page.not.found"
+        descriptionI18nKey="flashquizz.error.page.not.found.description"
+      />
+    );
+  }
+
+  if (questionsLoading) {
+    return <Loader />;
   }
 
   return <SlidesProviderContext.Provider value={value}>{children}</SlidesProviderContext.Provider>;

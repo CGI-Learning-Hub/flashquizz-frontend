@@ -112,6 +112,7 @@ export const EditSlideQuestion: FC = () => {
           row
           sx={{
             display: "flex",
+            marginTop: "1rem",
             flexDirection: isSmallestScreen ? "column" : "row",
             alignItems: isSmallestScreen ? "flex-start" : "center",
           }}>

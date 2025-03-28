@@ -13,7 +13,7 @@ export const EmptyState: React.FC<EmptyStateProps> = ({ title, description }) =>
   const { t } = useTranslation();
   return (
     <EmptyStateWrapper>
-      <Box sx={{ width: "26%" }}>
+      <Box width="26%" color="primary.main">
         <EmptyStateFlashquizz />
       </Box>
       <Box component="span" sx={{ padding: "1.5rem" }}>
