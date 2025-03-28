@@ -25,13 +25,14 @@ export const SortableQuestionItem: FC<SortableQuestionItemProps> = ({
     opacity: isDragging ? 0.6 : 1,
     zIndex: isDragging ? 1 : 0,
   };
-  const isActive = question.id === currentQuestion?.id;
+
   return (
     <Box ref={setNodeRef} style={style} {...attributes} {...listeners}>
       <SlidePreviewItem
+        elevation={4}
         role="article"
-        aria-label={t("flashquizz.slide.question") + " " + index + 1}
-        isActive={isActive}
+        aria-label={t("flashquizz.slide.question") + " " + (index + 1)}
+        isActive={question.id === currentQuestion?.id}
         onClick={() => {
           setShowFirstSlide(false);
           setCurrentQuestionFile(null);

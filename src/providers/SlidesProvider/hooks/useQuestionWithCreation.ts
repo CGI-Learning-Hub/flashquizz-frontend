@@ -52,8 +52,7 @@ export const useQuestionsWithCreation = (
 
   // Create a new question using the current number of questions as orderNum.
   const handleCreateQuestion = useCallback(async () => {
-    const orderNum = sortedQuestions.length + 1;
-    markQuestionForSelection(orderNum);
+    markQuestionForSelection(sortedQuestions.length);
     const formData: FormData = CreateInitialQuestionFormData(currentQuestionType, t);
     await createQuestion({ body: formData, quizzId });
   }, [sortedQuestions.length, currentQuestionType, quizzId, createQuestion, markQuestionForSelection]);

@@ -1,12 +1,7 @@
 import { Box, Button, useMediaQuery } from "@cgi-learning-hub/ui";
-import { DndContext, DragEndEvent, KeyboardSensor, PointerSensor, useSensor, useSensors } from "@dnd-kit/core";
+import { DndContext, DragEndEvent, PointerSensor, useSensor, useSensors } from "@dnd-kit/core";
 import { restrictToVerticalAxis } from "@dnd-kit/modifiers";
-import {
-  SortableContext,
-  arrayMove,
-  sortableKeyboardCoordinates,
-  verticalListSortingStrategy,
-} from "@dnd-kit/sortable";
+import { SortableContext, arrayMove, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import AddCircleIcon from "@mui/icons-material/AddCircle";
 import { useParams } from "next/navigation";
 import { FC, KeyboardEvent, useEffect, useRef, useState } from "react";
@@ -92,12 +87,9 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle }) 
         distance: 8, // Distance minimale pour activer le glissement
       },
     }),
-    useSensor(KeyboardSensor, {
-      coordinateGetter: sortableKeyboardCoordinates,
-    }),
   );
 
-  if (!currentQuestion) {
+  if (!currentQuestion && !showFirstSlide) {
     return null;
   }
 
@@ -113,18 +105,17 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle }) 
     const reorderedQuestions: Question[] = arrayMove(questions, oldIndex, newIndex);
     const updatedQuestions = reorderedQuestions.map((question, index) => ({
       ...question,
-      orderNum: index + 2,
+      orderNum: index + 1,
     }));
     // Envoyer la mise à jour au serveur
     const questionId = currentQuestion?.id.toString();
 
     const newOrder = new FormData();
     newOrder.append(FIELD_ORDER_NUM, (newIndex + 1).toString());
-
     try {
       setQuestions(updatedQuestions);
-
-      await updateQuestionsOrder({ quizzId, questionId, newOrder }).unwrap();
+      setCurrentQuestion(questions.find(q => q.id === currentQuestion?.id) ?? null);
+      if (questionId) await updateQuestionsOrder({ quizzId, questionId, newOrder }).unwrap();
     } catch {
       toast.error(t("flashquizz.notification.drag.and.drop.questions.list"));
       setQuestions(oldQuestions);
