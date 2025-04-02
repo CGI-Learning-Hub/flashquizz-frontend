@@ -38,6 +38,6 @@ export const QuizzTitle = styled(EllipsisWithTooltip)<{ fontSize: number }>(({ f
   paddingLeft: "1rem",
 }));
 
-export const Test = styled(Stack)<{ paddingLeft: number }>(({ paddingLeft }) => ({
+export const TitleWrapper = styled(Stack)<{ paddingLeft: number }>(({ paddingLeft }) => ({
   paddingLeft: paddingLeft,
 }));

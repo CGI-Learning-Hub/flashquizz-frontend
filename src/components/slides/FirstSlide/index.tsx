@@ -1,18 +1,21 @@
-import { Box, EllipsisWithTooltip, Stack, Typography } from "@cgi-learning-hub/ui";
-import { FC, useRef, useState } from "react";
+import { Box, Button, EllipsisWithTooltip, Stack, Typography } from "@cgi-learning-hub/ui";
+import PlayCircleOutlineIcon from "@mui/icons-material/PlayCircleOutline";
+import { FC, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import QRCode from "react-qr-code";
 
 import { BackgroundSlide } from "@/components/SVG/BackgroundSlide";
 import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
 import { METATITLE } from "@/core/const";
 import { columnBoxStyle } from "@/core/style/boxStyles";
 import { FlashquizzColor } from "@/core/style/colors";
+import { generateCodeRandom } from "@/utils/generateCodeRandom";
 
-import { CodeWrapper, PaperStyled, Test } from "./style";
+import { CodeWrapper, PaperStyled, TitleWrapper } from "./style";
 import { FirstSlideProps } from "./types";
 import { useTransformedSizes } from "./useTransformedSizes";
 
-export const FirstSlide: FC<FirstSlideProps> = ({ title, isPreview = false }) => {
+export const FirstSlide: FC<FirstSlideProps> = ({ title, isPreview = false, isPresentation = false }) => {
   const { t } = useTranslation();
   const parentSlideRef = useRef<HTMLDivElement>(null);
   const [isFullWidth, setIsFullWidth] = useState<boolean>(true);
@@ -31,7 +34,17 @@ export const FirstSlide: FC<FirstSlideProps> = ({ title, isPreview = false }) =>
     codeWrapperTextFontSize,
     codeWrapperUrlFontSize,
     textInfoFontSize,
+    qrCodeSize,
+    buttonIconSize,
   } = useTransformedSizes(parentSlideRef, setIsFullWidth, isPreview);
+
+  const codeNumber = useMemo(() => generateCodeRandom(), []);
+
+  const handleClick = () => {
+    console.log("Démarrer le quizz");
+  };
+
+  const qrCodeValue = `${window.location.hostname}`;
 
   return (
     <Box width="100%" height="100%" ref={parentSlideRef} position="relative">
@@ -47,7 +60,7 @@ export const FirstSlide: FC<FirstSlideProps> = ({ title, isPreview = false }) =>
               </Typography>
             </Stack>
           </Box>
-          <Test width={quizzWidth} paddingLeft={quizzPadding}>
+          <TitleWrapper width={quizzWidth} paddingLeft={quizzPadding}>
             <EllipsisWithTooltip
               typographyProps={{
                 whiteSpace: "wrap",
@@ -63,34 +76,62 @@ export const FirstSlide: FC<FirstSlideProps> = ({ title, isPreview = false }) =>
               tooltipProps={{ placement: "bottom", arrow: true }}>
               {title}
             </EllipsisWithTooltip>
-          </Test>
+          </TitleWrapper>
           <CodeWrapper
             elevation={4}
             width={codeWrapperWidth}
             height={codeWrapperHeight}
             padding={codeWrapperPadding}
             marginLeft={codeWrapperMarginLeft}>
-            <Box sx={{ display: "flex", alignItems: "center" }}>
+            <Box display="flex" alignItems="center">
               <Typography fontSize={codeWrapperCodeFontSize} noWrap={true} width="50%" color="secondary.main">
                 {t("flashquizz.first.slide.code") + "\u00A0:"}
               </Typography>
-              <Typography marginLeft="1rem" fontSize={codeWrapperTextFontSize} width="50%" color="text.secondary">
-                {t("flashquizz.first.slide.text.generate.code")}
-              </Typography>
+              {isPresentation ? (
+                <Typography fontSize={codeWrapperCodeFontSize} width="50%" color="secondary.main">
+                  {codeNumber}
+                </Typography>
+              ) : (
+                <Typography marginLeft="1rem" fontSize={codeWrapperTextFontSize} width="50%" color="text.secondary">
+                  {t("flashquizz.first.slide.text.generate.code")}
+                </Typography>
+              )}
             </Box>
-            <Box>
-              <Typography fontSize={codeWrapperUrlFontSize} color="secondary.main">
-                {t("flashquizz.first.slide.url")}
+            <Box display="flex" alignItems="center">
+              <Typography fontSize={codeWrapperUrlFontSize} width="50%" color="secondary.main" flex={1}>
+                {qrCodeValue}
               </Typography>
+              {!isPreview && (
+                <Box width={qrCodeSize} height={qrCodeSize} marginInline="1rem">
+                  <QRCode style={{ height: "auto", maxWidth: "100%", width: "100%" }} value={qrCodeValue} />
+                </Box>
+              )}
             </Box>
           </CodeWrapper>
-          <Box width="50%">
-            {!isPreview && (
-              <Typography fontStyle="italic" fontSize={textInfoFontSize}>
-                {t("flashquizz.first.slide.text")}
-              </Typography>
-            )}
-          </Box>
+          {isPresentation ? (
+            <Box display="flex" alignItems="center" gap="1rem" marginLeft={`${codeWrapperMarginLeft}px`}>
+              <Button
+                color="primary"
+                onClick={handleClick}
+                variant="contained"
+                startIcon={<PlayCircleOutlineIcon sx={{ width: buttonIconSize, height: buttonIconSize }} />}
+                sx={{ fontSize: codeWrapperUrlFontSize }}>
+                {t("flashquizz.game.start.quizz")}
+              </Button>
+              <Typography
+                fontSize={
+                  codeWrapperUrlFontSize
+                }>{`${t("flashquizz.game.players")} : ${Math.floor(Math.random() * 30) + 1}`}</Typography>
+            </Box>
+          ) : (
+            <Box width="50%">
+              {!isPreview && (
+                <Typography fontStyle="italic" fontSize={textInfoFontSize}>
+                  {t("flashquizz.first.slide.text")}
+                </Typography>
+              )}
+            </Box>
+          )}
         </Box>
         <BackgroundSlide />
       </PaperStyled>

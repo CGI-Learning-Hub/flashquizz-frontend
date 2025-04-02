@@ -125,6 +125,9 @@
   "flashquizz.error.quizz.dont.exist": "Quizz not found",
   "flashquizz.error.quizz.dont.exist.description": "The quiz you are looking for does not exist or has been deleted.",
   "flashquizz.error.quizz.unauthorized": "This quiz is not yours",
-  "flashquizz.error.quizz.unauthorized.description": "You are not allowed to access this quiz"
+  "flashquizz.error.quizz.unauthorized.description": "You are not allowed to access this quiz",
 
+  "flashquizz.game.stop.presentation": "Stop presentation",
+  "flashquizz.game.start.quizz": "Start quiz",
+  "flashquizz.game.players": "Players"
 }

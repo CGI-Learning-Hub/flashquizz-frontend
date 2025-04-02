@@ -1,6 +1,7 @@
 export interface FirstSlideProps {
   title?: string;
   isPreview?: boolean;
+  isPresentation?: boolean;
 }
 
 export interface PaperStyledProps {
@@ -30,4 +31,6 @@ export interface AllTransformedSizes {
   codeWrapperTextFontSize: number;
   codeWrapperUrlFontSize: number;
   textInfoFontSize: number;
+  qrCodeSize: number;
+  buttonIconSize: number;
 }
