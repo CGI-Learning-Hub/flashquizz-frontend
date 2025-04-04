@@ -1,0 +1,51 @@
+import { Box, Typography, useTheme } from "@cgi-learning-hub/ui";
+import { FC, useCallback, useEffect, useRef, useState } from "react";
+import { ColorFormat, CountdownCircleTimer } from "react-countdown-circle-timer";
+import { useTranslation } from "react-i18next";
+
+import { PresentationSlide } from "@/components/slides/PresentationSlide";
+import { PresentationWaitingSlideProps } from "@/components/slides/PresentationWaitingSlide/types";
+import { useTransformedSizes } from "@/components/slides/PresentationWaitingSlide/useTransformedSizes";
+
+export const PresentationWaitingSlide: FC<PresentationWaitingSlideProps> = ({ title, timerDuration = 5 }) => {
+  const theme = useTheme();
+  const { t } = useTranslation();
+  const parentSlideRef = useRef<HTMLDivElement>(null);
+  const { textFontSize, timerSize, slidePadding } = useTransformedSizes(parentSlideRef);
+  const [key, setKey] = useState<number>(0);
+
+  const resetTimer = useCallback(() => {
+    setKey(prevKey => prevKey + 1); // change la clé pour forcer remonter le composant
+  }, []);
+
+  // quand le titre change, on reset le timer
+  useEffect(() => {
+    resetTimer();
+  }, [title]);
+
+  return (
+    <PresentationSlide ref={parentSlideRef}>
+      <Typography
+        fontSize={textFontSize * 0.8}
+        position="absolute"
+        top={slidePadding}
+        left="5%"
+        textAlign="center"
+        color="text.secondary">
+        {t("flashquizz.game.questions.count", { questionsCount: 1, maxQuestions: 5 }) /* TODO à changer */}
+      </Typography>
+      <Box display="flex" flexDirection="column" justifyContent="center" alignItems="center" height="100%">
+        <Typography fontSize={textFontSize} marginBottom={slidePadding * 0.5}>
+          {title}
+        </Typography>
+        <CountdownCircleTimer
+          key={key}
+          isPlaying
+          duration={timerDuration}
+          size={timerSize}
+          colors={`${theme.palette.primary.main as ColorFormat}`}
+        />
+      </Box>
+    </PresentationSlide>
+  );
+};

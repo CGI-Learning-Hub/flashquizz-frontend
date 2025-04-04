@@ -3,7 +3,7 @@
 import { Box } from "@cgi-learning-hub/ui";
 import { FC } from "react";
 
-import { Header } from "@/components/Header";
+import { Header } from "@/components/headers/Header";
 import { CurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 import { SlidesProvider } from "@/providers/SlidesProvider";
 

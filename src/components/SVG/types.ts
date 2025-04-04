@@ -5,7 +5,7 @@ export type SVGComponent = FC<CustomSVGProps>;
 export type SVGProp = { component: SVGComponent; props?: CustomSVGProps };
 
 export type FlashQuizzLogoProps = {
-  width?: string;
-  height?: string;
+  width?: string | number;
+  height?: string | number;
   onClick?: () => void;
 };

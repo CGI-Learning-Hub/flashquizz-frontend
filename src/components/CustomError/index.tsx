@@ -2,7 +2,7 @@ import { Box, EmptyState, Link } from "@cgi-learning-hub/ui";
 import { FC } from "react";
 import { useTranslation } from "react-i18next";
 
-import { Header } from "@/components/Header";
+import { Header } from "@/components/headers/Header";
 import { EmptyState404 } from "@/components/SVG/EmptyState404";
 import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
 

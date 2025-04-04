@@ -1,9 +1,9 @@
 import { Box, SearchInput } from "@cgi-learning-hub/ui";
 import { FC, useState } from "react";
 
-import { HomeHeader } from "@/components/HomeHeader";
 import { ListTabs } from "@/components/ListTabs";
 import { Tabs } from "@/components/Tabs";
+import { HomeHeader } from "@/components/headers/HomeHeader";
 import { Sidebar } from "@/containers/Sidebar";
 import { METATITLE } from "@/core/const";
 import { useModalProvider } from "@/providers/ModalProvider";

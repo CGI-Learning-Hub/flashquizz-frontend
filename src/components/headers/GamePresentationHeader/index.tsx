@@ -1,9 +1,9 @@
 import { Box, Button } from "@cgi-learning-hub/ui";
 import { FC } from "react";
 
-import { GameAuthorHeaderProps } from "./types";
+import { GamePresentationHeaderProps } from "@/components/headers/GamePresentationHeader/types";
 
-export const GameAuthorHeader: FC<GameAuthorHeaderProps> = ({ handleClick, buttonText, buttonIcon }) => {
+export const GamePresentationHeader: FC<GamePresentationHeaderProps> = ({ handleClick, buttonText, buttonIcon }) => {
   return (
     <Box width="100%" marginBottom="1rem">
       <Box marginLeft="auto" width="fit-content">

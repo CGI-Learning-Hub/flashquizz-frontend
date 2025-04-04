@@ -4,7 +4,7 @@ import { Box, useMediaQuery } from "@mui/material";
 import { useParams, useRouter } from "next/navigation";
 import { FC, useState } from "react";
 
-import { HomeHeader } from "@/components/HomeHeader";
+import { HomeHeader } from "@/components/headers/HomeHeader";
 import { AllSlidesContainer } from "@/containers/AllSlidesContainer";
 import { QuestionTypeContainer } from "@/containers/QuestionTypeContainer";
 import { Sidebar } from "@/containers/Sidebar";

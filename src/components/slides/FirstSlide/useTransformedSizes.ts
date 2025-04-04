@@ -10,15 +10,12 @@ import {
   FIRST_SLIDE_MAX_CODE_WRAPPER_URL_FONT_SIZE,
   FIRST_SLIDE_MAX_CODE_WRAPPER_WIDTH,
   FIRST_SLIDE_MAX_FLASH_QUIZZ_FONTSIZE,
-  FIRST_SLIDE_MAX_HEIGHT,
   FIRST_SLIDE_MAX_LOGO_SIZE,
-  FIRST_SLIDE_MAX_PADDING,
   FIRST_SLIDE_MAX_QR_CODE_SIZE,
   FIRST_SLIDE_MAX_QUIZZ_FONTSIZE,
   FIRST_SLIDE_MAX_QUIZZ_PADDING,
   FIRST_SLIDE_MAX_QUIZZ_WIDTH,
   FIRST_SLIDE_MAX_TEXT_INFO_FONT_SIZE,
-  FIRST_SLIDE_MAX_WIDTH,
   FIRST_SLIDE_PREVIEW_CODE_WRAPPER_CODE_FONT_SIZE,
   FIRST_SLIDE_PREVIEW_CODE_WRAPPER_HEIGHT,
   FIRST_SLIDE_PREVIEW_CODE_WRAPPER_MARGIN_LEFT,
@@ -32,8 +29,11 @@ import {
   FIRST_SLIDE_PREVIEW_QUIZZ_FONTSIZE,
   FIRST_SLIDE_PREVIEW_QUIZZ_PADDING,
   FIRST_SLIDE_PREVIEW_QUIZZ_WIDTH,
-  FIRST_SLIDE_RATIO,
-} from "./const";
+  SLIDE_MAX_HEIGHT,
+  SLIDE_MAX_PADDING,
+  SLIDE_MAX_WIDTH,
+  SLIDE_RATIO,
+} from "../const";
 import { AllTransformedSizes } from "./types";
 
 const transformSize = (size: number, ratio: number): number => size * ratio;
@@ -43,8 +43,8 @@ export const useTransformedSizes = (
   setIsFullWidth: Dispatch<SetStateAction<boolean>>,
   isPreview: boolean,
 ): AllTransformedSizes => {
-  const [parentWidth, setParentWidth] = useState<number>(FIRST_SLIDE_MAX_WIDTH);
-  const [parentHeight, setParentHeight] = useState<number>(FIRST_SLIDE_MAX_HEIGHT);
+  const [parentWidth, setParentWidth] = useState<number>(SLIDE_MAX_WIDTH);
+  const [parentHeight, setParentHeight] = useState<number>(SLIDE_MAX_HEIGHT);
 
   const [sizeRatioToMaxWidth, setSizeRatioToMaxWidth] = useState<number>(1); // .5 if current width is half of max width
 
@@ -69,13 +69,13 @@ export const useTransformedSizes = (
   }, []);
 
   useEffect(() => {
-    const ratio = Math.min(parentWidth / FIRST_SLIDE_MAX_WIDTH, parentHeight / FIRST_SLIDE_MAX_HEIGHT);
+    const ratio = Math.min(parentWidth / SLIDE_MAX_WIDTH, parentHeight / SLIDE_MAX_HEIGHT);
     setSizeRatioToMaxWidth(ratio);
-    setIsFullWidth(!!parentWidth && !!parentHeight && parentWidth / parentHeight < FIRST_SLIDE_RATIO);
+    setIsFullWidth(!!parentWidth && !!parentHeight && parentWidth / parentHeight < SLIDE_RATIO);
   }, [parentWidth, parentHeight]);
 
   return {
-    slidePadding: isPreview ? FIRST_SLIDE_PREVIEW_PADDING : transformSize(FIRST_SLIDE_MAX_PADDING, sizeRatioToMaxWidth),
+    slidePadding: isPreview ? FIRST_SLIDE_PREVIEW_PADDING : transformSize(SLIDE_MAX_PADDING, sizeRatioToMaxWidth),
     logoSize: isPreview ? FIRST_SLIDE_PREVIEW_LOGO_SIZE : transformSize(FIRST_SLIDE_MAX_LOGO_SIZE, sizeRatioToMaxWidth),
     flashQuizzFontSize: isPreview
       ? FIRST_SLIDE_PREVIEW_FLASH_QUIZZ_FONTSIZE

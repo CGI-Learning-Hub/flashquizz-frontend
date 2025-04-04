@@ -129,5 +129,7 @@
 
   "flashquizz.game.stop.presentation": "Arrêter la présentation",
   "flashquizz.game.start.quizz": "Démarrer le quiz",
-  "flashquizz.game.players": "Participants"
+  "flashquizz.game.players": "Participants",
+  "flashquizz.game.lets.go": "C'est parti !!",
+  "flashquizz.game.questions.count": "Question {{ questionsCount }} sur {{ maxQuestions }}"
 }

@@ -6,7 +6,7 @@ export interface FirstSlideProps {
 
 export interface PaperStyledProps {
   isFullWidth: boolean;
-  padding: number;
+  padding?: number;
 }
 
 export interface CodeWrapperProps {

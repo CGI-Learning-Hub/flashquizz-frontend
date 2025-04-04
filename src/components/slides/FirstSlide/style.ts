@@ -4,7 +4,7 @@ import { CodeWrapperProps, PaperStyledProps } from "./types";
 
 export const PaperStyled = styled(Paper, {
   shouldForwardProp: prop => prop !== "isFullWidth" && prop !== "padding",
-})<PaperStyledProps>(({ theme, isFullWidth, padding }) => ({
+})<PaperStyledProps>(({ theme, isFullWidth, padding = 0 }) => ({
   display: "flex",
   padding: padding,
   width: isFullWidth ? "100%" : "auto",
