@@ -3,8 +3,8 @@ import { RefObject, useEffect, useState } from "react";
 import {
   PRESENTATION_SLIDE_QUESTION_ICON_SIZE,
   PRESENTATION_SLIDE_TEXT_FONT_SIZE,
-  SLIDE_MAX_PADDING,
   SLIDE_MAX_HEIGHT,
+  SLIDE_MAX_PADDING,
   SLIDE_MAX_WIDTH,
 } from "../const";
 import { PresentationStartTransformedSizes } from "./types";

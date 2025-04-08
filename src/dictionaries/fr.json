@@ -131,5 +131,8 @@
   "flashquizz.game.start.quizz": "Démarrer le quiz",
   "flashquizz.game.players": "Participants",
   "flashquizz.game.lets.go": "C'est parti !!",
-  "flashquizz.game.questions.count": "Question {{ questionsCount }} sur {{ maxQuestions }}"
+  "flashquizz.game.questions.count": "Question {{ questionsCount }} sur {{ maxQuestions }}",
+  "flashquizz.game.players.access": "Se connecter",
+  "flashquizz.game.players.access.code": "Code d'accès",
+  "flashquizz.game.players.code.example": "Ex: 123456"
 }

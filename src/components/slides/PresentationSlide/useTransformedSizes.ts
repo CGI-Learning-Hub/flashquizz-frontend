@@ -1,4 +1,4 @@
-import { useEffect, useState, ForwardedRef } from "react";
+import { ForwardedRef, useEffect, useState } from "react";
 
 import {
   PRESENTATION_SLIDE_HEADER_TEXT_FONT_SIZE,
@@ -19,8 +19,8 @@ export const useTransformedSizes = (parentSlideRef: ForwardedRef<HTMLDivElement>
 
   useEffect(() => {
     // Vérifions si parentSlideRef est un objet avec current
-    if (!parentSlideRef || typeof parentSlideRef === 'function') return;
-    
+    if (!parentSlideRef || typeof parentSlideRef === "function") return;
+
     const resizeObserver = new ResizeObserver(() => {
       const width = parentSlideRef.current?.clientWidth;
       const height = parentSlideRef.current?.clientHeight;
