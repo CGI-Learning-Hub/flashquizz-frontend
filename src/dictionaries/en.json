@@ -134,5 +134,9 @@
   "flashquizz.game.questions.count": "Question {{ questionsCount }} of {{ maxQuestions }}",
   "flashquizz.game.players.access": "Log in",
   "flashquizz.game.players.access.code": "Access code",
-  "flashquizz.game.players.code.example": "Ex: 123456"
+  "flashquizz.game.players.code.example": "Ex: 123456",
+  "flashquizz.game.players.log.out": "Log out",
+  "flashquizz.game.players.pseudo.asterix": "Pseudo *",
+  "flashquizz.game.players.pseudo": "Pseudo",
+  "flashquizz.game.players.pseudo.access": "Access the quiz"
 }

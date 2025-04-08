@@ -16,8 +16,12 @@ export const usePlayerProvider = () => {
 
 export const PlayerProvider: FC<PlayerProviderProps> = ({ children }) => {
   const [hasAccess, setHasAccess] = useState<boolean>(false);
+  const [hasAccessQuiz, setHasAccessQuiz] = useState<boolean>(false);
 
-  const value = useMemo<PlayerProviderContextType>(() => ({ hasAccess, setHasAccess }), [hasAccess]);
+  const value = useMemo<PlayerProviderContextType>(
+    () => ({ hasAccess, setHasAccess, hasAccessQuiz, setHasAccessQuiz }),
+    [hasAccess, hasAccessQuiz],
+  );
 
   return <PlayerProviderContext.Provider value={value}> {children} </PlayerProviderContext.Provider>;
 };
