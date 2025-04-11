@@ -138,5 +138,7 @@
   "flashquizz.game.players.log.out": "Log out",
   "flashquizz.game.players.pseudo.asterix": "Pseudo *",
   "flashquizz.game.players.pseudo": "Pseudo",
-  "flashquizz.game.players.pseudo.access": "Access the quiz"
+  "flashquizz.game.players.pseudo.access": "Access the quiz",
+  "flashquizz.game.players.first.message.to.wait.next.question": "Waiting for the continuation",
+  "flashquizz.game.players.second.message.to.wait.next.question": "The next question is coming"
 }

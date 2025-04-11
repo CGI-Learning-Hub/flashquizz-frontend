@@ -138,5 +138,8 @@
   "flashquizz.game.players.log.out": "Quitter",
   "flashquizz.game.players.pseudo.asterisk": "Pseudo *",
   "flashquizz.game.players.pseudo": "Pseudo",
-  "flashquizz.game.players.pseudo.access": "Accéder au quiz"
+  "flashquizz.game.players.pseudo.access": "Accéder au quiz",
+  "flashquizz.game.players.first.message.to.wait.next.question": "En attente de la suite...",
+  "flashquizz.game.players.second.message.to.wait.next.question": "La prochaine question arrive..."
+
 }

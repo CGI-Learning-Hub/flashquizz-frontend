@@ -1,29 +1,30 @@
 import { useMediaQuery } from "@cgi-learning-hub/ui";
 import { FC } from "react";
 
+import { BeforeEachQuestion } from "@/components/Game/BeforeEachQuestion";
 import { PlayerAccess } from "@/components/Game/PlayerAccess";
 import { PlayerPseudo } from "@/components/Game/PlayerPseudo";
 import { usePlayerProvider } from "@/providers/PlayerProvider";
 
 export const GamePlayerView: FC = () => {
   const isMobile = useMediaQuery("(max-width: 425px)");
-  const { hasAccess, setHasAccess, setHasAccessQuiz } = usePlayerProvider();
+  const { hasAccess, setHasAccess, hasAccessQuiz, setHasAccessQuiz } = usePlayerProvider();
   const handleLogOut = () => {
     setHasAccess(false);
+    setHasAccessQuiz(false);
   };
   return (
     <>
       {
         !hasAccess ? (
           <PlayerAccess isMobile={isMobile} setAccess={setHasAccess} />
+        ) : /*TODO si quiz public et n'a pas de pseudo ? */
+        !hasAccessQuiz ? (
+          <PlayerPseudo isMobile={isMobile} setAccessQuiz={setHasAccessQuiz} logOut={handleLogOut} />
         ) : (
-          /*TODO si quiz public ? */ <PlayerPseudo
-            isMobile={isMobile}
-            setAccessQuiz={setHasAccessQuiz}
-            logOut={handleLogOut}
-          />
+          <BeforeEachQuestion handleLogOut={handleLogOut} />
         )
-        /*TODO sinon rediriger vers l'authentification*/
+        /*TODO si le quizz est non public rediriger vers l'authentification*/
       }
     </>
   );

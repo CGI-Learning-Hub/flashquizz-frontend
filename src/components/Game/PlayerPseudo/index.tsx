@@ -1,10 +1,14 @@
-import { Box, Button, TextField, Typography } from "@cgi-learning-hub/ui";
+import { Box, Button, Stack, TextField, Typography } from "@cgi-learning-hub/ui";
+import LogoutIcon from "@mui/icons-material/Logout";
 import PlayCircleIcon from "@mui/icons-material/PlayCircle";
 import { FC, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { BackgroundSlide } from "@/components/SVG/BackgroundSlide";
-import { HeaderPlayer } from "@/components/headers/HeaderPlayer";
+import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
+import { METATITLE } from "@/core/const";
+import { spaceBetweenBoxStyle } from "@/core/style/boxStyles";
+import { FlashquizzColor } from "@/core/style/colors";
 
 import { buttonStyle } from "./style";
 import { PlayerPseudoProps } from "./types";
@@ -26,7 +30,24 @@ export const PlayerPseudo: FC<PlayerPseudoProps> = ({ logOut, isMobile, setAcces
       gap="20rem"
       alignItems="stretch"
       marginLeft="10%">
-      <HeaderPlayer handleLogOut={logOut} />
+      <Box sx={spaceBetweenBoxStyle} gap="1rem" zIndex={1}>
+        <Stack height="5rem">
+          <FlashQuizzLogo />
+        </Stack>
+        <Typography component="h1" fontSize="5rem" width="100%" color={FlashquizzColor.DEFAULT}>
+          {METATITLE}
+        </Typography>
+        <Button
+          color="primary"
+          onClick={() => {
+            logOut();
+          }}
+          sx={{ fontSize: "1.75rem" }}
+          variant="text"
+          startIcon={<LogoutIcon style={{ fontSize: "2rem" }} />}>
+          {t("flashquizz.game.players.log.out")}
+        </Button>
+      </Box>
       <Box display="flex" flexDirection="column" gap="6rem" width="70%">
         <Typography component="h1" fontSize="3rem">
           {"Quiz de culture générale" /*TODO: add quiz.tittle*/}
