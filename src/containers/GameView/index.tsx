@@ -21,7 +21,7 @@ export const GameView: FC = () => {
   */
 
   return (
-    <Box width="100vw" height="100vh" padding="2rem">
+    <Box width="100vw" height="100vh" padding="isAuthor? 2rem : 0rem">
       {isAuthor && <GamePresentationView />}
       {!isAuthor && <GamePlayerView />}
     </Box>

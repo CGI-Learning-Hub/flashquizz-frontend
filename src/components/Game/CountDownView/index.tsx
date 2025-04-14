@@ -1,0 +1,34 @@
+import { Box, Stack, Typography } from "@cgi-learning-hub/ui";
+import { FC, useState } from "react";
+
+import { CountDown } from "@/components/CountDown";
+import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
+
+import { FlashQuizzLogoStyle, containerCountDownPageStyle, titleQuizStyle } from "./style";
+import { CountDownViewProps } from "./types";
+
+export const CountDownView: FC<CountDownViewProps> = ({ isMobile }) => {
+  const [isNextQuestion, setIsNextQuestion] = useState<boolean>(false);
+  const handleComplete = () => {
+    setIsNextQuestion(true);
+  };
+  return (
+    <>
+      {!isNextQuestion && (
+        <Box sx={containerCountDownPageStyle}>
+          <Box display="flex" justifyContent="space-between">
+            <Stack sx={FlashQuizzLogoStyle} order={isMobile ? 0 : 1}>
+              <FlashQuizzLogo color="white" />
+            </Stack>
+            {!isMobile && (
+              <Typography sx={titleQuizStyle} color="common.white">
+                {"Quiz de culture générale"} {/* TODO ADD title quiz*/}
+              </Typography>
+            )}
+          </Box>
+          <CountDown onComplete={handleComplete} />
+        </Box>
+      )}
+    </>
+  );
+};

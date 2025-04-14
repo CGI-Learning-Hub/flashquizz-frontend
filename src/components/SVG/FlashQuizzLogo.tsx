@@ -2,7 +2,7 @@ import { FC } from "react";
 
 import { FlashQuizzLogoProps } from "./types";
 
-export const FlashQuizzLogo: FC<FlashQuizzLogoProps> = ({ width, height, onClick }) => (
+export const FlashQuizzLogo: FC<FlashQuizzLogoProps> = ({ width, height, onClick, color }) => (
   <svg
     width={width ?? "100%"}
     height={height ?? "100%"}
@@ -25,8 +25,8 @@ export const FlashQuizzLogo: FC<FlashQuizzLogoProps> = ({ width, height, onClick
         xlinkHref="#linearGradient981"
       />
       <linearGradient id="linearGradient981">
-        <stop id="stop977" offset="0" style={{ stopColor: "#4d32a3", stopOpacity: 1 }} />
-        <stop id="stop979" offset="1" style={{ stopColor: "#ecbe30", stopOpacity: 1 }} />
+        <stop id="stop977" offset="0" style={{ stopColor: color ? color : "#4d32a3", stopOpacity: 1 }} />
+        <stop id="stop979" offset="1" style={{ stopColor: color ? color : "#ecbe30", stopOpacity: 1 }} />
       </linearGradient>
       <linearGradient
         gradientTransform="translate(-72.7671,-39.332518)"

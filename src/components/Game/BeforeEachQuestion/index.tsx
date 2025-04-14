@@ -12,7 +12,7 @@ export const BeforeEachQuestion: FC<BeforeEachQuestionProps> = ({ handleLogOut }
   return (
     <Box display="flex" flexDirection="column" height="100%">
       <HeaderPlayer handleLogOut={handleLogOut} />
-      <Box display="flex" justifyContent="center" alignItems="center" sx={{flexGrow:"1"}}>
+      <Box display="flex" justifyContent="center" alignItems="center" flexGrow="1">
         <Typography component="h3" sx={styleTextNextQuestion}>
           {
             t("flashquizz.game.players.first.message.to.wait.next.question")

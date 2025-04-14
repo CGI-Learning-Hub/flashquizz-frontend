@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { QuestionIcon } from "@/components/QuestionIcon";
 import { PresentationSlide } from "@/components/slides/PresentationSlide";
 import { useTransformedSizes } from "@/components/slides/PresentationStartSlide/useTransformedSizes";
-import { QUESTION_TYPE } from "@/core/enum/questionType";
+import { QuestionType } from "@/core/enum/questionType";
 
 import { QuestionIconContainer } from "../Slide/style";
 import { PresentationStartSlideProps } from "./types";
@@ -25,7 +25,7 @@ export const PresentationStartSlide: FC<PresentationStartSlideProps> = () => {
           <Box display="flex" alignItems="center" gap=".5rem">
             <QuestionIconContainer iconSize={questionIconSize}>
               {/* TODO A CHANGER AVEC LA QUESTION */}
-              <QuestionIcon width="100%" height="100%" questionType={QUESTION_TYPE.MULTIPLE} color="secondary" />
+              <QuestionIcon width="100%" height="100%" questionType={QuestionType.MULTIPLE} color="secondary" />
             </QuestionIconContainer>
             {/* TODO A CHANGER AVEC LA QUESTION */}
             <Typography fontSize={textFontSize} color="secondary.main">
