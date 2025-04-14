@@ -99,6 +99,7 @@
   "flashquizz.slide.presentation.message.information.multimedia": "Votre navigateur ne prend pas en charge la balise {{media}}.",
   "flashquizz.slide.presentation.text.info": "{{nbCharacters}}/{{maxCharacters}} caractères",
   
+  "flashquizz.slide.question": "Question",
   "flashquizz.slide.question.label": "Enoncé de votre question",
   "flashquizz.slide.question.add.image": "Ajouter une image :",
   "flashquizz.slide.question.timer.label": "Limite de temps",

@@ -1,7 +1,7 @@
 import { Box } from "@cgi-learning-hub/ui";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { FC } from "react";
+import { FC, KeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Slide } from "@/components/slides/Slide";
@@ -10,7 +10,13 @@ import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 import { SlidePreviewItem } from "./style";
 import { SortableQuestionItemProps } from "./types";
 
-export const SortableQuestionItem: FC<SortableQuestionItemProps> = ({ question, index }) => {
+export const SortableQuestionItem: FC<SortableQuestionItemProps> = ({
+  question,
+  index,
+  handleSidebarClose,
+  handleKeyDown,
+  slideItemsRef,
+}) => {
   const { t } = useTranslation();
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: question.id });
   const { currentQuestion, setCurrentQuestion } = useCurrentSlideProvider();
@@ -24,15 +30,24 @@ export const SortableQuestionItem: FC<SortableQuestionItemProps> = ({ question, 
 
   const isSelected = currentQuestion?.id === question.id;
 
+  const sortableQuestionItemRef = (el: HTMLDivElement | null) => {
+    if (slideItemsRef?.current) {
+      slideItemsRef.current[index + 1] = el as HTMLElement;
+    }
+  };
+
   return (
-    <Box ref={setNodeRef} style={style} {...attributes} {...listeners}>
+    <Box ref={setNodeRef} style={style} {...attributes} {...listeners} tabIndex={-1}>
       <SlidePreviewItem
         elevation={4}
-        role="article"
+        tabIndex={0}
         aria-label={t("flashquizz.slide.question") + " " + (index + 1)}
         isActive={isSelected}
+        onKeyDown={(event: KeyboardEvent) => handleKeyDown(event, question, index + 1)}
+        ref={sortableQuestionItemRef}
         onClick={() => {
           setCurrentQuestion(question);
+          handleSidebarClose?.();
         }}>
         <Slide question={question} isPreview />
       </SlidePreviewItem>

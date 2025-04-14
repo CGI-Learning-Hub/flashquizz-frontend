@@ -42,8 +42,6 @@ export const QuizzView: FC = () => {
     route.push("/");
   };
 
-  const handlePresentationQuizz = () => {};
-
   return (
     <Box sx={quizzViewWrapperStyle}>
       <HomeHeader
@@ -51,14 +49,14 @@ export const QuizzView: FC = () => {
         onMenuClick={handleMenuClick}
         onHandleClick={handleClick}
         isVisibleButton={true}
-        onActionClick={handlePresentationQuizz}
+        onActionClick={() => {}}
         buttonText={"flashquizz.presentation"}
         separatorIcon={<KeyboardArrowRightIcon sx={{ fontSize: " 2rem", color: theme => theme.palette.grey.main }} />}
         buttonIcon={<PlayCircleIcon sx={{ mr: 1 }} />}
         padding="0.5rem 1.5rem"
       />
       <Sidebar open={sidebarOpen} onClose={handleSidebarClose}>
-        <AllSlidesContainer />
+        <AllSlidesContainer handleSidebarClose={handleSidebarClose} />
       </Sidebar>
       <Box sx={quizzViewContainerStyle}>
         {!isSmallestScreen && <AllSlidesContainer quizzTitle={quizz?.title} />}

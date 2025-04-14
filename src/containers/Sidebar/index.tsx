@@ -28,7 +28,7 @@ export const Sidebar: FC<SidebarProps> = ({ open, onClose, children }) => {
 
   return (
     <Drawer anchor="left" open={open} onClose={onClose} onKeyDown={sidebarHandleKeyDown}>
-      <Box sx={SidebarStyle} component="nav" role="navigation" aria-label={t("Sidebar Navigation")}>
+      <Box sx={SidebarStyle} component="nav" aria-label={t("Sidebar Navigation")}>
         <Box sx={flexEndBoxStyle}>
           <IconButton onClick={onClose} aria-label={t("Close sidebar")} ref={closeButtonRef}>
             <CloseIcon />

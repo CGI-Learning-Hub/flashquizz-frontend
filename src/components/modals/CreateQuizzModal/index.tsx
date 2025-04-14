@@ -44,7 +44,7 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
 
   useEffect(() => {
     if (quizzSelected.length !== 1) {
-      void resetFields();
+      resetFields();
     }
   }, [quizzSelected]);
 

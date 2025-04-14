@@ -6,7 +6,7 @@ import { QuestionTypeButtonProps } from "./types";
 
 export const QuestionTypeButton: FC<QuestionTypeButtonProps> = ({ label, icon: Icon, selected, onClick }) => {
   return (
-    <Box component="li" sx={listElementSx}>
+    <Box sx={listElementSx}>
       <SelectableButton selected={selected} color="primary" variant="text" fullWidth onClick={onClick}>
         <Box sx={buttonBoxSx}>
           <Icon sx={buttonIconSx} />

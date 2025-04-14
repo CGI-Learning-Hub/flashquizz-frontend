@@ -12,7 +12,16 @@ import { SortableQuestionItem } from "@/components/SortableQuestionItem";
 import { SlidePreviewItem } from "@/components/SortableQuestionItem/style";
 import { FirstSlide } from "@/components/slides/FirstSlide";
 import { ONE } from "@/core/const";
-import { EVENT_KEY } from "@/core/enum/eventKey";
+import {
+  isArrowDownPressed,
+  isArrowLeftPressed,
+  isArrowRightPressed,
+  isArrowUpPressed,
+  isBackspacePressed,
+  isDeletePressed,
+  isEnterPressed,
+  isSpacePressed,
+} from "@/core/utils";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 import { useModalProvider } from "@/providers/ModalProvider";
 import { ModalEnum } from "@/providers/ModalProvider/types";
@@ -23,7 +32,7 @@ import { Question } from "@/types/model/Question.model";
 import { AllSlidesPaper, boxNumberAndSlide, buttonStyle, listStyle, numberStyle } from "./style";
 import { AllSlidesContainerProps } from "./types";
 
-export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle }) => {
+export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle, handleSidebarClose }) => {
   const { t } = useTranslation();
   const { questions, handleCreateQuestion, setQuestions, addSlideButtonRef } = useSlidesProvider();
   const { currentQuestion, setCurrentQuestion } = useCurrentSlideProvider();
@@ -44,20 +53,20 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle }) 
 
     const currentIndex = typeof index === "number" ? index : 0;
 
-    if (event.key === (EVENT_KEY.ENTER as string) || event.key === (EVENT_KEY.SPACE as string)) {
+    if (isEnterPressed(event) || isSpacePressed(event)) {
       event.preventDefault();
       setCurrentQuestion(question ?? null);
       return;
     }
 
-    if ((event.key === (EVENT_KEY.DELETE as string) || event.key === (EVENT_KEY.BACKSPACE as string)) && question) {
+    if ((isDeletePressed(event) || isBackspacePressed(event)) && question) {
       event.preventDefault();
       setCurrentQuestion(question);
       openModal(ModalEnum.DELETE_QUESTION);
       return;
     }
 
-    if (event.key === (EVENT_KEY.ARROW_DOWN as string) || event.key === (EVENT_KEY.ARROW_RIGHT as string)) {
+    if (isArrowDownPressed(event) || isArrowRightPressed(event)) {
       event.preventDefault();
       const nextIndex = (currentIndex + 1) % totalItems;
       if (slideItemsRef.current[nextIndex]) {
@@ -66,7 +75,7 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle }) 
       return;
     }
 
-    if (event.key === (EVENT_KEY.ARROW_UP as string) || event.key === (EVENT_KEY.ARROW_LEFT as string)) {
+    if (isArrowUpPressed(event) || isArrowLeftPressed(event)) {
       event.preventDefault();
       const prevIndex = (currentIndex - 1 + totalItems) % totalItems;
       if (slideItemsRef.current[prevIndex]) {
@@ -114,24 +123,28 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle }) 
     }
   };
 
+  const sortableFirstQuestionItemRef = (el: HTMLDivElement | null) => {
+    if (slideItemsRef?.current) {
+      slideItemsRef.current[0] = el as HTMLElement;
+    }
+  };
+
   return (
     <AllSlidesPaper isSmallestScreen={isSmallestScreen} elevation={isSmallestScreen ? 0 : 4}>
       <Box component="ul" sx={listStyle}>
-        <Box
-          sx={boxNumberAndSlide}
-          component="li"
-          tabIndex={0}
-          onKeyDown={(event: KeyboardEvent) => handleKeyDown(event, undefined, 0)}
-          ref={el => {
-            slideItemsRef.current[0] = el as HTMLElement;
-          }}>
+        <Box sx={boxNumberAndSlide} component="li" tabIndex={-1}>
           <Box sx={numberStyle}> {ONE}</Box>
           <SlidePreviewItem
-            elevation={3}
-            role="article"
+            elevation={4}
+            tabIndex={0}
             isActive={!currentQuestion}
+            ref={sortableFirstQuestionItemRef}
             aria-label={t("flashquizz.slide.first.slide")}
-            onClick={() => setCurrentQuestion(null)}>
+            onKeyDown={(event: KeyboardEvent) => handleKeyDown(event, undefined, 0)}
+            onClick={() => {
+              setCurrentQuestion(null);
+              handleSidebarClose?.();
+            }}>
             <FirstSlide title={quizzTitle} isPreview />
           </SlidePreviewItem>
         </Box>
@@ -142,17 +155,15 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle }) 
           modifiers={[restrictToVerticalAxis]}>
           <SortableContext items={questions.map(q => q.id)} strategy={verticalListSortingStrategy}>
             {questions.map((question, index) => (
-              <Box
-                sx={boxNumberAndSlide}
-                component="li"
-                key={question.id}
-                tabIndex={0}
-                onKeyDown={(event: KeyboardEvent) => handleKeyDown(event, question, index + 1)}
-                ref={el => {
-                  slideItemsRef.current[index + 1] = el as HTMLElement;
-                }}>
-                <Box sx={numberStyle}> {question.orderNum + 1}</Box>
-                <SortableQuestionItem question={question} index={index}></SortableQuestionItem>
+              <Box sx={boxNumberAndSlide} component="li" key={question.id} tabIndex={-1}>
+                <Box sx={numberStyle}>{question.orderNum + 1}</Box>
+                <SortableQuestionItem
+                  question={question}
+                  index={index}
+                  handleSidebarClose={handleSidebarClose}
+                  handleKeyDown={handleKeyDown}
+                  slideItemsRef={slideItemsRef}
+                />
               </Box>
             ))}
           </SortableContext>
@@ -163,6 +174,7 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle }) 
           color="primary"
           onClick={() => {
             handleCreateQuestion();
+            handleSidebarClose?.();
           }}
           sx={buttonStyle}
           variant="contained"

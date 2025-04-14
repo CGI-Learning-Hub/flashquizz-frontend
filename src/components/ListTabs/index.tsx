@@ -20,7 +20,7 @@ export const ListTabs: FC<ListTabsProps> = ({ onClose }) => {
     <>
       {tabs.map((tab: TabItem, index: number) => (
         <TabWrapper
-          key={`tab-wrapper-${index}`}
+          key={crypto.randomUUID()}
           onClick={() => {
             handleTab(tab);
             onClose();
@@ -28,7 +28,6 @@ export const ListTabs: FC<ListTabsProps> = ({ onClose }) => {
           onKeyDown={event => handleKeyDown(event, index)}
           isSelected={selectedTab.name === tab.name}
           tabIndex={0}
-          role="link"
           aria-current={selectedTab.name === tab.name ? "page" : undefined}>
           {tab.icon}
           <Box component="span" sx={TabNameStyle}>

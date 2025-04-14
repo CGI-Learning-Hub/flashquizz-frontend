@@ -81,10 +81,10 @@ export const AllQuizz: FC<AllQuizzProps> = ({
           sx={{
             alignItems: "center",
           }}>
-          {quizzes?.map((quizz, index) => (
+          {quizzes?.map(quizz => (
             <Grid
               size={4}
-              key={quizz.id + "-" + index}
+              key={crypto.randomUUID()}
               sx={{
                 "& > *": {
                   margin: "0 auto",

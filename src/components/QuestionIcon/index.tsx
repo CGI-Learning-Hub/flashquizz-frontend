@@ -9,18 +9,18 @@ import { QuestionType } from "@/core/enum/questionType";
 import { QuestionIconProps } from "./types";
 
 export const QuestionIcon: FC<QuestionIconProps> = (props: QuestionIconProps) => {
-  const questionType = props.questionType;
+  const { questionType, ...otherProps } = props;
 
   switch (questionType) {
     case QuestionType.MULTIPLE:
-      return <CheckBoxIcon {...props} />;
+      return <CheckBoxIcon {...otherProps} />;
     case QuestionType.UNIQUE:
-      return <RadioButtonCheckedIcon {...props} />;
+      return <RadioButtonCheckedIcon {...otherProps} />;
     case QuestionType.BOOLEAN:
-      return <ToggleOffIcon {...props} />;
+      return <ToggleOffIcon {...otherProps} />;
     case QuestionType.PRESENTATION:
-      return <TextFieldsIcon {...props} />;
+      return <TextFieldsIcon {...otherProps} />;
     default:
-      return <TextFieldsIcon {...props} />;
+      return <TextFieldsIcon {...otherProps} />;
   }
 };

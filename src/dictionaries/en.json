@@ -99,6 +99,7 @@
   "flashquizz.slide.presentation.message.information.multimedia": " Your browser does not support the {{video}} tag.",
   "flashquizz.slide.presentation.text.info": "{{nbCharacters}}/{{maxCharacters}} caractères",
 
+  "flashquizz.slide.question": "Question",
   "flashquizz.slide.question.label": "Statement of your question",
   "flashquizz.slide.question.add.image": "Add an image:",
   "flashquizz.slide.question.timer.label": "Time limit",
