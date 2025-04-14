@@ -1,13 +1,15 @@
 import { TextField } from "@cgi-learning-hub/ui";
-import { FC, KeyboardEvent, useEffect, useState } from "react";
+import { ChangeEvent, FC, KeyboardEvent, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { MAX_LENGTH_QUESTION } from "@/core/const";
 import { EVENT_KEY } from "@/core/enum/eventKey";
+import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 
 import { ChoiceInputProps } from "./types";
 
-export const ChoiceInput: FC<ChoiceInputProps> = ({ index, choice, handleChoiceTitleChange }) => {
+export const ChoiceInput: FC<ChoiceInputProps> = ({ index, choice }) => {
+  const { handleUpdateChoice } = useCurrentSlideProvider();
   const [localTitle, setLocalTitle] = useState(choice.title);
   const { t } = useTranslation();
 
@@ -15,20 +17,24 @@ export const ChoiceInput: FC<ChoiceInputProps> = ({ index, choice, handleChoiceT
     setLocalTitle(choice.title);
   }, [choice.title]);
 
-  const validateInput = () => {
+  const handleLocalTitleChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const { value } = event.target;
+    setLocalTitle(value);
+  };
+
+  const handleBlur = () => {
     if (localTitle) {
-      handleChoiceTitleChange(choice.id, localTitle);
-      return;
+      return handleUpdateChoice(choice.id, localTitle, choice.isCorrect);
     }
     const defaultTitle = `${t("flashquizz.slide.choice.default")} ${index + 1}`;
     setLocalTitle(defaultTitle);
-    handleChoiceTitleChange(choice.id, defaultTitle);
+    handleUpdateChoice(choice.id, defaultTitle, choice.isCorrect);
   };
 
   const handleKeyDown = (event: KeyboardEvent) => {
     if (event.key === EVENT_KEY.ENTER.toString()) {
       event.preventDefault();
-      validateInput();
+      handleBlur();
 
       const allInteractiveElements = Array.from(
         document.querySelectorAll('input, button, select, textarea, [tabindex]:not([tabindex="-1"])'),
@@ -48,8 +54,8 @@ export const ChoiceInput: FC<ChoiceInputProps> = ({ index, choice, handleChoiceT
       variant="outlined"
       fullWidth
       value={localTitle}
-      onChange={event => setLocalTitle(event.target.value)}
-      onBlur={validateInput}
+      onChange={handleLocalTitleChange}
+      onBlur={handleBlur}
       onKeyDown={handleKeyDown}
       slotProps={{
         htmlInput: { maxLength: MAX_LENGTH_QUESTION },

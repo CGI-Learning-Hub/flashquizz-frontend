@@ -1,5 +1,7 @@
-import { ReactNode, SetStateAction } from "react";
+import { SelectChangeEvent } from "@cgi-learning-hub/ui";
+import { ChangeEvent, ReactNode, SetStateAction } from "react";
 
+import { QuestionType } from "@/core/enum/questionType";
 import { Question } from "@/types/model/Question.model";
 
 export interface CurrentSlideProviderProps {
@@ -8,11 +10,27 @@ export interface CurrentSlideProviderProps {
 
 export type CurrentSlideProviderContextType = {
   currentQuestion: Question | null;
+  currentQuestionInputs: QuestionInputs | null;
+  currentNewChoiceTitle: string;
+  handleFileChange: (file: File | null) => void;
+  handlePointsChange: (e: ChangeEvent<HTMLInputElement>) => void;
+  handleQuestionTextChange: (e: ChangeEvent<HTMLInputElement>) => void;
+  handleDeleteQuestionText: () => void;
+  handleQuestionTextBlur: () => void;
+  handleQuestionTypeChange: (questionType: QuestionType) => void;
+  handleTitleBlur: () => void;
+  handleTitleChange: (e: ChangeEvent<HTMLInputElement>) => void;
+  handleTimeChange: (e: SelectChangeEvent<number>) => void;
+  handlePollChange: (e: ChangeEvent<HTMLInputElement>) => void;
+  handleNewChoiceTitleChange: (e: ChangeEvent<HTMLInputElement>) => void;
+  handleCreateChoice: () => void;
+  handleDeleteChoice: (choiceId: number) => void;
+  handleUpdateChoice: (choiceId: number, title: string, isCorrect: boolean) => void;
   setCurrentQuestion: (question: Question | null) => void;
-  currentQuestionFile: File | null;
-  setCurrentQuestionFile: (file: File | null) => void;
-  showFirstSlide: boolean;
-  setShowFirstSlide: (show: boolean) => void;
   hasUploadFile: boolean;
   setHasUploadFile: (value: SetStateAction<boolean>) => void;
 };
+
+export interface QuestionInputs extends Question {
+  file: File | null;
+}

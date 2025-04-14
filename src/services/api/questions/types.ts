@@ -1,14 +1,14 @@
-import { QUESTION_TYPE } from "@/core/enum/questionType";
+import { QuestionType } from "@/core/enum/questionType";
 import { Choice } from "@/types/model/Choice.model";
 
 export type QuestionResponse = {
   id: number;
-  type: QUESTION_TYPE;
+  type: QuestionType;
   orderNum: number;
   title: string;
   time: number;
   poll: boolean;
-  points: boolean;
+  scoreable: boolean;
   questionText: string;
   mediaFile: string | null;
   mediaType: string | null;

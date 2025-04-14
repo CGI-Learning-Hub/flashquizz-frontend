@@ -56,9 +56,8 @@ export const questionApi = emptySplitApi.injectEndpoints({
 
     updateQuestionsOrder: builder.mutation<void, UpdateQuestionsOrderPayload>({
       query: ({ quizzId, questionId, newOrder }) => ({
-        url: `/quizz/${quizzId}/questions/${questionId}/order/`,
-        method: "POST",
-        body: newOrder,
+        url: `/quizz/${quizzId}/questions/${questionId}/order/${newOrder}`,
+        method: "PUT",
       }),
       invalidatesTags: [Tags.QUESTION],
     }),

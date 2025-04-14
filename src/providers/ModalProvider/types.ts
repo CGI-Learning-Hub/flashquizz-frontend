@@ -11,5 +11,4 @@ export enum ModalEnum {
   DELETE_QUIZZ = "deleteQuizz",
   ADD_ZONE = "addZone",
   DELETE_QUESTION = "deleteQuestion",
-  CHANGE_QUESTION_TYPE = "changeQuestionType",
 }

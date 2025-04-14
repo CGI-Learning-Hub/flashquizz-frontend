@@ -3,8 +3,8 @@ import { FC, createContext, useContext, useEffect, useMemo, useState } from "rea
 import { Question } from "@/types/model/Question.model";
 
 import { useSlidesProvider } from "../SlidesProvider";
-import { useAutoUpdateQuestion } from "./hooks/useAutoUpdateQuestion";
 import { useInitializeCurrentQuestion } from "./hooks/useInitializeCurrentQuestion";
+import { useInputsQuestion } from "./hooks/useInputsQuestion";
 import { CurrentSlideProviderContextType, CurrentSlideProviderProps } from "./types";
 
 const CurrentSlideProviderContext = createContext<CurrentSlideProviderContextType | null>(null);
@@ -21,28 +21,29 @@ export const useCurrentSlideProvider = () => {
 
 export const CurrentSlideProvider: FC<CurrentSlideProviderProps> = ({ children }) => {
   const [currentQuestion, setCurrentQuestion] = useState<Question | null>(null);
-  const [currentQuestionFile, setCurrentQuestionFile] = useState<File | null>(null);
-  const [showFirstSlide, setShowFirstSlide] = useState<boolean>(false);
   const { quizzId, questions, lastCreatedOrderNumRef, markQuestionForSelection, addSlideButtonRef } =
     useSlidesProvider();
   const [hasUploadFile, setHasUploadFile] = useState<boolean>(false);
 
   useInitializeCurrentQuestion(questions, currentQuestion, setCurrentQuestion, setHasUploadFile);
-  useAutoUpdateQuestion(
-    currentQuestion,
-    currentQuestion?.id,
-    quizzId,
-    currentQuestionFile,
-    questions,
-    setCurrentQuestionFile,
-    setCurrentQuestion,
-  );
-
-  useEffect(() => {
-    if (showFirstSlide) {
-      setCurrentQuestion(null);
-    }
-  }, [showFirstSlide]);
+  const {
+    currentQuestionInputs,
+    currentNewChoiceTitle,
+    handleFileChange,
+    handlePointsChange,
+    handleQuestionTextChange,
+    handleDeleteQuestionText,
+    handleQuestionTextBlur,
+    handleQuestionTypeChange,
+    handleTitleBlur,
+    handleTitleChange,
+    handleTimeChange,
+    handlePollChange,
+    handleNewChoiceTitleChange,
+    handleCreateChoice,
+    handleDeleteChoice,
+    handleUpdateChoice,
+  } = useInputsQuestion(currentQuestion, quizzId);
 
   useEffect(() => {
     const lastCreatedOrderNum = lastCreatedOrderNumRef.current;
@@ -50,7 +51,6 @@ export const CurrentSlideProvider: FC<CurrentSlideProviderProps> = ({ children }
       const newQuestion = questions.find(q => q.orderNum > lastCreatedOrderNum);
       if (newQuestion) {
         setCurrentQuestion(newQuestion);
-        setShowFirstSlide(false);
         markQuestionForSelection(null);
 
         setTimeout(() => {
@@ -68,15 +68,27 @@ export const CurrentSlideProvider: FC<CurrentSlideProviderProps> = ({ children }
   const value = useMemo<CurrentSlideProviderContextType>(
     () => ({
       currentQuestion,
+      currentQuestionInputs,
+      currentNewChoiceTitle,
+      handleFileChange,
+      handlePointsChange,
+      handleQuestionTextChange,
+      handleDeleteQuestionText,
+      handleQuestionTextBlur,
+      handleQuestionTypeChange,
+      handleTitleBlur,
+      handleTitleChange,
+      handleTimeChange,
+      handlePollChange,
+      handleNewChoiceTitleChange,
+      handleCreateChoice,
+      handleDeleteChoice,
+      handleUpdateChoice,
       setCurrentQuestion,
-      currentQuestionFile,
-      setCurrentQuestionFile,
-      showFirstSlide,
-      setShowFirstSlide,
       hasUploadFile,
       setHasUploadFile,
     }),
-    [currentQuestion, currentQuestionFile, hasUploadFile],
+    [currentQuestion, currentQuestionInputs, currentNewChoiceTitle, hasUploadFile],
   );
 
   return <CurrentSlideProviderContext.Provider value={value}>{children}</CurrentSlideProviderContext.Provider>;

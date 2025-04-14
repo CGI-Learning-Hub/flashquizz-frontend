@@ -9,7 +9,6 @@ import { AllSlidesContainer } from "@/containers/AllSlidesContainer";
 import { QuestionTypeContainer } from "@/containers/QuestionTypeContainer";
 import { Sidebar } from "@/containers/Sidebar";
 import { SlideContainer } from "@/containers/SlideContainer";
-import { ChoiceProvider } from "@/providers/ChoicesProvider";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 import { useQuizzProvider } from "@/providers/QuizzProvider";
 import { useTabsProvider } from "@/providers/TabsProvider";
@@ -20,7 +19,7 @@ import { containerWrapperStyle, quizzViewContainerStyle, quizzViewWrapperStyle }
 export const QuizzView: FC = () => {
   const [sidebarOpen, setSidebarOpen] = useState<boolean>(false);
   const { tabs, handleTab } = useTabsProvider();
-  const { showFirstSlide } = useCurrentSlideProvider();
+  const { currentQuestion } = useCurrentSlideProvider();
   const route = useRouter();
   const params = useParams();
   const { refetch } = useQuizzProvider();
@@ -58,18 +57,16 @@ export const QuizzView: FC = () => {
         buttonIcon={<PlayCircleIcon sx={{ mr: 1 }} />}
         padding="0.5rem 1.5rem"
       />
-      <ChoiceProvider>
-        <Sidebar open={sidebarOpen} onClose={handleSidebarClose}>
-          <AllSlidesContainer />
-        </Sidebar>
-        <Box sx={quizzViewContainerStyle}>
-          {!isSmallestScreen && <AllSlidesContainer quizzTitle={quizz?.title} />}
-          <Box sx={containerWrapperStyle}>
-            {!showFirstSlide && <QuestionTypeContainer />}
-            <SlideContainer title={quizz?.title} />
-          </Box>
+      <Sidebar open={sidebarOpen} onClose={handleSidebarClose}>
+        <AllSlidesContainer />
+      </Sidebar>
+      <Box sx={quizzViewContainerStyle}>
+        {!isSmallestScreen && <AllSlidesContainer quizzTitle={quizz?.title} />}
+        <Box sx={containerWrapperStyle}>
+          {!!currentQuestion && <QuestionTypeContainer question={currentQuestion} />}
+          <SlideContainer title={quizz?.title} />
         </Box>
-      </ChoiceProvider>
+      </Box>
     </Box>
   );
 };

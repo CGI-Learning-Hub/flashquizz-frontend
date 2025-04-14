@@ -14,12 +14,12 @@ export const transformQuestion = (question: QuestionResponse): Question => {
     title: question.title,
     time: question.time,
     poll: question.poll,
-    points: question.points,
+    scoreable: question.scoreable,
     questionText: question.questionText,
     mediaFile: question.mediaFile,
     mediaType: typedMediaType,
     completeMediaType: question.mediaType,
-    choices: question.choices,
+    choices: question.choices.sort((a, b) => a.id - b.id), // trie car le back change l'ordre des choix
   };
 };
 

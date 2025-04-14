@@ -2,18 +2,26 @@ import { Box, FormGroup, Radio, RadioGroup, TextField, Typography } from "@cgi-l
 import { FC } from "react";
 import { useTranslation } from "react-i18next";
 
-import { useChoiceProvider } from "@/providers/ChoicesProvider";
+import { isEnterPressed } from "@/core/utils";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
+import { Choice } from "@/types/model/Choice.model";
 
 import { choiceWrapperSx, choicesTitleWrapperSx, correctAnswerTextSx, radioGroupSx } from "../style";
 
 export const BooleanChoice: FC = () => {
   const { t } = useTranslation();
-  const { currentQuestion } = useCurrentSlideProvider();
-  const { setUniqueCorrectAnswer } = useChoiceProvider();
+  const { currentQuestion, handleUpdateChoice } = useCurrentSlideProvider();
   if (!currentQuestion) {
     return null;
   }
+
+  const handleCorrectAnswerChange = (newCorrectChoice: Choice) => {
+    if (newCorrectChoice.isCorrect) return;
+    currentQuestion.choices.forEach(choice => {
+      if (choice.isCorrect) handleUpdateChoice(choice.id, choice.title, false);
+    });
+    handleUpdateChoice(newCorrectChoice.id, newCorrectChoice.title, true);
+  };
 
   return (
     <Box>
@@ -50,12 +58,8 @@ export const BooleanChoice: FC = () => {
                 <Radio
                   value={choice.id}
                   checked={choice.isCorrect}
-                  onClick={() => setUniqueCorrectAnswer(choice.id)}
-                  onKeyDown={event => {
-                    if (event.key === "Enter") {
-                      setUniqueCorrectAnswer(choice.id);
-                    }
-                  }}
+                  onChange={() => handleCorrectAnswerChange(choice)}
+                  onKeyDown={e => isEnterPressed(e) && handleCorrectAnswerChange(choice)}
                 />
               )}
             </Box>

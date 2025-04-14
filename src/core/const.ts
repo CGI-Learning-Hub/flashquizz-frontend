@@ -1,4 +1,6 @@
 import { TimeOption } from "@/components/slides/EditSlideQuestion/types";
+import { QuestionInputs } from "@/providers/CurrentSlideProvider/types";
+import { Question } from "@/types/model/Question.model";
 
 export const METATITLE: string = "FlashQuizz";
 export const IMAGE_NOUVELLE_AQUITAINE: string = "images/logo_CRNA.png";
@@ -12,24 +14,27 @@ export const timeOptions: TimeOption[] = [
   { value: -1, i18nKey: "flashquizz.slide.question.timer.disable" },
 ];
 
-export const FIELD_TITLE: string = "title";
-export const FIELD_QUESTION_TYPE: string = "type";
-export const FIELD_ORDER_NUM: string = "orderNum";
-export const FIELD_TIME: string = "time";
-export const FIELD_POLL: string = "poll";
-export const FIELD_POINTS: string = "points";
-export const FIELD_QUESTION_TEXT: string = "questionText";
-export const FIELD_CHOICES: string = "choices";
-export const FIELD_DELETE_MEDIA_FILE: string = "deleteMediaFile";
-export const FIELD_MEDIA_FILE: string = "mediaFile";
+export const TITLE: keyof Question = "title";
+export const TYPE: keyof Question = "type";
+export const ORDER_NUM: string = "orderNum";
+export const TIME: keyof Question = "time";
+export const POLL: keyof Question = "poll";
+export const SCOREABLE: keyof Question = "scoreable";
+export const QUESTION_TEXT: keyof Question = "questionText";
+export const CHOICES: keyof Question = "choices";
+export const DELETE_MEDIA = "deleteMedia";
+export const MEDIA_FILE: keyof Question = "mediaFile";
+export const MEDIA_TYPE: keyof Question = "mediaType";
+export const EXISTING_MEDIA: string = "existingMedia";
+export const FILE: keyof QuestionInputs = "file";
 
 // Valeurs par défaut
 export const DEFAULT_TIME: string = "30";
-export const DEFAULT_TRUE: string = "true";
-export const DEFAULT_FALSE: string = "false";
 
 //Limit
 export const MAX_CHARACTERS_QUESTION_TEXT: number = 1700;
 export const MAX_LENGTH_QUESTION: number = 140;
+export const MAX_CHOICES_LENGTH: number = 8;
+export const MIN_CHOICES_LENGTH: number = 2;
 
 export const ONE = 1;

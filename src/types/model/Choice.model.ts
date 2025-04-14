@@ -1,6 +1,6 @@
 export interface Choice {
   id: number;
-  questionId: number;
+  questionId?: number;
   title: string;
   isCorrect: boolean;
 }

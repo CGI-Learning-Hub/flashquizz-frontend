@@ -4,16 +4,16 @@ import { FC } from "react";
 import { EditSlidePresentation } from "@/components/slides/EditSlidePresentation";
 import { EditSlideQuestion } from "@/components/slides/EditSlideQuestion";
 import { FirstSlide } from "@/components/slides/FirstSlide";
-import { QUESTION_TYPE } from "@/core/enum/questionType";
+import { QuestionType } from "@/core/enum/questionType";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 
 import { firstSlideStyle } from "./style";
 import { SlideContainerProps } from "./types";
 
 export const SlideContainer: FC<SlideContainerProps> = ({ title }) => {
-  const { currentQuestion, showFirstSlide } = useCurrentSlideProvider();
+  const { currentQuestion } = useCurrentSlideProvider();
 
-  if (showFirstSlide) {
+  if (!currentQuestion) {
     return (
       <Box sx={firstSlideStyle}>
         <FirstSlide title={title} />
@@ -21,8 +21,8 @@ export const SlideContainer: FC<SlideContainerProps> = ({ title }) => {
     );
   }
 
-  if (currentQuestion?.type === QUESTION_TYPE.PRESENTATION) {
-    return <EditSlidePresentation />;
+  if (currentQuestion.type === QuestionType.PRESENTATION) {
+    return <EditSlidePresentation question={currentQuestion} />;
   }
-  return <EditSlideQuestion />;
+  return <EditSlideQuestion question={currentQuestion} />;
 };

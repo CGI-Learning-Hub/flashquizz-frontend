@@ -1,5 +1,5 @@
 import { Box, Button, useMediaQuery } from "@cgi-learning-hub/ui";
-import { DndContext, DragEndEvent, PointerSensor, useSensor, useSensors } from "@dnd-kit/core";
+import { DndContext, DragEndEvent, DragStartEvent, PointerSensor, useSensor, useSensors } from "@dnd-kit/core";
 import { restrictToVerticalAxis } from "@dnd-kit/modifiers";
 import { SortableContext, arrayMove, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import AddCircleIcon from "@mui/icons-material/AddCircle";
@@ -11,7 +11,7 @@ import { toast } from "react-toastify";
 import { SortableQuestionItem } from "@/components/SortableQuestionItem";
 import { SlidePreviewItem } from "@/components/SortableQuestionItem/style";
 import { FirstSlide } from "@/components/slides/FirstSlide";
-import { FIELD_ORDER_NUM, ONE } from "@/core/const";
+import { ONE } from "@/core/const";
 import { EVENT_KEY } from "@/core/enum/eventKey";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 import { useModalProvider } from "@/providers/ModalProvider";
@@ -26,8 +26,7 @@ import { AllSlidesContainerProps } from "./types";
 export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle }) => {
   const { t } = useTranslation();
   const { questions, handleCreateQuestion, setQuestions, addSlideButtonRef } = useSlidesProvider();
-  const { currentQuestion, setCurrentQuestion, showFirstSlide, setShowFirstSlide, setCurrentQuestionFile } =
-    useCurrentSlideProvider();
+  const { currentQuestion, setCurrentQuestion } = useCurrentSlideProvider();
   const [oldQuestions, setOldQuestions] = useState<Question[]>(questions);
   const [updateQuestionsOrder] = useUpdateQuestionsOrderMutation();
   const params = useParams();
@@ -47,11 +46,7 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle }) 
 
     if (event.key === (EVENT_KEY.ENTER as string) || event.key === (EVENT_KEY.SPACE as string)) {
       event.preventDefault();
-      setShowFirstSlide(currentIndex === 0);
-      setCurrentQuestionFile(null);
-      if (question) {
-        setCurrentQuestion(question);
-      }
+      setCurrentQuestion(question ?? null);
       return;
     }
 
@@ -89,11 +84,9 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle }) 
     }),
   );
 
-  if (!currentQuestion && !showFirstSlide) {
-    return null;
-  }
-
-  const handleDragStart = () => {
+  const handleDragStart = (event: DragStartEvent) => {
+    const clickedQuestion: Question | undefined = questions.find(question => question.id === event.active.id);
+    if (clickedQuestion) setCurrentQuestion(clickedQuestion);
     setOldQuestions(questions);
   };
 
@@ -110,8 +103,7 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle }) 
     // Envoyer la mise à jour au serveur
     const questionId = currentQuestion?.id.toString();
 
-    const newOrder = new FormData();
-    newOrder.append(FIELD_ORDER_NUM, (newIndex + 1).toString());
+    const newOrder = newIndex + 1;
     try {
       setQuestions(updatedQuestions);
       setCurrentQuestion(questions.find(q => q.id === currentQuestion?.id) ?? null);
@@ -137,9 +129,9 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle }) 
           <SlidePreviewItem
             elevation={3}
             role="article"
-            isActive={showFirstSlide}
+            isActive={!currentQuestion}
             aria-label={t("flashquizz.slide.first.slide")}
-            onClick={() => setShowFirstSlide(true)}>
+            onClick={() => setCurrentQuestion(null)}>
             <FirstSlide title={quizzTitle} isPreview />
           </SlidePreviewItem>
         </Box>
@@ -149,25 +141,18 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle }) 
           onDragEnd={handleDragEnd}
           modifiers={[restrictToVerticalAxis]}>
           <SortableContext items={questions.map(q => q.id)} strategy={verticalListSortingStrategy}>
-            {questions?.map((question, index) => (
+            {questions.map((question, index) => (
               <Box
                 sx={boxNumberAndSlide}
                 component="li"
-                key={question.id.toString()}
+                key={question.id}
                 tabIndex={0}
                 onKeyDown={(event: KeyboardEvent) => handleKeyDown(event, question, index + 1)}
                 ref={el => {
                   slideItemsRef.current[index + 1] = el as HTMLElement;
                 }}>
                 <Box sx={numberStyle}> {question.orderNum + 1}</Box>
-                <SortableQuestionItem
-                  question={question}
-                  index={index}
-                  currentQuestion={currentQuestion}
-                  setShowFirstSlide={setShowFirstSlide}
-                  setCurrentQuestionFile={setCurrentQuestionFile}
-                  setCurrentQuestion={setCurrentQuestion}
-                  t={t}></SortableQuestionItem>
+                <SortableQuestionItem question={question} index={index}></SortableQuestionItem>
               </Box>
             ))}
           </SortableContext>
@@ -177,7 +162,6 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle }) 
         <Button
           color="primary"
           onClick={() => {
-            setShowFirstSlide(false);
             handleCreateQuestion();
           }}
           sx={buttonStyle}

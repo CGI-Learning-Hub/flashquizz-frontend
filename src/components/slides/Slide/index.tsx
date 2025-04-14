@@ -4,6 +4,7 @@ import { FC, useRef } from "react";
 import { FilePreview } from "@/components/FilePreview";
 import { QuestionIcon } from "@/components/QuestionIcon";
 import { BackgroundSlide } from "@/components/SVG/BackgroundSlide";
+import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 
 import { PaperStyled, QuestionIconContainer, fileStyle } from "./style";
 import { SlideProps } from "./types";
@@ -17,6 +18,12 @@ export const Slide: FC<SlideProps> = ({ question, isPreview = false }) => {
     isPreview,
   );
 
+  const { currentQuestionInputs } = useCurrentSlideProvider();
+  const isCurrentQuestion = currentQuestionInputs?.id === question.id;
+
+  const title = isCurrentQuestion ? currentQuestionInputs.title : question.title;
+  const questionText = isCurrentQuestion ? currentQuestionInputs.questionText : question.questionText;
+
   return (
     <Box width="100%" height="100%" ref={parentSlideRef} position="absolute">
       <PaperStyled elevation={4} padding={slidePadding}>
@@ -25,7 +32,7 @@ export const Slide: FC<SlideProps> = ({ question, isPreview = false }) => {
             <QuestionIcon width="100%" height="100%" questionType={question.type} color="secondary" />
           </QuestionIconContainer>
           <Typography variant="h1" fontSize={titleFontSize} color="secondary">
-            {question.title}
+            {title}
           </Typography>
           {/* <Box width="40px" height="40px" position="absolute" right="0" bottom="0" zIndex={1}>
             <CircleTimer
@@ -46,7 +53,7 @@ export const Slide: FC<SlideProps> = ({ question, isPreview = false }) => {
             justifyContent="space-evenly"
             width="80%"
             height="100%">
-            {question.questionText && <Typography fontSize={questionFontSize}>{question.questionText}</Typography>}
+            {questionText && <Typography fontSize={questionFontSize}>{questionText}</Typography>}
             {question.mediaFile && (
               <Box sx={fileStyle}>
                 <FilePreview question={question} isIntoSlidePreview />

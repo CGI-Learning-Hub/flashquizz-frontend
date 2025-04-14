@@ -4,7 +4,7 @@ import TextFieldsIcon from "@mui/icons-material/TextFields";
 import ToggleOffIcon from "@mui/icons-material/ToggleOff";
 import { FC } from "react";
 
-import { QUESTION_TYPE } from "@/core/enum/questionType";
+import { QuestionType } from "@/core/enum/questionType";
 
 import { QuestionIconProps } from "./types";
 
@@ -12,13 +12,13 @@ export const QuestionIcon: FC<QuestionIconProps> = (props: QuestionIconProps) =>
   const questionType = props.questionType;
 
   switch (questionType) {
-    case QUESTION_TYPE.MULTIPLE:
+    case QuestionType.MULTIPLE:
       return <CheckBoxIcon {...props} />;
-    case QUESTION_TYPE.UNIQUE:
+    case QuestionType.UNIQUE:
       return <RadioButtonCheckedIcon {...props} />;
-    case QUESTION_TYPE.BOOLEAN:
+    case QuestionType.BOOLEAN:
       return <ToggleOffIcon {...props} />;
-    case QUESTION_TYPE.PRESENTATION:
+    case QuestionType.PRESENTATION:
       return <TextFieldsIcon {...props} />;
     default:
       return <TextFieldsIcon {...props} />;

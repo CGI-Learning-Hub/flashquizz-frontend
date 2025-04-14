@@ -4,7 +4,6 @@ import { FC, createContext, useCallback, useContext, useMemo, useRef, useState }
 
 import { CustomError } from "@/components/CustomError";
 import { ErrorCode } from "@/core/enum/errorCode";
-import { QUESTION_TYPE } from "@/core/enum/questionType";
 import { Question } from "@/types/model/Question.model";
 
 import { useQuestionsWithCreation } from "./hooks/useQuestionWithCreation";
@@ -28,7 +27,6 @@ export const SlidesProvider: FC<SlidesProviderProps> = ({ children }) => {
 
   const addSlideButtonRef = useRef<HTMLButtonElement>(null);
   const [questions, setQuestions] = useState<Question[]>([]);
-  const [currentQuestionType, setCurrentQuestionType] = useState<QUESTION_TYPE>(QUESTION_TYPE.MULTIPLE);
   const lastCreatedOrderNumRef = useRef<number | null>(null);
 
   const markQuestionForSelection = useCallback((orderNum: number | null) => {
@@ -38,7 +36,6 @@ export const SlidesProvider: FC<SlidesProviderProps> = ({ children }) => {
   // Fetch questions and set up mutation for creating a question.
   const { handleCreateQuestion, questionsLoading, errorCode } = useQuestionsWithCreation(
     quizzId,
-    QUESTION_TYPE.MULTIPLE,
     setQuestions,
     markQuestionForSelection,
   );
@@ -50,12 +47,10 @@ export const SlidesProvider: FC<SlidesProviderProps> = ({ children }) => {
       setQuestions,
       handleCreateQuestion,
       addSlideButtonRef,
-      currentQuestionType,
-      setCurrentQuestionType,
       lastCreatedOrderNumRef,
       markQuestionForSelection,
     }),
-    [questions, quizzId, currentQuestionType, lastCreatedOrderNumRef],
+    [questions, quizzId, lastCreatedOrderNumRef],
   );
 
   if (!quizzId) {

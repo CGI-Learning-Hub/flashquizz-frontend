@@ -4,35 +4,44 @@ import { Radio, RadioGroup } from "@mui/material";
 import { FC } from "react";
 import { useTranslation } from "react-i18next";
 
-import { MAX_LENGTH_QUESTION } from "@/core/const";
-import { useChoiceProvider } from "@/providers/ChoicesProvider";
+import { MAX_CHOICES_LENGTH, MAX_LENGTH_QUESTION, MIN_CHOICES_LENGTH } from "@/core/const";
+import { isEnterPressed } from "@/core/utils";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
+import { Choice } from "@/types/model/Choice.model";
 
 import { ChoiceInput } from "../ChoiceInput";
 import { FormGroupChoices, choiceWrapperSx, choicesTitleWrapperSx, radioGroupSx } from "../style";
 
 export const UniqueChoice: FC = () => {
   const { t } = useTranslation();
-  const { currentQuestion } = useCurrentSlideProvider();
   const {
-    newChoiceTitle,
-    setNewChoiceTitle,
-    handleAddUniqueChoice,
-    handleChoiceTitleChange,
+    currentQuestion,
+    currentNewChoiceTitle,
+    handleNewChoiceTitleChange,
+    handleCreateChoice,
     handleDeleteChoice,
-    setUniqueCorrectAnswer,
-  } = useChoiceProvider();
-
-  // Optionally, add new choice when pressing Enter
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    if (e.key === "Enter") {
-      handleAddUniqueChoice();
-    }
-  };
+    handleUpdateChoice,
+  } = useCurrentSlideProvider();
 
   if (!currentQuestion) {
     return null;
   }
+
+  const handleCorrectAnswerChange = (newCorrectChoice: Choice) => {
+    if (newCorrectChoice.isCorrect) return;
+    currentQuestion.choices.forEach(choice => {
+      if (choice.isCorrect) handleUpdateChoice(choice.id, choice.title, false);
+    });
+    handleUpdateChoice(newCorrectChoice.id, newCorrectChoice.title, true);
+  };
+
+  const handleDelete = (choice: Choice) => {
+    if (choice.isCorrect) {
+      const firstChoice = currentQuestion.choices.filter(c => c.id !== choice.id)[0];
+      handleUpdateChoice(firstChoice.id, firstChoice.title, true);
+    }
+    handleDeleteChoice(choice.id);
+  };
 
   return (
     <Box>
@@ -49,7 +58,7 @@ export const UniqueChoice: FC = () => {
             gutterBottom
             fontSize=".9rem"
             color="grey.dark"
-            marginRight={currentQuestion.choices.length > 2 ? "5.5rem" : "2rem"}>
+            marginRight={currentQuestion.choices.length > MIN_CHOICES_LENGTH ? "5.5rem" : "2rem"}>
             {t("flashquizz.slide.choice.right.label")}
           </Typography>
         )}
@@ -59,27 +68,21 @@ export const UniqueChoice: FC = () => {
         <RadioGroup sx={radioGroupSx}>
           {currentQuestion.choices.map((choice, index) => (
             <Box key={index} sx={choiceWrapperSx}>
-              <ChoiceInput index={index} choice={choice} handleChoiceTitleChange={handleChoiceTitleChange} />
+              <ChoiceInput index={index} choice={choice} />
               {!currentQuestion.poll && (
                 <Radio
                   value={choice.id}
                   checked={choice.isCorrect}
-                  onClick={() => setUniqueCorrectAnswer(choice.id)}
+                  onChange={() => handleCorrectAnswerChange(choice)}
                   onKeyDown={event => {
-                    if (event.key === "Enter") {
-                      setUniqueCorrectAnswer(choice.id);
-                    }
+                    isEnterPressed(event) && handleCorrectAnswerChange(choice);
                   }}
                 />
               )}
-              {currentQuestion.choices.length > 2 && (
+              {currentQuestion.choices.length > MIN_CHOICES_LENGTH && (
                 <IconButton
-                  onClick={() => handleDeleteChoice(choice.id)}
-                  onKeyDown={event => {
-                    if (event.key === "Enter") {
-                      handleDeleteChoice(choice.id);
-                    }
-                  }}>
+                  onClick={() => handleDelete(choice)}
+                  onKeyDown={e => isEnterPressed(e) && handleDelete(choice)}>
                   <ClearIcon />
                 </IconButton>
               )}
@@ -87,16 +90,16 @@ export const UniqueChoice: FC = () => {
           ))}
         </RadioGroup>
       </FormGroupChoices>
-      {currentQuestion.choices.length < 8 && (
+      {currentQuestion.choices.length < MAX_CHOICES_LENGTH && (
         <TextField
           color="primary"
           variant="outlined"
           label={t("flashquizz.slide.choice.add")}
           fullWidth
-          value={newChoiceTitle}
-          onChange={e => setNewChoiceTitle(e.target.value)}
-          onBlur={handleAddUniqueChoice}
-          onKeyDown={handleKeyDown}
+          value={currentNewChoiceTitle}
+          onChange={handleNewChoiceTitleChange}
+          onBlur={handleCreateChoice}
+          onKeyDown={e => isEnterPressed(e) && handleCreateChoice()}
           slotProps={{
             htmlInput: { maxLength: MAX_LENGTH_QUESTION },
           }}

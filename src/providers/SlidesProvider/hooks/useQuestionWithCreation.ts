@@ -1,13 +1,10 @@
 import { SerializedError } from "@reduxjs/toolkit";
 import { FetchBaseQueryError } from "@reduxjs/toolkit/query";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { useTranslation } from "react-i18next";
 
-import { QUESTION_TYPE } from "@/core/enum/questionType";
+import { useInitialQuestion } from "@/core/hooks/useInitialQuestion";
 import { useCreateQuestionMutation, useGetAllQuestionQuery } from "@/services/api/questions";
 import { Question } from "@/types/model/Question.model";
-
-import { CreateInitialQuestionFormData } from "../utils";
 
 const getErrorCode = (error: FetchBaseQueryError | SerializedError | undefined) => {
   if (error) {
@@ -20,16 +17,16 @@ const getErrorCode = (error: FetchBaseQueryError | SerializedError | undefined) 
 
 export const useQuestionsWithCreation = (
   quizzId: string,
-  currentQuestionType: QUESTION_TYPE,
   setQuestions: (questions: Question[]) => void,
   markQuestionForSelection: (orderNum: number | null) => void,
 ) => {
-  const { t } = useTranslation();
   const [errorCode, setErrorCode] = useState<string | null>(null);
   const [createQuestion] = useCreateQuestionMutation();
   // Fetch all questions for the quizz.
   const { data: questions = [], isLoading: questionsLoading, error } = useGetAllQuestionQuery({ quizzId });
+  const { initialMultipleQuestion } = useInitialQuestion();
 
+  const isCreateQuestionError = !questionsLoading && !questions.length && !errorCode && !error;
   // Sort the questions by orderNum.
   const sortedQuestions = useMemo(() => {
     return [...questions].sort((a, b) => a.orderNum - b.orderNum);
@@ -53,12 +50,11 @@ export const useQuestionsWithCreation = (
   // Create a new question using the current number of questions as orderNum.
   const handleCreateQuestion = useCallback(async () => {
     markQuestionForSelection(sortedQuestions.length);
-    const formData: FormData = CreateInitialQuestionFormData(currentQuestionType, t);
-    await createQuestion({ body: formData, quizzId });
-  }, [sortedQuestions.length, currentQuestionType, quizzId, createQuestion, markQuestionForSelection]);
+    await createQuestion({ body: initialMultipleQuestion, quizzId });
+  }, [sortedQuestions.length, quizzId, createQuestion, markQuestionForSelection]);
 
   useEffect(() => {
-    if (!questionsLoading && questions.length === 0 && !errorCode && !error) {
+    if (isCreateQuestionError) {
       handleCreateQuestion().catch(error => {
         console.error("Failed to create question:", error);
       });

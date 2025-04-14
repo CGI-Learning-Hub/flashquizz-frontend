@@ -1,4 +1,4 @@
-import { SxProps, styled } from "@cgi-learning-hub/ui";
+import { SxProps } from "@cgi-learning-hub/ui";
 
 export const paperStyle: SxProps = {
   display: "flex",
@@ -14,25 +14,17 @@ export const paperStyle: SxProps = {
   },
 };
 
-export const ButtonList = styled("ul", {
-  shouldForwardProp: prop => prop !== "isSmallestScreen",
-})<{ isSmallestScreen: boolean }>(({ isSmallestScreen }) => ({
+export const buttonListStyle: SxProps = {
   listStyle: "none",
   display: "flex",
-  flexDirection: isSmallestScreen ? "row" : "column",
+  flexDirection: "row",
   justifyContent: "space-evenly",
   alignItems: "center",
   height: "100%",
   width: "100%",
-  ...(!isSmallestScreen && {
+  "@media (min-width: 950px)": {
     padding: "1.8rem 0",
     gap: "1rem",
-  }),
-}));
-
-export const dividerSx: SxProps = {
-  width: "60%",
-  position: "relative",
-  top: "-0.7rem",
-  left: "20%",
+    flexDirection: "column",
+  },
 };

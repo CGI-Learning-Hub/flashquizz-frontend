@@ -1,7 +1,6 @@
-export enum QUESTION_TYPE {
+export enum QuestionType {
   BOOLEAN = "BOOLEAN",
   UNIQUE = "UNIQUE",
   MULTIPLE = "MULTIPLE",
   PRESENTATION = "PRESENTATION",
-  FIRST = "FIRST",
 }
