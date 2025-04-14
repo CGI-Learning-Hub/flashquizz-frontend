@@ -17,11 +17,11 @@ import {
 } from "./style";
 import { HeaderPlayerProps } from "./types";
 
-export const HeaderPlayer: FC<HeaderPlayerProps> = ({ handleLogOut }) => {
+export const HeaderPlayer: FC<HeaderPlayerProps> = ({ handleLogOut, children }) => {
   const { t } = useTranslation();
   return (
-    <>
-      <Box sx={firstBoxTitleAndLogOut} zIndex={1}>
+    <Box display="flex" flexDirection="column" height="100%" padding="2.5%">
+      <Box sx={firstBoxTitleAndLogOut}>
         <Stack sx={logoStyle}>
           <FlashQuizzLogo />
         </Stack>
@@ -30,21 +30,21 @@ export const HeaderPlayer: FC<HeaderPlayerProps> = ({ handleLogOut }) => {
         </Typography>
         <Button
           color="primary"
-          onClick={() => {
-            handleLogOut();
-          }}
+          onClick={handleLogOut}
           sx={buttonStyle}
           variant="text"
           startIcon={<LogoutIcon sx={logOutIconStyle} />}>
           {t("flashquizz.game.players.log.out")}
         </Button>
       </Box>
+      {/*TODO conditionner l'affichage du pseudo*/}
       <Box display="flex" justifyContent="flex-end">
         <Typography component="h3" color="warning" sx={pseudoNameStyle}>
           {/*TODO color= colorPicker du pseudo*/}
           {"Pseudo Name" /*TODO ADD PSEUDO NAME*/}
         </Typography>
       </Box>
-    </>
+      {children}
+    </Box>
   );
 };

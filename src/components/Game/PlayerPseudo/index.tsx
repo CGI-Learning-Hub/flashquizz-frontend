@@ -39,9 +39,7 @@ export const PlayerPseudo: FC<PlayerPseudoProps> = ({ logOut, isMobile, setAcces
         </Typography>
         <Button
           color="primary"
-          onClick={() => {
-            logOut();
-          }}
+          onClick={logOut}
           sx={{ fontSize: "1.75rem" }}
           variant="text"
           startIcon={<LogoutIcon style={{ fontSize: "2rem" }} />}>

@@ -10,16 +10,17 @@ import { BeforeEachQuestionProps } from "./types";
 export const BeforeEachQuestion: FC<BeforeEachQuestionProps> = ({ handleLogOut }) => {
   const { t } = useTranslation();
   return (
-    <Box display="flex" flexDirection="column" height="100%">
-      <HeaderPlayer handleLogOut={handleLogOut} />
+    <HeaderPlayer handleLogOut={handleLogOut}>
       <Box display="flex" justifyContent="center" alignItems="center" flexGrow="1">
         <Typography component="h3" sx={styleTextNextQuestion}>
           {
+            /*TODO On reste sur ce message si la question est de type présentation */
             t("flashquizz.game.players.first.message.to.wait.next.question")
-            /*TODO si la question est lancée t("flashquizz.game.players.second.message.to.wait.next.question")*/
+            /*TODO si la question est lancée et de type différent de présentation
+            t("flashquizz.game.players.second.message.to.wait.next.question")*/
           }
         </Typography>
       </Box>
-    </Box>
+    </HeaderPlayer>
   );
 };

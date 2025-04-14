@@ -38,3 +38,4 @@ export const MAX_CHOICES_LENGTH: number = 8;
 export const MIN_CHOICES_LENGTH: number = 2;
 
 export const ONE = 1;
+export const COUNTDOWN_BEFORE_ANSWERS = 5;

@@ -4,17 +4,23 @@ import { FC, useState } from "react";
 import { CountDown } from "@/components/CountDown";
 import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
 
+import { SingleQuestionDisplay } from "../SingleQuestionDisplay";
 import { FlashQuizzLogoStyle, containerCountDownPageStyle, titleQuizStyle } from "./style";
 import { CountDownViewProps } from "./types";
 
-export const CountDownView: FC<CountDownViewProps> = ({ isMobile }) => {
+export const CountDownView: FC<CountDownViewProps> = ({ isMobile, logOut }) => {
   const [isNextQuestion, setIsNextQuestion] = useState<boolean>(false);
-  const handleComplete = () => {
+  const [showAnswers, setIsShowAnswers] = useState<boolean>(false);
+  const handleCompleteCountDown = () => {
     setIsNextQuestion(true);
+  };
+
+  const handleCompleteReadQuestion = () => {
+    setIsShowAnswers(true);
   };
   return (
     <>
-      {!isNextQuestion && (
+      {!isNextQuestion ? (
         <Box sx={containerCountDownPageStyle}>
           <Box display="flex" justifyContent="space-between">
             <Stack sx={FlashQuizzLogoStyle} order={isMobile ? 0 : 1}>
@@ -26,8 +32,10 @@ export const CountDownView: FC<CountDownViewProps> = ({ isMobile }) => {
               </Typography>
             )}
           </Box>
-          <CountDown onComplete={handleComplete} />
+          <CountDown onComplete={handleCompleteCountDown} />
         </Box>
+      ) : (
+        !showAnswers && <SingleQuestionDisplay handleLogOut={logOut} onComplete={handleCompleteReadQuestion} />
       )}
     </>
   );
