@@ -1,21 +1,25 @@
 import { RefObject, useEffect, useState } from "react";
 
 import {
+  PRESENTATION_SLIDE_TEXT_FONT_SIZE,
   SLIDE_MAX_FLASH_QUIZZ_LOGO_SIZE,
   SLIDE_MAX_HEIGHT,
   SLIDE_MAX_PADDING,
   SLIDE_MAX_QUESTION_FONT_SIZE,
   SLIDE_MAX_QUESTION_ICON_SIZE,
+  SLIDE_MAX_QUESTION_TEXT_FONT_SIZE,
   SLIDE_MAX_TIMER_FONT_SIZE,
   SLIDE_MAX_TIMER_SIZE,
   SLIDE_MAX_TIMER_STROKE_WIDTH,
   SLIDE_MAX_TITLE_FONT_SIZE,
   SLIDE_MAX_WIDTH,
+  SLIDE_MIN_PADDING,
   SLIDE_PREVIEW_PADDING,
   SLIDE_PREVIEW_QUESTION_FONT_SIZE,
   SLIDE_PREVIEW_QUESTION_ICON_SIZE,
+  SLIDE_PREVIEW_QUESTION_TEXT_FONT_SIZE,
   SLIDE_PREVIEW_TITLE_FONT_SIZE,
-} from "./const";
+} from "../const";
 import { AllTransformedSizes } from "./types";
 
 const transfomSize = (size: number, ratio: number): number => size * ratio;
@@ -69,5 +73,11 @@ export const useTransformedSizes = (
     timerSize: transfomSize(SLIDE_MAX_TIMER_SIZE, sizeRatioToMaxWidth),
     timerStrokeWidth: transfomSize(SLIDE_MAX_TIMER_STROKE_WIDTH, sizeRatioToMaxWidth),
     timerFontSize: transfomSize(SLIDE_MAX_TIMER_FONT_SIZE, sizeRatioToMaxWidth),
+    textFontSize: transfomSize(PRESENTATION_SLIDE_TEXT_FONT_SIZE, sizeRatioToMaxWidth),
+    slideMinPadding: transfomSize(SLIDE_MIN_PADDING, sizeRatioToMaxWidth),
+    scale: sizeRatioToMaxWidth,
+    questionTextFontSize: isPreview
+      ? SLIDE_PREVIEW_QUESTION_TEXT_FONT_SIZE
+      : transfomSize(SLIDE_MAX_QUESTION_TEXT_FONT_SIZE, sizeRatioToMaxWidth),
   };
 };

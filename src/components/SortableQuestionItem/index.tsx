@@ -36,6 +36,8 @@ export const SortableQuestionItem: FC<SortableQuestionItemProps> = ({
     }
   };
 
+  const { currentQuestionInputs } = useCurrentSlideProvider();
+
   return (
     <Box ref={setNodeRef} style={style} {...attributes} {...listeners} tabIndex={-1}>
       <SlidePreviewItem
@@ -49,7 +51,11 @@ export const SortableQuestionItem: FC<SortableQuestionItemProps> = ({
           setCurrentQuestion(question);
           handleSidebarClose?.();
         }}>
-        <Slide question={question} isPreview />
+        <Slide
+          question={question.id === currentQuestion?.id ? currentQuestion : question}
+          currentQuestionInputs={currentQuestionInputs}
+          isPreview
+        />
       </SlidePreviewItem>
     </Box>
   );

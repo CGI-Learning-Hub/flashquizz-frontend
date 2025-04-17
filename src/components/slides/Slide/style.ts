@@ -6,7 +6,6 @@ export const PaperStyled = styled(Paper, {
   shouldForwardProp: prop => prop !== "padding",
 })<PaperStyledProps>(({ theme, padding }) => ({
   display: "flex",
-  gap: "5%",
   flexDirection: "column",
   padding: padding,
   width: "100%",
@@ -32,4 +31,35 @@ export const fileStyle: SxProps = {
   width: "70%",
   height: "auto",
   maxHeight: "80%",
+  objectFit: "contain",
+  display: "flex",
+  justifyContent: "center",
+  alignItems: "center",
+};
+
+export const slideHeaderBoxStyle: SxProps = {
+  display: "flex",
+  gap: "2%",
+  flexDirection: "row",
+  alignItems: "center",
+  height: "fit-content",
+};
+
+export const slideQuestionBoxStyle: SxProps = {
+  display: "flex",
+  flexDirection: "column",
+  alignContent: "center",
+  alignItems: "center",
+  justifyContent: "space-evenly",
+  gap: "2%",
+  height: "100%",
+};
+
+export const slideContentBoxStyle: SxProps = {
+  width: "100%",
+  height: "80%",
+  display: "flex",
+  justifyContent: "center",
+  flex: 1,
+  position: "relative",
 };

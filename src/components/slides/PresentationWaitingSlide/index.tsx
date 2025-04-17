@@ -1,8 +1,9 @@
 import { Box, Typography, useTheme } from "@cgi-learning-hub/ui";
 import { FC, useCallback, useEffect, useRef, useState } from "react";
-import { ColorFormat, CountdownCircleTimer } from "react-countdown-circle-timer";
+import { ColorFormat } from "react-countdown-circle-timer";
 import { useTranslation } from "react-i18next";
 
+import { CircleTimer } from "@/components/CircleTimer";
 import { PresentationSlide } from "@/components/slides/PresentationSlide";
 import { PresentationWaitingSlideProps } from "@/components/slides/PresentationWaitingSlide/types";
 import { useTransformedSizes } from "@/components/slides/PresentationWaitingSlide/useTransformedSizes";
@@ -11,7 +12,7 @@ export const PresentationWaitingSlide: FC<PresentationWaitingSlideProps> = ({ ti
   const theme = useTheme();
   const { t } = useTranslation();
   const parentSlideRef = useRef<HTMLDivElement>(null);
-  const { textFontSize, timerSize, slidePadding } = useTransformedSizes(parentSlideRef);
+  const { textFontSize, timerSize, slidePadding, timerStrokeWidth } = useTransformedSizes(parentSlideRef);
   const [key, setKey] = useState<number>(0);
 
   const resetTimer = useCallback(() => {
@@ -29,7 +30,7 @@ export const PresentationWaitingSlide: FC<PresentationWaitingSlideProps> = ({ ti
         fontSize={textFontSize * 0.8}
         position="absolute"
         top={slidePadding}
-        left="5%"
+        left="2%"
         textAlign="center"
         color="text.secondary">
         {t("flashquizz.game.questions.count", { questionsCount: 1, maxQuestions: 5 }) /* TODO à changer */}
@@ -38,12 +39,15 @@ export const PresentationWaitingSlide: FC<PresentationWaitingSlideProps> = ({ ti
         <Typography fontSize={textFontSize} marginBottom={slidePadding * 0.5}>
           {title}
         </Typography>
-        <CountdownCircleTimer
+        <CircleTimer
           key={key}
-          isPlaying
           duration={timerDuration}
           size={timerSize}
-          colors={`${theme.palette.primary.main as ColorFormat}`}
+          strokeWidth={timerStrokeWidth}
+          fontSize={0}
+          color={theme.palette.primary.main as ColorFormat}
+          onComplete={() => {}}
+          showContent={false}
         />
       </Box>
     </PresentationSlide>

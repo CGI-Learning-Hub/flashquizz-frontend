@@ -25,12 +25,12 @@ export const FilePreview: FC<PreviewFileProps> = ({
       {mediaType === MEDIA_TYPE.IMAGE ? (
         <Box component="img" src={questionFileUrl} alt="Preview" sx={nonAudioStyle} position="relative" />
       ) : mediaType === MEDIA_TYPE.VIDEO ? (
-        <Box component="video" controls={!!handleReset} sx={nonAudioStyle}>
+        <Box component="video" controls={!!handleReset || !isIntoSlidePreview} sx={nonAudioStyle}>
           <source src={questionFileUrl} type={completeMediaType ?? "video/mp4"} />
           {t("flashquizz.slide.presentation.message.information.multimedia", { media: "video" })}
         </Box>
       ) : (
-        <StyledAudio controls isClickable={!!handleReset} isIntoPreview={!!isIntoSlidePreview}>
+        <StyledAudio controls isClickable={!!handleReset || !isIntoSlidePreview} isIntoPreview={!!isIntoSlidePreview}>
           <source src={questionFileUrl} type={completeMediaType ?? "audio/mpeg"} />
           {t("flashquizz.slide.presentation.message.information.multimedia", { media: "audio" })}
         </StyledAudio>

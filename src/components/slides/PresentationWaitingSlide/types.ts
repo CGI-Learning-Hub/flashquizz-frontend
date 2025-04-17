@@ -7,4 +7,5 @@ export interface PresentationWaitingTransformedSizes {
   textFontSize: number;
   timerSize: number;
   slidePadding: number;
+  timerStrokeWidth: number;
 }

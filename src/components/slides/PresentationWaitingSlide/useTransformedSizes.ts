@@ -3,6 +3,7 @@ import { RefObject, useEffect, useState } from "react";
 import {
   PRESENTATION_SLIDE_TEXT_FONT_SIZE,
   PRESENTATION_SLIDE_TIMER_SIZE,
+  PRESENTATION_SLIDE_TIMER_STROKE_WIDTH,
   SLIDE_MAX_HEIGHT,
   SLIDE_MAX_WIDTH,
   SLIDE_MIN_PADDING,
@@ -46,5 +47,6 @@ export const useTransformedSizes = (parentSlideRef: RefObject<HTMLDivElement>): 
     textFontSize: transformSize(PRESENTATION_SLIDE_TEXT_FONT_SIZE, sizeRatioToMaxWidth),
     timerSize: transformSize(PRESENTATION_SLIDE_TIMER_SIZE, sizeRatioToMaxWidth),
     slidePadding: transformSize(SLIDE_MIN_PADDING, sizeRatioToMaxWidth),
+    timerStrokeWidth: transformSize(PRESENTATION_SLIDE_TIMER_STROKE_WIDTH, sizeRatioToMaxWidth),
   };
 };
