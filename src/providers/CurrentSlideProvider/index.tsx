@@ -1,9 +1,9 @@
 import { FC, createContext, useContext, useEffect, useMemo, useState } from "react";
 
+import { QuestionType } from "@/core/enum/questionType";
 import { Question } from "@/types/model/Question.model";
 
 import { useSlidesProvider } from "../SlidesProvider";
-import { useInitializeCurrentQuestion } from "./hooks/useInitializeCurrentQuestion";
 import { useInputsQuestion } from "./hooks/useInputsQuestion";
 import { CurrentSlideProviderContextType, CurrentSlideProviderProps } from "./types";
 
@@ -25,7 +25,6 @@ export const CurrentSlideProvider: FC<CurrentSlideProviderProps> = ({ children }
     useSlidesProvider();
   const [hasUploadFile, setHasUploadFile] = useState<boolean>(false);
 
-  useInitializeCurrentQuestion(questions, currentQuestion, setCurrentQuestion, setHasUploadFile);
   const {
     currentQuestionInputs,
     currentNewChoiceTitle,
@@ -62,6 +61,21 @@ export const CurrentSlideProvider: FC<CurrentSlideProviderProps> = ({ children }
           }
         }, 100); // wait for the slide to be added and all composants are mounted
       }
+    }
+  }, [questions]);
+
+  useEffect(() => {
+    const firstQuestionInput = questions[0];
+
+    // If no question is currently selected, select the first one
+    if (!currentQuestion) return setCurrentQuestion(firstQuestionInput);
+
+    // We look for the current question in the list, with a fallback on the first question
+    const updatedQuestion = questions.find(q => q.id === currentQuestion.id) ?? firstQuestionInput;
+
+    setCurrentQuestion(updatedQuestion);
+    if (updatedQuestion.type === QuestionType.PRESENTATION) {
+      setHasUploadFile(false);
     }
   }, [questions]);
 

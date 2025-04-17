@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
+import { useSlidesProvider } from "@/providers/SlidesProvider";
 import { useDeleteQuestionMutation } from "@/services/api/questions";
 
 import {
@@ -23,6 +24,7 @@ export const DeleteQuestionModal: FC<DeleteQuestionModalProps> = ({ open, onClos
   const [deleteQuestion] = useDeleteQuestionMutation();
   const params = useParams();
   const quizzId = params.quizzId as string;
+  const { questions } = useSlidesProvider();
   const { currentQuestion, setCurrentQuestion } = useCurrentSlideProvider();
 
   if (!currentQuestion) {
@@ -36,7 +38,11 @@ export const DeleteQuestionModal: FC<DeleteQuestionModalProps> = ({ open, onClos
         throw new Error(t("flashquizz.notification.error.delete.quizz"));
       }
       toast.success(t("flashquizz.notification.success.delete.question"));
-      setCurrentQuestion(null);
+      const questionAfterDelete =
+        questions.find(q => q.orderNum === currentQuestion.orderNum + 1) ??
+        questions.find(q => q.orderNum === currentQuestion.orderNum - 1) ??
+        null;
+      setCurrentQuestion(questionAfterDelete);
     } catch (error) {
       toast.error(t("flashquizz.notification.error.delete.question"));
       console.error("erreur lors de la suppression", error);

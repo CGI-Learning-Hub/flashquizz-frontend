@@ -111,9 +111,9 @@ export const useInputsQuestion = (currentQuestion: Question | null, quizzId: str
     formData.append(CHOICES, JSON.stringify({ choices: newQuestionInputs?.choices }));
     formData.append(QUESTION_TEXT, newQuestionInputs?.questionText ?? "");
     if (newQuestionInputs?.file) formData.append(MEDIA_FILE, newQuestionInputs?.file);
-    else if (newQuestionInputs?.mediaFile && newQuestionInputs?.mediaType) {
+    else if (newQuestionInputs?.mediaFile && newQuestionInputs?.completeMediaType) {
       formData.append(EXISTING_MEDIA, newQuestionInputs?.mediaFile);
-      formData.append(MEDIA_TYPE, newQuestionInputs?.mediaType);
+      formData.append(MEDIA_TYPE, newQuestionInputs?.completeMediaType);
     } else formData.append(DELETE_MEDIA, true.toString());
     updateQuestionField(formData);
   };
@@ -279,12 +279,19 @@ export const useInputsQuestion = (currentQuestion: Question | null, quizzId: str
         return;
       case QuestionType.UNIQUE:
         setUniqueQuestionInputsField(CHOICES, currentQuestion.choices);
+        setMultipleQuestionInputsField(CHOICES, currentQuestion.choices);
         setUniqueQuestionInputsField(MEDIA_FILE, currentQuestion.mediaFile);
         return;
-      case QuestionType.MULTIPLE:
+      case QuestionType.MULTIPLE: {
         setMultipleQuestionInputsField(CHOICES, currentQuestion.choices);
+        const currentChoicesWithOnlyOneFirstCorrect = currentQuestion.choices.map((choice, index) => {
+          if (index === 0) return { ...choice, isCorrect: true };
+          return { ...choice, isCorrect: false };
+        });
+        setUniqueQuestionInputsField(CHOICES, currentChoicesWithOnlyOneFirstCorrect);
         setMultipleQuestionInputsField(MEDIA_FILE, currentQuestion.mediaFile);
         return;
+      }
       case QuestionType.PRESENTATION:
         setPresentationQuestionInputsField(CHOICES, currentQuestion.choices);
         setPresentationQuestionInputsField(MEDIA_FILE, currentQuestion.mediaFile);

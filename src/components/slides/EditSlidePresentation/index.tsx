@@ -2,7 +2,7 @@ import { Box, Button, Dropzone, IconButton, Loader, Paper, TextField } from "@cg
 import AddCircleIcon from "@mui/icons-material/AddCircle";
 import CloseIcon from "@mui/icons-material/Close";
 import DeleteIcon from "@mui/icons-material/Delete";
-import { FC, useState } from "react";
+import { FC, useEffect, useState } from "react";
 import { FileRejection } from "react-dropzone";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
@@ -31,15 +31,14 @@ export const EditSlidePresentation: FC<EditSlidePresentationProps> = ({ question
     handleQuestionTextBlur,
     handleFileChange,
     setHasUploadFile,
-    currentQuestion,
     currentQuestionInputs,
   } = useCurrentSlideProvider();
   const { openModal } = useModalProvider();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const environment = useEnvironment();
   const dislayMaxSizeFile = (Number(environment.maxSizeFile) / 1000000).toString();
-  const [hasTextZone, setHasTextZone] = useState<boolean>(!!currentQuestion?.questionText);
-  const [hasMediaZone, setHasMediaZone] = useState<boolean>(!!currentQuestion?.mediaFile);
+  const [hasTextZone, setHasTextZone] = useState<boolean>(!!question?.questionText);
+  const [hasMediaZone, setHasMediaZone] = useState<boolean>(!!question?.mediaFile);
 
   const handleCreateMediaZone = () => {
     setHasMediaZone(true);
@@ -79,6 +78,12 @@ export const EditSlidePresentation: FC<EditSlidePresentationProps> = ({ question
   const handleDeleteQuestion = () => {
     openModal(ModalEnum.DELETE_QUESTION);
   };
+
+  useEffect(() => {
+    setHasTextZone(!!question?.questionText);
+    setHasMediaZone(!!question?.mediaFile);
+    return;
+  }, [question]);
 
   return (
     <Paper elevation={4} sx={paperStyle}>
@@ -141,7 +146,7 @@ export const EditSlidePresentation: FC<EditSlidePresentationProps> = ({ question
       )}
       {hasMediaZone && (
         <Box sx={mediaStyle}>
-          {!currentQuestion?.mediaFile ? (
+          {!question?.mediaFile ? (
             <>
               <Dropzone
                 information={t("flashquizz.slide.presentation.media.information")}
@@ -156,8 +161,8 @@ export const EditSlidePresentation: FC<EditSlidePresentationProps> = ({ question
                 <CloseIcon />
               </IconButton>
             </>
-          ) : !hasUploadFile && currentQuestion?.mediaFile ? (
-            <FilePreview question={currentQuestion} handleReset={handleDeleteFile} />
+          ) : !hasUploadFile && question?.mediaFile ? (
+            <FilePreview question={question} handleReset={handleDeleteFile} />
           ) : (
             <Loader />
           )}

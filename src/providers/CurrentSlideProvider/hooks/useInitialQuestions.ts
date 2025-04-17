@@ -17,7 +17,7 @@ export const useInitialQuestions = () => {
       type: QuestionType.MULTIPLE,
       mediaFile: currentQuestion.type !== QuestionType.PRESENTATION ? currentQuestion.mediaFile : null,
       file: null,
-      choices: defaultMultipleChoices,
+      choices: currentQuestion.type === QuestionType.UNIQUE ? currentQuestion.choices : defaultMultipleChoices,
     };
   };
 
@@ -25,12 +25,18 @@ export const useInitialQuestions = () => {
     if (!currentQuestion) return null;
     if (currentQuestion.type === QuestionType.UNIQUE) return { ...currentQuestion, file: null };
 
+    const currentChoicesWithOnlyOneFirstCorrect = currentQuestion.choices.map((choice, index) => {
+      if (index === 0) return { ...choice, isCorrect: true };
+      return { ...choice, isCorrect: false };
+    });
+
     return {
       ...currentQuestion,
       type: QuestionType.UNIQUE,
       mediaFile: currentQuestion.type !== QuestionType.PRESENTATION ? currentQuestion.mediaFile : null,
       file: null,
-      choices: defaultUniqueChoices,
+      choices:
+        currentQuestion.type === QuestionType.MULTIPLE ? currentChoicesWithOnlyOneFirstCorrect : defaultUniqueChoices,
     };
   };
 
