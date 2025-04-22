@@ -1,11 +1,15 @@
 import { KeyboardEvent, RefObject } from "react";
 
-import { Question } from "@/types/model/Question.model";
+import { IQuestion } from "@/types/model/Question.model";
 
-export interface SortableQuestionItemProps {
-  question: Question;
+export interface ISortableQuestionItemProps {
+  question: IQuestion;
   index: number;
   handleSidebarClose?: () => void;
-  handleKeyDown: (event: KeyboardEvent, question?: Question, index?: number) => void;
+  handleKeyDown: (event: KeyboardEvent, question?: IQuestion, index?: number) => void;
   slideItemsRef: RefObject<(HTMLElement | null)[]>;
+}
+
+export interface ISlidePreviewItemProps {
+  isActive: boolean;
 }

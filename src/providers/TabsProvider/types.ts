@@ -1,16 +1,16 @@
 import { ReactNode } from "react";
 
-export interface TabsContextType {
-  selectedTab: TabItem;
-  handleTab: (tab: TabItem) => void;
-  tabs: TabItem[];
+export interface ITabsContextType {
+  selectedTab: ITabItem;
+  handleTab: (tab: ITabItem) => void;
+  tabs: ITabItem[];
 }
 
-export interface TabsProviderProps {
+export interface ITabsProviderProps {
   children: ReactNode;
 }
 
-export interface TabItem {
+export interface ITabItem {
   name: string;
   icon: React.ReactNode;
 }

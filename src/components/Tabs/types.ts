@@ -1,3 +1,3 @@
-export interface TabWrapperProps {
+export interface ITabWrapperProps {
   isSelected: boolean;
 }

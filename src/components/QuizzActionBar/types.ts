@@ -1,8 +1,8 @@
-import { AllQuizzResponse } from "@/types/response/AllQuizzResponse";
+import { IAllQuizzResponse } from "@/types/response/AllQuizzResponse";
 
-export interface QuizzActionBarProps {
+export interface IQuizzActionBarProps {
   selectedTab: { name: string };
-  quizzSelected: AllQuizzResponse[];
+  selectedQuizzes: IAllQuizzResponse[];
   actions: {
     open: () => void;
     edit: () => void;

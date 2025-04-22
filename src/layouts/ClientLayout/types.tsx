@@ -2,7 +2,7 @@ import { ReactNode } from "react";
 
 import { Session } from "@/types";
 
-export interface ClientLayoutProps {
+export interface IClientLayoutProps {
   children: ReactNode;
   session: Session;
 }

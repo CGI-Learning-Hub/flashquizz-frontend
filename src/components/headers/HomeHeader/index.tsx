@@ -6,9 +6,9 @@ import { useTranslation } from "react-i18next";
 
 import { FlashQuizzLogo } from "../../SVG/FlashQuizzLogo";
 import { HomeHeaderWrapper, MenuButtonStyle, NavLink, Title, boxButtonStyle, buttonStyle } from "./style";
-import { HomeHeaderProps } from "./types";
+import { IHomeHeaderProps } from "./types";
 
-export const HomeHeader: FC<HomeHeaderProps> = ({
+export const HomeHeader: FC<IHomeHeaderProps> = ({
   title,
   onMenuClick,
   onHandleClick,

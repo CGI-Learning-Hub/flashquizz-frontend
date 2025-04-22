@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 
-export interface HomeHeaderProps {
+export interface IHomeHeaderProps {
   title: string;
   onMenuClick: () => void;
   onHandleClick: () => void;
@@ -12,6 +12,6 @@ export interface HomeHeaderProps {
   padding: string;
 }
 
-export interface HomeHeaderWrapperProps {
+export interface IHomeHeaderWrapperProps {
   padding: string;
 }

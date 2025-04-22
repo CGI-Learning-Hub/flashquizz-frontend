@@ -1,4 +1,4 @@
-export interface MoveTrashPayload {
+export interface IMoveTrashPayload {
   id: string;
   body: boolean;
 }

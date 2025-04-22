@@ -1,17 +1,17 @@
 import { ReactNode, RefObject } from "react";
 
-import { Question } from "@/types/model/Question.model";
+import { IQuestion } from "@/types/model/Question.model";
 
-export interface SlidesProviderProps {
+export interface ISlidesProviderProps {
   children: ReactNode;
 }
 
-export type SlidesProviderContextType = {
-  questions: Question[];
-  setQuestions: (questions: Question[]) => void;
+export interface ISlidesProviderContextType {
+  questions: IQuestion[];
+  setQuestions: (questions: IQuestion[]) => void;
   quizzId: string;
-  handleCreateQuestion: () => void;
+  handleCreateQuestion: () => Promise<void>;
   addSlideButtonRef: RefObject<HTMLButtonElement>;
   lastCreatedOrderNumRef: RefObject<number | null>;
   markQuestionForSelection: (orderNum: number | null) => void;
-};
+}

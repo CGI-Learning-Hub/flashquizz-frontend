@@ -7,19 +7,19 @@ import { toast } from "react-toastify";
 
 import { QuizzActionBar } from "@/components/QuizzActionBar";
 import { useModalProvider } from "@/providers/ModalProvider";
-import { ModalEnum } from "@/providers/ModalProvider/types";
+import { ModalEnum } from "@/providers/ModalProvider/enums";
 import { useQuizzProvider } from "@/providers/QuizzProvider";
 import { useQuizzSelectedProvider } from "@/providers/QuizzSelectedProvider";
 import { useTabsProvider } from "@/providers/TabsProvider";
 import { useDuplicateQuizzMutation, useMoveTrashQuizzMutation } from "@/services/api/quizz.service";
-import { AllQuizzResponse } from "@/types/response/AllQuizzResponse";
+import { IAllQuizzResponse } from "@/types/response/AllQuizzResponse";
 
-import { MutationResponse } from "./types";
+import { IMutationResponse } from "./types";
 
 export const QuizzActionBarContainer: FC = () => {
   const { t } = useTranslation();
   const { openModal } = useModalProvider();
-  const { quizzSelected, resetResources } = useQuizzSelectedProvider();
+  const { selectedQuizzes, resetResources } = useQuizzSelectedProvider();
   const { resetPage } = useQuizzProvider();
   const { selectedTab } = useTabsProvider();
   const [duplicateQuizz] = useDuplicateQuizzMutation();
@@ -27,22 +27,22 @@ export const QuizzActionBarContainer: FC = () => {
   const router = useRouter();
 
   const handleAction = async (
-    quizzSelected: AllQuizzResponse[],
-    action: (id: string) => Promise<MutationResponse>,
+    selectedQuizzes: IAllQuizzResponse[],
+    action: (id: string) => Promise<IMutationResponse>,
     successMessage: { many: string; single: string },
     errorMessage: string,
     resetResources: () => void,
     resetPage: () => void,
   ) => {
-    if (!quizzSelected.length) {
+    if (!selectedQuizzes.length) {
       return;
     }
     try {
-      const promises = quizzSelected.map(async (quizz: AllQuizzResponse) => {
+      const promises = selectedQuizzes.map(async (quizz: IAllQuizzResponse) => {
         try {
-          const id = quizz?.id?.toString();
+          const id = quizz.id.toString();
           const response = await action(id);
-          if (response?.error) {
+          if (response.error) {
             throw new Error(errorMessage);
           }
           return { status: "fulfilled" as const };
@@ -57,7 +57,7 @@ export const QuizzActionBarContainer: FC = () => {
         toast.error(errorMessage);
       } else {
         resetResources();
-        toast.success(quizzSelected.length > 1 ? successMessage.many : successMessage.single);
+        toast.success(selectedQuizzes.length > 1 ? successMessage.many : successMessage.single);
         resetPage();
       }
     } catch (e) {
@@ -68,13 +68,13 @@ export const QuizzActionBarContainer: FC = () => {
 
   const actions = {
     open: () => {
-      if (!quizzSelected.length) {
+      if (!selectedQuizzes.length) {
         return toast.error(t("flashquizz.notification.error.anyResource"));
       }
-      return router.push(`/quizzes/${quizzSelected[0].id}`);
+      router.push(`/quizzes/${selectedQuizzes[0].id}`);
     },
     edit: () => {
-      if (!quizzSelected.length) {
+      if (!selectedQuizzes.length) {
         return toast.error(t("flashquizz.notification.error.anyResource"));
       }
       openModal(ModalEnum.EDIT_QUIZZ);
@@ -82,8 +82,8 @@ export const QuizzActionBarContainer: FC = () => {
     duplicate: async () => {
       try {
         await handleAction(
-          quizzSelected,
-          id => duplicateQuizz(id).unwrap() as Promise<MutationResponse>,
+          selectedQuizzes,
+          id => duplicateQuizz(id).unwrap() as Promise<IMutationResponse>,
           {
             single: t("flashquizz.notification.success.duplicate"),
             many: t("flashquizz.notification.success.many.duplicate"),
@@ -97,7 +97,7 @@ export const QuizzActionBarContainer: FC = () => {
       }
     },
     moveTrash: () => {
-      if (!quizzSelected.length) {
+      if (!selectedQuizzes.length) {
         return toast.error(t("flashquizz.notification.error.anyResource"));
       }
       openModal(ModalEnum.MOVE_TRASH);
@@ -105,8 +105,8 @@ export const QuizzActionBarContainer: FC = () => {
     restore: async () => {
       try {
         await handleAction(
-          quizzSelected,
-          id => moveTrashQuizz({ id, body: false }).unwrap() as Promise<MutationResponse>,
+          selectedQuizzes,
+          id => moveTrashQuizz({ id, body: false }).unwrap() as Promise<IMutationResponse>,
           {
             single: t("flashquizz.notification.success.restore"),
             many: t("flashquizz.notification.success.many.restore"),
@@ -120,14 +120,14 @@ export const QuizzActionBarContainer: FC = () => {
       }
     },
     deleteQuizz: () => {
-      if (!quizzSelected.length) {
+      if (!selectedQuizzes.length) {
         return toast.error(t("flashquizz.notification.error.anyResource"));
       }
       openModal(ModalEnum.DELETE_QUIZZ);
     },
   };
 
-  if (!quizzSelected?.length) return null;
+  if (!selectedQuizzes.length) return null;
 
-  return <QuizzActionBar selectedTab={selectedTab} quizzSelected={quizzSelected} actions={actions} />;
+  return <QuizzActionBar selectedTab={selectedTab} selectedQuizzes={selectedQuizzes} actions={actions} />;
 };

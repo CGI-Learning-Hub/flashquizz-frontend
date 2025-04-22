@@ -2,15 +2,15 @@ import { SelectChangeEvent } from "@cgi-learning-hub/ui";
 import { ChangeEvent, ReactNode, SetStateAction } from "react";
 
 import { QuestionType } from "@/core/enum/questionType";
-import { Question } from "@/types/model/Question.model";
+import { IQuestion } from "@/types/model/Question.model";
 
-export interface CurrentSlideProviderProps {
+export interface ICurrentSlideProviderProps {
   children: ReactNode;
 }
 
-export type CurrentSlideProviderContextType = {
-  currentQuestion: Question | null;
-  currentQuestionInputs: QuestionInputs | null;
+export interface ICurrentSlideProviderContext {
+  currentQuestion: IQuestion | null;
+  currentQuestionInputs: IQuestionInputs | null;
   currentNewChoiceTitle: string;
   handleFileChange: (file: File | null) => void;
   handlePointsChange: (e: ChangeEvent<HTMLInputElement>) => void;
@@ -26,11 +26,11 @@ export type CurrentSlideProviderContextType = {
   handleCreateChoice: () => void;
   handleDeleteChoice: (choiceId: number) => void;
   handleUpdateChoice: (choiceId: number, title: string, isCorrect: boolean) => void;
-  setCurrentQuestion: (question: Question | null) => void;
+  setCurrentQuestion: (question: IQuestion | null) => void;
   hasUploadFile: boolean;
   setHasUploadFile: (value: SetStateAction<boolean>) => void;
-};
+}
 
-export interface QuestionInputs extends Question {
+export interface IQuestionInputs extends IQuestion {
   file: File | null;
 }

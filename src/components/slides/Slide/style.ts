@@ -1,10 +1,10 @@
 import { Box, Paper, SxProps, styled } from "@cgi-learning-hub/ui";
 
-import { PaperStyledProps, QuestionIconContainerProps } from "./types";
+import { IPaperStyledProps, QuestionIconContainerProps } from "./types";
 
 export const PaperStyled = styled(Paper, {
   shouldForwardProp: prop => prop !== "padding",
-})<PaperStyledProps>(({ theme, padding }) => ({
+})<IPaperStyledProps>(({ theme, padding }) => ({
   display: "flex",
   flexDirection: "column",
   padding: padding,

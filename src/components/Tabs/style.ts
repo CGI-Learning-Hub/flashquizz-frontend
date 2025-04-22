@@ -1,6 +1,6 @@
 import { Box, SxProps, styled } from "@cgi-learning-hub/ui";
 
-import { TabWrapperProps } from "./types";
+import { ITabWrapperProps } from "./types";
 
 export const TabsWrapperStyle: SxProps = {
   display: "flex",
@@ -16,7 +16,7 @@ export const TabsWrapperStyle: SxProps = {
 
 export const TabWrapper = styled(Box, {
   shouldForwardProp: prop => prop !== "isSelected",
-})<TabWrapperProps>(({ isSelected, theme }) => ({
+})<ITabWrapperProps>(({ isSelected, theme }) => ({
   width: "100%",
   backgroundColor: isSelected ? theme.palette.primary.lighter : "none",
   display: "flex",

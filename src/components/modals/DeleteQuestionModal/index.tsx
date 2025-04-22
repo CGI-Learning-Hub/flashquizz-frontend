@@ -17,9 +17,9 @@ import {
   modalHeaderStyle,
   titleStyle,
 } from "../style";
-import { DeleteQuestionModalProps } from "./types";
+import { IDeleteQuestionModalProps } from "./types";
 
-export const DeleteQuestionModal: FC<DeleteQuestionModalProps> = ({ open, onClose }) => {
+export const DeleteQuestionModal: FC<IDeleteQuestionModalProps> = ({ open, onClose }) => {
   const { t } = useTranslation();
   const [deleteQuestion] = useDeleteQuestionMutation();
   const params = useParams();
@@ -34,7 +34,7 @@ export const DeleteQuestionModal: FC<DeleteQuestionModalProps> = ({ open, onClos
   const onSubmit = async () => {
     try {
       const response = await deleteQuestion({ quizzId: quizzId, questionId: currentQuestion.id.toString() });
-      if (response?.error) {
+      if (response.error) {
         throw new Error(t("flashquizz.notification.error.delete.quizz"));
       }
       toast.success(t("flashquizz.notification.success.delete.question"));
@@ -64,7 +64,13 @@ export const DeleteQuestionModal: FC<DeleteQuestionModalProps> = ({ open, onClos
           <Button onClick={onClose} sx={cancelBtnStyle} variant="text" color="inherit">
             {t("flashquizz.modal.cancel")}
           </Button>
-          <Button variant="contained" color="primary" sx={actionBtnStyle} onClick={onSubmit}>
+          <Button
+            variant="contained"
+            color="primary"
+            sx={actionBtnStyle}
+            onClick={() => {
+              void onSubmit();
+            }}>
             {t("flashquizz.modal.delete")}
           </Button>
         </Box>

@@ -1,10 +1,10 @@
-import { Question } from "@/types/model/Question.model";
+import { IQuestion } from "@/types/model/Question.model";
 
-export interface PresentationResultsSlideProps {
-  question: Question;
+export interface IPresentationResultsSlideProps {
+  question: IQuestion;
 }
 
-export interface PresentationTransformedSizes {
+export interface IPresentationTransformedSizes {
   questionIconSize: number;
   titleFontSize: number;
   textFontSize: number;

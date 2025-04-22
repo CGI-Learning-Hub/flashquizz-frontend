@@ -1,14 +1,14 @@
 import { QuestionType } from "@/core/enum/questionType";
 import { useDefaultChoices } from "@/core/hooks/useDefaultChoices";
-import { Question } from "@/types/model/Question.model";
+import { IQuestion } from "@/types/model/Question.model";
 
-import { QuestionInputs } from "../types";
+import { IQuestionInputs } from "../types";
 
 export const useInitialQuestions = () => {
   const { defaultMultipleChoices, defaultUniqueChoices, defaultBooleanChoices, defaultPresentationChoices } =
     useDefaultChoices();
 
-  const initialMultipleQuestion = (currentQuestion: Question | null): QuestionInputs | null => {
+  const initialMultipleQuestion = (currentQuestion: IQuestion | null): IQuestionInputs | null => {
     if (!currentQuestion) return null;
     if (currentQuestion.type === QuestionType.MULTIPLE) return { ...currentQuestion, file: null };
 
@@ -21,11 +21,11 @@ export const useInitialQuestions = () => {
     };
   };
 
-  const initialUniqueQuestion = (currentQuestion: Question | null): QuestionInputs | null => {
+  const initialUniqueQuestion = (currentQuestion: IQuestion | null): IQuestionInputs | null => {
     if (!currentQuestion) return null;
     if (currentQuestion.type === QuestionType.UNIQUE) return { ...currentQuestion, file: null };
 
-    const currentChoicesWithOnlyOneFirstCorrect = currentQuestion.choices.map((choice, index) => {
+    const newChoices = currentQuestion.choices.map((choice, index) => {
       if (index === 0) return { ...choice, isCorrect: true };
       return { ...choice, isCorrect: false };
     });
@@ -35,12 +35,11 @@ export const useInitialQuestions = () => {
       type: QuestionType.UNIQUE,
       mediaFile: currentQuestion.type !== QuestionType.PRESENTATION ? currentQuestion.mediaFile : null,
       file: null,
-      choices:
-        currentQuestion.type === QuestionType.MULTIPLE ? currentChoicesWithOnlyOneFirstCorrect : defaultUniqueChoices,
+      choices: currentQuestion.type === QuestionType.MULTIPLE ? newChoices : defaultUniqueChoices,
     };
   };
 
-  const initialBooleanQuestion = (currentQuestion: Question | null): QuestionInputs | null => {
+  const initialBooleanQuestion = (currentQuestion: IQuestion | null): IQuestionInputs | null => {
     if (!currentQuestion) return null;
     if (currentQuestion.type === QuestionType.BOOLEAN) return { ...currentQuestion, file: null };
 
@@ -53,7 +52,7 @@ export const useInitialQuestions = () => {
     };
   };
 
-  const initialPresentationQuestion = (currentQuestion: Question | null): QuestionInputs | null => {
+  const initialPresentationQuestion = (currentQuestion: IQuestion | null): IQuestionInputs | null => {
     if (!currentQuestion) return null;
     if (currentQuestion.type === QuestionType.PRESENTATION) return { ...currentQuestion, file: null };
 

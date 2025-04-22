@@ -1,10 +1,10 @@
 import { Paper, styled } from "@cgi-learning-hub/ui";
 
-import { PaperStyledProps } from "../Slide/types";
+import { IPaperStyledProps } from "../Slide/types";
 
 export const PaperPresentationStyled = styled(Paper, {
   shouldForwardProp: prop => prop !== "padding",
-})<PaperStyledProps>(({ theme, padding }) => ({
+})<IPaperStyledProps>(({ theme, padding }) => ({
   display: "flex",
   flexDirection: "column",
   padding: padding,

@@ -8,9 +8,9 @@ import { QuestionType } from "@/core/enum/questionType";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 
 import { firstSlideStyle } from "./style";
-import { SlideContainerProps } from "./types";
+import { ISlideContainerProps } from "./types";
 
-export const SlideContainer: FC<SlideContainerProps> = ({ title }) => {
+export const SlideContainer: FC<ISlideContainerProps> = ({ title }) => {
   const { currentQuestion } = useCurrentSlideProvider();
 
   if (!currentQuestion) {

@@ -1,3 +1,3 @@
-export interface CountDownProps {
+export interface ICountDownProps {
   onComplete: () => void;
 }

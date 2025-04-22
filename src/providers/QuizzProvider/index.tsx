@@ -4,10 +4,10 @@ import { FC, createContext, useContext, useEffect, useMemo, useState } from "rea
 import { useGetQuizzQuery } from "@/services/api/quizz.service";
 
 import { useTabsProvider } from "../TabsProvider";
-import { QuizzProviderContextType, QuizzProviderProps } from "./types";
+import { IQuizzProviderContext, IQuizzProviderProps } from "./types";
 import { NUMBER_MORE_USERS } from "./utils";
 
-const QuizzProviderContext = createContext<QuizzProviderContextType | null>(null);
+const QuizzProviderContext = createContext<IQuizzProviderContext | null>(null);
 
 export const useQuizzProvider = () => {
   const context = useContext(QuizzProviderContext);
@@ -17,7 +17,7 @@ export const useQuizzProvider = () => {
   return context;
 };
 
-export const QuizzProvider: FC<QuizzProviderProps> = ({ children }) => {
+export const QuizzProvider: FC<IQuizzProviderProps> = ({ children }) => {
   const searchParams = useSearchParams();
   const [search, setSearch] = useState<string>(searchParams.get("search") ?? "");
   const [page, setPage] = useState<number>(0);
@@ -80,7 +80,7 @@ export const QuizzProvider: FC<QuizzProviderProps> = ({ children }) => {
     });
   };
 
-  const value = useMemo<QuizzProviderContextType>(
+  const value = useMemo<IQuizzProviderContext>(
     () => ({
       quizzes,
       search,

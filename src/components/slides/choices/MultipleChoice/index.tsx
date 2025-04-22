@@ -58,14 +58,26 @@ export const MultipleChoice: FC = () => {
                 <Checkbox
                   value={choice.id}
                   checked={choice.isCorrect}
-                  onChange={(_, checked) => handleUpdateChoice(choice.id, choice.title, checked)}
-                  onKeyDown={e => isEnterPressed(e) && handleUpdateChoice(choice.id, choice.title, !choice.isCorrect)}
+                  onChange={(_, checked) => {
+                    handleUpdateChoice(choice.id, choice.title, checked);
+                  }}
+                  onKeyDown={e => {
+                    if (isEnterPressed(e)) {
+                      handleUpdateChoice(choice.id, choice.title, !choice.isCorrect);
+                    }
+                  }}
                 />
               )}
               {currentQuestion.choices.length > MIN_CHOICES_LENGTH && (
                 <IconButton
-                  onClick={() => handleDeleteChoice(choice.id)}
-                  onKeyDown={e => isEnterPressed(e) && handleDeleteChoice(choice.id)}>
+                  onClick={() => {
+                    handleDeleteChoice(choice.id);
+                  }}
+                  onKeyDown={e => {
+                    if (isEnterPressed(e)) {
+                      handleDeleteChoice(choice.id);
+                    }
+                  }}>
                   <ClearIcon />
                 </IconButton>
               )}
@@ -82,7 +94,11 @@ export const MultipleChoice: FC = () => {
           value={currentNewChoiceTitle}
           onChange={handleNewChoiceTitleChange}
           onBlur={handleCreateChoice}
-          onKeyDown={e => isEnterPressed(e) && handleCreateChoice()}
+          onKeyDown={e => {
+            if (isEnterPressed(e)) {
+              handleCreateChoice();
+            }
+          }}
           slotProps={{
             htmlInput: { maxLength: MAX_LENGTH_QUESTION },
           }}

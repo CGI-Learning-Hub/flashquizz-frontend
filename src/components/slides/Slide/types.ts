@@ -1,17 +1,17 @@
-import { QuestionInputs } from "@/providers/CurrentSlideProvider/types";
-import { Question } from "@/types/model/Question.model";
+import { IQuestionInputs } from "@/providers/CurrentSlideProvider/types";
+import { IQuestion } from "@/types/model/Question.model";
 
 export type SlideProps = {
-  question: Question;
+  question: IQuestion;
   isPreview?: boolean;
-  currentQuestionInputs?: QuestionInputs | null;
+  currentQuestionInputs?: IQuestionInputs | null;
 };
 
-export type PaperStyledProps = {
+export type IPaperStyledProps = {
   padding: number;
 };
 
-export type AllTransformedSizes = {
+export type IAllTransformedSizes = {
   slidePadding: number;
   titleFontSize: number;
   questionFontSize: number;

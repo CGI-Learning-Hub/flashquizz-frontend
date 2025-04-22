@@ -7,9 +7,9 @@ import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
 import { METATITLE } from "@/core/const";
 import { FlashquizzColor } from "@/core/style/colors";
 
-import { PlayerAccessProps } from "./types";
+import { IPlayerAccessProps } from "./types";
 
-export const PlayerAccess: FC<PlayerAccessProps> = ({ isMobile, setAccess }) => {
+export const PlayerAccess: FC<IPlayerAccessProps> = ({ isMobile, setAccess }) => {
   const [code, setCode] = useState<string>("");
   const { t } = useTranslation();
   const handleClick = () => {
@@ -50,7 +50,9 @@ export const PlayerAccess: FC<PlayerAccessProps> = ({ isMobile, setAccess }) => 
             },
           }}
           value={code}
-          onChange={e => setCode(e.target.value)}
+          onChange={e => {
+            setCode(e.target.value);
+          }}
         />
         <Button color="primary" onClick={handleClick} variant="contained" sx={{ width: "fit-content" }}>
           {t("flashquizz.game.players.access")}

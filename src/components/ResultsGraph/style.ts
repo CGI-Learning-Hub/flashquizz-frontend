@@ -1,10 +1,10 @@
 import { Box, Divider, SxProps, styled } from "@cgi-learning-hub/ui";
 
-import { IconCheckWrapperProps, StyledGraphItemProps, StyledGraphProps } from "./types";
+import { IIconCheckWrapperProps, IStyledGraphItemProps, IStyledGraphProps } from "./types";
 
 export const ResultsGraphWrapper = styled(Box, {
   shouldForwardProp: prop => !["fewResponses", "maxHeight"].includes(prop as string),
-})<StyledGraphProps>(({ fewResponses, maxHeight }) => ({
+})<IStyledGraphProps>(({ fewResponses, maxHeight }) => ({
   display: "flex",
   justifyContent: fewResponses ? "center" : "space-between",
   alignItems: "flex-end",
@@ -36,7 +36,7 @@ export const CustomDivider = styled(Divider, {
 
 export const ColorBlocksSection = styled(Box, {
   shouldForwardProp: prop => !["fewResponses"].includes(prop as string),
-})<StyledGraphProps>(({ fewResponses }) => ({
+})<IStyledGraphProps>(({ fewResponses }) => ({
   display: "flex",
   justifyContent: fewResponses ? "center" : "space-between",
   alignItems: "flex-end",
@@ -49,7 +49,7 @@ export const ColorBlocksSection = styled(Box, {
 
 export const LabelsSection = styled(Box, {
   shouldForwardProp: prop => !["fewResponses", "paddingBottom"].includes(prop as string),
-})<StyledGraphItemProps>(({ fewResponses, paddingBottom }) => ({
+})<IStyledGraphItemProps>(({ fewResponses, paddingBottom }) => ({
   display: "flex",
   justifyContent: fewResponses ? "center" : "space-between",
   width: "100%",
@@ -85,7 +85,7 @@ export const ResultBar = styled(Box, {
 
 export const IconCheckWrapper = styled(Box, {
   shouldForwardProp: prop => !["iconSize"].includes(prop as string),
-})<IconCheckWrapperProps>(({ theme, iconSize }) => ({
+})<IIconCheckWrapperProps>(({ theme, iconSize }) => ({
   width: iconSize,
   height: iconSize,
   borderRadius: "50%",

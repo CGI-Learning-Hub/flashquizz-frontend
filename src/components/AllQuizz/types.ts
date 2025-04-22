@@ -1,11 +1,13 @@
-import { AllQuizzResponse } from "@/types/response/AllQuizzResponse";
+import { ReactNode } from "react";
 
-export interface AllQuizzProps {
-  quizzes?: Array<AllQuizzResponse>;
+import { IAllQuizzResponse } from "@/types/response/AllQuizzResponse";
+
+export interface IAllQuizzProps {
+  quizzes?: Array<IAllQuizzResponse>;
   hasMoreQuizzes: boolean;
   isLoading: boolean;
   onLoadMore: () => void;
-  EmptyStateComponent: React.ReactNode;
+  emptyState: ReactNode;
   title: string;
-  icon?: React.ReactNode;
+  icon?: ReactNode;
 }

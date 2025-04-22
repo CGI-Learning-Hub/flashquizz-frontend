@@ -1,8 +1,8 @@
 import { QuestionType } from "@/core/enum/questionType";
-import { Choice } from "@/types/model/Choice.model";
+import { IChoice } from "@/types/model/Choice.model";
 
 export interface IAnswerSelectorProps {
-  choices: Choice[];
+  choices: IChoice[];
   questionType: QuestionType;
   selectedChoices: number[];
   onChoiceClick: (id: number) => void;

@@ -4,12 +4,12 @@ import { FC, createContext, useCallback, useContext, useMemo, useRef, useState }
 
 import { CustomError } from "@/components/CustomError";
 import { ErrorCode } from "@/core/enum/errorCode";
-import { Question } from "@/types/model/Question.model";
+import { IQuestion } from "@/types/model/Question.model";
 
 import { useQuestionsWithCreation } from "./hooks/useQuestionWithCreation";
-import { SlidesProviderContextType, SlidesProviderProps } from "./types";
+import { ISlidesProviderContextType, ISlidesProviderProps } from "./types";
 
-const SlidesProviderContext = createContext<SlidesProviderContextType | null>(null);
+const SlidesProviderContext = createContext<ISlidesProviderContextType | null>(null);
 
 export const useSlidesProvider = () => {
   const context = useContext(SlidesProviderContext);
@@ -21,12 +21,12 @@ export const useSlidesProvider = () => {
   return context;
 };
 
-export const SlidesProvider: FC<SlidesProviderProps> = ({ children }) => {
+export const SlidesProvider: FC<ISlidesProviderProps> = ({ children }) => {
   const params = useParams();
   const quizzId = params.quizzId as string;
 
   const addSlideButtonRef = useRef<HTMLButtonElement>(null);
-  const [questions, setQuestions] = useState<Question[]>([]);
+  const [questions, setQuestions] = useState<IQuestion[]>([]);
   const lastCreatedOrderNumRef = useRef<number | null>(null);
 
   const markQuestionForSelection = useCallback((orderNum: number | null) => {
@@ -40,7 +40,7 @@ export const SlidesProvider: FC<SlidesProviderProps> = ({ children }) => {
     markQuestionForSelection,
   );
 
-  const value = useMemo<SlidesProviderContextType>(
+  const value = useMemo<ISlidesProviderContextType>(
     () => ({
       quizzId: quizzId,
       questions,

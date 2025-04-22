@@ -1,4 +1,4 @@
-export enum EVENT_KEY {
+export enum EventKey {
   ENTER = "Enter",
   SPACE = " ",
   DELETE = "Delete",

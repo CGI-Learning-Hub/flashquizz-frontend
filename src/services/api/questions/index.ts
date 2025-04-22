@@ -1,34 +1,34 @@
 import { Tags } from "@/services/enum";
-import { Question } from "@/types/model/Question.model";
-import { CreateQuestionPayload } from "@/types/payload/CreateQuestionPayload";
-import { DeleteQuestionPayload } from "@/types/payload/DeleteQuestionPayload";
-import { GetAllQuestionsPayload } from "@/types/payload/GetAllQuestionsPayload";
-import { GetQuestionByIdPayload } from "@/types/payload/GetQuestionByIdPayload";
-import { UpdateQuestionPayload } from "@/types/payload/UpdateQuestionPayload";
-import { UpdateQuestionsOrderPayload } from "@/types/payload/UpdateQuestionsOrderPayload";
+import { IQuestion } from "@/types/model/Question.model";
+import { ICreateQuestionPayload } from "@/types/payload/CreateQuestionPayload";
+import { IDeleteQuestionPayload } from "@/types/payload/DeleteQuestionPayload";
+import { IGetAllQuestionsPayload } from "@/types/payload/GetAllQuestionsPayload";
+import { IGetQuestionByIdPayload } from "@/types/payload/GetQuestionByIdPayload";
+import { IUpdateQuestionPayload } from "@/types/payload/UpdateQuestionPayload";
+import { IUpdateQuestionsOrderPayload } from "@/types/payload/UpdateQuestionsOrderPayload";
 
 import { emptySplitApi } from "../emptySplitApi.service";
 import { transformQuestion, transformQuestions } from "./utils";
 
 export const questionApi = emptySplitApi.injectEndpoints({
   endpoints: builder => ({
-    getAllQuestion: builder.query<Question[], GetAllQuestionsPayload>({
-      query: ({ quizzId }: GetAllQuestionsPayload) => {
+    getAllQuestion: builder.query<IQuestion[], IGetAllQuestionsPayload>({
+      query: ({ quizzId }: IGetAllQuestionsPayload) => {
         return `/quizz/${quizzId}/questions`;
       },
       transformResponse: transformQuestions,
       providesTags: [Tags.QUESTION],
     }),
 
-    getQuestionById: builder.query<Question, GetQuestionByIdPayload>({
-      query: ({ quizzId, questionId }: GetQuestionByIdPayload) => {
+    getQuestionById: builder.query<IQuestion, IGetQuestionByIdPayload>({
+      query: ({ quizzId, questionId }: IGetQuestionByIdPayload) => {
         return `/quizz/${quizzId}/questions/${questionId}`;
       },
       transformResponse: transformQuestion,
       providesTags: [Tags.QUESTION],
     }),
 
-    createQuestion: builder.mutation<void, CreateQuestionPayload>({
+    createQuestion: builder.mutation<void, ICreateQuestionPayload>({
       query: ({ body, quizzId }) => ({
         url: `/quizz/${quizzId}/questions`,
         method: "POST",
@@ -37,7 +37,7 @@ export const questionApi = emptySplitApi.injectEndpoints({
       invalidatesTags: [Tags.QUESTION],
     }),
 
-    updateQuestion: builder.mutation<void, UpdateQuestionPayload>({
+    updateQuestion: builder.mutation<void, IUpdateQuestionPayload>({
       query: ({ body, quizzId, questionId }) => ({
         url: `/quizz/${quizzId}/questions/${questionId}`,
         method: "PUT",
@@ -46,7 +46,7 @@ export const questionApi = emptySplitApi.injectEndpoints({
       invalidatesTags: [Tags.QUESTION],
     }),
 
-    deleteQuestion: builder.mutation<void, DeleteQuestionPayload>({
+    deleteQuestion: builder.mutation<void, IDeleteQuestionPayload>({
       query: ({ quizzId, questionId }) => ({
         url: `/quizz/${quizzId}/questions/${questionId}`,
         method: "DELETE",
@@ -54,7 +54,7 @@ export const questionApi = emptySplitApi.injectEndpoints({
       invalidatesTags: [Tags.QUESTION],
     }),
 
-    updateQuestionsOrder: builder.mutation<void, UpdateQuestionsOrderPayload>({
+    updateQuestionsOrder: builder.mutation<void, IUpdateQuestionsOrderPayload>({
       query: ({ quizzId, questionId, newOrder }) => ({
         url: `/quizz/${quizzId}/questions/${questionId}/order/${newOrder}`,
         method: "PUT",

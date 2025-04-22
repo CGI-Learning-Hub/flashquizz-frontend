@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 
 import { isEnterPressed } from "@/core/utils";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
-import { Choice } from "@/types/model/Choice.model";
+import { IChoice } from "@/types/model/Choice.model";
 
 import { choiceWrapperSx, choicesTitleWrapperSx, correctAnswerTextSx, radioGroupSx } from "../style";
 
@@ -15,7 +15,7 @@ export const BooleanChoice: FC = () => {
     return null;
   }
 
-  const handleCorrectAnswerChange = (newCorrectChoice: Choice) => {
+  const handleCorrectAnswerChange = (newCorrectChoice: IChoice) => {
     if (newCorrectChoice.isCorrect) return;
     currentQuestion.choices.forEach(choice => {
       if (choice.isCorrect) handleUpdateChoice(choice.id, choice.title, false);
@@ -58,8 +58,14 @@ export const BooleanChoice: FC = () => {
                 <Radio
                   value={choice.id}
                   checked={choice.isCorrect}
-                  onChange={() => handleCorrectAnswerChange(choice)}
-                  onKeyDown={e => isEnterPressed(e) && handleCorrectAnswerChange(choice)}
+                  onChange={() => {
+                    handleCorrectAnswerChange(choice);
+                  }}
+                  onKeyDown={e => {
+                    if (isEnterPressed(e)) {
+                      handleCorrectAnswerChange(choice);
+                    }
+                  }}
                 />
               )}
             </Box>

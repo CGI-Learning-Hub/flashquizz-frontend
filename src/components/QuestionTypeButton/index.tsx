@@ -2,9 +2,10 @@ import { Box, Typography } from "@cgi-learning-hub/ui";
 import { FC } from "react";
 
 import { SelectableButton, buttonBoxSx, buttonIconSx, listElementSx } from "./style";
-import { QuestionTypeButtonProps } from "./types";
+import { IQuestionTypeButtonProps } from "./types";
 
-export const QuestionTypeButton: FC<QuestionTypeButtonProps> = ({ label, icon: Icon, selected, onClick }) => {
+export const QuestionTypeButton: FC<IQuestionTypeButtonProps> = ({ label, icon, selected, onClick }) => {
+  const Icon = icon;
   return (
     <Box sx={listElementSx}>
       <SelectableButton selected={selected} color="primary" variant="text" fullWidth onClick={onClick}>

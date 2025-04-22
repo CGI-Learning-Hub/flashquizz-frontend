@@ -7,9 +7,9 @@ import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
 import { Header } from "@/components/headers/Header";
 
 import { customErrorWrapper, linkStyle } from "./style";
-import { CustomErrorProps } from "./types";
+import { ICustomErrorProps } from "./types";
 
-export const CustomError: FC<CustomErrorProps> = ({
+export const CustomError: FC<ICustomErrorProps> = ({
   titleI18nKey = "flashquizz.error.page.not.found",
   descriptionI18nKey = "flashquizz.error.page.not.found.description",
 }) => {

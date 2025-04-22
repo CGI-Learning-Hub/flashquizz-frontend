@@ -1,8 +1,8 @@
-export interface CreateQuizzModalProps {
+export interface ICreateQuizzModalProps {
   open: boolean;
   onClose: () => void;
 }
 
-export interface CustomSelectProps {
+export interface ICustomSelectProps {
   isDisabled: boolean;
 }

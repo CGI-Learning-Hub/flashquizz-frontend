@@ -1,6 +1,6 @@
-import { Choice } from "@/types/model/Choice.model";
+import { IChoice } from "@/types/model/Choice.model";
 
-export interface ChoiceInputProps {
-  choice: Choice;
+export interface IChoiceInputProps {
+  choice: IChoice;
   index: number;
 }

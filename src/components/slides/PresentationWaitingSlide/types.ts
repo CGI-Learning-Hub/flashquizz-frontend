@@ -1,9 +1,9 @@
-export interface PresentationWaitingSlideProps {
+export interface IPresentationWaitingSlideProps {
   title: string;
   timerDuration?: number;
 }
 
-export interface PresentationWaitingTransformedSizes {
+export interface IPresentationWaitingTransformedSizes {
   textFontSize: number;
   timerSize: number;
   slidePadding: number;

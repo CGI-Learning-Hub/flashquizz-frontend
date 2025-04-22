@@ -1,14 +1,15 @@
-import { getToken } from "next-auth/jwt";
+/* eslint-disable @typescript-eslint/naming-convention */
 import type { JWT } from "next-auth/jwt";
+import { getToken } from "next-auth/jwt";
 import type { NextAuthMiddlewareOptions, NextMiddlewareWithAuth, WithAuthArgs } from "next-auth/middleware";
 import type { BuiltInProviderType, RedirectableProviderType } from "next-auth/providers/index";
 import type { LiteralUnion } from "next-auth/react";
-import { NextResponse } from "next/server";
 import type { NextMiddleware, NextRequest } from "next/server";
+import { NextResponse } from "next/server";
 
 import { getHost, getResolveProvider } from "@/auth.mapper";
 
-interface AuthMiddlewareOptions extends NextAuthMiddlewareOptions {
+interface IAuthMiddlewareOptions extends NextAuthMiddlewareOptions {
   trustHost?: boolean;
 }
 
@@ -44,12 +45,12 @@ export const getCsrfInfo = async (req: NextRequest): Promise<CsrfInfo | null> =>
 
 const handleMiddleware = async (
   req: NextRequest,
-  options: (AuthMiddlewareOptions & { providers?: string[] }) | undefined = {},
+  options: (IAuthMiddlewareOptions & { providers?: string[] }) | undefined = {},
   onSuccess?: (token: JWT | null) => ReturnType<NextMiddleware>,
 ) => {
   const { origin, basePath } = req.nextUrl;
 
-  const errorPage = options?.pages?.error ?? "/api/auth/error";
+  const errorPage = options.pages?.error ?? "/api/auth/error";
 
   options.trustHost ??= !!(
     process.env[`${getResolveProvider(req.headers.get("host") ?? "")?.toUpperCase() ?? ""}_URL`] ??
@@ -65,7 +66,7 @@ const handleMiddleware = async (
     return NextResponse.redirect(errorUrl);
   }
 
-  if (!provider || !options?.providers?.includes(provider)) {
+  if (!provider || !options.providers?.includes(provider)) {
     const errorUrl = new URL(`${basePath}${errorPage}`, origin);
     errorUrl.searchParams.append("error", "MissingProvider");
     errorUrl.searchParams.append("message", "Host is not in env file");
@@ -75,23 +76,23 @@ const handleMiddleware = async (
   const token = await getToken({
     req,
     decode: options.jwt?.decode,
-    cookieName: options?.cookies?.sessionToken?.name,
+    cookieName: options.cookies?.sessionToken?.name,
     secret: options.secret,
   });
 
-  const isAuthorized = (await options?.callbacks?.authorized?.({ req, token })) ?? !!token;
+  const isAuthorized = (await options.callbacks?.authorized?.({ req, token })) ?? !!token;
   if (isAuthorized) {
     return onSuccess?.(token);
   }
 
-  const csrfInfo = ((await getCsrfInfo(req)) as CsrfInfo) ?? "";
+  const csrfInfo = (await getCsrfInfo(req)) as CsrfInfo;
 
   try {
     const signinUrl = `${getHost(req)}/api/auth/signin/${provider}`;
     const headers = {
       "Content-Type": "application/x-www-form-urlencoded",
       "X-Auth-Return-Redirect": "1",
-      cookie: `${csrfInfo.setCookies.toString()}`,
+      cookie: csrfInfo.setCookies.toString(),
     };
     const body = new URLSearchParams({
       csrfToken: csrfInfo.csrfToken,
@@ -140,7 +141,7 @@ export const withAuth = (...args: WithAuthProviderArgs) => {
     };
   }
 
-  const options: AuthMiddlewareOptions = args[0] as AuthMiddlewareOptions;
+  const options: IAuthMiddlewareOptions = args[0] as IAuthMiddlewareOptions;
   return async (...args: Parameters<NextMiddleware>) => {
     process.env.NEXTAUTH_URL = getHost(args[0]);
     return await handleMiddleware(args[0], options);

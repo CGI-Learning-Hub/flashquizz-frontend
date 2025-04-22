@@ -1,5 +1,5 @@
 import { Box, Button, Typography, useTheme } from "@cgi-learning-hub/ui";
-import Grid from "@mui/material/Grid2";
+import { Grid } from "@mui/material";
 import { FC } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -53,11 +53,13 @@ export const AnswerSelector: FC<IAnswerSelectorProps> = ({
               <ChoicePaper
                 key={choice.id}
                 elevation={4}
-                onClick={() => onChoiceClick(choice.id)}
+                onClick={() => {
+                  onChoiceClick(choice.id);
+                }}
                 isSelected={isSelected}
                 letterColor={color}
                 isValidated={isValidated}>
-                <BoxColor color={color}>{letter}</BoxColor>
+                <BoxColor color={color}>{getChoiceLetter(questionType, index)}</BoxColor>
                 <Box sx={boxAnswerLabelStyle}>
                   <Typography fontSize="clamp(0.8rem, 1vw, 3rem)" variant="body1">
                     {questionType === QuestionType.BOOLEAN ? choice.title.toUpperCase() : choice.title}

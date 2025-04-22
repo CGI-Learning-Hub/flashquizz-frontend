@@ -11,9 +11,9 @@ import { spaceBetweenBoxStyle } from "@/core/style/boxStyles";
 import { FlashquizzColor } from "@/core/style/colors";
 
 import { buttonStyle } from "./style";
-import { PlayerPseudoProps } from "./types";
+import { IPlayerPseudoProps } from "./types";
 
-export const PlayerPseudo: FC<PlayerPseudoProps> = ({ logout, isMobile, setAccessQuiz }) => {
+export const PlayerPseudo: FC<IPlayerPseudoProps> = ({ logout, isMobile, setAccessQuiz }) => {
   const [pseudo, setPseudo] = useState<string>("");
 
   const { t } = useTranslation();
@@ -64,7 +64,9 @@ export const PlayerPseudo: FC<PlayerPseudoProps> = ({ logout, isMobile, setAcces
               },
             }}
             value={pseudo}
-            onChange={e => setPseudo(e.target.value)}
+            onChange={e => {
+              setPseudo(e.target.value);
+            }}
           />
           {/*TODO add color picker */}
           <Button

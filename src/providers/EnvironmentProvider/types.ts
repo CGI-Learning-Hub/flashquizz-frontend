@@ -1,6 +1,6 @@
 import { Theme } from "@/core/types";
 
-export interface Environment {
+export interface IEnvironment {
   theme: Theme;
   maxSizeFile: string;
   transitionTime: string;

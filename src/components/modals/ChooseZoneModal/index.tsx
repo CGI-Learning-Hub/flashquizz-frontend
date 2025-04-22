@@ -6,9 +6,9 @@ import { useTranslation } from "react-i18next";
 
 import { addZoneItemStyle, allZoneStyle, modalHeaderStyle, titleStyle } from "@/components/modals/style";
 
-import { ChooseZoneModalProps } from "./types";
+import { IChooseZoneModalProps } from "./types";
 
-export const ChooseZoneModal: FC<ChooseZoneModalProps> = ({ open, onClose, createTextZone, createMediaZone }) => {
+export const ChooseZoneModal: FC<IChooseZoneModalProps> = ({ open, onClose, createTextZone, createMediaZone }) => {
   const { t } = useTranslation();
 
   return (

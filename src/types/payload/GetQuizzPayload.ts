@@ -1,4 +1,4 @@
-export interface GetQuizzPayload {
+export interface IGetIQuizzPayload {
   search?: string;
   page?: string;
   limit?: string;

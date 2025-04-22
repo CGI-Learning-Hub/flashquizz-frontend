@@ -1,10 +1,10 @@
 import { Card, EllipsisWithTooltip, Paper, Stack, styled } from "@cgi-learning-hub/ui";
 
-import { CodeWrapperProps, PaperStyledProps } from "./types";
+import { ICodeWrapperProps, IPaperStyledProps } from "./types";
 
 export const PaperStyled = styled(Paper, {
   shouldForwardProp: prop => prop !== "isFullWidth" && prop !== "padding",
-})<PaperStyledProps>(({ theme, isFullWidth, padding = 0 }) => ({
+})<IPaperStyledProps>(({ theme, isFullWidth, padding = 0 }) => ({
   display: "flex",
   padding: padding,
   width: isFullWidth ? "100%" : "auto",
@@ -17,7 +17,7 @@ export const PaperStyled = styled(Paper, {
 
 export const CodeWrapper = styled(Card, {
   shouldForwardProp: prop => prop !== "width" && prop !== "height" && prop !== "padding" && prop !== "marginLeft",
-})<CodeWrapperProps>(({ width, height, padding, marginLeft }) => ({
+})<ICodeWrapperProps>(({ width, height, padding, marginLeft }) => ({
   padding: padding,
   marginLeft: marginLeft,
   display: "flex",

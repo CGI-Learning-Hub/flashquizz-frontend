@@ -2,12 +2,12 @@ import { Box } from "@cgi-learning-hub/ui";
 import { forwardRef } from "react";
 
 import { PresentationSlideHeader } from "@/components/headers/PresentationSlideHeader";
-import { PresentationSlideProps } from "@/components/slides/PresentationSlide/types";
+import { IPresentationSlideProps } from "@/components/slides/PresentationSlide/types";
 import { useTransformedSizes } from "@/components/slides/PresentationSlide/useTransformedSizes";
 
 import { PaperPresentationStyled } from "./style";
 
-export const PresentationSlide = forwardRef<HTMLDivElement, PresentationSlideProps>(
+export const PresentationSlide = forwardRef<HTMLDivElement, IPresentationSlideProps>(
   ({ children, header = true }, ref) => {
     const { logoSize, headerTitleFontSize, headerTextFontSize, slidePadding } = useTransformedSizes(ref);
 

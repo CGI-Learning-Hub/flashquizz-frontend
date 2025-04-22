@@ -1,4 +1,4 @@
-export interface PresentationSlideHeaderProps {
+export interface IPresentationSlideHeaderProps {
   logoSize: number;
   headerTitleFontSize: number;
   headerTextFontSize: number;

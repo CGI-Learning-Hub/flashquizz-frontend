@@ -17,5 +17,3 @@ export const SearchBar: FC = () => {
     </Box>
   );
 };
-
-export default SearchBar;

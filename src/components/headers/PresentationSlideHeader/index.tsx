@@ -3,9 +3,9 @@ import { FC } from "react";
 import { useTranslation } from "react-i18next";
 
 import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
-import { PresentationSlideHeaderProps } from "@/components/headers/PresentationSlideHeader/types";
+import { IPresentationSlideHeaderProps } from "@/components/headers/PresentationSlideHeader/types";
 
-export const PresentationSlideHeader: FC<PresentationSlideHeaderProps> = ({
+export const PresentationSlideHeader: FC<IPresentationSlideHeaderProps> = ({
   logoSize,
   headerTitleFontSize,
   headerTextFontSize,

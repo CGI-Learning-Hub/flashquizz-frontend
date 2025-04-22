@@ -23,22 +23,23 @@ import { TabsProvider } from "@/providers/TabsProvider";
 import { setToken, store } from "@/stores/store";
 
 import { ClientLayoutWrapper, LoaderWrapper } from "./style";
-import { ClientLayoutProps } from "./types";
+import { IClientLayoutProps } from "./types";
 
-export const ClientLayout: FC<ClientLayoutProps> = ({ session, children }) => {
+export const ClientLayout: FC<IClientLayoutProps> = ({ session, children }) => {
   const [isTokenSet, setIsTokenSet] = useState(false);
   const environment = useEnvironment();
 
   useEffect(() => {
-    if (session?.error === "RefreshAccessTokenError") {
+    if (session.error === "RefreshAccessTokenError") {
       return void signIn(getHostResolver(window.location.hostname), {
         redirect: false,
         callbackUrl: window.location.origin,
       });
     }
-    if (session?.token) {
+    if (session.token) {
       store.dispatch(setToken(session.token));
-      return setIsTokenSet(true);
+      setIsTokenSet(true);
+      return;
     }
   }, [session]);
 

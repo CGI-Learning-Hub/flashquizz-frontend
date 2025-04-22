@@ -24,10 +24,10 @@ import {
 } from "@/core/utils";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 import { useModalProvider } from "@/providers/ModalProvider";
-import { ModalEnum } from "@/providers/ModalProvider/types";
+import { ModalEnum } from "@/providers/ModalProvider/enums";
 import { useSlidesProvider } from "@/providers/SlidesProvider";
 import { useUpdateQuestionsOrderMutation } from "@/services/api/questions";
-import { Question } from "@/types/model/Question.model";
+import { IQuestion } from "@/types/model/Question.model";
 
 import { AllSlidesPaper, boxNumberAndSlide, buttonStyle, listStyle, numberStyle } from "./style";
 import { AllSlidesContainerProps } from "./types";
@@ -36,7 +36,7 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle, ha
   const { t } = useTranslation();
   const { questions, handleCreateQuestion, setQuestions, addSlideButtonRef } = useSlidesProvider();
   const { currentQuestion, setCurrentQuestion } = useCurrentSlideProvider();
-  const [oldQuestions, setOldQuestions] = useState<Question[]>(questions);
+  const [oldQuestions, setOldQuestions] = useState<IQuestion[]>(questions);
   const [updateQuestionsOrder] = useUpdateQuestionsOrderMutation();
   const params = useParams();
   const quizzId = params.quizzId as string;
@@ -48,7 +48,7 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle, ha
     slideItemsRef.current = new Array(questions.length + 1).fill(null) as (HTMLElement | null)[];
   }, [questions]);
 
-  const handleKeyDown = (event: KeyboardEvent, question?: Question, index?: number) => {
+  const handleKeyDown = (event: KeyboardEvent, question?: IQuestion, index?: number) => {
     const totalItems = questions.length + 1;
 
     const currentIndex = typeof index === "number" ? index : 0;
@@ -94,7 +94,7 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle, ha
   );
 
   const handleDragStart = (event: DragStartEvent) => {
-    const clickedQuestion: Question | undefined = questions.find(question => question.id === event.active.id);
+    const clickedQuestion: IQuestion | undefined = questions.find(question => question.id === event.active.id);
     if (clickedQuestion) setCurrentQuestion(clickedQuestion);
     setOldQuestions(questions);
   };
@@ -104,7 +104,7 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle, ha
     if (active.id === over?.id) return;
     const oldIndex = questions.findIndex(question => question.id === active.id);
     const newIndex = questions.findIndex(question => question.id === over?.id);
-    const reorderedQuestions: Question[] = arrayMove(questions, oldIndex, newIndex);
+    const reorderedQuestions: IQuestion[] = arrayMove(questions, oldIndex, newIndex);
     const updatedQuestions = reorderedQuestions.map((question, index) => ({
       ...question,
       orderNum: index + 1,
@@ -124,9 +124,7 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle, ha
   };
 
   const sortableFirstQuestionItemRef = (el: HTMLDivElement | null) => {
-    if (slideItemsRef?.current) {
-      slideItemsRef.current[0] = el as HTMLElement;
-    }
+    slideItemsRef.current[0] = el as HTMLElement;
   };
 
   return (
@@ -140,7 +138,9 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle, ha
             isActive={!currentQuestion}
             ref={sortableFirstQuestionItemRef}
             aria-label={t("flashquizz.slide.first.slide")}
-            onKeyDown={(event: KeyboardEvent) => handleKeyDown(event, undefined, 0)}
+            onKeyDown={(event: KeyboardEvent) => {
+              handleKeyDown(event, undefined, 0);
+            }}
             onClick={() => {
               setCurrentQuestion(null);
               handleSidebarClose?.();
@@ -151,7 +151,7 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle, ha
         <DndContext
           sensors={sensors}
           onDragStart={handleDragStart}
-          onDragEnd={handleDragEnd}
+          onDragEnd={() => handleDragEnd}
           modifiers={[restrictToVerticalAxis]}>
           <SortableContext items={questions.map(q => q.id)} strategy={verticalListSortingStrategy}>
             {questions.map((question, index) => (
@@ -173,7 +173,7 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle, ha
         <Button
           color="primary"
           onClick={() => {
-            handleCreateQuestion();
+            void handleCreateQuestion();
             handleSidebarClose?.();
           }}
           sx={buttonStyle}

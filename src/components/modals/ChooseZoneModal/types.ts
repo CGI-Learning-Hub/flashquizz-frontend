@@ -1,4 +1,4 @@
-export interface ChooseZoneModalProps {
+export interface IChooseZoneModalProps {
   open: boolean;
   onClose: () => void;
   createTextZone: () => void;

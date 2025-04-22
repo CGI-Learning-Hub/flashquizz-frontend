@@ -1,10 +1,10 @@
-import { Question } from "@/types/model/Question.model";
+import { IQuestion } from "@/types/model/Question.model";
 
-export interface TimeOption {
+export interface ITimeOption {
   value: number;
   i18nKey: string;
 }
 
-export type EditSlideQuestionProps = {
-  question: Question;
-};
+export interface IEditSlideQuestionProps {
+  question: IQuestion;
+}

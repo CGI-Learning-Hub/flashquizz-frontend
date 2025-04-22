@@ -23,6 +23,7 @@ export const BACKGROUND_COLORS: Record<Theme, BackgroundColor> = {
     main: "#4D32A3",
     dark: "#431393",
   },
+  // eslint-disable-next-line @typescript-eslint/naming-convention
   "ent-default": {
     light: "#55BDE6",
     main: "#2A9CC8",

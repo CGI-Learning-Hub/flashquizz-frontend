@@ -2,11 +2,11 @@
 
 import { FC, createContext, useContext, useMemo, useState } from "react";
 
-import { AllQuizzResponse } from "@/types/response/AllQuizzResponse";
+import { IAllQuizzResponse } from "@/types/response/AllQuizzResponse";
 
-import { QuizzSelectedProviderContextType, QuizzSelectedProviderProps } from "./types";
+import { IQuizzSelectedProviderContextType, IQuizzSelectedProviderProps } from "./types";
 
-const QuizzSelectedProviderContext = createContext<QuizzSelectedProviderContextType | null>(null);
+const QuizzSelectedProviderContext = createContext<IQuizzSelectedProviderContextType | null>(null);
 
 export const useQuizzSelectedProvider = () => {
   const context = useContext(QuizzSelectedProviderContext);
@@ -16,31 +16,31 @@ export const useQuizzSelectedProvider = () => {
   return context;
 };
 
-export const QuizzSelectedProvider: FC<QuizzSelectedProviderProps> = ({ children }) => {
-  const [quizzSelected, setQuizzSelected] = useState<AllQuizzResponse[]>([]);
+export const QuizzSelectedProvider: FC<IQuizzSelectedProviderProps> = ({ children }) => {
+  const [selectedQuizzes, setQuizzSelected] = useState<IAllQuizzResponse[]>([]);
 
-  const toggleQuizzSelection = (quizz: AllQuizzResponse) => {
-    setQuizzSelected(prev =>
-      prev.find(q => q.id === quizz.id) ? prev.filter(q => q.id !== quizz.id) : [...prev, quizz],
+  const toggleQuizzSelection = (quizz: IAllQuizzResponse) => {
+    setQuizzSelected(prevQuizzes =>
+      prevQuizzes.find(q => q.id === quizz.id) ? prevQuizzes.filter(q => q.id !== quizz.id) : [...prevQuizzes, quizz],
     );
   };
 
-  const isQuizzSelected = (quizz: AllQuizzResponse) => {
-    return quizzSelected.some(q => q.id === quizz.id);
+  const isQuizzSelected = (quizz: IAllQuizzResponse) => {
+    return selectedQuizzes.some(q => q.id === quizz.id);
   };
 
   const resetResources = () => {
     setQuizzSelected([]);
   };
 
-  const value = useMemo<QuizzSelectedProviderContextType>(
+  const value = useMemo<IQuizzSelectedProviderContextType>(
     () => ({
-      quizzSelected,
+      selectedQuizzes,
       toggleQuizzSelection,
       isQuizzSelected,
       resetResources,
     }),
-    [quizzSelected],
+    [selectedQuizzes],
   );
 
   return <QuizzSelectedProviderContext.Provider value={value}>{children}</QuizzSelectedProviderContext.Provider>;

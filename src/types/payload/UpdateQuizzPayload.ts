@@ -1,4 +1,4 @@
-export interface UpdateQuizzPayload {
+export interface IUpdateIQuizzPayload {
   body: FormData;
   id: string;
 }

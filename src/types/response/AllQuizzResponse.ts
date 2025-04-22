@@ -1,4 +1,4 @@
-export interface AllQuizzResponse {
+export interface IAllQuizzResponse {
   id: number;
   title: string;
   creationDate: Date;

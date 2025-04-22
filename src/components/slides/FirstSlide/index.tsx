@@ -12,10 +12,10 @@ import { FlashquizzColor } from "@/core/style/colors";
 import { generateCodeRandom } from "@/utils/generateCodeRandom";
 
 import { CodeWrapper, PaperStyled, TitleWrapper } from "./style";
-import { FirstSlideProps } from "./types";
+import { IFirstSlideProps } from "./types";
 import { useTransformedSizes } from "./useTransformedSizes";
 
-export const FirstSlide: FC<FirstSlideProps> = ({ title, isPreview = false, isPresentation = false }) => {
+export const FirstSlide: FC<IFirstSlideProps> = ({ title, isPreview = false, isPresentation = false }) => {
   const { t } = useTranslation();
   const parentSlideRef = useRef<HTMLDivElement>(null);
   const [isFullWidth, setIsFullWidth] = useState<boolean>(true);
@@ -44,7 +44,7 @@ export const FirstSlide: FC<FirstSlideProps> = ({ title, isPreview = false, isPr
     console.log("Démarrer le quizz");
   };
 
-  const qrCodeValue = `${window.location.hostname}`;
+  const qrCodeValue = window.location.hostname;
 
   return (
     <Box width="100%" height="100%" ref={parentSlideRef} position="relative">

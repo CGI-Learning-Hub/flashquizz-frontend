@@ -4,14 +4,15 @@ import { NextRequest } from "next/server";
 import { authOptions } from "@/auth.config";
 import { getHost } from "@/auth.mapper";
 
-interface RouteHandlerContext {
+interface IRouteHandlerContext {
+  // eslint-disable-next-line @typescript-eslint/naming-convention
   params: { nextauth: string[] };
 }
 
 // NextAuth from next-auth only returns 'any' so we bypass it
 /* eslint-disable @typescript-eslint/no-unsafe-return */
-async function auth(req: NextRequest, context: RouteHandlerContext) {
-  process.env.NEXTAUTH_URL = `${getHost(req)}`;
+async function auth(req: NextRequest, context: IRouteHandlerContext) {
+  process.env.NEXTAUTH_URL = getHost(req);
   return await NextAuth(req, context, authOptions);
 }
 

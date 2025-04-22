@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 
-import { Choice } from "@/types/model/Choice.model";
+import { IChoice } from "@/types/model/Choice.model";
 
 export const useDefaultChoices = () => {
   const { t } = useTranslation();
@@ -22,7 +22,7 @@ export const useDefaultChoices = () => {
     { id: Date.now() + 5, title: t("flashquizz.slide.choice.false"), isCorrect: false },
   ];
 
-  const defaultPresentationChoices: Choice[] = [];
+  const defaultPresentationChoices: IChoice[] = [];
 
   return { defaultMultipleChoices, defaultUniqueChoices, defaultBooleanChoices, defaultPresentationChoices };
 };

@@ -2,9 +2,9 @@
 
 import { FC, createContext, useContext, useMemo, useState } from "react";
 
-import { PlayerProviderContextType, PlayerProviderProps } from "./types";
+import { IPlayerProviderContext, IPlayerProviderProps } from "./types";
 
-const PlayerProviderContext = createContext<PlayerProviderContextType | null>(null);
+const PlayerProviderContext = createContext<IPlayerProviderContext | null>(null);
 
 export const usePlayerProvider = () => {
   const context = useContext(PlayerProviderContext);
@@ -14,11 +14,11 @@ export const usePlayerProvider = () => {
   return context;
 };
 
-export const PlayerProvider: FC<PlayerProviderProps> = ({ children }) => {
+export const PlayerProvider: FC<IPlayerProviderProps> = ({ children }) => {
   const [hasAccess, setHasAccess] = useState<boolean>(false);
   const [hasAccessQuiz, setHasAccessQuiz] = useState<boolean>(false);
 
-  const value = useMemo<PlayerProviderContextType>(
+  const value = useMemo<IPlayerProviderContext>(
     () => ({ hasAccess, setHasAccess, hasAccessQuiz, setHasAccessQuiz }),
     [hasAccess, hasAccessQuiz],
   );

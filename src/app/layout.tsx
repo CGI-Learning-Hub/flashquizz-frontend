@@ -7,7 +7,7 @@ import { authOptions } from "@/auth.config";
 import { Theme } from "@/core/types";
 import { ClientLayout } from "@/layouts/ClientLayout";
 import { EnvironmentWrapper } from "@/providers/EnvironmentProvider/EnvironmentWrapper";
-import { Environment } from "@/providers/EnvironmentProvider/types";
+import { IEnvironment } from "@/providers/EnvironmentProvider/types";
 import { Session } from "@/types";
 import { getPlatformInfos } from "@/utils/getPlatformInfos";
 
@@ -23,7 +23,7 @@ export default async function RootLayout({
   const session: Session | null = await getServerSession(authOptions);
   const { logo, headerColor, theme } = getPlatformInfos();
 
-  const environment: Environment = {
+  const environment: IEnvironment = {
     theme: theme as Theme,
     maxSizeFile: process.env.NEXT_PUBLIC_LIMIT_MAX_SIZE_FILE ?? "100000000",
     transitionTime: process.env.NEXT_PUBLIC_TRANSITION_TIME ?? "5",

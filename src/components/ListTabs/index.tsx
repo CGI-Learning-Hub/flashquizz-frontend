@@ -3,12 +3,12 @@ import { FC } from "react";
 import { useTranslation } from "react-i18next";
 
 import { useTabsProvider } from "@/providers/TabsProvider";
-import { TabItem } from "@/providers/TabsProvider/types";
+import { ITabItem } from "@/providers/TabsProvider/types";
 
 import { TabNameStyle, TabWrapper } from "./style";
-import { ListTabsProps } from "./types";
+import { IListTabsProps } from "./types";
 
-export const ListTabs: FC<ListTabsProps> = ({ onClose }) => {
+export const ListTabs: FC<IListTabsProps> = ({ onClose }) => {
   const { t } = useTranslation();
   const { selectedTab, handleTab, tabs } = useTabsProvider();
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>, index: number) => {
@@ -18,14 +18,16 @@ export const ListTabs: FC<ListTabsProps> = ({ onClose }) => {
   };
   return (
     <>
-      {tabs.map((tab: TabItem, index: number) => (
+      {tabs.map((tab: ITabItem, index: number) => (
         <TabWrapper
           key={crypto.randomUUID()}
           onClick={() => {
             handleTab(tab);
             onClose();
           }}
-          onKeyDown={event => handleKeyDown(event, index)}
+          onKeyDown={event => {
+            handleKeyDown(event, index);
+          }}
           isSelected={selectedTab.name === tab.name}
           tabIndex={0}
           aria-current={selectedTab.name === tab.name ? "page" : undefined}>

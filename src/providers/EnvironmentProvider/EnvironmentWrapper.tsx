@@ -4,13 +4,13 @@ import { ReactNode } from "react";
 
 import { EnvironmentProvider } from "@/providers/EnvironmentProvider";
 
-import { Environment } from "./types";
+import { IEnvironment } from "./types";
 
-interface EnvironmentWrapperProps {
+interface IEnvironmentWrapperProps {
   children: ReactNode;
-  environment: Environment;
+  environment: IEnvironment;
 }
 
-export const EnvironmentWrapper = ({ children, environment }: EnvironmentWrapperProps) => {
+export const EnvironmentWrapper = ({ children, environment }: IEnvironmentWrapperProps) => {
   return <EnvironmentProvider environment={environment}>{children}</EnvironmentProvider>;
 };

@@ -26,7 +26,7 @@ export const questionTypeValues: QuestionTypeValues = {
   },
 };
 
-export const questionTypeButtonsOrder = [
+export const questionTypeButtons = [
   QuestionType.MULTIPLE,
   QuestionType.UNIQUE,
   QuestionType.BOOLEAN,

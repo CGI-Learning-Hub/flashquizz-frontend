@@ -1,4 +1,4 @@
-export interface UpdateQuestionsOrderPayload {
+export interface IUpdateQuestionsOrderPayload {
   quizzId: string;
   questionId: string;
   newOrder: number;

@@ -8,9 +8,9 @@ import { Slide } from "@/components/slides/Slide";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 
 import { SlidePreviewItem } from "./style";
-import { SortableQuestionItemProps } from "./types";
+import { ISortableQuestionItemProps } from "./types";
 
-export const SortableQuestionItem: FC<SortableQuestionItemProps> = ({
+export const SortableQuestionItem: FC<ISortableQuestionItemProps> = ({
   question,
   index,
   handleSidebarClose,
@@ -31,7 +31,7 @@ export const SortableQuestionItem: FC<SortableQuestionItemProps> = ({
   const isSelected = currentQuestion?.id === question.id;
 
   const sortableQuestionItemRef = (el: HTMLDivElement | null) => {
-    if (slideItemsRef?.current) {
+    if (slideItemsRef.current) {
       slideItemsRef.current[index + 1] = el as HTMLElement;
     }
   };
@@ -43,9 +43,11 @@ export const SortableQuestionItem: FC<SortableQuestionItemProps> = ({
       <SlidePreviewItem
         elevation={4}
         tabIndex={0}
-        aria-label={t("flashquizz.slide.question") + " " + (index + 1)}
+        aria-label={`${t("flashquizz.slide.question")} ${index + 1}`}
         isActive={isSelected}
-        onKeyDown={(event: KeyboardEvent) => handleKeyDown(event, question, index + 1)}
+        onKeyDown={(event: KeyboardEvent) => {
+          handleKeyDown(event, question, index + 1);
+        }}
         ref={sortableQuestionItemRef}
         onClick={() => {
           setCurrentQuestion(question);

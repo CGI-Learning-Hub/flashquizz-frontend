@@ -1,12 +1,10 @@
 import { Paper, styled } from "@cgi-learning-hub/ui";
 
-interface SlidePreviewItemProps {
-  isActive: boolean;
-}
+import { ISlidePreviewItemProps } from "./types";
 
 export const SlidePreviewItem = styled(Paper, {
   shouldForwardProp: prop => prop !== "isActive",
-})<SlidePreviewItemProps>(({ theme, isActive }) => ({
+})<ISlidePreviewItemProps>(({ theme, isActive }) => ({
   marginTop: "1rem",
   width: "13.6rem",
   height: "7.65rem",

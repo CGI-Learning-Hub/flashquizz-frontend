@@ -3,12 +3,12 @@ import { ChangeEvent, FC, KeyboardEvent, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { MAX_LENGTH_QUESTION } from "@/core/const";
-import { EVENT_KEY } from "@/core/enum/eventKey";
+import { EventKey } from "@/core/enum/eventKey";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 
-import { ChoiceInputProps } from "./types";
+import { IChoiceInputProps } from "./types";
 
-export const ChoiceInput: FC<ChoiceInputProps> = ({ index, choice }) => {
+export const ChoiceInput: FC<IChoiceInputProps> = ({ index, choice }) => {
   const { handleUpdateChoice } = useCurrentSlideProvider();
   const [localTitle, setLocalTitle] = useState(choice.title);
   const { t } = useTranslation();
@@ -24,7 +24,8 @@ export const ChoiceInput: FC<ChoiceInputProps> = ({ index, choice }) => {
 
   const handleBlur = () => {
     if (localTitle) {
-      return handleUpdateChoice(choice.id, localTitle, choice.isCorrect);
+      handleUpdateChoice(choice.id, localTitle, choice.isCorrect);
+      return;
     }
     const defaultTitle = `${t("flashquizz.slide.choice.default")} ${index + 1}`;
     setLocalTitle(defaultTitle);
@@ -32,7 +33,7 @@ export const ChoiceInput: FC<ChoiceInputProps> = ({ index, choice }) => {
   };
 
   const handleKeyDown = (event: KeyboardEvent) => {
-    if (event.key === EVENT_KEY.ENTER.toString()) {
+    if (event.key === EventKey.ENTER.toString()) {
       event.preventDefault();
       handleBlur();
 

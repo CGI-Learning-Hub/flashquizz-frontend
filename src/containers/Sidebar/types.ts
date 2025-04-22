@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 
-export interface SidebarProps {
+export interface ISidebarProps {
   open: boolean;
   onClose: () => void;
   children: ReactNode;

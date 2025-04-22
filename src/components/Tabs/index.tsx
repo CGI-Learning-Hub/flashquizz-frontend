@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 
 import { useQuizzProvider } from "@/providers/QuizzProvider";
 import { useTabsProvider } from "@/providers/TabsProvider";
-import { TabItem } from "@/providers/TabsProvider/types";
+import { ITabItem } from "@/providers/TabsProvider/types";
 
 import { TabNameStyle, TabWrapper, TabsWrapperStyle } from "./style";
 
@@ -13,7 +13,7 @@ export const Tabs: FC = () => {
   const { selectedTab, handleTab, tabs } = useTabsProvider();
   const { resetSearch } = useQuizzProvider();
 
-  const handleChangeTab = (tab: TabItem) => {
+  const handleChangeTab = (tab: ITabItem) => {
     resetSearch();
     handleTab(tab);
   };
@@ -26,11 +26,15 @@ export const Tabs: FC = () => {
 
   return (
     <Box sx={TabsWrapperStyle} role="tablist" aria-label={t("Tabs Navigation")}>
-      {tabs.map((tab: TabItem, index) => (
+      {tabs.map((tab: ITabItem, index) => (
         <TabWrapper
           key={`tab-wrapper-${index}`}
-          onClick={() => handleChangeTab(tab)}
-          onKeyDown={event => handleKeyDown(event, index)}
+          onClick={() => {
+            handleChangeTab(tab);
+          }}
+          onKeyDown={event => {
+            handleKeyDown(event, index);
+          }}
           isSelected={selectedTab.name === tab.name}
           role="tab"
           tabIndex={0}

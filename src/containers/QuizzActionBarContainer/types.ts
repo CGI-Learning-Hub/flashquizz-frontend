@@ -1,3 +1,3 @@
-export interface MutationResponse {
+export interface IMutationResponse {
   error?: string;
 }

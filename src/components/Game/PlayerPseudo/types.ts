@@ -1,6 +1,6 @@
 import { Dispatch, SetStateAction } from "react";
 
-export interface PlayerPseudoProps {
+export interface IPlayerPseudoProps {
   logout: () => void;
   setAccessQuiz: Dispatch<SetStateAction<boolean>>;
   isMobile: boolean;

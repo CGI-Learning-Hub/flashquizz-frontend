@@ -5,9 +5,9 @@ import { useTranslation } from "react-i18next";
 import { HeaderPlayer } from "@/components/headers/HeaderPlayer";
 
 import { styleTextNextQuestion } from "./style";
-import { BeforeEachQuestionProps } from "./types";
+import { IBeforeEachQuestionProps } from "./types";
 
-export const BeforeEachQuestion: FC<BeforeEachQuestionProps> = ({ handleLogout }) => {
+export const BeforeEachQuestion: FC<IBeforeEachQuestionProps> = ({ handleLogout }) => {
   const { t } = useTranslation();
   return (
     <HeaderPlayer handleLogout={handleLogout}>

@@ -7,9 +7,9 @@ import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
 import { AnswersDisplay } from "../AnswersDisplay";
 import { SingleQuestionDisplay } from "../SingleQuestionDisplay";
 import { FlashQuizzLogoStyle, containerCountDownPageStyle, titleQuizStyle } from "./style";
-import { CountDownViewProps } from "./types";
+import { ICountDownViewProps } from "./types";
 
-export const CountDownView: FC<CountDownViewProps> = ({ isMobile, logout }) => {
+export const CountDownView: FC<ICountDownViewProps> = ({ isMobile, logout }) => {
   const [isNextQuestion, setIsNextQuestion] = useState<boolean>(false);
   const [showAnswers, setShowAnswers] = useState<boolean>(false);
   const handleCompleteCountDown = () => {

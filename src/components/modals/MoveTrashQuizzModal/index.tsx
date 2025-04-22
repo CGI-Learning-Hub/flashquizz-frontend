@@ -7,23 +7,23 @@ import { buttonContainerStyle, contentStyle, modalHeaderStyle, titleStyle } from
 import { useQuizzProvider } from "@/providers/QuizzProvider";
 import { useQuizzSelectedProvider } from "@/providers/QuizzSelectedProvider";
 import { useMoveTrashQuizzMutation } from "@/services/api/quizz.service";
-import { AllQuizzResponse } from "@/types/response/AllQuizzResponse";
+import { IAllQuizzResponse } from "@/types/response/AllQuizzResponse";
 
-import { MoveTrashQuizzModalProps } from "./types";
+import { IMoveTrashQuizzModalProps } from "./types";
 
-export const MoveTrashQuizzModal: FC<MoveTrashQuizzModalProps> = ({ open, onClose }) => {
+export const MoveTrashQuizzModal: FC<IMoveTrashQuizzModalProps> = ({ open, onClose }) => {
   const { t } = useTranslation();
   const { resetPage } = useQuizzProvider();
-  const { quizzSelected, resetResources } = useQuizzSelectedProvider();
+  const { selectedQuizzes, resetResources } = useQuizzSelectedProvider();
   const [moveTrash] = useMoveTrashQuizzMutation();
 
   const onSubmit = async () => {
     try {
-      const promises = quizzSelected.map(async (quizz: AllQuizzResponse) => {
+      const promises = selectedQuizzes.map(async (quizz: IAllQuizzResponse) => {
         try {
-          const id = quizz?.id?.toString();
+          const id = quizz.id.toString();
           const response = await moveTrash({ id, body: true });
-          if (response?.error) {
+          if (response.error) {
             throw new Error(t("flashquizz.notification.error.delete.quizz"));
           }
           return { status: "fulfilled" as const };
@@ -39,7 +39,7 @@ export const MoveTrashQuizzModal: FC<MoveTrashQuizzModalProps> = ({ open, onClos
       } else {
         resetResources();
         toast.success(
-          quizzSelected.length > 1
+          selectedQuizzes.length > 1
             ? t("flashquizz.notification.success.trash.many")
             : t("flashquizz.notification.success.trash"),
         );
@@ -74,7 +74,9 @@ export const MoveTrashQuizzModal: FC<MoveTrashQuizzModalProps> = ({ open, onClos
             sx={{
               padding: "0 1rem",
             }}
-            onClick={onSubmit}>
+            onClick={() => {
+              void onSubmit();
+            }}>
             {t("flashquizz.modal.delete")}
           </Button>
         </Box>

@@ -1,11 +1,11 @@
 import { ReactNode } from "react";
 
-export interface PresentationSlideProps {
+export interface IPresentationSlideProps {
   children: ReactNode;
   header?: boolean;
 }
 
-export interface PresentationTransformedSizes {
+export interface IPresentationTransformedSizes {
   logoSize: number;
   headerTitleFontSize: number;
   headerTextFontSize: number;

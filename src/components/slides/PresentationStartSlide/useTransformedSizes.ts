@@ -7,11 +7,11 @@ import {
   SLIDE_MAX_PADDING,
   SLIDE_MAX_WIDTH,
 } from "../const";
-import { PresentationStartTransformedSizes } from "./types";
+import { IPresentationStartTransformedSizes } from "./types";
 
 const transformSize = (size: number, ratio: number): number => size * ratio;
 
-export const useTransformedSizes = (parentSlideRef: RefObject<HTMLDivElement>): PresentationStartTransformedSizes => {
+export const useTransformedSizes = (parentSlideRef: RefObject<HTMLDivElement>): IPresentationStartTransformedSizes => {
   const [parentWidth, setParentWidth] = useState<number>(SLIDE_MAX_WIDTH);
   const [parentHeight, setParentHeight] = useState<number>(SLIDE_MAX_HEIGHT);
 

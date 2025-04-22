@@ -37,7 +37,7 @@ export const AllQuizzContainer: FC = () => {
       hasMoreQuizzes={hasMoreQuizzes}
       isLoading={isLoading}
       onLoadMore={loadMoreQuizzes}
-      EmptyStateComponent={emptyState}
+      emptyState={emptyState}
       title={t(selectedTab.name)}
       icon={selectedTab.icon}
     />

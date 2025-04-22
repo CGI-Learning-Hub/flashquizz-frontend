@@ -1,14 +1,14 @@
 import { ReactNode } from "react";
 
-import { AllQuizzResponse } from "@/types/response/AllQuizzResponse";
+import { IAllQuizzResponse } from "@/types/response/AllQuizzResponse";
 
-export interface QuizzSelectedProviderProps {
+export interface IQuizzSelectedProviderProps {
   children: ReactNode;
 }
 
-export interface QuizzSelectedProviderContextType {
-  quizzSelected: AllQuizzResponse[];
-  toggleQuizzSelection: (quizz: AllQuizzResponse) => void;
-  isQuizzSelected: (quizz: AllQuizzResponse) => boolean;
+export interface IQuizzSelectedProviderContextType {
+  selectedQuizzes: IAllQuizzResponse[];
+  toggleQuizzSelection: (quizz: IAllQuizzResponse) => void;
+  isQuizzSelected: (quizz: IAllQuizzResponse) => boolean;
   resetResources: () => void;
 }

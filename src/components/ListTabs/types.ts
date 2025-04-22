@@ -1,3 +1,3 @@
-export interface ListTabsProps {
+export interface IListTabsProps {
   onClose: () => void;
 }

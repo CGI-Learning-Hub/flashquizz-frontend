@@ -5,10 +5,10 @@ import { useTranslation } from "react-i18next";
 
 import { CircleTimer } from "@/components/CircleTimer";
 import { PresentationSlide } from "@/components/slides/PresentationSlide";
-import { PresentationWaitingSlideProps } from "@/components/slides/PresentationWaitingSlide/types";
+import { IPresentationWaitingSlideProps } from "@/components/slides/PresentationWaitingSlide/types";
 import { useTransformedSizes } from "@/components/slides/PresentationWaitingSlide/useTransformedSizes";
 
-export const PresentationWaitingSlide: FC<PresentationWaitingSlideProps> = ({ title, timerDuration = 5 }) => {
+export const PresentationWaitingSlide: FC<IPresentationWaitingSlideProps> = ({ title, timerDuration = 5 }) => {
   const theme = useTheme();
   const { t } = useTranslation();
   const parentSlideRef = useRef<HTMLDivElement>(null);

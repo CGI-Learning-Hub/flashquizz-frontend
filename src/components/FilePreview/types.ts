@@ -1,7 +1,7 @@
-import { Question } from "@/types/model/Question.model";
+import { IQuestion } from "@/types/model/Question.model";
 
-export interface PreviewFileProps {
-  question: Question;
+export interface IPreviewFileProps {
+  question: IQuestion;
   handleReset?: () => void;
   isIntoSlidePreview?: boolean;
 }

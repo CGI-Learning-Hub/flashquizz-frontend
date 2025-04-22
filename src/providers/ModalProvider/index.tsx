@@ -1,8 +1,9 @@
 import { createContext, useContext, useMemo, useState } from "react";
 
-import { ModalEnum, ModalProviderContextType } from "./types";
+import { ModalEnum } from "./enums";
+import { IModalProviderContextType } from "./types";
 
-const ModalContext = createContext<ModalProviderContextType | undefined>(undefined);
+const ModalContext = createContext<IModalProviderContextType | undefined>(undefined);
 
 export const useModalProvider = () => {
   const context = useContext(ModalContext);
@@ -15,11 +16,15 @@ export const useModalProvider = () => {
 export const ModalProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [activeModal, setActiveModal] = useState<ModalEnum | null>(null);
 
-  const openModal = (type: ModalEnum) => setActiveModal(type);
+  const openModal = (type: ModalEnum) => {
+    setActiveModal(type);
+  };
 
-  const closeModal = () => setActiveModal(null);
+  const closeModal = () => {
+    setActiveModal(null);
+  };
 
-  const value = useMemo<ModalProviderContextType>(
+  const value = useMemo<IModalProviderContextType>(
     () => ({
       activeModal,
       openModal,

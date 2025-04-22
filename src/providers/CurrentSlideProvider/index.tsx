@@ -1,13 +1,13 @@
 import { FC, createContext, useContext, useEffect, useMemo, useState } from "react";
 
 import { QuestionType } from "@/core/enum/questionType";
-import { Question } from "@/types/model/Question.model";
+import { IQuestion } from "@/types/model/Question.model";
 
 import { useSlidesProvider } from "../SlidesProvider";
 import { useInputsQuestion } from "./hooks/useInputsQuestion";
-import { CurrentSlideProviderContextType, CurrentSlideProviderProps } from "./types";
+import { ICurrentSlideProviderContext, ICurrentSlideProviderProps } from "./types";
 
-const CurrentSlideProviderContext = createContext<CurrentSlideProviderContextType | null>(null);
+const CurrentSlideProviderContext = createContext<ICurrentSlideProviderContext | null>(null);
 
 export const useCurrentSlideProvider = () => {
   const context = useContext(CurrentSlideProviderContext);
@@ -19,8 +19,8 @@ export const useCurrentSlideProvider = () => {
   return context;
 };
 
-export const CurrentSlideProvider: FC<CurrentSlideProviderProps> = ({ children }) => {
-  const [currentQuestion, setCurrentQuestion] = useState<Question | null>(null);
+export const CurrentSlideProvider: FC<ICurrentSlideProviderProps> = ({ children }) => {
+  const [currentQuestion, setCurrentQuestion] = useState<IQuestion | null>(null);
   const { quizzId, questions, lastCreatedOrderNumRef, markQuestionForSelection, addSlideButtonRef } =
     useSlidesProvider();
   const [hasUploadFile, setHasUploadFile] = useState<boolean>(false);
@@ -68,7 +68,10 @@ export const CurrentSlideProvider: FC<CurrentSlideProviderProps> = ({ children }
     const firstQuestionInput = questions[0];
 
     // If no question is currently selected, select the first one
-    if (!currentQuestion) return setCurrentQuestion(firstQuestionInput);
+    if (!currentQuestion) {
+      setCurrentQuestion(firstQuestionInput);
+      return;
+    }
 
     // We look for the current question in the list, with a fallback on the first question
     const updatedQuestion = questions.find(q => q.id === currentQuestion.id) ?? firstQuestionInput;
@@ -79,7 +82,7 @@ export const CurrentSlideProvider: FC<CurrentSlideProviderProps> = ({ children }
     }
   }, [questions]);
 
-  const value = useMemo<CurrentSlideProviderContextType>(
+  const value = useMemo<ICurrentSlideProviderContext>(
     () => ({
       currentQuestion,
       currentQuestionInputs,

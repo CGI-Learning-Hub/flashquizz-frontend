@@ -28,15 +28,15 @@ import { fileUrl } from "@/core/utils";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 import { useEnvironment } from "@/providers/EnvironmentProvider";
 import { useModalProvider } from "@/providers/ModalProvider";
-import { ModalEnum } from "@/providers/ModalProvider/types";
+import { ModalEnum } from "@/providers/ModalProvider/enums";
 
 import { BooleanChoice } from "../choices/BooleanChoice";
 import { MultipleChoice } from "../choices/MultipleChoice";
 import { UniqueChoice } from "../choices/UniqueChoice";
 import { formControlSx, imageAndResponsesContainerStyle, paperStyle } from "./style";
-import { EditSlideQuestionProps, TimeOption } from "./types";
+import { IEditSlideQuestionProps, ITimeOption } from "./types";
 
-export const EditSlideQuestion: FC<EditSlideQuestionProps> = ({ question }) => {
+export const EditSlideQuestion: FC<IEditSlideQuestionProps> = ({ question }) => {
   const { t } = useTranslation();
 
   const {
@@ -88,7 +88,7 @@ export const EditSlideQuestion: FC<EditSlideQuestionProps> = ({ question }) => {
             label={t("flashquizz.slide.question.timer.label")}
             value={question.time}
             onChange={handleTimeChange}>
-            {timeOptions.map((time: TimeOption) => (
+            {timeOptions.map((time: ITimeOption) => (
               <MenuItem key={time.value} value={time.value}>
                 {t(time.i18nKey)}
               </MenuItem>

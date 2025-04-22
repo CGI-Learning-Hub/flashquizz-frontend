@@ -3,9 +3,9 @@ import { FC } from "react";
 import { useTranslation } from "react-i18next";
 
 import { ActionBarListContainer, ActionBarWrapper } from "./style";
-import { QuizzActionBarProps } from "./types";
+import { IQuizzActionBarProps } from "./types";
 
-export const QuizzActionBar: FC<QuizzActionBarProps> = ({ selectedTab, quizzSelected, actions }) => {
+export const QuizzActionBar: FC<IQuizzActionBarProps> = ({ selectedTab, selectedQuizzes, actions }) => {
   const { t } = useTranslation();
 
   return (
@@ -13,7 +13,7 @@ export const QuizzActionBar: FC<QuizzActionBarProps> = ({ selectedTab, quizzSele
       <ActionBarListContainer>
         {selectedTab.name === "flashquizz.home.tabs.myquizz" && (
           <>
-            {quizzSelected.length === 1 && (
+            {selectedQuizzes.length === 1 && (
               <>
                 <Button color="primary" sx={{ color: "common.white" }} onClick={actions.open}>
                   {t("flashquizz.open")}

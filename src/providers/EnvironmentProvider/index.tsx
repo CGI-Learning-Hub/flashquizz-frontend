@@ -1,10 +1,10 @@
 import { ReactNode, createContext, useContext } from "react";
 
-import { Environment } from "./types";
+import { IEnvironment } from "./types";
 
-const EnvironmentContext = createContext<Environment | null>(null);
+const EnvironmentContext = createContext<IEnvironment | null>(null);
 
-export const EnvironmentProvider = ({ children, environment }: { children: ReactNode; environment: Environment }) => {
+export const EnvironmentProvider = ({ children, environment }: { children: ReactNode; environment: IEnvironment }) => {
   return <EnvironmentContext.Provider value={environment}>{children}</EnvironmentContext.Provider>;
 };
 

@@ -1,12 +1,12 @@
-export interface ResultOption {
+export interface IResultOption {
   id: string | number;
   label: string;
   count: number;
   color?: string;
 }
 
-export interface ResultsGraphProps {
-  results: ResultOption[];
+export interface IResultsGraphProps {
+  results: IResultOption[];
   maxHeight?: number | string;
   showCheckIcon?: boolean;
   showValues?: boolean;
@@ -19,16 +19,16 @@ export interface ResultsGraphProps {
   dividerMargin?: number;
 }
 
-export interface StyledGraphProps {
+export interface IStyledGraphProps {
   fewResponses?: boolean;
   maxHeight?: number | string;
 }
 
-export interface StyledGraphItemProps {
+export interface IStyledGraphItemProps {
   fewResponses?: boolean;
   paddingBottom?: number;
 }
 
-export interface IconCheckWrapperProps {
+export interface IIconCheckWrapperProps {
   iconSize?: number;
 }

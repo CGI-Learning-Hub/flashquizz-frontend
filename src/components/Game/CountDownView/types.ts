@@ -1,4 +1,4 @@
-export interface CountDownViewProps {
+export interface ICountDownViewProps {
   isMobile: boolean;
   logout: () => void;
 }

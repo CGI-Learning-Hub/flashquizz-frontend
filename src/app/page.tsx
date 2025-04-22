@@ -5,7 +5,7 @@ import { QuizzActionBarContainer } from "@/containers/QuizzActionBarContainer";
 import { METATITLE } from "@/core/const";
 
 export const metadata: Metadata = {
-  title: `${METATITLE}`,
+  title: METATITLE,
 };
 
 export default function Home() {

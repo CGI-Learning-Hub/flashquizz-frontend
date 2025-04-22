@@ -8,9 +8,8 @@ import { useTransformedSizes } from "@/components/slides/PresentationStartSlide/
 import { QuestionType } from "@/core/enum/questionType";
 
 import { QuestionIconContainer } from "../Slide/style";
-import { PresentationStartSlideProps } from "./types";
 
-export const PresentationStartSlide: FC<PresentationStartSlideProps> = () => {
+export const PresentationStartSlide: FC = () => {
   const { t } = useTranslation();
   const parentSlideRef = useRef<HTMLDivElement>(null);
   const { questionIconSize, textFontSize, slidePadding } = useTransformedSizes(parentSlideRef);

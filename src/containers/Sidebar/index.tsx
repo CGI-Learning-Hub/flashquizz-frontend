@@ -6,9 +6,9 @@ import { useTranslation } from "react-i18next";
 import { flexEndBoxStyle } from "@/core/style/boxStyles";
 
 import { SidebarStyle } from "./style";
-import { SidebarProps } from "./types";
+import { ISidebarProps } from "./types";
 
-export const Sidebar: FC<SidebarProps> = ({ open, onClose, children }) => {
+export const Sidebar: FC<ISidebarProps> = ({ open, onClose, children }) => {
   const { t } = useTranslation();
 
   const closeButtonRef = useRef<HTMLButtonElement>(null);

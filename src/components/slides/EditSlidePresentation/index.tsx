@@ -15,7 +15,7 @@ import { MAX_CHARACTERS_QUESTION_TEXT, MAX_LENGTH_QUESTION } from "@/core/const"
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 import { useEnvironment } from "@/providers/EnvironmentProvider";
 import { useModalProvider } from "@/providers/ModalProvider";
-import { ModalEnum } from "@/providers/ModalProvider/types";
+import { ModalEnum } from "@/providers/ModalProvider/enums";
 
 import { addZoneStyle, iconButtonStyle, mediaStyle, paperStyle } from "./style";
 import { EditSlidePresentationProps } from "./types";
@@ -37,8 +37,8 @@ export const EditSlidePresentation: FC<EditSlidePresentationProps> = ({ question
   const [isModalOpen, setIsModalOpen] = useState(false);
   const environment = useEnvironment();
   const dislayMaxSizeFile = (Number(environment.maxSizeFile) / 1000000).toString();
-  const [hasTextZone, setHasTextZone] = useState<boolean>(!!question?.questionText);
-  const [hasMediaZone, setHasMediaZone] = useState<boolean>(!!question?.mediaFile);
+  const [hasTextZone, setHasTextZone] = useState<boolean>(!!question.questionText);
+  const [hasMediaZone, setHasMediaZone] = useState<boolean>(!!question.mediaFile);
 
   const handleCreateMediaZone = () => {
     setHasMediaZone(true);
@@ -80,8 +80,8 @@ export const EditSlidePresentation: FC<EditSlidePresentationProps> = ({ question
   };
 
   useEffect(() => {
-    setHasTextZone(!!question?.questionText);
-    setHasMediaZone(!!question?.mediaFile);
+    setHasTextZone(!!question.questionText);
+    setHasMediaZone(!!question.mediaFile);
     return;
   }, [question]);
 
@@ -108,7 +108,9 @@ export const EditSlidePresentation: FC<EditSlidePresentationProps> = ({ question
             color="primary"
             variant="contained"
             startIcon={<AddCircleIcon />}
-            onClick={() => setIsModalOpen(true)}>
+            onClick={() => {
+              setIsModalOpen(true);
+            }}>
             {t("flashquizz.slide.create.zone")}
           </Button>
         </Box>
@@ -146,11 +148,13 @@ export const EditSlidePresentation: FC<EditSlidePresentationProps> = ({ question
       )}
       {hasMediaZone && (
         <Box sx={mediaStyle}>
-          {!question?.mediaFile ? (
+          {!question.mediaFile ? (
             <>
               <Dropzone
                 information={t("flashquizz.slide.presentation.media.information")}
-                onDrop={files => handleDrop(files[0])}
+                onDrop={files => {
+                  handleDrop(files[0]);
+                }}
                 multiple={false}
                 maxSize={Number(environment.maxSizeFile)}
                 width="100%"
@@ -161,7 +165,7 @@ export const EditSlidePresentation: FC<EditSlidePresentationProps> = ({ question
                 <CloseIcon />
               </IconButton>
             </>
-          ) : !hasUploadFile && question?.mediaFile ? (
+          ) : !hasUploadFile && question.mediaFile ? (
             <FilePreview question={question} handleReset={handleDeleteFile} />
           ) : (
             <Loader />
@@ -176,7 +180,9 @@ export const EditSlidePresentation: FC<EditSlidePresentationProps> = ({ question
       <AllModalContainer />
       <ChooseZoneModal
         open={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
+        onClose={() => {
+          setIsModalOpen(false);
+        }}
         createTextZone={createTextZone}
         createMediaZone={handleCreateMediaZone}
       />

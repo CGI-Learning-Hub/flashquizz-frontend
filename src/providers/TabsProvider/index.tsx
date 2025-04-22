@@ -2,9 +2,9 @@ import Bin from "@mui/icons-material/DeleteForever";
 import QuizIcon from "@mui/icons-material/Quiz";
 import { FC, createContext, useContext, useMemo, useState } from "react";
 
-import { TabItem, TabsContextType, TabsProviderProps } from "./types";
+import { ITabItem, ITabsContextType, ITabsProviderProps } from "./types";
 
-const TabsContext = createContext<TabsContextType | null>(null);
+const TabsContext = createContext<ITabsContextType | null>(null);
 
 export const useTabsProvider = () => {
   const context = useContext(TabsContext);
@@ -14,7 +14,7 @@ export const useTabsProvider = () => {
   return context;
 };
 
-const tabs: TabItem[] = [
+const tabs: ITabItem[] = [
   {
     name: "flashquizz.home.tabs.myquizz",
     icon: <QuizIcon />,
@@ -25,14 +25,14 @@ const tabs: TabItem[] = [
   },
 ];
 
-export const TabsProvider: FC<TabsProviderProps> = ({ children }) => {
-  const [selectedTab, setSelectedTab] = useState<TabItem>(tabs[0]);
+export const TabsProvider: FC<ITabsProviderProps> = ({ children }) => {
+  const [selectedTab, setSelectedTab] = useState<ITabItem>(tabs[0]);
 
-  const handleTab = (tab: TabItem) => {
+  const handleTab = (tab: ITabItem) => {
     setSelectedTab(tab);
   };
 
-  const value = useMemo<TabsContextType>(
+  const value = useMemo<ITabsContextType>(
     () => ({
       selectedTab,
       handleTab,

@@ -1,8 +1,9 @@
-import { ElementType } from "react";
+import { SvgIconTypeMap } from "@mui/material";
+import { OverridableComponent } from "@mui/material/OverridableComponent";
 
-export interface QuestionTypeButtonProps {
+export interface IQuestionTypeButtonProps {
   label: string;
-  icon: ElementType;
+  icon: OverridableComponent<SvgIconTypeMap>;
   selected?: boolean;
   onClick?: () => void;
 }

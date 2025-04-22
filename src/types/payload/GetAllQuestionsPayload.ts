@@ -1,3 +1,3 @@
-export interface GetAllQuestionsPayload {
+export interface IGetAllQuestionsPayload {
   quizzId: string;
 }

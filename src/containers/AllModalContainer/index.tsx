@@ -5,7 +5,7 @@ import { DeleteQuestionModal } from "@/components/modals/DeleteQuestionModal";
 import { DeleteQuizzModal } from "@/components/modals/DeleteQuizzModal";
 import { MoveTrashQuizzModal } from "@/components/modals/MoveTrashQuizzModal";
 import { useModalProvider } from "@/providers/ModalProvider";
-import { ModalEnum } from "@/providers/ModalProvider/types";
+import { ModalEnum } from "@/providers/ModalProvider/enums";
 
 export const AllModalContainer: FC = () => {
   const { closeModal, activeModal } = useModalProvider();

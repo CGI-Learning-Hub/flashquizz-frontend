@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 import { MAX_CHOICES_LENGTH, MAX_LENGTH_QUESTION, MIN_CHOICES_LENGTH } from "@/core/const";
 import { isEnterPressed } from "@/core/utils";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
-import { Choice } from "@/types/model/Choice.model";
+import { IChoice } from "@/types/model/Choice.model";
 
 import { ChoiceInput } from "../ChoiceInput";
 import { FormGroupChoices, choiceWrapperSx, choicesTitleWrapperSx, radioGroupSx } from "../style";
@@ -27,7 +27,7 @@ export const UniqueChoice: FC = () => {
     return null;
   }
 
-  const handleCorrectAnswerChange = (newCorrectChoice: Choice) => {
+  const handleCorrectAnswerChange = (newCorrectChoice: IChoice) => {
     if (newCorrectChoice.isCorrect) return;
     currentQuestion.choices.forEach(choice => {
       if (choice.isCorrect) handleUpdateChoice(choice.id, choice.title, false);
@@ -35,7 +35,7 @@ export const UniqueChoice: FC = () => {
     handleUpdateChoice(newCorrectChoice.id, newCorrectChoice.title, true);
   };
 
-  const handleDelete = (choice: Choice) => {
+  const handleDelete = (choice: IChoice) => {
     if (choice.isCorrect) {
       const firstChoice = currentQuestion.choices.filter(c => c.id !== choice.id)[0];
       handleUpdateChoice(firstChoice.id, firstChoice.title, true);
@@ -73,16 +73,22 @@ export const UniqueChoice: FC = () => {
                 <Radio
                   value={choice.id}
                   checked={choice.isCorrect}
-                  onChange={() => handleCorrectAnswerChange(choice)}
-                  onKeyDown={event => {
-                    isEnterPressed(event) && handleCorrectAnswerChange(choice);
+                  onChange={() => {
+                    handleCorrectAnswerChange(choice);
+                  }}
+                  onKeyDown={e => {
+                    if (isEnterPressed(e)) handleCorrectAnswerChange(choice);
                   }}
                 />
               )}
               {currentQuestion.choices.length > MIN_CHOICES_LENGTH && (
                 <IconButton
-                  onClick={() => handleDelete(choice)}
-                  onKeyDown={e => isEnterPressed(e) && handleDelete(choice)}>
+                  onClick={() => {
+                    handleDelete(choice);
+                  }}
+                  onKeyDown={e => {
+                    if (isEnterPressed(e)) handleDelete(choice);
+                  }}>
                   <ClearIcon />
                 </IconButton>
               )}
@@ -99,7 +105,11 @@ export const UniqueChoice: FC = () => {
           value={currentNewChoiceTitle}
           onChange={handleNewChoiceTitleChange}
           onBlur={handleCreateChoice}
-          onKeyDown={e => isEnterPressed(e) && handleCreateChoice()}
+          onKeyDown={e => {
+            if (isEnterPressed(e)) {
+              handleCreateChoice();
+            }
+          }}
           slotProps={{
             htmlInput: { maxLength: MAX_LENGTH_QUESTION },
           }}

@@ -1,4 +1,4 @@
-export interface Choice {
+export interface IChoice {
   id: number;
   questionId?: number;
   title: string;

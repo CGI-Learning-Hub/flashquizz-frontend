@@ -7,7 +7,7 @@ import { HomeHeader } from "@/components/headers/HomeHeader";
 import { Sidebar } from "@/containers/Sidebar";
 import { METATITLE } from "@/core/const";
 import { useModalProvider } from "@/providers/ModalProvider";
-import { ModalEnum } from "@/providers/ModalProvider/types";
+import { ModalEnum } from "@/providers/ModalProvider/enums";
 import { useQuizzProvider } from "@/providers/QuizzProvider";
 import { useQuizzSelectedProvider } from "@/providers/QuizzSelectedProvider";
 import { useTabsProvider } from "@/providers/TabsProvider";
@@ -60,7 +60,9 @@ export const MainView: FC = () => {
           <SearchContainer>
             <SearchInput
               sx={{ width: "100%" }}
-              onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleSearch(event.target.value)}
+              onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
+                handleSearch(event.target.value);
+              }}
             />
           </SearchContainer>
           <AllQuizzContainer />

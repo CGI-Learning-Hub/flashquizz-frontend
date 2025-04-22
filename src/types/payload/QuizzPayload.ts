@@ -1,7 +1,7 @@
 import { RANK } from "@/core/enum/rank";
 import { WINNERS } from "@/core/enum/winners";
 
-export interface QuizzPayload {
+export interface IQuizzPayload {
   title: string;
   image: File;
   public: boolean;

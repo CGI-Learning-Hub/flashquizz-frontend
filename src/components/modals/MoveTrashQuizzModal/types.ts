@@ -1,4 +1,4 @@
-export interface MoveTrashQuizzModalProps {
+export interface IMoveTrashQuizzModalProps {
   open: boolean;
   onClose: () => void;
 }

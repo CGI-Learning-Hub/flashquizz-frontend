@@ -7,7 +7,7 @@ export type Session = {
   isManager: boolean;
 };
 
-export interface ModalProps {
+export interface IModalProps {
   isOpen: boolean;
   handleClose: () => void;
 }

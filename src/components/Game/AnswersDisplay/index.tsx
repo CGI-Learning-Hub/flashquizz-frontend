@@ -1,18 +1,18 @@
 import { Box, Typography, useMediaQuery, useTheme } from "@cgi-learning-hub/ui";
-import React, { FC, useState } from "react";
+import { FC, useState } from "react";
 import { ColorFormat } from "react-countdown-circle-timer";
 import { useTranslation } from "react-i18next";
 
 import { CircleTimer } from "@/components/CircleTimer";
 import { HeaderPlayer } from "@/components/headers/HeaderPlayer";
 import { QuestionType } from "@/core/enum/questionType";
-import { Choice } from "@/types/model/Choice.model";
+import { IChoice } from "@/types/model/Choice.model";
 
 import { AnswerSelector } from "../Answers";
 import { containerAnswerDisplayStyle, titleQuestionAnswerStyle } from "./style";
-import { AnswersDisplayProps } from "./types";
+import { IAnswersDisplayProps } from "./types";
 
-const answersMultipleChoice: Choice[] = [
+const multipleChoiceAnswers: IChoice[] = [
   { id: 1, title: "Direction générale de l'administration et de la fonction publique", isCorrect: true },
   { id: 2, title: "Délégation Générale de l'Agriculture Française Planifiée", isCorrect: false },
   { id: 3, title: "Direction générale des finances publiques", isCorrect: false },
@@ -32,11 +32,11 @@ const answersMultipleChoice: Choice[] = [
   { id: 2, title: "Faux", isCorrect: true },
 ];*/
 
-export const AnswersDisplay: FC<AnswersDisplayProps> = ({ logout, titleQuiz, showAnswers }) => {
+export const AnswersDisplay: FC<IAnswersDisplayProps> = ({ logout, titleQuiz, showAnswers }) => {
   const { t } = useTranslation();
   const theme = useTheme();
   const [questionType] = useState<QuestionType>(QuestionType.MULTIPLE);
-  const [choices] = useState<Choice[]>(answersMultipleChoice);
+  const [choices] = useState<IChoice[]>(multipleChoiceAnswers);
   const [selectedChoices, setSelectedChoices] = useState<number[]>([]);
   const [isValidated, setIsValidated] = useState<boolean>(false);
   const [isFinished, setIsFinished] = useState<boolean>(false);
@@ -45,11 +45,11 @@ export const AnswersDisplay: FC<AnswersDisplayProps> = ({ logout, titleQuiz, sho
   const handleChoiceClick = (choiceId: number) => {
     if (isValidated) return;
     if (questionType === QuestionType.MULTIPLE) {
-      const newSelection = selectedChoices.includes(choiceId)
+      const newSelectedChoices = selectedChoices.includes(choiceId)
         ? selectedChoices.filter(id => id !== choiceId)
         : [...selectedChoices, choiceId];
 
-      setSelectedChoices(newSelection);
+      setSelectedChoices(newSelectedChoices);
     } else {
       setSelectedChoices([choiceId]);
       setIsValidated(true);

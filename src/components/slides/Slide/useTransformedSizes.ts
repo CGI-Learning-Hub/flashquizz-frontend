@@ -20,14 +20,14 @@ import {
   SLIDE_PREVIEW_QUESTION_TEXT_FONT_SIZE,
   SLIDE_PREVIEW_TITLE_FONT_SIZE,
 } from "../const";
-import { AllTransformedSizes } from "./types";
+import { IAllTransformedSizes } from "./types";
 
 const transfomSize = (size: number, ratio: number): number => size * ratio;
 
 export const useTransformedSizes = (
   parentSlideRef: RefObject<HTMLDivElement>,
   isPreview: boolean,
-): AllTransformedSizes => {
+): IAllTransformedSizes => {
   const [parentWidth, setParentWidth] = useState<number>(SLIDE_MAX_WIDTH);
   const [parentHeight, setParentHeight] = useState<number>(SLIDE_MAX_HEIGHT);
 

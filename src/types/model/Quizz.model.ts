@@ -1,9 +1,9 @@
 import { RANK } from "@/core/enum/rank";
 import { WINNERS } from "@/core/enum/winners";
 
-import { Question } from "./Question.model";
+import { IQuestion } from "./Question.model";
 
-export interface Quizz {
+export interface IQuizz {
   id: number;
   title: string;
   public: boolean;
@@ -14,5 +14,5 @@ export interface Quizz {
   authorId: string;
   deleted: boolean;
   image: string;
-  questions: Question[];
+  questions: IQuestion[];
 }

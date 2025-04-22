@@ -3,25 +3,26 @@ import CalendarIcon from "@mui/icons-material/CalendarToday";
 import QuestionIcon from "@mui/icons-material/LiveHelp";
 import PublicIcon from "@mui/icons-material/Public";
 import { useMediaQuery } from "@mui/material";
-import Grid from "@mui/material/Grid2";
+import { Grid } from "@mui/material";
 import { useRouter } from "next/navigation";
 import { FC, useCallback, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 
 import { FlashquizzColor } from "@/core/style/colors";
+import { fileUrl } from "@/core/utils";
 import { useQuizzSelectedProvider } from "@/providers/QuizzSelectedProvider";
-import { AllQuizzResponse } from "@/types/response/AllQuizzResponse";
+import { IAllQuizzResponse } from "@/types/response/AllQuizzResponse";
 import { formatDate } from "@/utils/dateUtils";
 
 import { GridStyle } from "./style";
-import { AllQuizzProps } from "./types";
+import { IAllQuizzProps } from "./types";
 
-export const AllQuizz: FC<AllQuizzProps> = ({
+export const AllQuizz: FC<IAllQuizzProps> = ({
   quizzes,
   hasMoreQuizzes,
   isLoading,
   onLoadMore,
-  EmptyStateComponent,
+  emptyState,
   title,
   icon,
 }) => {
@@ -61,8 +62,8 @@ export const AllQuizz: FC<AllQuizzProps> = ({
     };
   }, [handleObserver]);
 
-  const openQuizz = (quizz: AllQuizzResponse) => {
-    return router.push(`/quizzes/${quizz.id}`);
+  const openQuizz = (quizz: IAllQuizzResponse) => {
+    router.push(`/quizzes/${quizz.id}`);
   };
 
   return (
@@ -92,18 +93,22 @@ export const AllQuizz: FC<AllQuizzProps> = ({
               }}>
               <ResourceCard
                 defaultImage={`/images/logo.svg`}
-                image={quizz.image ? process.env.NEXT_PUBLIC_API_SERVER + "/files/" + quizz.image : undefined}
+                image={fileUrl(quizz.image)}
                 title={quizz.title}
                 isSelected={isQuizzSelected(quizz)}
-                onSelect={() => toggleQuizzSelection(quizz)}
-                onClick={() => openQuizz(quizz)}
+                onSelect={() => {
+                  toggleQuizzSelection(quizz);
+                }}
+                onClick={() => {
+                  openQuizz(quizz);
+                }}
                 propertyItems={[
                   {
                     icon: <QuestionIcon sx={{ color: FlashquizzColor.DEFAULT }} />,
                     text: (
                       <Box sx={{ display: "flex" }}>
                         <Typography color={"text.secondary"} sx={{ fontWeight: "bold" }}>
-                          {quizz?.questions ?? 0}
+                          {quizz.questions}
                         </Typography>
                         <Typography color="text.secondary" sx={{ marginLeft: "0.25rem" }}>
                           {t("flashquizz.quizz.card.questions")}
@@ -130,7 +135,7 @@ export const AllQuizz: FC<AllQuizzProps> = ({
               />
             </Grid>
           ))}
-          {!quizzes?.length && !isLoading && !hasMoreQuizzes && EmptyStateComponent}
+          {!quizzes?.length && !isLoading && !hasMoreQuizzes && emptyState}
         </Grid>
         <Box ref={targetRef}></Box>
         {isLoading ||

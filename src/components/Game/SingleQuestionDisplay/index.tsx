@@ -6,17 +6,21 @@ import { HeaderPlayer } from "@/components/headers/HeaderPlayer";
 import { useEnvironment } from "@/providers/EnvironmentProvider";
 
 import { answerQuestionStyle, boxContainerStyle, questionTextStyle } from "./style";
-import { SingleQuestionDisplayProps } from "./types";
+import { ISingleQuestionDisplayProps } from "./types";
 
-export const SingleQuestionDisplay: FC<SingleQuestionDisplayProps> = ({ handleLogout, onComplete, isMobile }) => {
+export const SingleQuestionDisplay: FC<ISingleQuestionDisplayProps> = ({ handleLogout, onComplete, isMobile }) => {
   const { t } = useTranslation();
   const questionFileUrl = "/images/logo.svg"; //TODO  const questionFileUrl = fileUrl(question.file);
   const environnement = useEnvironment();
   const [count, setCount] = useState<number>(parseInt(environnement.transitionTime));
   useEffect(() => {
     if (count > 0) {
-      const timer = setTimeout(() => setCount(count - 1), 1000);
-      return () => clearTimeout(timer);
+      const timer = setTimeout(() => {
+        setCount(count - 1);
+      }, 1000);
+      return () => {
+        clearTimeout(timer);
+      };
     } else {
       onComplete();
     }

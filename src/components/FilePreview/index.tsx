@@ -3,13 +3,13 @@ import CloseIcon from "@mui/icons-material/Close";
 import { FC } from "react";
 import { useTranslation } from "react-i18next";
 
-import { MEDIA_TYPE } from "@/core/enum/mediaType";
+import { MediaType } from "@/core/enum/mediaType";
 import { fileUrl } from "@/core/utils";
 
 import { FilePreviewContainer, StyledAudio, StyledIconButton, nonAudioStyle } from "./style";
-import { PreviewFileProps } from "./types";
+import { IPreviewFileProps } from "./types";
 
-export const FilePreview: FC<PreviewFileProps> = ({
+export const FilePreview: FC<IPreviewFileProps> = ({
   question: { mediaFile, mediaType, completeMediaType },
   handleReset,
   isIntoSlidePreview,
@@ -21,10 +21,10 @@ export const FilePreview: FC<PreviewFileProps> = ({
   const questionFileUrl = fileUrl(mediaFile);
 
   return (
-    <FilePreviewContainer isAudio={mediaType === MEDIA_TYPE.AUDIO}>
-      {mediaType === MEDIA_TYPE.IMAGE ? (
+    <FilePreviewContainer isAudio={mediaType === MediaType.AUDIO}>
+      {mediaType === MediaType.IMAGE ? (
         <Box component="img" src={questionFileUrl} alt="Preview" sx={nonAudioStyle} position="relative" />
-      ) : mediaType === MEDIA_TYPE.VIDEO ? (
+      ) : mediaType === MediaType.VIDEO ? (
         <Box component="video" controls={!!handleReset || !isIntoSlidePreview} sx={nonAudioStyle}>
           <source src={questionFileUrl} type={completeMediaType ?? "video/mp4"} />
           {t("flashquizz.slide.presentation.message.information.multimedia", { media: "video" })}
@@ -36,7 +36,7 @@ export const FilePreview: FC<PreviewFileProps> = ({
         </StyledAudio>
       )}
       {!!handleReset && (
-        <StyledIconButton onClick={handleReset} disableRipple={true} isAudio={mediaType === MEDIA_TYPE.AUDIO}>
+        <StyledIconButton onClick={handleReset} disableRipple={true} isAudio={mediaType === MediaType.AUDIO}>
           <CloseIcon />
         </StyledIconButton>
       )}

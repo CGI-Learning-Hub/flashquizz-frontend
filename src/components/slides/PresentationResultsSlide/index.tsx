@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 
 import { QuestionIcon } from "@/components/QuestionIcon";
 import { ResultsGraph } from "@/components/ResultsGraph";
-import { ResultOption } from "@/components/ResultsGraph/types";
+import { IResultOption } from "@/components/ResultsGraph/types";
 import { useTransformedSizes } from "@/components/slides/PresentationResultsSlide/useTransformedSizes";
 import { PresentationSlide } from "@/components/slides/PresentationSlide";
 
@@ -18,11 +18,11 @@ import {
   slideResponsesCountStyle,
   slideResultsGraphContainerStyle,
 } from "./style";
-import { PresentationResultsSlideProps } from "./types";
+import { IPresentationResultsSlideProps } from "./types";
 
 // Exemple de données pour le graphique
 // ! TODO: changer en fonction de la question
-const sampleData: ResultOption[] = [
+const sampleDataList: IResultOption[] = [
   { id: 1, label: "Direction générale de l'aviation et de la marine nationale", count: 7 },
   { id: 2, label: "Délégation Agriculture", count: 2 },
   { id: 3, label: "Direction administration", count: 5 },
@@ -33,7 +33,7 @@ const sampleData: ResultOption[] = [
   { id: 8, label: "Fonction publique", count: 8 },
 ];
 
-export const PresentationResultsSlide: FC<PresentationResultsSlideProps> = ({ question }) => {
+export const PresentationResultsSlide: FC<IPresentationResultsSlideProps> = ({ question }) => {
   const { t } = useTranslation();
   const parentSlideRef = useRef<HTMLDivElement>(null);
   const {
@@ -91,7 +91,7 @@ export const PresentationResultsSlide: FC<PresentationResultsSlideProps> = ({ qu
           right={slideMinPadding}
           sx={slideResultsGraphContainerStyle}>
           <ResultsGraph
-            results={sampleData}
+            results={sampleDataList}
             maxHeight="100%"
             correctAnswerId={2}
             showCheckIcon={true}

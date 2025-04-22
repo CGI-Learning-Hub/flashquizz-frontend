@@ -1,15 +1,12 @@
 import { Box } from "@cgi-learning-hub/ui";
+import { FC } from "react";
 import { useTranslation } from "react-i18next";
 
 import { EmptyStateFlashquizz } from "../SVG/EmptyStateFlashquizz";
 import { EmptyStateWrapper } from "./style";
+import { IEmptyStateProps } from "./types";
 
-interface EmptyStateProps {
-  title: string;
-  description?: string;
-}
-
-export const EmptyState: React.FC<EmptyStateProps> = ({ title, description }) => {
+export const EmptyState: FC<IEmptyStateProps> = ({ title, description }) => {
   const { t } = useTranslation();
   return (
     <EmptyStateWrapper>

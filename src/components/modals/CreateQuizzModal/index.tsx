@@ -10,24 +10,25 @@ import { toast } from "react-toastify";
 import { contentStyle, modalHeaderStyle } from "@/components/modals/style";
 import { RANK } from "@/core/enum/rank";
 import { WINNERS } from "@/core/enum/winners";
+import { fileUrl } from "@/core/utils";
 import { useEnvironment } from "@/providers/EnvironmentProvider";
 import { useModalProvider } from "@/providers/ModalProvider";
-import { ModalEnum } from "@/providers/ModalProvider/types";
+import { ModalEnum } from "@/providers/ModalProvider/enums";
 import { useQuizzProvider } from "@/providers/QuizzProvider";
 import { useQuizzSelectedProvider } from "@/providers/QuizzSelectedProvider";
 import { useCreateQuizzMutation, useGetOneQuizzQuery, useUpdateQuizzMutation } from "@/services/api/quizz.service";
 
 import { MobileLabel } from "./MobileImageLabel";
 import { ContentInput, InputContainer } from "./style";
-import { CreateQuizzModalProps } from "./types";
+import { ICreateQuizzModalProps } from "./types";
 
-export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) => {
+export const CreateQuizzModal: FC<ICreateQuizzModalProps> = ({ open, onClose }) => {
   const { t } = useTranslation();
-  const { quizzSelected, resetResources } = useQuizzSelectedProvider();
+  const { selectedQuizzes, resetResources } = useQuizzSelectedProvider();
   const { resetPage } = useQuizzProvider();
   const { activeModal } = useModalProvider();
-  const { data: quizz } = useGetOneQuizzQuery(quizzSelected[0]?.id?.toString(), {
-    skip: !quizzSelected.length || quizzSelected.length > 1,
+  const { data: quizz } = useGetOneQuizzQuery(selectedQuizzes[0]?.id?.toString(), {
+    skip: !selectedQuizzes.length || selectedQuizzes.length > 1,
     refetchOnMountOrArgChange: true,
   });
   const isSmallScreen = useMediaQuery("(max-width:599px)");
@@ -43,20 +44,20 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
   const dislayMaxSizeFile = (Number(environment.maxSizeFile) / 1000000).toString();
 
   useEffect(() => {
-    if (quizzSelected.length !== 1) {
+    if (selectedQuizzes.length !== 1) {
       resetFields();
     }
-  }, [quizzSelected]);
+  }, [selectedQuizzes]);
 
   useEffect(() => {
-    if (quizz && quizzSelected.length === 1) {
-      setTitle(quizz?.title ?? "");
-      setIsPublic(quizz?.public ?? false);
-      setRank(quizz?.displayRanking ?? RANK.EVERYTIME);
-      setWinners(quizz?.nbOfWinnersDisplayed ?? WINNERS.THREE);
-      setImage(quizz?.image ?? null);
+    if (quizz && selectedQuizzes.length === 1) {
+      setTitle(quizz.title);
+      setIsPublic(quizz.public);
+      setRank(quizz.displayRanking);
+      setWinners(quizz.nbOfWinnersDisplayed);
+      setImage(quizz.image);
     }
-  }, [quizz, quizzSelected]);
+  }, [quizz, selectedQuizzes]);
 
   useEffect(() => {
     if (!open) {
@@ -87,6 +88,7 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
       toast.error(t("flashquizz.notification.upload.large.image.error", { maxSizeFile: dislayMaxSizeFile }));
   };
   const onSubmit = async () => {
+    console.log("coucou");
     if (!file && !image) {
       return;
     }
@@ -100,7 +102,7 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
     }
     try {
       if (activeModal === ModalEnum.EDIT_QUIZZ) {
-        const result = await updateQuizz({ id: quizz?.id?.toString() ?? "", body: formData });
+        const result = await updateQuizz({ id: quizz?.id.toString() ?? "", body: formData });
         if (result.error) {
           toast.error(t("flashquizz.notification.update.quizz.error"));
         } else {
@@ -130,7 +132,7 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
           variant="h6"
           component="h2"
           sx={{
-            color: theme => (theme as unknown as Theme)?.palette?.grey?.darker ?? "#383D3E",
+            color: theme => (theme as unknown as Theme).palette.grey.darker,
             fontSize: "1.75rem",
             fontWeight: "600",
             marginBottom: "0.5rem",
@@ -158,7 +160,7 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
               height="160px"
               information={t("flashquizz.modal.image.information")}
               {...(isSmallScreen && { defaultLabel: <MobileLabel /> })}
-              initialFile={image ? process.env.NEXT_PUBLIC_API_SERVER + "/files/" + image : undefined}
+              initialFile={fileUrl(image)}
               maxSize={Number(environment.maxSizeFile)}
               onDropRejected={handleError}
             />
@@ -191,7 +193,9 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
               <Typography component="span">:</Typography>
               <Switch
                 checked={isPublic}
-                onChange={(event: ChangeEvent<HTMLInputElement>) => setIsPublic(event.target.checked)}
+                onChange={(event: ChangeEvent<HTMLInputElement>) => {
+                  setIsPublic(event.target.checked);
+                }}
               />
             </Box>
             <FormControl sx={{ marginTop: "1rem", width: "100%", maxWidth: "275px" }}>
@@ -207,7 +211,9 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
               </InputLabel>
               <Select
                 value={rank}
-                onChange={(event: SelectChangeEvent<unknown>) => setRank(event.target.value as RANK)}
+                onChange={(event: SelectChangeEvent<unknown>) => {
+                  setRank(event.target.value as RANK);
+                }}
                 labelId="rank-select-label"
                 id="rank-select"
                 label={t("flashquizz.modal.create.quizz.ranks")}>
@@ -234,7 +240,9 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
                 id="winners-select"
                 label={t("flashquizz.modal.create.quizz.winners")}
                 value={winners}
-                onChange={(event: SelectChangeEvent<unknown>) => setWinners(event.target.value as WINNERS)}>
+                onChange={(event: SelectChangeEvent<unknown>) => {
+                  setWinners(event.target.value as WINNERS);
+                }}>
                 {Object.values(WINNERS).map(winner => (
                   <MenuItem key={winner} value={winner}>
                     {t(`flashquizz.winners.${winner.toLowerCase()}`)}
@@ -261,7 +269,9 @@ export const CreateQuizzModal: FC<CreateQuizzModalProps> = ({ open, onClose }) =
             sx={{
               padding: "0 1rem",
             }}
-            onClick={onSubmit}
+            onClick={() => {
+              void onSubmit();
+            }}
             disabled={!title || (!file && !image)}>
             {t("flashquizz.modal.save")}
           </Button>

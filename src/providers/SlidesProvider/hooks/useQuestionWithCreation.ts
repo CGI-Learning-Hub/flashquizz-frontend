@@ -4,20 +4,20 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { useInitialQuestion } from "@/core/hooks/useInitialQuestion";
 import { useCreateQuestionMutation, useGetAllQuestionQuery } from "@/services/api/questions";
-import { Question } from "@/types/model/Question.model";
+import { IQuestion } from "@/types/model/Question.model";
 
 const getErrorCode = (error: FetchBaseQueryError | SerializedError | undefined) => {
   if (error) {
-    if ("originalStatus" in error) return error?.originalStatus?.toString() ?? "";
+    if ("originalStatus" in error) return error.originalStatus.toString();
     if ("code" in error) return error.code ?? "";
-    if ("status" in error) return error?.status?.toString() ?? "";
+    if ("status" in error) return error.status.toString();
     return "0";
   }
 };
 
 export const useQuestionsWithCreation = (
   quizzId: string,
-  setQuestions: (questions: Question[]) => void,
+  setQuestions: (questions: IQuestion[]) => void,
   markQuestionForSelection: (orderNum: number | null) => void,
 ) => {
   const [errorCode, setErrorCode] = useState<string | null>(null);
@@ -55,7 +55,7 @@ export const useQuestionsWithCreation = (
 
   useEffect(() => {
     if (isCreateQuestionError) {
-      handleCreateQuestion().catch(error => {
+      handleCreateQuestion().catch((error: unknown) => {
         console.error("Failed to create question:", error);
       });
     }

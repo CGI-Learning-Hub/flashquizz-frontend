@@ -1,4 +1,4 @@
-export interface DeleteQuestionPayload {
+export interface IDeleteQuestionPayload {
   quizzId: string;
   questionId: string;
 }

@@ -1,3 +1,3 @@
-export interface SlideContainerProps {
+export interface ISlideContainerProps {
   title?: string;
 }

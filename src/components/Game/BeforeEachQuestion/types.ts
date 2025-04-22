@@ -1,3 +1,3 @@
-export interface BeforeEachQuestionProps {
+export interface IBeforeEachQuestionProps {
   handleLogout: () => void;
 }

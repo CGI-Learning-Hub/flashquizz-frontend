@@ -1,10 +1,10 @@
 import { ReactNode } from "react";
 
-export interface GameProviderProps {
+export interface IGameProviderProps {
   children: ReactNode;
 }
 
-export interface GameProviderContextType {
+export interface IGameProviderContext {
   isAuthor: boolean;
   setIsAuthor: (isAuthor: boolean) => void;
   isStarted: boolean;

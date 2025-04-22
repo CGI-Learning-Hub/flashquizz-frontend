@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 
-export interface GamePresentationHeaderProps {
+export interface IGamePresentationHeaderProps {
   handleClick: () => void;
   buttonText: string;
   buttonIcon: ReactNode;

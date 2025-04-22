@@ -1,13 +1,23 @@
+import {
+  BaseQueryFn,
+  FetchArgs,
+  FetchBaseQueryError,
+  FetchBaseQueryMeta,
+  QueryActionCreatorResult,
+  QueryDefinition,
+} from "@reduxjs/toolkit/query";
 import { ReactNode } from "react";
 
-import { AllQuizzResponse } from "@/types/response/AllQuizzResponse";
+import { Tags } from "@/services/enum";
+import { IGetIQuizzPayload } from "@/types/payload/GetQuizzPayload";
+import { IAllQuizzResponse } from "@/types/response/AllQuizzResponse";
 
-export interface QuizzProviderProps {
+export interface IQuizzProviderProps {
   children: ReactNode;
 }
 
-export type QuizzProviderContextType = {
-  quizzes?: AllQuizzResponse[];
+export interface IQuizzProviderContext {
+  quizzes?: IAllQuizzResponse[];
   search: string | null;
   hasMoreQuizzes: boolean;
   isLoading: boolean;
@@ -15,5 +25,13 @@ export type QuizzProviderContextType = {
   handleSearch: (newSearch: string) => void;
   resetSearch: () => void;
   resetPage: () => void;
-  refetch: () => void;
-};
+  refetch: () => QueryActionCreatorResult<
+    QueryDefinition<
+      IGetIQuizzPayload,
+      BaseQueryFn<string | FetchArgs, unknown, FetchBaseQueryError, object, FetchBaseQueryMeta>,
+      Tags,
+      IAllQuizzResponse[],
+      "api"
+    >
+  >;
+}

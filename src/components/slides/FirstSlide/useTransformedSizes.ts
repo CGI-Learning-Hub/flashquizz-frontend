@@ -34,7 +34,7 @@ import {
   SLIDE_MAX_WIDTH,
   SLIDE_RATIO,
 } from "../const";
-import { AllTransformedSizes } from "./types";
+import { IAllTransformedSizes } from "./types";
 
 const transformSize = (size: number, ratio: number): number => size * ratio;
 
@@ -42,7 +42,7 @@ export const useTransformedSizes = (
   parentSlideRef: RefObject<HTMLDivElement>,
   setIsFullWidth: Dispatch<SetStateAction<boolean>>,
   isPreview: boolean,
-): AllTransformedSizes => {
+): IAllTransformedSizes => {
   const [parentWidth, setParentWidth] = useState<number>(SLIDE_MAX_WIDTH);
   const [parentHeight, setParentHeight] = useState<number>(SLIDE_MAX_HEIGHT);
 

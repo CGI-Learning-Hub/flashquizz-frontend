@@ -2,9 +2,9 @@
 
 import { FC, createContext, useContext, useMemo, useState } from "react";
 
-import { GameProviderContextType, GameProviderProps } from "./types";
+import { IGameProviderContext, IGameProviderProps } from "./types";
 
-const GameProviderContext = createContext<GameProviderContextType | null>(null);
+const GameProviderContext = createContext<IGameProviderContext | null>(null);
 
 export const useGameProvider = () => {
   const context = useContext(GameProviderContext);
@@ -14,11 +14,11 @@ export const useGameProvider = () => {
   return context;
 };
 
-export const GameProvider: FC<GameProviderProps> = ({ children }) => {
-  const [isStarted, setIsStarted] = useState<boolean>(false);
-  const [isAuthor, setIsAuthor] = useState<boolean>(false);
+export const GameProvider: FC<IGameProviderProps> = ({ children }) => {
+  const [isStarted, setIsStarted] = useState<boolean>(true);
+  const [isAuthor, setIsAuthor] = useState<boolean>(true);
 
-  const value = useMemo<GameProviderContextType>(
+  const value = useMemo<IGameProviderContext>(
     () => ({
       isStarted,
       setIsStarted,

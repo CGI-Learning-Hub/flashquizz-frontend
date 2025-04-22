@@ -1,4 +1,4 @@
-export interface GetQuestionByIdPayload {
+export interface IGetQuestionByIdPayload {
   quizzId: string;
   questionId: string;
 }

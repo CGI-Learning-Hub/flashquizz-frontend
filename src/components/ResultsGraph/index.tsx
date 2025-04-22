@@ -2,7 +2,7 @@ import { Box, Typography } from "@cgi-learning-hub/ui";
 import CheckCircleIcon from "@mui/icons-material/CheckCircleOutline";
 import { FC, useMemo } from "react";
 
-import { BarColors } from "@/core/const";
+import { BAR_COLORS } from "@/core/const";
 
 import {
   ColorBlocksSection,
@@ -15,9 +15,9 @@ import {
   resultsGraphStyle,
   textLabelStyle,
 } from "./style";
-import { ResultsGraphProps } from "./types";
+import { IResultsGraphProps } from "./types";
 
-export const ResultsGraph: FC<ResultsGraphProps> = ({
+export const ResultsGraph: FC<IResultsGraphProps> = ({
   results,
   maxHeight = 300,
   showCheckIcon = true,
@@ -51,7 +51,7 @@ export const ResultsGraph: FC<ResultsGraphProps> = ({
   const barItems = useMemo(() => {
     return normalizedResults.map((result, index) => {
       const isCorrect = result.id === correctAnswerId;
-      const barColor = BarColors[index % BarColors.length];
+      const barColor = BAR_COLORS[index % BAR_COLORS.length];
       const minBarHeight = 6;
       const actualHeight = result.count > 0 ? Math.max(result.heightPercentage, minBarHeight) : 0;
 

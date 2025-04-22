@@ -13,7 +13,7 @@ export const modalHeaderStyle: SxProps = {
 };
 
 export const titleStyle: SxProps = {
-  color: theme => (theme as unknown as Theme)?.palette?.grey?.darker ?? "#383D3E",
+  color: theme => (theme as unknown as Theme).palette.grey.darker ?? "#383D3E",
   fontSize: "1.75rem",
   fontWeight: "600",
   marginBottom: "0.5rem",

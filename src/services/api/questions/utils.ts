@@ -1,12 +1,12 @@
-import { MEDIA_TYPE } from "@/core/enum/mediaType";
-import { Question } from "@/types/model/Question.model";
+import { MediaType } from "@/core/enum/mediaType";
+import { IQuestion } from "@/types/model/Question.model";
 
 import { QuestionResponse } from "./types";
 
-export const transformQuestion = (question: QuestionResponse): Question => {
+export const transformQuestion = (question: QuestionResponse): IQuestion => {
   const mediaType = question.mediaType?.split("/")[0];
 
-  const typedMediaType = Object.values(MEDIA_TYPE).includes(mediaType as MEDIA_TYPE) ? (mediaType as MEDIA_TYPE) : null;
+  const typedMediaType = Object.values(MediaType).includes(mediaType as MediaType) ? (mediaType as MediaType) : null;
   return {
     id: question.id,
     type: question.type,
@@ -23,6 +23,6 @@ export const transformQuestion = (question: QuestionResponse): Question => {
   };
 };
 
-export const transformQuestions = (questions: QuestionResponse[]): Question[] => {
+export const transformQuestions = (questions: QuestionResponse[]): IQuestion[] => {
   return questions.map(transformQuestion);
 };

@@ -1,5 +1,5 @@
 import { QuestionType } from "@/core/enum/questionType";
-import { Choice } from "@/types/model/Choice.model";
+import { IChoice } from "@/types/model/Choice.model";
 
 export type QuestionResponse = {
   id: number;
@@ -12,5 +12,5 @@ export type QuestionResponse = {
   questionText: string;
   mediaFile: string | null;
   mediaType: string | null;
-  choices: Choice[];
+  choices: IChoice[];
 };

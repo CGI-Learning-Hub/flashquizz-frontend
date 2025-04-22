@@ -1,6 +1,4 @@
 import { SelectChangeEvent } from "@cgi-learning-hub/ui";
-import { SerializedError } from "@reduxjs/toolkit";
-import { FetchBaseQueryError } from "@reduxjs/toolkit/query";
 import { ChangeEvent, Dispatch, SetStateAction, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
@@ -23,12 +21,12 @@ import { QuestionType } from "@/core/enum/questionType";
 import { useCreateChoiceMutation, useDeleteChoiceMutation, useUpdateChoiceMutation } from "@/services/api/choices";
 import { ICreateChoicePayload } from "@/services/api/choices/types";
 import { useUpdateQuestionMutation } from "@/services/api/questions";
-import { Question } from "@/types/model/Question.model";
+import { IQuestion } from "@/types/model/Question.model";
 
-import { QuestionInputs } from "../types";
+import { IQuestionInputs } from "../types";
 import { useInitialQuestions } from "./useInitialQuestions";
 
-export const useInputsQuestion = (currentQuestion: Question | null, quizzId: string) => {
+export const useInputsQuestion = (currentQuestion: IQuestion | null, quizzId: string) => {
   const { t } = useTranslation();
   const { initialMultipleQuestion, initialUniqueQuestion, initialBooleanQuestion, initialPresentationQuestion } =
     useInitialQuestions();
@@ -44,17 +42,17 @@ export const useInputsQuestion = (currentQuestion: Question | null, quizzId: str
       questionId: currentQuestion?.id.toString() ?? "",
     })
       .unwrap()
-      .catch((error: FetchBaseQueryError | SerializedError) => {
+      .catch((error: unknown) => {
         console.error("An error occurred while updating the question: ", error);
         toast.error(t("flashquizz.notification.drop.file.question"));
       });
   };
 
-  const [currentQuestionInputs, setCurrentQuestionInputs] = useState<QuestionInputs | null>(null);
-  const [booleanQuestionInputs, setBooleanQuestionInputs] = useState<QuestionInputs | null>(null);
-  const [uniqueQuestionInputs, setUniqueQuestionInputs] = useState<QuestionInputs | null>(null);
-  const [multipleQuestionInputs, setMultipleQuestionInputs] = useState<QuestionInputs | null>(null);
-  const [presentationQuestionInputs, setPresentationQuestionInputs] = useState<QuestionInputs | null>(null);
+  const [currentQuestionInputs, setCurrentQuestionInputs] = useState<IQuestionInputs | null>(null);
+  const [booleanQuestionInputs, setBooleanQuestionInputs] = useState<IQuestionInputs | null>(null);
+  const [uniqueQuestionInputs, setUniqueQuestionInputs] = useState<IQuestionInputs | null>(null);
+  const [multipleQuestionInputs, setMultipleQuestionInputs] = useState<IQuestionInputs | null>(null);
+  const [presentationQuestionInputs, setPresentationQuestionInputs] = useState<IQuestionInputs | null>(null);
 
   const [currentNewChoiceTitle, setCurrentNewChoiceTitle] = useState<string>("");
 
@@ -73,10 +71,10 @@ export const useInputsQuestion = (currentQuestion: Question | null, quizzId: str
     }
   };
 
-  const handleChange = <K extends keyof QuestionInputs>(
+  const handleChange = <K extends keyof IQuestionInputs>(
     field: K,
-    value: QuestionInputs[K],
-    setState: Dispatch<SetStateAction<QuestionInputs | null>>,
+    value: IQuestionInputs[K],
+    setState: Dispatch<SetStateAction<IQuestionInputs | null>>,
   ) => {
     setState(prevState => {
       if (!prevState) return null;
@@ -87,18 +85,27 @@ export const useInputsQuestion = (currentQuestion: Question | null, quizzId: str
     });
   };
 
-  const setBooleanQuestionInputsField = (field: keyof QuestionInputs, value: QuestionInputs[keyof QuestionInputs]) => {
+  const setBooleanQuestionInputsField = (
+    field: keyof IQuestionInputs,
+    value: IQuestionInputs[keyof IQuestionInputs],
+  ) => {
     handleChange(field, value, setBooleanQuestionInputs);
   };
-  const setUniqueQuestionInputsField = (field: keyof QuestionInputs, value: QuestionInputs[keyof QuestionInputs]) => {
+  const setUniqueQuestionInputsField = (
+    field: keyof IQuestionInputs,
+    value: IQuestionInputs[keyof IQuestionInputs],
+  ) => {
     handleChange(field, value, setUniqueQuestionInputs);
   };
-  const setMultipleQuestionInputsField = (field: keyof QuestionInputs, value: QuestionInputs[keyof QuestionInputs]) => {
+  const setMultipleQuestionInputsField = (
+    field: keyof IQuestionInputs,
+    value: IQuestionInputs[keyof IQuestionInputs],
+  ) => {
     handleChange(field, value, setMultipleQuestionInputs);
   };
   const setPresentationQuestionInputsField = (
-    field: keyof QuestionInputs,
-    value: QuestionInputs[keyof QuestionInputs],
+    field: keyof IQuestionInputs,
+    value: IQuestionInputs[keyof IQuestionInputs],
   ) => {
     handleChange(field, value, setPresentationQuestionInputs);
   };
@@ -110,10 +117,10 @@ export const useInputsQuestion = (currentQuestion: Question | null, quizzId: str
     const newQuestionInputs = getQuestionInputs(questionType);
     formData.append(CHOICES, JSON.stringify({ choices: newQuestionInputs?.choices }));
     formData.append(QUESTION_TEXT, newQuestionInputs?.questionText ?? "");
-    if (newQuestionInputs?.file) formData.append(MEDIA_FILE, newQuestionInputs?.file);
-    else if (newQuestionInputs?.mediaFile && newQuestionInputs?.completeMediaType) {
-      formData.append(EXISTING_MEDIA, newQuestionInputs?.mediaFile);
-      formData.append(MEDIA_TYPE, newQuestionInputs?.completeMediaType);
+    if (newQuestionInputs?.file) formData.append(MEDIA_FILE, newQuestionInputs.file);
+    else if (newQuestionInputs?.mediaFile && newQuestionInputs.completeMediaType) {
+      formData.append(EXISTING_MEDIA, newQuestionInputs.mediaFile);
+      formData.append(MEDIA_TYPE, newQuestionInputs.completeMediaType);
     } else formData.append(DELETE_MEDIA, true.toString());
     updateQuestionField(formData);
   };
@@ -137,12 +144,14 @@ export const useInputsQuestion = (currentQuestion: Question | null, quizzId: str
   const handleQuestionTextChange = (e: ChangeEvent<HTMLInputElement>) => {
     const { value } = e.target;
     if (!currentQuestion) return;
-    if (currentQuestion.type === QuestionType.PRESENTATION)
-      return setPresentationQuestionInputsField(QUESTION_TEXT, value);
+    if (currentQuestion.type === QuestionType.PRESENTATION) {
+      setPresentationQuestionInputsField(QUESTION_TEXT, value);
+      return;
+    }
 
     setBooleanQuestionInputsField(QUESTION_TEXT, value);
     setUniqueQuestionInputsField(QUESTION_TEXT, value);
-    return setMultipleQuestionInputsField(QUESTION_TEXT, value);
+    setMultipleQuestionInputsField(QUESTION_TEXT, value);
   };
 
   const handleDeleteQuestionText = () => {
@@ -206,7 +215,11 @@ export const useInputsQuestion = (currentQuestion: Question | null, quizzId: str
       setMultipleQuestionInputsField(FILE, file);
     }
     const formData = new FormData();
-    file ? formData.append(MEDIA_FILE, file) : formData.append(DELETE_MEDIA, true.toString());
+    if (file) {
+      formData.append(MEDIA_FILE, file);
+    } else {
+      formData.append(DELETE_MEDIA, true.toString());
+    }
     updateQuestionField(formData);
   };
 
@@ -230,7 +243,7 @@ export const useInputsQuestion = (currentQuestion: Question | null, quizzId: str
       .then(() => {
         setCurrentNewChoiceTitle("");
       })
-      .catch((error: FetchBaseQueryError | SerializedError) => {
+      .catch((error: unknown) => {
         console.error("An error occurred while updating the question: ", error);
         toast.error(t("flashquizz.notification.drop.file.question"));
       });
@@ -245,7 +258,7 @@ export const useInputsQuestion = (currentQuestion: Question | null, quizzId: str
     };
     void deleteChoice(deleteChoicePayload)
       .unwrap()
-      .catch((error: FetchBaseQueryError | SerializedError) => {
+      .catch((error: unknown) => {
         console.error("An error occurred while deleting the choice: ", error);
         toast.error(t("flashquizz.notification.drop.file.question"));
       });
@@ -264,7 +277,7 @@ export const useInputsQuestion = (currentQuestion: Question | null, quizzId: str
     };
     void updateChoice(updateChoicePayload)
       .unwrap()
-      .catch((error: FetchBaseQueryError | SerializedError) => {
+      .catch((error: unknown) => {
         console.error("An error occurred while updating the choice: ", error);
         toast.error(t("flashquizz.notification.drop.file.question"));
       });
@@ -284,11 +297,12 @@ export const useInputsQuestion = (currentQuestion: Question | null, quizzId: str
         return;
       case QuestionType.MULTIPLE: {
         setMultipleQuestionInputsField(CHOICES, currentQuestion.choices);
-        const currentChoicesWithOnlyOneFirstCorrect = currentQuestion.choices.map((choice, index) => {
+        const newChoices = currentQuestion.choices.map((choice, index) => {
+          // when change multiple to unique, only the first choice is correct
           if (index === 0) return { ...choice, isCorrect: true };
           return { ...choice, isCorrect: false };
         });
-        setUniqueQuestionInputsField(CHOICES, currentChoicesWithOnlyOneFirstCorrect);
+        setUniqueQuestionInputsField(CHOICES, newChoices);
         setMultipleQuestionInputsField(MEDIA_FILE, currentQuestion.mediaFile);
         return;
       }
