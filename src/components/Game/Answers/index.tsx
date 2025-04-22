@@ -1,11 +1,11 @@
-import { Box, Button, Typography } from "@cgi-learning-hub/ui";
+import { Box, Button, Typography, useTheme } from "@cgi-learning-hub/ui";
 import Grid from "@mui/material/Grid2";
 import { FC } from "react";
 import { useTranslation } from "react-i18next";
 
 import { QuestionType } from "@/core/enum/questionType";
 
-import { booleanColor, colorMap } from "./const";
+import { booleanColors, colorMap } from "./const";
 import { BoxColor, ChoicePaper, boxAnswerLabelStyle } from "./style";
 import { IAnswerSelectorProps } from "./types";
 
@@ -18,13 +18,15 @@ export const AnswerSelector: FC<IAnswerSelectorProps> = ({
   isValidated,
 }) => {
   const { t } = useTranslation();
+  const theme = useTheme();
+
   const getChoiceLetter = (questionType: QuestionType, index: number) => {
     const isMultipleOrUnique = questionType === QuestionType.MULTIPLE || questionType === QuestionType.UNIQUE;
     return isMultipleOrUnique ? String.fromCharCode(65 + index) : "";
   };
 
   const getChoiceColor = (questionType: QuestionType, letter: string, index: number) => {
-    return questionType === QuestionType.BOOLEAN ? booleanColor[index] : colorMap[letter];
+    return questionType === QuestionType.BOOLEAN ? booleanColors(theme)[index] : colorMap[letter];
   };
 
   const isChoiceSelected = (selectedChoices: number[], choiceId: number) => {
@@ -45,7 +47,7 @@ export const AnswerSelector: FC<IAnswerSelectorProps> = ({
         {choices.map((choice, index) => {
           const letter = getChoiceLetter(questionType, index);
           const color = getChoiceColor(questionType, letter, index);
-          const isSelected = isChoiceSelected(selectedChoices, choice.id );
+          const isSelected = isChoiceSelected(selectedChoices, choice.id);
           return (
             <Grid size={{ xs: 1, md: 1 }} key={choice.id}>
               <ChoicePaper

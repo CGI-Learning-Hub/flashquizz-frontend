@@ -11,7 +11,7 @@ export const metaTitleStyle: SxProps = {
 };
 
 export const logoStyle: SxProps = {
-  flexShrink: 0
+  flexShrink: 0,
 };
 
 export const titleQuizHeaderStyle: TypographyProps = {

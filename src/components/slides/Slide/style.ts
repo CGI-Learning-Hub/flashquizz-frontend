@@ -57,9 +57,21 @@ export const slideQuestionBoxStyle: SxProps = {
 
 export const slideContentBoxStyle: SxProps = {
   width: "100%",
-  height: "80%",
   display: "flex",
   justifyContent: "center",
   flex: 1,
   position: "relative",
+};
+
+export const slideHeaderTitleStyle: SxProps = {
+  maxWidth: "100%",
+  minWidth: 0,
+  overflow: "hidden",
+  textOverflow: "ellipsis",
+  whiteSpace: "nowrap",
+  flexShrink: 1,
+  flexGrow: 0,
+  width: "60%",
+  display: "block",
+  maxHeight: "100%",
 };

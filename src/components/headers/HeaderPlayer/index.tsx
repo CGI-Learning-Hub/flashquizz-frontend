@@ -45,15 +45,18 @@ export const HeaderPlayer: FC<IHeaderPlayerProps> = ({ handleLogout, children, t
               typographyProps={titleQuizHeaderStyle}>
               {titleQuiz} {/*TODO title quiz*/}
             </EllipsisWithTooltip>
-          ) : (showAnswers && isMobile) && (
-            <CircleTimer
-              size={50}
-              strokeWidth={4}
-              fontSize={18}
-              duration={12} //TODO remplacer par question.time
-              onComplete={() => {}}
-              color={theme.palette.primary.main as ColorFormat}
-            />
+          ) : (
+            showAnswers &&
+            isMobile && (
+              <CircleTimer
+                size={50}
+                strokeWidth={4}
+                fontSize={18}
+                duration={12} //TODO remplacer par question.time
+                onComplete={() => {}}
+                color={theme.palette.primary.main as ColorFormat}
+              />
+            )
           )}
         </Box>
 

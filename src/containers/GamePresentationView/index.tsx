@@ -5,11 +5,11 @@ import { useTranslation } from "react-i18next";
 
 import { GamePresentationHeader } from "@/components/headers/GamePresentationHeader";
 import { FirstSlide } from "@/components/slides/FirstSlide";
+import { PresentationResultsSlide } from "@/components/slides/PresentationResultsSlide";
 // import { PresentationStartSlide } from "@/components/slides/PresentationStartSlide";
 // import { PresentationWaitingSlide } from "@/components/slides/PresentationWaitingSlide";
-import { Slide } from "@/components/slides/Slide";
+// import { Slide } from "@/components/slides/Slide";
 // import { PresentationQuestionSlide } from "@/components/slides/PresentationQuestionSlide";
-import { MEDIA_TYPE } from "@/core/enum/mediaType";
 import { QuestionType } from "@/core/enum/questionType";
 // import { useEnvironment } from "@/providers/EnvironmentProvider";
 import { useGameProvider } from "@/providers/GameProvider";
@@ -29,11 +29,11 @@ export const GamePresentationView: FC = () => {
     poll: false,
     scoreable: true,
     questionText: "Quel est la couleur du petit dinosaure",
-    mediaFile: "resteasy-reactive15012571181690550498upload",
+    mediaFile: null,
     mediaLink: null,
-    mediaType: MEDIA_TYPE.IMAGE,
+    mediaType: null,
     choices: [],
-    completeMediaType: "image/png",
+    completeMediaType: null,
   };
 
   return (
@@ -52,11 +52,12 @@ export const GamePresentationView: FC = () => {
           />
         )} */}
         {/* {isStarted && <PresentationStartSlide />} */}
-        {isStarted && (
+        {/* {isStarted && (
           <Box width="100%" height="auto" sx={{ aspectRatio: "16/9" }} position="relative">
             <Slide question={mockQuestion} />
           </Box>
-        )}
+        )} */}
+        {isStarted && <PresentationResultsSlide question={mockQuestion} />}
       </Box>
     </Box>
   );

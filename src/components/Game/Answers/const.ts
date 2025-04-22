@@ -1,12 +1,16 @@
+import { Theme } from "@cgi-learning-hub/ui";
+
+import { BarColors } from "@/core/const";
+
 export const colorMap: Record<string, string> = {
-  A: "#1ABC9C",
-  B: "#2ECC71",
-  C: "#3498DB",
-  D: "#9B59B6",
-  E: "#F1C40F",
-  F: "#E67E22",
-  G: "#E74C3C",
-  H: "#34495E",
+  A: BarColors[0],
+  B: BarColors[1],
+  C: BarColors[2],
+  D: BarColors[3],
+  E: BarColors[4],
+  F: BarColors[5],
+  G: BarColors[6],
+  H: BarColors[7],
 };
 
-export const booleanColor: string[] = ["#1ABC9C", "#E74C3C"];
+export const booleanColors = (theme: Theme) => [theme.palette.success.main, theme.palette.error.main];

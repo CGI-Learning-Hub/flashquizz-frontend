@@ -17,6 +17,7 @@ import {
   fileStyle,
   slideContentBoxStyle,
   slideHeaderBoxStyle,
+  slideHeaderTitleStyle,
   slideQuestionBoxStyle,
 } from "./style";
 import { SlideProps } from "./types";
@@ -56,8 +57,8 @@ export const Slide: FC<SlideProps> = ({ question, currentQuestionInputs, isPrevi
           <QuestionIconContainer iconSize={questionIconSize}>
             <QuestionIcon width="100%" height="100%" questionType={question.type} color="secondary" />
           </QuestionIconContainer>
-          <Typography variant="h1" fontSize={titleFontSize} color="secondary">
-            {title}
+          <Typography variant="h1" fontSize={titleFontSize} color="secondary" sx={slideHeaderTitleStyle} noWrap>
+            {title.slice(0, 60)}
           </Typography>
         </Box>
         <Box sx={slideContentBoxStyle}>

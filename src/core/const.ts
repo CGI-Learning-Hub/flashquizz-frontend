@@ -38,3 +38,6 @@ export const MAX_CHOICES_LENGTH: number = 8;
 export const MIN_CHOICES_LENGTH: number = 2;
 
 export const ONE = 1;
+export const COUNTDOWN_BEFORE_ANSWERS = 5;
+
+export const BarColors = ["#1ABC9C", "#2ECC71", "#3498DB", "#9B59B6", "#F1C40F", "#E67E22", "#E74C3C", "#34495E"];

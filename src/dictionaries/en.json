@@ -131,11 +131,13 @@
   "flashquizz.error.quizz.unauthorized": "This quiz is not yours",
   "flashquizz.error.quizz.unauthorized.description": "You are not allowed to access this quiz",
 
+  "flashquizz.game.classement": "Classement",
   "flashquizz.game.stop.presentation": "Stop presentation",
   "flashquizz.game.start.quizz": "Start quiz",
   "flashquizz.game.players": "Players",
   "flashquizz.game.lets.go": "Let's go !!",
   "flashquizz.game.questions.count": "Question {{ questionsCount }} of {{ maxQuestions }}",
+  "flashquizz.game.nb.responses": "Number of responses : {{ nbResponses }}",
   "flashquizz.game.players.access": "Log in",
   "flashquizz.game.players.access.code": "Access code",
   "flashquizz.game.players.code.example": "Ex: 123456",
