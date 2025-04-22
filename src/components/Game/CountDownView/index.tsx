@@ -4,19 +4,20 @@ import { FC, useState } from "react";
 import { CountDown } from "@/components/CountDown";
 import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
 
+import { AnswersDisplay } from "../AnswersDisplay";
 import { SingleQuestionDisplay } from "../SingleQuestionDisplay";
 import { FlashQuizzLogoStyle, containerCountDownPageStyle, titleQuizStyle } from "./style";
 import { CountDownViewProps } from "./types";
 
-export const CountDownView: FC<CountDownViewProps> = ({ isMobile, logOut }) => {
+export const CountDownView: FC<CountDownViewProps> = ({ isMobile, logout }) => {
   const [isNextQuestion, setIsNextQuestion] = useState<boolean>(false);
-  const [showAnswers, setIsShowAnswers] = useState<boolean>(false);
+  const [showAnswers, setShowAnswers] = useState<boolean>(false);
   const handleCompleteCountDown = () => {
     setIsNextQuestion(true);
   };
 
   const handleCompleteReadQuestion = () => {
-    setIsShowAnswers(true);
+    setShowAnswers(true);
   };
   return (
     <>
@@ -34,8 +35,14 @@ export const CountDownView: FC<CountDownViewProps> = ({ isMobile, logOut }) => {
           </Box>
           <CountDown onComplete={handleCompleteCountDown} />
         </Box>
+      ) : !showAnswers ? (
+        <SingleQuestionDisplay handleLogout={logout} onComplete={handleCompleteReadQuestion} isMobile={isMobile} />
       ) : (
-        !showAnswers && <SingleQuestionDisplay handleLogOut={logOut} onComplete={handleCompleteReadQuestion} />
+        <AnswersDisplay
+          logout={logout}
+          titleQuiz={"Quizz de culture générale"} /* TODO ADD title quiz*/
+          showAnswers={showAnswers}
+        />
       )}
     </>
   );

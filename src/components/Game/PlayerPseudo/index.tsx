@@ -13,7 +13,7 @@ import { FlashquizzColor } from "@/core/style/colors";
 import { buttonStyle } from "./style";
 import { PlayerPseudoProps } from "./types";
 
-export const PlayerPseudo: FC<PlayerPseudoProps> = ({ logOut, isMobile, setAccessQuiz }) => {
+export const PlayerPseudo: FC<PlayerPseudoProps> = ({ logout, isMobile, setAccessQuiz }) => {
   const [pseudo, setPseudo] = useState<string>("");
 
   const { t } = useTranslation();
@@ -39,7 +39,7 @@ export const PlayerPseudo: FC<PlayerPseudoProps> = ({ logOut, isMobile, setAcces
         </Typography>
         <Button
           color="primary"
-          onClick={logOut}
+          onClick={logout}
           sx={{ fontSize: "1.75rem" }}
           variant="text"
           startIcon={<LogoutIcon style={{ fontSize: "2rem" }} />}>

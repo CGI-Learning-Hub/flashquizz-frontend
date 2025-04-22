@@ -58,6 +58,7 @@
   "flashquizz.restore": "Restore",
   "flashquizz.presentation": "Present",
   "flashquizz.title": "Title",
+  "flashquizz.validate": "Validate",
 
   "flashquizz.notification.create.quizz.success": "Your quiz has been successfully created",
   "flashquizz.notification.create.quizz.error": "An error occurred while creating your quiz",
@@ -144,6 +145,10 @@
   "flashquizz.game.players.pseudo.access": "Access the quiz",
   "flashquizz.game.players.first.message.to.wait.next.question": "Waiting for the continuation",
   "flashquizz.game.players.second.message.to.wait.next.question": "The next question is coming",
-  "flashquizz.game.players.answer.question": "Answer the question :"
-
+  "flashquizz.game.players.answer.question": "Answer the question :",
+  "flashquizz.game.players.answer.timer": "Time remaining :",
+  "flashquizz.game.players.answer.select.unique.type": "Select the correct answer :",
+  "flashquizz.game.players.answer.select.multiple.type": "Select at least one correct answer :",
+  "flashquizz.game.players.answer.select.boolean.type": "True or false :",
+  "flashquizz.game.players.answer.no.answer": "You did not answer the question."
 }

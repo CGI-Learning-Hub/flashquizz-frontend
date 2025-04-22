@@ -1,9 +1,9 @@
-import { SxProps } from "@cgi-learning-hub/ui";
+import { SxProps, TypographyProps } from "@cgi-learning-hub/ui";
 
-import { spaceBetweenBoxStyle } from "@/core/style/boxStyles";
-
-export const firstBoxTitleAndLogOut: SxProps = {
-  ...spaceBetweenBoxStyle,
+export const firstBoxTitleAndLogout: SxProps = {
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
   gap: "clamp(0.5rem, 1vw, 1rem)",
 };
 export const metaTitleStyle: SxProps = {
@@ -11,7 +11,18 @@ export const metaTitleStyle: SxProps = {
 };
 
 export const logoStyle: SxProps = {
-  height: "clamp(2.4rem, 2vw, 4rem);",
+  flexShrink: 0
+};
+
+export const titleQuizHeaderStyle: TypographyProps = {
+  fontSize: "clamp(1rem, 2vw, 3rem)",
+  color: "text.secondary",
+};
+export const boxTitleOrCountStyle: SxProps = {
+  width: "60%",
+  display: "flex",
+  justifyContent: "center",
+  "@media (max-width: 768px )": { maxWidth: "30%" },
 };
 
 export const buttonStyle: SxProps = {

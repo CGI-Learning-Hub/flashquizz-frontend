@@ -7,10 +7,10 @@ import { HeaderPlayer } from "@/components/headers/HeaderPlayer";
 import { styleTextNextQuestion } from "./style";
 import { BeforeEachQuestionProps } from "./types";
 
-export const BeforeEachQuestion: FC<BeforeEachQuestionProps> = ({ handleLogOut }) => {
+export const BeforeEachQuestion: FC<BeforeEachQuestionProps> = ({ handleLogout }) => {
   const { t } = useTranslation();
   return (
-    <HeaderPlayer handleLogOut={handleLogOut}>
+    <HeaderPlayer handleLogout={handleLogout}>
       <Box display="flex" justifyContent="center" alignItems="center" flexGrow="1">
         <Typography component="h3" sx={styleTextNextQuestion}>
           {

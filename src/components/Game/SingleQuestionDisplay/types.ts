@@ -1,4 +1,5 @@
 export interface SingleQuestionDisplayProps {
-  handleLogOut: () => void;
+  handleLogout: () => void;
   onComplete: () => void;
+  isMobile: boolean;
 }

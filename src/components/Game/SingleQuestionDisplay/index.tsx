@@ -3,15 +3,16 @@ import { FC, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { HeaderPlayer } from "@/components/headers/HeaderPlayer";
-import { COUNTDOWN_BEFORE_ANSWERS } from "@/core/const";
+import { useEnvironment } from "@/providers/EnvironmentProvider";
 
 import { answerQuestionStyle, boxContainerStyle, questionTextStyle } from "./style";
 import { SingleQuestionDisplayProps } from "./types";
 
-export const SingleQuestionDisplay: FC<SingleQuestionDisplayProps> = ({ handleLogOut, onComplete }) => {
+export const SingleQuestionDisplay: FC<SingleQuestionDisplayProps> = ({ handleLogout, onComplete, isMobile }) => {
   const { t } = useTranslation();
   const questionFileUrl = "/images/logo.svg"; //TODO  const questionFileUrl = fileUrl(question.file);
-  const [count, setCount] = useState<number>(COUNTDOWN_BEFORE_ANSWERS);
+  const environnement = useEnvironment();
+  const [count, setCount] = useState<number>(parseInt(environnement.transitionTime));
   useEffect(() => {
     if (count > 0) {
       const timer = setTimeout(() => setCount(count - 1), 1000);
@@ -21,7 +22,7 @@ export const SingleQuestionDisplay: FC<SingleQuestionDisplayProps> = ({ handleLo
     }
   }, [count, onComplete]);
   return (
-    <HeaderPlayer handleLogOut={handleLogOut}>
+    <HeaderPlayer handleLogout={handleLogout} isMobile={isMobile}>
       <Box sx={boxContainerStyle}>
         <Typography component="h3" color="text.secondary" sx={answerQuestionStyle}>
           {t("flashquizz.game.players.answer.question")}

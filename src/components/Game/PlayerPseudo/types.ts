@@ -1,7 +1,7 @@
 import { Dispatch, SetStateAction } from "react";
 
 export interface PlayerPseudoProps {
-  logOut: () => void;
+  logout: () => void;
   setAccessQuiz: Dispatch<SetStateAction<boolean>>;
   isMobile: boolean;
 }
