@@ -13,15 +13,15 @@ import {
   boxTitleOrCountStyle,
   buttonStyle,
   firstBoxTitleAndLogout,
-  logOutIconStyle,
   logoStyle,
+  logoutIconStyle,
   metaTitleStyle,
   pseudoNameStyle,
   titleQuizHeaderStyle,
 } from "./style";
 import { IHeaderPlayerProps } from "./types";
 
-export const HeaderPlayer: FC<IHeaderPlayerProps> = ({ handleLogout, children, titleQuiz, isMobile, showAnswers }) => {
+export const HeaderPlayer: FC<IHeaderPlayerProps> = ({ handleLogout, children, titleQuiz, isMobile, timer }) => {
   const { t } = useTranslation();
   const theme = useTheme();
   return (
@@ -46,13 +46,13 @@ export const HeaderPlayer: FC<IHeaderPlayerProps> = ({ handleLogout, children, t
               {titleQuiz} {/*TODO title quiz*/}
             </EllipsisWithTooltip>
           ) : (
-            showAnswers &&
+            !!timer &&
             isMobile && (
               <CircleTimer
                 size={50}
                 strokeWidth={4}
                 fontSize={18}
-                duration={12} //TODO remplacer par question.time
+                duration={timer} //TODO remplacer par question.time
                 onComplete={() => {}}
                 color={theme.palette.primary.main as ColorFormat}
               />
@@ -66,7 +66,7 @@ export const HeaderPlayer: FC<IHeaderPlayerProps> = ({ handleLogout, children, t
             onClick={handleLogout}
             sx={buttonStyle}
             variant="text"
-            startIcon={<LogoutIcon sx={logOutIconStyle} />}>
+            startIcon={<LogoutIcon sx={logoutIconStyle} />}>
             {t("flashquizz.game.players.log.out")}
           </Button>
         </Box>

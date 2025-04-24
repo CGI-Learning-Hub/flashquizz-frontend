@@ -5,7 +5,6 @@ export interface IHeaderPlayerProps {
   children: ReactNode;
   titleQuiz?: string;
   isMobile?: boolean;
-  showAnswers?: boolean;
   //TODO ADD Color pseudo et pseudo name
-  //TODOAdd le timer de la question
+  timer?: number; //TODOAdd le timer de la question
 }

@@ -4,7 +4,7 @@ import { IChoice } from "@/types/model/Choice.model";
 export interface IAnswerSelectorProps {
   choices: IChoice[];
   questionType: QuestionType;
-  selectedChoices: number[];
+  selectedChoices: IChoice[];
   onChoiceClick: (id: number) => void;
   handleValidate?: () => void;
   isValidated: boolean;

@@ -29,7 +29,7 @@ export const buttonStyle: SxProps = {
   fontSize: "clamp(.6rem, 2vw, 1rem);",
 };
 
-export const logOutIconStyle: SxProps = {
+export const logoutIconStyle: SxProps = {
   fontSize: "clamp(.8rem, 2vw, 1rem) !important;",
 };
 

@@ -38,11 +38,7 @@ export const CountDownView: FC<ICountDownViewProps> = ({ isMobile, logout }) => 
       ) : !showAnswers ? (
         <SingleQuestionDisplay handleLogout={logout} onComplete={handleCompleteReadQuestion} isMobile={isMobile} />
       ) : (
-        <AnswersDisplay
-          logout={logout}
-          titleQuiz={"Quizz de culture générale"} /* TODO ADD title quiz*/
-          showAnswers={showAnswers}
-        />
+        <AnswersDisplay logout={logout} titleQuiz={"Quizz de culture générale"} /* TODO ADD title quiz*/ />
       )}
     </>
   );

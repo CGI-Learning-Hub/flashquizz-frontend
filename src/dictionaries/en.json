@@ -152,5 +152,11 @@
   "flashquizz.game.players.answer.select.unique.type": "Select the correct answer :",
   "flashquizz.game.players.answer.select.multiple.type": "Select at least one correct answer :",
   "flashquizz.game.players.answer.select.boolean.type": "True or false :",
-  "flashquizz.game.players.answer.no.answer": "You did not answer the question."
+  "flashquizz.game.players.answer.no.answer": "You did not answer the question.",
+  "flashquizz.game.players.answer.your.answer": "Your answer :",
+  "flashquizz.game.players.answer.your.answers": "Your answers :",
+  "flashquizz.game.players.answer": "answer ",
+  "flashquizz.game.players.answer.correct.answer": "Correct answer",
+  "flashquizz.game.players.answer.wrong.answer": "Wrong answer", 
+  "flashquizz.game.players.answer.countdown.finished": "Time's up !"
 }

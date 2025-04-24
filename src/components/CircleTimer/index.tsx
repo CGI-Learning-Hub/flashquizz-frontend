@@ -3,9 +3,9 @@ import { FC, useEffect, useState } from "react";
 import { ColorFormat, CountdownCircleTimer } from "react-countdown-circle-timer";
 
 import { Time } from "./style";
-import { CircleTimerProps } from "./types";
+import { ICircleTimerProps } from "./types";
 
-export const CircleTimer: FC<CircleTimerProps> = ({
+export const CircleTimer: FC<ICircleTimerProps> = ({
   size,
   strokeWidth,
   fontSize,
@@ -14,6 +14,7 @@ export const CircleTimer: FC<CircleTimerProps> = ({
   backgroundColor,
   color,
   showContent = true,
+  finishedText,
 }) => {
   const theme = useTheme();
   const [prevTime, setPrevTime] = useState(duration + 1);
@@ -52,8 +53,11 @@ export const CircleTimer: FC<CircleTimerProps> = ({
                   </Typography>
                 </Time>
                 <Time key={currentTime} down={changeTime}>
-                  <Typography fontSize={fontSize} color={color ? color : "primary.main"}>
-                    {currentTime}
+                  <Typography
+                    fontSize={finishedText && currentTime === 0 ? "12px" : fontSize}
+                    color={color ? color : "primary.main"}
+                    sx={{ whiteSpace: "nowrap" }}>
+                    {currentTime === 0 && finishedText ? finishedText : currentTime}
                   </Typography>
                 </Time>
               </Box>

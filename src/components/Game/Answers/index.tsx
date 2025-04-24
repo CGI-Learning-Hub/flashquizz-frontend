@@ -4,7 +4,9 @@ import { FC } from "react";
 import { useTranslation } from "react-i18next";
 
 import { QuestionType } from "@/core/enum/questionType";
+import { IChoice } from "@/types/model/Choice.model";
 
+import { getChoiceLetter } from "../utils";
 import { booleanColors, colorMap } from "./const";
 import { BoxColor, ChoicePaper, boxAnswerLabelStyle } from "./style";
 import { IAnswerSelectorProps } from "./types";
@@ -20,17 +22,12 @@ export const AnswerSelector: FC<IAnswerSelectorProps> = ({
   const { t } = useTranslation();
   const theme = useTheme();
 
-  const getChoiceLetter = (questionType: QuestionType, index: number) => {
-    const isMultipleOrUnique = questionType === QuestionType.MULTIPLE || questionType === QuestionType.UNIQUE;
-    return isMultipleOrUnique ? String.fromCharCode(65 + index) : "";
-  };
-
   const getChoiceColor = (questionType: QuestionType, letter: string, index: number) => {
     return questionType === QuestionType.BOOLEAN ? booleanColors(theme)[index] : colorMap[letter];
   };
 
-  const isChoiceSelected = (selectedChoices: number[], choiceId: number) => {
-    return selectedChoices.includes(choiceId);
+  const isChoiceSelected = (selectedChoices: IChoice[], choiceId: number) => {
+    return selectedChoices.some(choice => choice.id === choiceId);
   };
   return (
     <Box display="flex" flexDirection="column" gap="1.5rem">
@@ -59,7 +56,7 @@ export const AnswerSelector: FC<IAnswerSelectorProps> = ({
                 isSelected={isSelected}
                 letterColor={color}
                 isValidated={isValidated}>
-                <BoxColor color={color}>{getChoiceLetter(questionType, index)}</BoxColor>
+                <BoxColor color={color}>{letter}</BoxColor>
                 <Box sx={boxAnswerLabelStyle}>
                   <Typography fontSize="clamp(0.8rem, 1vw, 3rem)" variant="body1">
                     {questionType === QuestionType.BOOLEAN ? choice.title.toUpperCase() : choice.title}
