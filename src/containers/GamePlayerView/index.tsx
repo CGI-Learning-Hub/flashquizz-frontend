@@ -9,6 +9,7 @@ import { PlayerAccess } from "@/components/Game/PlayerAccess";
 import { PlayerPseudo } from "@/components/Game/PlayerPseudo";
 //import { SingleQuestionDisplay } from "@/components/Game/SingleQuestionDisplay";
 import { HeaderPlayer } from "@/components/headers/HeaderPlayer";
+import { GameLogoutModal } from "@/components/modals/GameLogoutModal";
 import { usePlayerProvider } from "@/providers/PlayerProvider";
 
 //import { useGameProvider } from "@/providers/GameProvider";
@@ -19,12 +20,20 @@ export const GamePlayerView: FC = () => {
   //const {isStarted} = useGameProvider();
   //const [isNextQuestion, setIsNextQuestion] = useState<boolean>(false);
   //const [showAnswers, setShowAnswers] = useState<boolean>(false);
-  const [isFinishedQuiz] = useState<boolean>(true);
+  const [isFinishedQuiz] = useState<boolean>(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   //récupérer les questions du Quiz
   const { t } = useTranslation();
+  const handleLogoutModal = () => {
+    if (!isFinishedQuiz) {
+      setIsModalOpen(true);
+    }
+  };
+
   const handleLogout = () => {
     setHasAccess(false);
     setHasAccessQuiz(false);
+    setIsModalOpen(false);
   };
   /*const handleCompleteCountdown = () => {
     setIsNextQuestion(true);
@@ -43,13 +52,13 @@ export const GamePlayerView: FC = () => {
           /*TODO et si le quiz est public*/ <PlayerPseudo
             isMobile={isMobile}
             setAccessQuiz={setHasAccessQuiz}
-            logout={handleLogout}
+            logout={handleLogoutModal}
           />
         )
       )}
       {/*TODO si le quizz est non public rediriger vers l'authentification*/
       /*Le quiz a démaré et on parcourt les questions 
-      hasAccessQuiz && isStarted && questions.map => vers un autre composant <BeforeEachQuestion handleLogout={handleLogout} />
+      hasAccessQuiz && isStarted && questions.map => vers un autre composant <BeforeEachQuestion handleLogout={handleLogoutModal} />
        à afficher si la question n'est pas une présentation et que le quizz à démarrer*/}
       {/*!isNextQuestion ? (
         en même temps que PresentationStartSlide <CountDownView
@@ -59,12 +68,12 @@ export const GamePlayerView: FC = () => {
       ) :
       !showAnswers ? (
         <SingleQuestionDisplay
-          handleLogout={handleLogout}
+          handleLogout={handleLogoutModal}
           onComplete={handleCompleteReadQuestion}
           isMobile={isMobile}
         />
       ) : (
-        <AnswersDisplay logout={handleLogout} titleQuiz={"Quizz de culture générale"}  TODO ADD title quiz />
+        <AnswersDisplay logout={handleLogoutModal} titleQuiz={"Quizz de culture générale"}  TODO ADD title quiz />
       )*/}
       {isFinishedQuiz && (
         <HeaderPlayer handleLogout={handleLogout}>
@@ -76,6 +85,13 @@ export const GamePlayerView: FC = () => {
           </Box>
         </HeaderPlayer>
       )}
+      <GameLogoutModal
+        open={isModalOpen}
+        onClose={() => {
+          setIsModalOpen(false);
+        }}
+        handleLogout={handleLogout}
+      />
     </>
   );
 };

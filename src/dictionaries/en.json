@@ -142,6 +142,8 @@
   "flashquizz.game.players.access.code": "Access code",
   "flashquizz.game.players.code.example": "Ex: 123456",
   "flashquizz.game.players.log.out": "Log out",
+  "flashquizz.game.players.log.out.quiz": "Exit the quiz",
+  "flashquizz.game.players.log.out.quiz.sentence.modal": "Are you sure you want to leave the quiz session ?",
   "flashquizz.game.players.pseudo.asterix": "Pseudo *",
   "flashquizz.game.players.pseudo": "Pseudo",
   "flashquizz.game.players.pseudo.access": "Access the quiz",
