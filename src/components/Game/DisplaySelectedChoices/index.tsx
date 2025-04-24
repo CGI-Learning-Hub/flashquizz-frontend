@@ -12,7 +12,7 @@ import { answerStyle, iconStyle } from "./style";
 import { IDisplaySelectedChoices } from "./types";
 
 export const DisplaySelectedChoices: FC<IDisplaySelectedChoices> = ({
-  isFinished,
+  isTimerFinished,
   isValidated,
   selectedChoices,
   questionType,
@@ -25,7 +25,7 @@ export const DisplaySelectedChoices: FC<IDisplaySelectedChoices> = ({
 
   return (
     <Box display="flex" flexDirection="column" justifyContent="center" alignItems="center" marginTop="5rem">
-      {!isValidated && isFinished ? (
+      {!isValidated && isTimerFinished ? (
         <Typography>{t("flashquizz.game.players.answer.no.answer")}</Typography>
       ) : (
         isValidated && (
@@ -43,13 +43,13 @@ export const DisplaySelectedChoices: FC<IDisplaySelectedChoices> = ({
                   {questionType !== QuestionType.BOOLEAN &&
                     ` (${t("flashquizz.game.players.answer")}${getChoiceLetter(questionType, originalIndex)})`}
                   {questionType === QuestionType.MULTIPLE &&
-                    isFinished &&
+                    isTimerFinished &&
                     (choice.isCorrect ? <CheckCircleOutlineIcon color="success" /> : <CancelIcon color="error" />)}
                 </Typography>
               );
             })}
             {questionType !== QuestionType.MULTIPLE &&
-              isFinished &&
+              isTimerFinished &&
               (selectedChoices[0].isCorrect ? (
                 <>
                   <CheckCircleOutlineIcon sx={iconStyle} color="success" />

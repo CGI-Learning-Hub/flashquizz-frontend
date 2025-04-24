@@ -41,11 +41,11 @@ export const AnswersDisplay: FC<IAnswersDisplayProps> = ({ logout, titleQuiz }) 
   const [selectedChoices, setSelectedChoices] = useState<IChoice[]>([]);
   const [isValidated, setIsValidated] = useState<boolean>(false);
   /*setIsValidated quand la réponse est validée choix sélectionné ou plusieurs choix sélectionnés  */
-  const [isFinished, setIsFinished] = useState<boolean>(false);
+  const [isTimerFinished, setIsTimerFinished] = useState<boolean>(false);
   /*setIsFinished quand le timer est terminé ou  que tout le monde à répondu ou que le présentateur à cloturer la réponse*/
   const isMobile = useMediaQuery("(max-width: 576px)");
   const [countdown, setCountdown] = useState(3);
-  const [showDisplaySelctedChoices, setShowDisplaySelctedChoices] = useState<boolean>(false);
+  const [showDisplaySelectedChoices, setShowDisplaySelctedChoices] = useState<boolean>(false);
 
   useEffect(() => {
     if (countdown > 0 && isValidated) {
@@ -83,7 +83,7 @@ export const AnswersDisplay: FC<IAnswersDisplayProps> = ({ logout, titleQuiz }) 
   };
 
   const handleTimerFinish = () => {
-    setIsFinished(true);
+    setIsTimerFinished(true);
   };
 
   const circleTimer = 30;
@@ -111,7 +111,7 @@ export const AnswersDisplay: FC<IAnswersDisplayProps> = ({ logout, titleQuiz }) 
           )}
         </Box>
       </Box>
-      {!isFinished && !showDisplaySelctedChoices ? (
+      {!isTimerFinished && !showDisplaySelectedChoices ? (
         <AnswerSelector
           choices={choices}
           questionType={questionType}
@@ -122,7 +122,7 @@ export const AnswersDisplay: FC<IAnswersDisplayProps> = ({ logout, titleQuiz }) 
         />
       ) : (
         <DisplaySelectedChoices
-          isFinished={isFinished}
+          isTimerFinished={isTimerFinished}
           isValidated={isValidated}
           selectedChoices={selectedChoices}
           questionType={questionType}

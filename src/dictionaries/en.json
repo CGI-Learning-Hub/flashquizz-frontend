@@ -157,6 +157,8 @@
   "flashquizz.game.players.answer.your.answers": "Your answers :",
   "flashquizz.game.players.answer": "answer ",
   "flashquizz.game.players.answer.correct.answer": "Correct answer",
-  "flashquizz.game.players.answer.wrong.answer": "Wrong answer", 
-  "flashquizz.game.players.answer.countdown.finished": "Time's up !"
+  "flashquizz.game.players.answer.wrong.answer": "Wrong answer",
+  "flashquizz.game.players.answer.countdown.finished": "Time's up !",
+  "flashquizz.game.players.finished.quiz": "The quiz is over !",
+  "flashquizz.game.players.finished.quiz.exit": "You can leave this page"
 }

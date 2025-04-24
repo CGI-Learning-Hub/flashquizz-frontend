@@ -20,7 +20,7 @@ export const ChoicePaper = styled(Paper, {
   "@media (min-width: 1700px)": {
     height: "8rem",
   },
-  "@media (min-width: 1900px)": {
+  "@media (min-width: 1950px)": {
     height: "10rem",
   },
 }));

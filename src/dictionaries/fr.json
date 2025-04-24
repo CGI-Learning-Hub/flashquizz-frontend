@@ -158,5 +158,7 @@
   "flashquizz.game.players.answer": "réponse ",
   "flashquizz.game.players.answer.correct.answer": "Bonne réponse",
   "flashquizz.game.players.answer.wrong.answer": "Mauvaise réponse",
-  "flashquizz.game.players.answer.countdown.finished": "Fini !"
+  "flashquizz.game.players.answer.countdown.finished": "Fini !",
+  "flashquizz.game.players.finished.quiz": "Le quiz est terminé !",
+  "flashquizz.game.players.finished.quiz.exit": "Vous pouvez quitter cette page"
 }

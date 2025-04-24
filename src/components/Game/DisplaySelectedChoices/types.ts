@@ -2,7 +2,7 @@ import { QuestionType } from "@/core/enum/questionType";
 import { IChoice } from "@/types/model/Choice.model";
 
 export interface IDisplaySelectedChoices {
-  isFinished: boolean;
+  isTimerFinished: boolean;
   isValidated: boolean;
   selectedChoices: IChoice[];
   questionType: QuestionType;
