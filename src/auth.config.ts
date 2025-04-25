@@ -144,7 +144,8 @@ export const authOptions: AuthOptions = {
   },
   events: {
     async signOut({ token }) {
-      const logOutUrl = new URL(`${process.env.KEYCLOAK_ISSUER}/protocol/openid-connect/logout`);
+      const provider = token?.provider?.toUpperCase();
+      const logOutUrl = new URL(`${process.env[`${provider}_KEYCLOAK_ISSUER`]}/protocol/openid-connect/logout`);
       logOutUrl.searchParams.set("id_token_hint", token.id_token);
       await fetch(logOutUrl);
     },

@@ -152,7 +152,6 @@
   "flashquizz.game.players.answer.select.unique.type": "Select the correct answer :",
   "flashquizz.game.players.answer.select.multiple.type": "Select at least one correct answer :",
   "flashquizz.game.players.answer.select.boolean.type": "True or false :",
-  "flashquizz.game.players.answer.no.answer": "You did not answer the question.",
   "flashquizz.game.players.answer.your.answer": "Your answer :",
   "flashquizz.game.players.answer.your.answers": "Your answers :",
   "flashquizz.game.players.answer": "answer ",
@@ -160,5 +159,8 @@
   "flashquizz.game.players.answer.wrong.answer": "Wrong answer",
   "flashquizz.game.players.answer.countdown.finished": "Time's up !",
   "flashquizz.game.players.finished.quiz": "The quiz is over !",
-  "flashquizz.game.players.finished.quiz.exit": "You can leave this page"
+  "flashquizz.game.players.finished.quiz.exit": "You can leave this page",
+  "flashquizz.game.players.answer.no.answer": "You did not answer the question.",
+
+  "flashquizz.logout": "Logout"
 }
