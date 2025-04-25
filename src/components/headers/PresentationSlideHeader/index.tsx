@@ -5,28 +5,43 @@ import { useTranslation } from "react-i18next";
 import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
 import { IPresentationSlideHeaderProps } from "@/components/headers/PresentationSlideHeader/types";
 
+import { LeftContent, RightContent, headerWrapperStyle, middleContentStyle, titleWrapperStyle } from "./style";
+
 export const PresentationSlideHeader: FC<IPresentationSlideHeaderProps> = ({
   logoSize,
   headerTitleFontSize,
   headerTextFontSize,
+  middleText,
+  middleTextFontSize = 18,
 }) => {
   const { t } = useTranslation();
   // const { members } = useGameProvider(); // TODO a implementer quand la game sera mise en place
 
   return (
-    <Box width="100%" padding="1rem" display="flex" justifyContent="space-between" alignItems="center">
-      <Box display="flex" alignItems="center">
-        <FlashQuizzLogo width={logoSize} height={logoSize} />
-        {/* TODO a implementer quand la game sera mise en place */}
-        <Typography marginLeft="1rem" fontSize={headerTitleFontSize}>
-          {"Quizz de culture générale"}
+    <Box sx={headerWrapperStyle}>
+      <LeftContent hasMiddleText={!!middleText}>
+        <Box width={logoSize} height={logoSize}>
+          <FlashQuizzLogo width={logoSize} height={logoSize} />
+        </Box>
+        <Box sx={titleWrapperStyle}>
+          {/* TODO a implementer quand la game sera mise en place */}
+          <Typography fontSize={headerTitleFontSize} noWrap>
+            {"Quizz de culture générale"}
+          </Typography>
+        </Box>
+      </LeftContent>
+
+      {middleText && (
+        <Typography sx={middleContentStyle} fontSize={middleTextFontSize} color="primary">
+          {middleText}
         </Typography>
-      </Box>
-      <Typography fontSize={headerTextFontSize} color="text.secondary">
-        {`${t("flashquizz.game.players")} : ${Math.floor(Math.random() * 30) + 1}`}
-      </Typography>
-      {/* TODO a implementer quand la game sera mise en place */}
-      {/* <Typography>{`${t("flashquizz.game.players")} : ${members.length}`}</Typography> */}
+      )}
+
+      <RightContent hasMiddleText={!!middleText}>
+        <Typography fontSize={headerTextFontSize} color="text.secondary" noWrap>
+          {`${t("flashquizz.game.players")} : ${Math.floor(Math.random() * 30) + 1}`}
+        </Typography>
+      </RightContent>
     </Box>
   );
 };

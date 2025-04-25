@@ -30,7 +30,7 @@ export const PresentationWaitingSlide: FC<IPresentationWaitingSlideProps> = ({ t
         fontSize={textFontSize * 0.8}
         position="absolute"
         top={slidePadding}
-        left="2%"
+        left="0"
         textAlign="center"
         color="text.secondary">
         {t("flashquizz.game.questions.count", { questionsCount: 1, maxQuestions: 5 }) /* TODO à changer */}

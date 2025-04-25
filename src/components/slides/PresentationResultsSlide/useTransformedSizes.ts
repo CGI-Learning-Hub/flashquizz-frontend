@@ -8,9 +8,9 @@ import {
   PRESENTATION_SLIDE_GRAPH_PADDING_BOTTOM,
   PRESENTATION_SLIDE_GRAPH_VALUES_FONT_SIZE,
   PRESENTATION_SLIDE_HEADER_TEXT_FONT_SIZE,
-  PRESENTATION_SLIDE_HEADER_TITLE_FONT_SIZE,
   PRESENTATION_SLIDE_QUESTION_ICON_SIZE,
   PRESENTATION_SLIDE_TEXT_FONT_SIZE,
+  PRESENTATION_SLIDE_TITLE_FONT_SIZE,
   SLIDE_MAX_HEIGHT,
   SLIDE_MAX_PADDING,
   SLIDE_MAX_WIDTH,
@@ -56,7 +56,7 @@ export const useTransformedSizes = (parentSlideRef: ForwardedRef<HTMLDivElement>
 
   return {
     questionIconSize: transformSize(PRESENTATION_SLIDE_QUESTION_ICON_SIZE, sizeRatioToMaxWidth),
-    titleFontSize: transformSize(PRESENTATION_SLIDE_HEADER_TITLE_FONT_SIZE, sizeRatioToMaxWidth),
+    titleFontSize: transformSize(PRESENTATION_SLIDE_TITLE_FONT_SIZE, sizeRatioToMaxWidth),
     textFontSize: transformSize(PRESENTATION_SLIDE_TEXT_FONT_SIZE, sizeRatioToMaxWidth),
     slidePadding: transformSize(SLIDE_MAX_PADDING, sizeRatioToMaxWidth),
     headerTextFontSize: transformSize(PRESENTATION_SLIDE_HEADER_TEXT_FONT_SIZE, sizeRatioToMaxWidth),

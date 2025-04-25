@@ -1,0 +1,18 @@
+export interface IPresentationClassementTransformedSizes {
+  titleFontSize: number;
+  slidePadding: number;
+  textFontSize: number;
+  scale: number;
+  podiumTextFontSize: number;
+  podiumNumberFontSize: number;
+  podiumHeight: number;
+  podiumIconSize: number;
+  podiumPadding: number;
+  podiumGap: number;
+  listItemTextFontSize: number;
+  listItemIconSize: number;
+  listItemPadding: number;
+  podiumBorderLeftSize: number;
+  listItemBorderRadius: number;
+  listItemGap: number;
+}

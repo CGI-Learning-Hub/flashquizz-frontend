@@ -1,8 +1,8 @@
 import { RefObject, useEffect, useState } from "react";
 
 import {
-  PRESENTATION_SLIDE_HEADER_TITLE_FONT_SIZE,
   PRESENTATION_SLIDE_TEXT_FONT_SIZE,
+  PRESENTATION_SLIDE_TITLE_FONT_SIZE,
   SLIDE_MAX_FLASH_QUIZZ_LOGO_SIZE,
   SLIDE_MAX_HEIGHT,
   SLIDE_MAX_PADDING,
@@ -62,7 +62,7 @@ export const useTransformedSizes = (
     slidePadding: isPreview ? SLIDE_PREVIEW_PADDING : transfomSize(SLIDE_MAX_PADDING, sizeRatioToMaxWidth),
     titleFontSize: isPreview
       ? SLIDE_PREVIEW_TITLE_FONT_SIZE
-      : transfomSize(PRESENTATION_SLIDE_HEADER_TITLE_FONT_SIZE, sizeRatioToMaxWidth),
+      : transfomSize(PRESENTATION_SLIDE_TITLE_FONT_SIZE, sizeRatioToMaxWidth),
     questionFontSize: isPreview
       ? SLIDE_PREVIEW_QUESTION_FONT_SIZE
       : transfomSize(SLIDE_MAX_QUESTION_FONT_SIZE, sizeRatioToMaxWidth),

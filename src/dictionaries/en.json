@@ -161,6 +161,9 @@
   "flashquizz.game.players.finished.quiz": "The quiz is over !",
   "flashquizz.game.players.finished.quiz.exit": "You can leave this page",
   "flashquizz.game.players.answer.no.answer": "You did not answer the question.",
+  "flashquizz.game.next.question": "Next question",
+  "flashquizz.game.classement.title": "Classement",
+  "flashquizz.game.classement.score": "{{ score }} pts",
 
   "flashquizz.logout": "Logout"
 }

@@ -5,12 +5,13 @@ import { useTranslation } from "react-i18next";
 
 import { GamePresentationHeader } from "@/components/headers/GamePresentationHeader";
 import { FirstSlide } from "@/components/slides/FirstSlide";
-import { PresentationResultsSlide } from "@/components/slides/PresentationResultsSlide";
+import { PresentationClassementSlide } from "@/components/slides/PresentationClassementSlide";
+// import { PresentationResultsSlide } from "@/components/slides/PresentationResultsSlide";
 // import { PresentationStartSlide } from "@/components/slides/PresentationStartSlide";
 // import { PresentationWaitingSlide } from "@/components/slides/PresentationWaitingSlide";
 // import { Slide } from "@/components/slides/Slide";
 // import { PresentationQuestionSlide } from "@/components/slides/PresentationQuestionSlide";
-import { QuestionType } from "@/core/enum/questionType";
+// import { QuestionType } from "@/core/enum/questionType";
 // import { useEnvironment } from "@/providers/EnvironmentProvider";
 import { useGameProvider } from "@/providers/GameProvider";
 
@@ -20,21 +21,21 @@ export const GamePresentationView: FC = () => {
   const { isStarted } = useGameProvider();
 
   // ! QUESTION
-  const mockQuestion = {
-    id: 5,
-    type: QuestionType.MULTIPLE,
-    orderNum: 5,
-    title: "Question Culture Générale",
-    time: 30,
-    poll: false,
-    scoreable: true,
-    questionText: "Quel est la couleur du petit dinosaure",
-    mediaFile: null,
-    mediaLink: null,
-    mediaType: null,
-    choices: [],
-    completeMediaType: null,
-  };
+  // const mockQuestion = {
+  //   id: 5,
+  //   type: QuestionType.MULTIPLE,
+  //   orderNum: 5,
+  //   title: "Question Culture Générale",
+  //   time: 30,
+  //   poll: false,
+  //   scoreable: true,
+  //   questionText: "Quel est la couleur du petit dinosaure",
+  //   mediaFile: null,
+  //   mediaLink: null,
+  //   mediaType: null,
+  //   choices: [],
+  //   completeMediaType: null,
+  // };
 
   return (
     <Box height="100%" display="flex" flexDirection="column" alignItems="center">
@@ -57,7 +58,8 @@ export const GamePresentationView: FC = () => {
             <Slide question={mockQuestion} />
           </Box>
         )} */}
-        {isStarted && <PresentationResultsSlide question={mockQuestion} />}
+        {/* {isStarted && <PresentationResultsSlide question={mockQuestion} />} */}
+        {isStarted && <PresentationClassementSlide />}
       </Box>
     </Box>
   );
