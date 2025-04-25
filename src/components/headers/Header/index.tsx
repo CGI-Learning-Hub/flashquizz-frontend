@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 
 import { useEnvironment } from "@/providers/EnvironmentProvider";
 
-import { HeaderImgContainer, HeaderWrapper } from "./style";
+import { HeaderImgContainer, HeaderWrapper, logoutButtonStyle } from "./style";
 import { getThemeColor } from "./utils";
 
 export const Header: FC = () => {
@@ -24,10 +24,11 @@ export const Header: FC = () => {
       </Box>
       <Tooltip title={t("flashquizz.logout")}>
         <IconButton
+          href={environment.logoutURL ?? ""}
           onClick={() => {
             return void signOut();
           }}
-          sx={{ color: "white" }}>
+          sx={logoutButtonStyle}>
           <PowerSettingsNewRoundedIcon />
         </IconButton>
       </Tooltip>

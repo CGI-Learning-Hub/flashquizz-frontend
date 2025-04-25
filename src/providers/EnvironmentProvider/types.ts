@@ -6,4 +6,5 @@ export interface IEnvironment {
   transitionTime: string;
   logo?: string | null;
   headerColor?: string | null;
+  logoutURL?: string | null;
 }

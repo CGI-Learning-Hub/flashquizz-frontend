@@ -21,7 +21,7 @@ export default async function RootLayout({
   const headersList = headers();
   const locale = headersList.get("x-default-locale") ?? "fr";
   const session: Session | null = await getServerSession(authOptions);
-  const { logo, headerColor, theme } = getPlatformInfos();
+  const { logo, headerColor, theme, logoutURL } = getPlatformInfos();
 
   const environment: IEnvironment = {
     theme: theme as Theme,
@@ -29,6 +29,7 @@ export default async function RootLayout({
     transitionTime: process.env.NEXT_PUBLIC_TRANSITION_TIME ?? "5",
     logo,
     headerColor,
+    logoutURL,
   };
 
   if (!session) {

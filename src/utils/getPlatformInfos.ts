@@ -14,5 +14,6 @@ export function getPlatformInfos() {
   const logo = process.env[`${provider.toUpperCase()}_LOGO`] || null;
   const headerColor = process.env[`${provider.toUpperCase()}_HEADER_COLOR`] || null;
   const theme = process.env[`${provider.toUpperCase()}_THEME`] || null;
-  return { logo, headerColor, theme };
+  const logoutURL = process.env[`${provider.toUpperCase()}_LOGOUT_URL`] || null;
+  return { logo, headerColor, theme, logoutURL };
 }

@@ -23,3 +23,10 @@ export const HeaderImgContainer: SxProps = {
   height: "100%",
   padding: "0 1rem",
 };
+
+export const logoutButtonStyle: SxProps = {
+  color: "white",
+  "&:hover": {
+    color: "white",
+  },
+};
