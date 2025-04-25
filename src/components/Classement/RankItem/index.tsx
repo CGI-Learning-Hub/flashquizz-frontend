@@ -66,7 +66,7 @@ export const RankItem: FC<IResultItemProps> = ({
           justifyContent="flex-end"
           flexShrink={0}>
           <Typography variant="body2" fontSize={listItemTextFontSize} color="text.secondary" align="right" width="100%">
-            {t("flashquizz.game.classement.score", { score: rank.currentScore })}
+            {t("flashquizz.slide.presentation.classement.score", { score: rank.currentScore })}
           </Typography>
         </Box>
       </Box>

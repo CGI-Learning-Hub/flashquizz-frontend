@@ -5,7 +5,8 @@ import { useTranslation } from "react-i18next";
 
 import { GamePresentationHeader } from "@/components/headers/GamePresentationHeader";
 import { FirstSlide } from "@/components/slides/FirstSlide";
-import { PresentationClassementSlide } from "@/components/slides/PresentationClassementSlide";
+import { PresentationEndSlide } from "@/components/slides/PresentationEndSlide";
+// import { PresentationClassementSlide } from "@/components/slides/PresentationClassementSlide";
 // import { PresentationResultsSlide } from "@/components/slides/PresentationResultsSlide";
 // import { PresentationStartSlide } from "@/components/slides/PresentationStartSlide";
 // import { PresentationWaitingSlide } from "@/components/slides/PresentationWaitingSlide";
@@ -59,7 +60,8 @@ export const GamePresentationView: FC = () => {
           </Box>
         )} */}
         {/* {isStarted && <PresentationResultsSlide question={mockQuestion} />} */}
-        {isStarted && <PresentationClassementSlide />}
+        {/* {isStarted && <PresentationClassementSlide />} */}
+        {isStarted && <PresentationEndSlide />}
       </Box>
     </Box>
   );

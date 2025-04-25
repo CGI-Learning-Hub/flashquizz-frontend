@@ -41,7 +41,7 @@ export const TopCard: FC<ITopCardProps> = ({
         {position}
       </Typography>
       <Typography fontSize={podiumTextFontSize} variant="body2" color="text.secondary">
-        {t("flashquizz.game.classement.score", { score: score })}
+        {t("flashquizz.slide.presentation.classement.score", { score: score })}
       </Typography>
     </TopCardWrapper>
   );

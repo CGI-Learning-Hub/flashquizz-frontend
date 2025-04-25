@@ -35,7 +35,7 @@ export const PresentationClassementSlide: FC = () => {
     <PresentationSlide
       ref={parentSlideRef}
       header={true}
-      middleText={t("flashquizz.game.classement.title")}
+      middleText={t("flashquizz.slide.presentation.classement.title")}
       middleTextFontSize={titleFontSize}>
       <Typography
         fontSize={textFontSize * 0.8}

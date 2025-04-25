@@ -102,6 +102,11 @@
   "flashquizz.slide.presentation.responses": "Réponses : {{ nbResponses }}/{{ nbMaxResponses }}",
   "flashquizz.slide.presentation.next": "Suivant",
   "flashquizz.slide.presentation.code": "Code {{ code }}",
+  "flashquizz.slide.presentation.classement.title": "Classement",
+  "flashquizz.slide.presentation.classement.score": "{{ score }} pts",
+  "flashquizz.slide.presentation.finished": "Le quiz est terminé !",
+  "flashquizz.slide.presentation.final.ranking": "Classement final",
+  "flashquizz.slide.presentation.end.stop.presentation": "Sinon, vous pouvez arrêter la présentation",
   
   "flashquizz.slide.question": "Question",
   "flashquizz.slide.question.label": "Enoncé de votre question",
@@ -164,8 +169,6 @@
   "flashquizz.game.players.finished.quiz.exit": "Vous pouvez quitter cette page",
   "flashquizz.game.players.answer.no.answer": "Vous n'avez pas répondu à la question",
   "flashquizz.game.next.question": "Question suivante",
-  "flashquizz.game.classement.title": "Classement",
-  "flashquizz.game.classement.score": "{{ score }} pts",
 
   "flashquizz.logout": "Se déconnecter"
 }
