@@ -1,20 +1,30 @@
-import { Box, Button, Stack, TextField, Typography } from "@cgi-learning-hub/ui";
+import { Box, Button, ColorPicker, Stack, TextField, Typography } from "@cgi-learning-hub/ui";
 import LogoutIcon from "@mui/icons-material/Logout";
 import PlayCircleIcon from "@mui/icons-material/PlayCircle";
+import { HexaColor } from "node_modules/@cgi-learning-hub/ui/dist/components/ColorPicker/types";
 import { FC, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { BackgroundSlide } from "@/components/SVG/BackgroundSlide";
 import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
 import { METATITLE } from "@/core/const";
-import { spaceBetweenBoxStyle } from "@/core/style/boxStyles";
 import { FlashquizzColor } from "@/core/style/colors";
 
-import { buttonStyle } from "./style";
+import { firstColor } from "./const";
+import {
+  boxContainerPlayerPseudoStyle,
+  boxMetaTitleStyle,
+  buttonLogoutStyle,
+  buttonStyle,
+  logoutIconStyle,
+  metaTitlePseudoStyle,
+  titleQuizStyle,
+} from "./style";
 import { IPlayerPseudoProps } from "./types";
 
 export const PlayerPseudo: FC<IPlayerPseudoProps> = ({ logout, isMobile, setAccessQuiz }) => {
   const [pseudo, setPseudo] = useState<string>("");
+  const [color, setColor] = useState<HexaColor>(firstColor);
 
   const { t } = useTranslation();
   const handleSavePseudo = () => {
@@ -22,53 +32,49 @@ export const PlayerPseudo: FC<IPlayerPseudoProps> = ({ logout, isMobile, setAcce
   };
 
   return (
-    <Box
-      display="flex"
-      flexDirection="column"
-      height="100%"
-      width={isMobile ? "100%" : "60%"}
-      gap="20rem"
-      alignItems="stretch"
-      marginLeft="10%">
-      <Box sx={spaceBetweenBoxStyle} gap="1rem" zIndex={1}>
-        <Stack height="5rem">
-          <FlashQuizzLogo />
+    <Box sx={boxContainerPlayerPseudoStyle(isMobile)}>
+      <Box sx={boxMetaTitleStyle} zIndex={1}>
+        <Stack height="50%">
+          <FlashQuizzLogo width="40px" height="40px" />
         </Stack>
-        <Typography component="h1" fontSize="5rem" width="100%" color={FlashquizzColor.DEFAULT}>
+        <Typography component="h1" sx={metaTitlePseudoStyle} color={FlashquizzColor.DEFAULT}>
           {METATITLE}
         </Typography>
         <Button
           color="primary"
           onClick={logout}
-          sx={{ fontSize: "1.75rem" }}
+          sx={buttonLogoutStyle}
           variant="text"
-          startIcon={<LogoutIcon style={{ fontSize: "2rem" }} />}>
+          startIcon={<LogoutIcon sx={logoutIconStyle} />}>
           {t("flashquizz.game.players.log.out")}
         </Button>
       </Box>
-      <Box display="flex" flexDirection="column" gap="6rem" width="70%">
-        <Typography component="h1" fontSize="3rem">
+      <Box display="flex" flexDirection="column" gap="5rem">
+        <Typography component="h1" sx={titleQuizStyle}>
           {"Quiz de culture générale" /*TODO: add quiz.tittle*/}
         </Typography>
-        <Box display="flex" flexDirection="column" gap="2rem" width="40%">
-          <TextField
-            color="primary"
-            label={t("flashquizz.game.players.pseudo.asterisk")}
-            variant="outlined"
-            slotProps={{
-              input: {
-                placeholder: t("flashquizz.game.players.pseudo"),
-              },
-              inputLabel: {
-                shrink: true,
-              },
-            }}
-            value={pseudo}
-            onChange={e => {
-              setPseudo(e.target.value);
-            }}
-          />
-          {/*TODO add color picker */}
+        <Box display="flex" flexDirection="column" gap="2rem">
+          <Box display="flex" alignItems="center">
+            <TextField
+              sx={{ width: "16rem" }}
+              color="primary"
+              label={t("flashquizz.game.players.pseudo.asterisk")}
+              variant="outlined"
+              slotProps={{
+                input: {
+                  placeholder: t("flashquizz.game.players.pseudo"),
+                },
+                inputLabel: {
+                  shrink: true,
+                },
+              }}
+              value={pseudo}
+              onChange={e => {
+                setPseudo(e.target.value);
+              }}
+            />
+            <ColorPicker value={color} onChange={setColor} />
+          </Box>
           <Button
             sx={buttonStyle}
             color="primary"
