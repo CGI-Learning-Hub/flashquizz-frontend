@@ -22,7 +22,7 @@ include:
       #   - nextjs-sonarqube-analysis
       only:
         - dev
-        - multitenant
+        - test
 
 deploy:
   image:
@@ -33,7 +33,7 @@ deploy:
     - nextjs-build-docker-image
   only:
     - dev
-    - multitenant
+    - test
   before_script:
     - echo "$KUBE_CONFIG_DEV" | base64 -d > kubeconfig
   script:
