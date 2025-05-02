@@ -1,6 +1,6 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
-import { BASE_URL } from "@/core/const";
+import { BASE_URL } from "@/core/consts/const";
 import { RootState } from "@/stores/store";
 
 import { Tags } from "../enum";

@@ -1,12 +1,8 @@
 import { Box, Button, Dialog, Typography } from "@cgi-learning-hub/ui";
-import { useParams } from "next/navigation";
 import { FC } from "react";
-import { useTranslation } from "react-i18next";
-import { toast } from "react-toastify";
 
+import { t } from "@/i18n";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
-import { useSlidesProvider } from "@/providers/SlidesProvider";
-import { useDeleteQuestionMutation } from "@/services/api/questions";
 
 import {
   actionBtnStyle,
@@ -20,33 +16,14 @@ import {
 import { IDeleteQuestionModalProps } from "./types";
 
 export const DeleteQuestionModal: FC<IDeleteQuestionModalProps> = ({ open, onClose }) => {
-  const { t } = useTranslation();
-  const [deleteQuestion] = useDeleteQuestionMutation();
-  const params = useParams();
-  const quizzId = params.quizzId as string;
-  const { questions } = useSlidesProvider();
-  const { currentQuestion, setCurrentQuestion } = useCurrentSlideProvider();
+  const { currentQuestion, handleDeleteCurrentQuestion } = useCurrentSlideProvider();
 
   if (!currentQuestion) {
     return null;
   }
 
-  const onSubmit = async () => {
-    try {
-      const response = await deleteQuestion({ quizzId: quizzId, questionId: currentQuestion.id.toString() });
-      if (response.error) {
-        throw new Error(t("flashquizz.notification.error.delete.quizz"));
-      }
-      toast.success(t("flashquizz.notification.success.delete.question"));
-      const questionAfterDelete =
-        questions.find(q => q.orderNum === currentQuestion.orderNum + 1) ??
-        questions.find(q => q.orderNum === currentQuestion.orderNum - 1) ??
-        null;
-      setCurrentQuestion(questionAfterDelete);
-    } catch (error) {
-      toast.error(t("flashquizz.notification.error.delete.question"));
-      console.error("erreur lors de la suppression", error);
-    }
+  const onSubmit = () => {
+    void handleDeleteCurrentQuestion();
     onClose();
   };
 
@@ -64,13 +41,7 @@ export const DeleteQuestionModal: FC<IDeleteQuestionModalProps> = ({ open, onClo
           <Button onClick={onClose} sx={cancelBtnStyle} variant="text" color="inherit">
             {t("flashquizz.modal.cancel")}
           </Button>
-          <Button
-            variant="contained"
-            color="primary"
-            sx={actionBtnStyle}
-            onClick={() => {
-              void onSubmit();
-            }}>
+          <Button variant="contained" color="primary" sx={actionBtnStyle} onClick={onSubmit}>
             {t("flashquizz.modal.delete")}
           </Button>
         </Box>

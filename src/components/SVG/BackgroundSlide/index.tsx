@@ -14,7 +14,7 @@ export const BackgroundSlide: FC<BackgroundSlideProps> = ({ width }) => {
     <svg
       width={width ?? "50%"}
       height="100%"
-      viewBox="618 0 585 589"
+      viewBox="618 0 585 585"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       preserveAspectRatio="none"

@@ -5,7 +5,7 @@ import { ListTabs } from "@/components/ListTabs";
 import { Tabs } from "@/components/Tabs";
 import { HomeHeader } from "@/components/headers/HomeHeader";
 import { Sidebar } from "@/containers/Sidebar";
-import { METATITLE } from "@/core/const";
+import { METATITLE } from "@/core/consts/const";
 import { useModalProvider } from "@/providers/ModalProvider";
 import { ModalEnum } from "@/providers/ModalProvider/enums";
 import { useQuizzProvider } from "@/providers/QuizzProvider";

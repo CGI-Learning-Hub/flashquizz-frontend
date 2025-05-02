@@ -6,7 +6,7 @@ import QRCode from "react-qr-code";
 
 import { BackgroundSlide } from "@/components/SVG/BackgroundSlide";
 import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
-import { METATITLE } from "@/core/const";
+import { METATITLE } from "@/core/consts/const";
 import { columnBoxStyle } from "@/core/style/boxStyles";
 import { FlashquizzColor } from "@/core/style/colors";
 import { generateCodeRandom } from "@/utils/generateCodeRandom";

@@ -15,16 +15,16 @@ import {
   Typography,
 } from "@cgi-learning-hub/ui";
 import DeleteIcon from "@mui/icons-material/Delete";
-import { FC } from "react";
+import { ChangeEvent, FC, useEffect, useState } from "react";
 import { FileRejection } from "react-dropzone";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 
 import { QuestionIcon } from "@/components/QuestionIcon";
 import { AllModalContainer } from "@/containers/AllModalContainer";
-import { timeOptions } from "@/core/const";
+import { timeOptions } from "@/core/consts/const";
 import { QuestionType } from "@/core/enum/questionType";
-import { fileUrl } from "@/core/utils";
+import { fileUrl, isInitialQuestion } from "@/core/utils";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 import { useEnvironment } from "@/providers/EnvironmentProvider";
 import { useModalProvider } from "@/providers/ModalProvider";
@@ -50,10 +50,13 @@ export const EditSlideQuestion: FC<IEditSlideQuestionProps> = ({ question }) => 
     handleTitleChange,
     handleTimeChange,
     handleQuestionTextBlur,
+    handleDeleteCurrentQuestion,
   } = useCurrentSlideProvider();
   const { openModal } = useModalProvider();
   const environment = useEnvironment();
   const dislayMaxSizeFile = (Number(environment.maxSizeFile) / 1000000).toString();
+  const [localTitle, setLocalTitle] = useState<string>(currentQuestionInputs?.title || "");
+  const [localQuestionText, setLocalQuestionText] = useState<string>(currentQuestionInputs?.questionText || "");
 
   const handleError = (fileRejections: FileRejection[]) => {
     if (fileRejections.length > 0)
@@ -61,8 +64,28 @@ export const EditSlideQuestion: FC<IEditSlideQuestionProps> = ({ question }) => 
   };
 
   const handleDelete = () => {
+    if (isInitialQuestion(question)) {
+      return void handleDeleteCurrentQuestion();
+    }
     openModal(ModalEnum.DELETE_QUESTION);
   };
+
+  const handleLocalTitleChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const { value } = event.target;
+    setLocalTitle(value);
+    handleTitleChange(value);
+  };
+
+  const handleLocalQuestionTextChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const { value } = event.target;
+    setLocalQuestionText(value);
+    handleQuestionTextChange(value);
+  };
+
+  useEffect(() => {
+    setLocalTitle(question.title);
+    setLocalQuestionText(question.questionText);
+  }, [question.id, question.type]);
 
   return (
     <Paper elevation={4} sx={paperStyle}>
@@ -73,8 +96,8 @@ export const EditSlideQuestion: FC<IEditSlideQuestionProps> = ({ question }) => 
           variant="standard"
           label={t("flashquizz.title")}
           fullWidth
-          value={currentQuestionInputs?.title}
-          onChange={handleTitleChange}
+          value={localTitle}
+          onChange={handleLocalTitleChange}
           onBlur={handleTitleBlur}
           slotProps={{ htmlInput: { maxLength: 100 } }}
         />
@@ -116,8 +139,8 @@ export const EditSlideQuestion: FC<IEditSlideQuestionProps> = ({ question }) => 
           variant="outlined"
           label={t("flashquizz.slide.question.label")}
           fullWidth
-          value={currentQuestionInputs?.questionText}
-          onChange={handleQuestionTextChange}
+          value={localQuestionText}
+          onChange={handleLocalQuestionTextChange}
           onBlur={handleQuestionTextBlur}
         />
       </Box>

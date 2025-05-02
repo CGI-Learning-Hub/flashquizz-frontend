@@ -2,7 +2,7 @@ import { Box, Button, Dropzone, IconButton, Loader, Paper, TextField } from "@cg
 import AddCircleIcon from "@mui/icons-material/AddCircle";
 import CloseIcon from "@mui/icons-material/Close";
 import DeleteIcon from "@mui/icons-material/Delete";
-import { FC, useEffect, useState } from "react";
+import { ChangeEvent, FC, useEffect, useState } from "react";
 import { FileRejection } from "react-dropzone";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
@@ -11,13 +11,14 @@ import { FilePreview } from "@/components/FilePreview";
 import { QuestionIcon } from "@/components/QuestionIcon";
 import { ChooseZoneModal } from "@/components/modals/ChooseZoneModal";
 import { AllModalContainer } from "@/containers/AllModalContainer";
-import { MAX_CHARACTERS_QUESTION_TEXT, MAX_LENGTH_QUESTION } from "@/core/const";
+import { MAX_LENGTH_QUESTION } from "@/core/consts/const";
+import { isInitialQuestion, transformQuestionText } from "@/core/utils";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 import { useEnvironment } from "@/providers/EnvironmentProvider";
 import { useModalProvider } from "@/providers/ModalProvider";
 import { ModalEnum } from "@/providers/ModalProvider/enums";
 
-import { addZoneStyle, iconButtonStyle, mediaStyle, paperStyle } from "./style";
+import { addZoneStyle, iconButtonStyle, mediaStyle, paperStyle, textFieldStyleWrapperStyle } from "./style";
 import { EditSlidePresentationProps } from "./types";
 
 export const EditSlidePresentation: FC<EditSlidePresentationProps> = ({ question }) => {
@@ -32,6 +33,7 @@ export const EditSlidePresentation: FC<EditSlidePresentationProps> = ({ question
     handleFileChange,
     setHasUploadFile,
     currentQuestionInputs,
+    handleDeleteCurrentQuestion,
   } = useCurrentSlideProvider();
   const { openModal } = useModalProvider();
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -39,6 +41,8 @@ export const EditSlidePresentation: FC<EditSlidePresentationProps> = ({ question
   const dislayMaxSizeFile = (Number(environment.maxSizeFile) / 1000000).toString();
   const [hasTextZone, setHasTextZone] = useState<boolean>(!!question.questionText);
   const [hasMediaZone, setHasMediaZone] = useState<boolean>(!!question.mediaFile);
+  const [localTitle, setLocalTitle] = useState<string>(currentQuestionInputs?.title || "");
+  const [localQuestionText, setLocalQuestionText] = useState<string>(currentQuestionInputs?.questionText || "");
 
   const handleCreateMediaZone = () => {
     setHasMediaZone(true);
@@ -76,8 +80,28 @@ export const EditSlidePresentation: FC<EditSlidePresentationProps> = ({ question
   };
 
   const handleDeleteQuestion = () => {
+    if (isInitialQuestion(question)) {
+      return void handleDeleteCurrentQuestion();
+    }
     openModal(ModalEnum.DELETE_QUESTION);
   };
+
+  const handleLocalQuestionTextChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const value = transformQuestionText(event.target.value);
+    setLocalQuestionText(value);
+    handleQuestionTextChange(value);
+  };
+
+  const handleLocalTitleChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const { value } = event.target;
+    setLocalTitle(value);
+    handleTitleChange(value);
+  };
+
+  useEffect(() => {
+    setLocalTitle(question.title);
+    setLocalQuestionText(question.questionText);
+  }, [question.id]);
 
   useEffect(() => {
     setHasTextZone(!!question.questionText);
@@ -94,8 +118,8 @@ export const EditSlidePresentation: FC<EditSlidePresentationProps> = ({ question
           variant="standard"
           label={t("flashquizz.title")}
           fullWidth
-          value={currentQuestionInputs?.title}
-          onChange={handleTitleChange}
+          value={localTitle}
+          onChange={handleLocalTitleChange}
           onBlur={handleTitleBlur}
           slotProps={{
             htmlInput: { maxLength: MAX_LENGTH_QUESTION },
@@ -116,27 +140,23 @@ export const EditSlidePresentation: FC<EditSlidePresentationProps> = ({ question
         </Box>
       )}
       {hasTextZone && (
-        <Box sx={{ position: "relative" }}>
+        <Box sx={textFieldStyleWrapperStyle}>
           <TextField
             color="primary"
             label={t("flashquizz.modal.add.zone.text")}
             fullWidth
             multiline
-            minRows={6}
-            maxRows={10}
-            value={currentQuestionInputs?.questionText}
-            onChange={handleQuestionTextChange}
+            minRows={5}
+            maxRows={12}
+            value={localQuestionText}
+            onChange={handleLocalQuestionTextChange}
             onBlur={handleQuestionTextBlur}
-            helperText={t("flashquizz.slide.presentation.text.info", {
-              nbCharacters: currentQuestionInputs?.questionText.length,
-              maxCharacters: MAX_CHARACTERS_QUESTION_TEXT,
-            })}
             slotProps={{
               htmlInput: {
-                maxLength: MAX_CHARACTERS_QUESTION_TEXT,
                 style: {
-                  flexGrow: 1, // prend la hauteur de son parent
-                  overflowY: "auto", // active le scroll lorsque le contenu dépasse la hauteur
+                  fontSize: "1.3rem",
+                  overflowY: "auto",
+                  flexGrow: 1,
                 },
               },
             }}

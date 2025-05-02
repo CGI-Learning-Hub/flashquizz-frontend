@@ -10,6 +10,8 @@ export const AllSlidesPaper = styled(Paper, {
   maxHeight: "100%",
   flexShrink: "1",
   overflowY: "auto",
+  paddingLeft: "1rem",
+  scrollbarGutter: "stable",
 }));
 
 export const buttonStyle: SxProps = {
@@ -37,10 +39,14 @@ export const SlideIconWrapper = styled(Box)(({ theme }) => ({
 
 export const boxNumberAndSlide: SxProps = {
   display: "flex",
+  position: "relative",
 };
 
 export const numberStyle: SxProps = {
   marginTop: "1rem",
   width: "2.5rem",
   textAlign: "center",
+  position: "absolute",
+  top: "0rem",
+  left: "-2.2rem",
 };

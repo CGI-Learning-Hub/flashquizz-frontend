@@ -71,7 +71,7 @@ export const slideHeaderTitleStyle: SxProps = {
   whiteSpace: "nowrap",
   flexShrink: 1,
   flexGrow: 0,
-  width: "60%",
+  width: "80%",
   display: "block",
   maxHeight: "100%",
 };

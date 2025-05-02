@@ -41,3 +41,8 @@ export const paperStyle: SxProps = {
   justifyContent: "space-between",
   gap: "1rem",
 };
+
+export const textFieldStyleWrapperStyle: SxProps = {
+  maxHeight: "80%",
+  position: "relative",
+};

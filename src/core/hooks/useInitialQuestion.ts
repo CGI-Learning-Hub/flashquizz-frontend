@@ -1,7 +1,20 @@
-import { CHOICES, DEFAULT_TIME, POLL, QUESTION_TEXT, SCOREABLE, TIME, TITLE, TYPE } from "@/core/const";
+import {
+  CHOICES,
+  DEFAULT_POLL,
+  DEFAULT_QUESTION_TEXT,
+  DEFAULT_SCOREABLE,
+  DEFAULT_TIME,
+  DEFAULT_TITLE,
+  POLL,
+  QUESTION_TEXT,
+  SCOREABLE,
+  TIME,
+  TITLE,
+  TYPE,
+} from "@/core/consts/const";
 import { QuestionType } from "@/core/enum/questionType";
 
-import { useDefaultChoices } from "./useDefaultChoices";
+import { defaultMultipleChoices } from "../consts/initialChoices";
 
 const copyFormData = (formData: FormData) => {
   const newFormData = new FormData();
@@ -12,14 +25,12 @@ const copyFormData = (formData: FormData) => {
 };
 
 export const useInitialQuestion = () => {
-  const { defaultMultipleChoices } = useDefaultChoices();
-
   const basicQuestion = new FormData();
-  basicQuestion.append(TITLE, "");
-  basicQuestion.append(TIME, DEFAULT_TIME);
-  basicQuestion.append(POLL, false.toString());
-  basicQuestion.append(SCOREABLE, true.toString());
-  basicQuestion.append(QUESTION_TEXT, "");
+  basicQuestion.append(TITLE, DEFAULT_TITLE);
+  basicQuestion.append(TIME, DEFAULT_TIME.toString());
+  basicQuestion.append(POLL, DEFAULT_POLL.toString());
+  basicQuestion.append(SCOREABLE, DEFAULT_SCOREABLE.toString());
+  basicQuestion.append(QUESTION_TEXT, DEFAULT_QUESTION_TEXT);
 
   const initialMultipleQuestion = copyFormData(basicQuestion);
   initialMultipleQuestion.append(TYPE, QuestionType.MULTIPLE);

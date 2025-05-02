@@ -11,7 +11,7 @@ import { toast } from "react-toastify";
 import { SortableQuestionItem } from "@/components/SortableQuestionItem";
 import { SlidePreviewItem } from "@/components/SortableQuestionItem/style";
 import { FirstSlide } from "@/components/slides/FirstSlide";
-import { ONE } from "@/core/const";
+import { ONE } from "@/core/consts/const";
 import {
   isArrowDownPressed,
   isArrowLeftPressed,

@@ -16,7 +16,13 @@ import {
   TIME,
   TITLE,
   TYPE,
-} from "@/core/const";
+} from "@/core/consts/const";
+import {
+  initialBooleanQuestion,
+  initialMultipleQuestion,
+  initialPresentationQuestion,
+  initialUniqueQuestion,
+} from "@/core/consts/initialQuestions";
 import { QuestionType } from "@/core/enum/questionType";
 import { useCreateChoiceMutation, useDeleteChoiceMutation, useUpdateChoiceMutation } from "@/services/api/choices";
 import { ICreateChoicePayload } from "@/services/api/choices/types";
@@ -24,12 +30,9 @@ import { useUpdateQuestionMutation } from "@/services/api/questions";
 import { IQuestion } from "@/types/model/Question.model";
 
 import { IQuestionInputs } from "../types";
-import { useInitialQuestions } from "./useInitialQuestions";
 
 export const useInputsQuestion = (currentQuestion: IQuestion | null, quizzId: string) => {
   const { t } = useTranslation();
-  const { initialMultipleQuestion, initialUniqueQuestion, initialBooleanQuestion, initialPresentationQuestion } =
-    useInitialQuestions();
   const [updateQuestion] = useUpdateQuestionMutation();
   const [createNewChoice] = useCreateChoiceMutation();
   const [updateChoice] = useUpdateChoiceMutation();
@@ -125,8 +128,7 @@ export const useInputsQuestion = (currentQuestion: IQuestion | null, quizzId: st
     updateQuestionField(formData);
   };
 
-  const handleTitleChange = (e: ChangeEvent<HTMLInputElement>) => {
-    const { value } = e.target;
+  const handleTitleChange = (value: string) => {
     if (!currentQuestion) return;
     setBooleanQuestionInputsField(TITLE, value);
     setUniqueQuestionInputsField(TITLE, value);
@@ -141,8 +143,7 @@ export const useInputsQuestion = (currentQuestion: IQuestion | null, quizzId: st
     updateQuestionField(formData);
   };
 
-  const handleQuestionTextChange = (e: ChangeEvent<HTMLInputElement>) => {
-    const { value } = e.target;
+  const handleQuestionTextChange = (value: string) => {
     if (!currentQuestion) return;
     if (currentQuestion.type === QuestionType.PRESENTATION) {
       setPresentationQuestionInputsField(QUESTION_TEXT, value);

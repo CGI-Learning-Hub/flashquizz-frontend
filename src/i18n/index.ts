@@ -23,3 +23,7 @@ const i18nProvider = {
 };
 
 export default i18nProvider;
+
+export const t = (key: string, options?: Record<string, unknown>) => {
+  return i18next.t(key, { ns: "flashquizz", ...options });
+};

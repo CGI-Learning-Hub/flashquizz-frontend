@@ -2,7 +2,7 @@ import { TextField } from "@cgi-learning-hub/ui";
 import { ChangeEvent, FC, KeyboardEvent, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { MAX_LENGTH_QUESTION } from "@/core/const";
+import { MAX_LENGTH_QUESTION } from "@/core/consts/const";
 import { EventKey } from "@/core/enum/eventKey";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 

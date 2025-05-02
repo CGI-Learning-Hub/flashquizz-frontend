@@ -3,7 +3,7 @@ import ClearIcon from "@mui/icons-material/Clear";
 import { FC } from "react";
 import { useTranslation } from "react-i18next";
 
-import { MAX_CHOICES_LENGTH, MAX_LENGTH_QUESTION, MIN_CHOICES_LENGTH } from "@/core/const";
+import { MAX_CHOICES_LENGTH, MAX_LENGTH_QUESTION, MIN_CHOICES_LENGTH } from "@/core/consts/const";
 import { isEnterPressed } from "@/core/utils";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 
@@ -42,9 +42,7 @@ export const MultipleChoice: FC = () => {
             fontSize=".9rem"
             marginRight={currentQuestion.choices.length > 2 ? "5.5rem" : "2rem"}
             color="grey.dark">
-            {nbCorrectAnswers > 1
-              ? t("flashquizz.slide.choice.right.label.many")
-              : t("flashquizz.slide.choice.right.label")}
+            {t("flashquizz.slide.choice.right.label")}
           </Typography>
         )}
       </Box>

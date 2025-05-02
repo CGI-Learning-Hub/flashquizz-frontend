@@ -1,6 +1,9 @@
 import { FC, createContext, useContext, useEffect, useMemo, useState } from "react";
+import { toast } from "react-toastify";
 
 import { QuestionType } from "@/core/enum/questionType";
+import { t } from "@/i18n";
+import { useDeleteQuestionMutation } from "@/services/api/questions";
 import { IQuestion } from "@/types/model/Question.model";
 
 import { useSlidesProvider } from "../SlidesProvider";
@@ -24,6 +27,7 @@ export const CurrentSlideProvider: FC<ICurrentSlideProviderProps> = ({ children 
   const { quizzId, questions, lastCreatedOrderNumRef, markQuestionForSelection, addSlideButtonRef } =
     useSlidesProvider();
   const [hasUploadFile, setHasUploadFile] = useState<boolean>(false);
+  const [deleteQuestion] = useDeleteQuestionMutation();
 
   const {
     currentQuestionInputs,
@@ -82,6 +86,25 @@ export const CurrentSlideProvider: FC<ICurrentSlideProviderProps> = ({ children 
     }
   }, [questions]);
 
+  const handleDeleteCurrentQuestion = async () => {
+    if (!currentQuestion) return;
+    try {
+      const response = await deleteQuestion({ quizzId: quizzId, questionId: currentQuestion.id.toString() });
+      if (response.error) {
+        throw new Error(t("flashquizz.notification.error.delete.quizz"));
+      }
+      toast.success(t("flashquizz.notification.success.delete.question"));
+      const questionAfterDelete =
+        questions.find(q => q.orderNum === currentQuestion.orderNum + 1) ??
+        questions.find(q => q.orderNum === currentQuestion.orderNum - 1) ??
+        null;
+      setCurrentQuestion(questionAfterDelete);
+    } catch (error) {
+      toast.error(t("flashquizz.notification.error.delete.question"));
+      console.error("erreur lors de la suppression", error);
+    }
+  };
+
   const value = useMemo<ICurrentSlideProviderContext>(
     () => ({
       currentQuestion,
@@ -104,6 +127,7 @@ export const CurrentSlideProvider: FC<ICurrentSlideProviderProps> = ({ children 
       setCurrentQuestion,
       hasUploadFile,
       setHasUploadFile,
+      handleDeleteCurrentQuestion,
     }),
     [currentQuestion, currentQuestionInputs, currentNewChoiceTitle, hasUploadFile],
   );

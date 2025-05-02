@@ -4,7 +4,7 @@ import { Radio, RadioGroup } from "@mui/material";
 import { FC } from "react";
 import { useTranslation } from "react-i18next";
 
-import { MAX_CHOICES_LENGTH, MAX_LENGTH_QUESTION, MIN_CHOICES_LENGTH } from "@/core/const";
+import { MAX_CHOICES_LENGTH, MAX_LENGTH_QUESTION, MIN_CHOICES_LENGTH } from "@/core/consts/const";
 import { isEnterPressed } from "@/core/utils";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 import { IChoice } from "@/types/model/Choice.model";

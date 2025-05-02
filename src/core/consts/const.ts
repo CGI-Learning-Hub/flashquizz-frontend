@@ -30,7 +30,11 @@ export const EXISTING_MEDIA: string = "existingMedia";
 export const FILE: keyof IQuestionInputs = "file";
 
 // Valeurs par défaut
-export const DEFAULT_TIME: string = "30";
+export const DEFAULT_TITLE = "";
+export const DEFAULT_TIME = 30;
+export const DEFAULT_POLL = false;
+export const DEFAULT_SCOREABLE = true;
+export const DEFAULT_QUESTION_TEXT = "";
 
 //Limit
 export const MAX_CHARACTERS_QUESTION_TEXT: number = 1700;
@@ -42,3 +46,6 @@ export const ONE = 1;
 export const COUNTDOWN_BEFORE_ANSWERS = 5;
 
 export const BAR_COLORS = ["#1ABC9C", "#2ECC71", "#3498DB", "#9B59B6", "#F1C40F", "#E67E22", "#E74C3C", "#34495E"];
+
+export const MAX_LINES_QUESTION_TEXT = 17;
+export const MAX_CHARACTERS_PER_LINE = 100;

@@ -1,6 +1,6 @@
 import { Theme } from "@cgi-learning-hub/ui";
 
-import { BAR_COLORS } from "@/core/const";
+import { BAR_COLORS } from "@/core/consts/const";
 
 export const colorMap: Record<string, string> = {
   A: BAR_COLORS[0],

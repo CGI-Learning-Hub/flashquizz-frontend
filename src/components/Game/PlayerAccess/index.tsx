@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 
 import { BackgroundSlide } from "@/components/SVG/BackgroundSlide";
 import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
-import { METATITLE } from "@/core/const";
+import { METATITLE } from "@/core/consts/const";
 import { FlashquizzColor } from "@/core/style/colors";
 
 import { IPlayerAccessProps } from "./types";

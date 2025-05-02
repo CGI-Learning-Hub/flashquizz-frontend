@@ -2,7 +2,7 @@ import { Box, Typography } from "@cgi-learning-hub/ui";
 import CheckCircleIcon from "@mui/icons-material/CheckCircleOutline";
 import { FC, useMemo } from "react";
 
-import { BAR_COLORS } from "@/core/const";
+import { BAR_COLORS } from "@/core/consts/const";
 
 import {
   ColorBlocksSection,
