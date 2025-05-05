@@ -20,7 +20,7 @@ export const QuizzView: FC = () => {
   const [sidebarOpen, setSidebarOpen] = useState<boolean>(false);
   const { tabs, handleTab } = useTabsProvider();
   const { currentQuestion } = useCurrentSlideProvider();
-  const route = useRouter();
+  const router = useRouter();
   const params = useParams();
   const { refetch } = useQuizzProvider();
   const { data: quizz } = useGetOneQuizzQuery(params.quizzId as string, {
@@ -39,7 +39,16 @@ export const QuizzView: FC = () => {
   const handleClick = () => {
     handleTab(tabs[0]);
     void refetch();
-    route.push("/");
+    router.push("/");
+  };
+
+  const handlePresentationClick = () => {
+    router.push("/game");
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch((error: unknown) => {
+        console.error("Erreur plein écran:", error);
+      });
+    }
   };
 
   return (
@@ -49,7 +58,7 @@ export const QuizzView: FC = () => {
         onMenuClick={handleMenuClick}
         onHandleClick={handleClick}
         isVisibleButton={true}
-        onActionClick={() => {}}
+        onActionClick={handlePresentationClick}
         buttonText={"flashquizz.presentation"}
         separatorIcon={<KeyboardArrowRightIcon sx={{ fontSize: " 2rem", color: theme => theme.palette.grey.main }} />}
         buttonIcon={<PlayCircleIcon sx={{ mr: 1 }} />}
