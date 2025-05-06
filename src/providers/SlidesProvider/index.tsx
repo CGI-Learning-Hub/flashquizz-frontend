@@ -15,7 +15,7 @@ export const useSlidesProvider = () => {
   const context = useContext(SlidesProviderContext);
 
   if (!context) {
-    throw new Error("useSlidesProvider must be used withtin a SlidesProvider");
+    throw new Error("useSlidesProvider must be used within a SlidesProvider");
   }
 
   return context;

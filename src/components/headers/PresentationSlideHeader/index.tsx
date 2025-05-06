@@ -13,13 +13,14 @@ export const PresentationSlideHeader: FC<IPresentationSlideHeaderProps> = ({
   headerTextFontSize,
   middleText,
   middleTextFontSize = 18,
+  slidePadding,
 }) => {
   const { t } = useTranslation();
   // const { members } = useGameProvider(); // TODO a implementer quand la game sera mise en place
 
   return (
     <Box sx={headerWrapperStyle}>
-      <LeftContent hasMiddleText={!!middleText}>
+      <LeftContent hasMiddleText={!!middleText} gap={slidePadding}>
         <Box width={logoSize} height={logoSize}>
           <FlashQuizzLogo width={logoSize} height={logoSize} />
         </Box>

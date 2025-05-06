@@ -1,21 +1,19 @@
 import { Box, Button, Typography } from "@cgi-learning-hub/ui";
 import PlayCircleFilledIcon from "@mui/icons-material/PlayCircleFilledOutlined";
-import { FC, useRef } from "react";
+import { FC } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Classement } from "@/components/Classement";
 import { ScaledButtonContainer } from "@/components/slides/PresentationResultsSlide/style";
 import { PresentationSlide } from "@/components/slides/PresentationSlide";
-
-import { useTransformedSizes } from "./useTransformedSizes";
+import { useSlideSize } from "@/providers/SlideSizeProvider";
 
 export const PresentationClassementSlide: FC = () => {
-  const parentSlideRef = useRef<HTMLDivElement>(null);
   const { t } = useTranslation();
   const {
     textFontSize,
-    titleFontSize,
-    slidePadding,
+    middleTextFontSize,
+    slideMinPadding,
     scale,
     podiumTextFontSize,
     podiumHeight,
@@ -29,18 +27,17 @@ export const PresentationClassementSlide: FC = () => {
     listItemBorderRadius,
     podiumBorderLeftSize,
     listItemGap,
-  } = useTransformedSizes(parentSlideRef);
+  } = useSlideSize();
 
   return (
     <PresentationSlide
-      ref={parentSlideRef}
       header={true}
       middleText={t("flashquizz.slide.presentation.classement.title")}
-      middleTextFontSize={titleFontSize}>
+      middleTextFontSize={middleTextFontSize}>
       <Typography
         fontSize={textFontSize * 0.8}
         position="absolute"
-        top={slidePadding}
+        top={slideMinPadding}
         left="0"
         textAlign="center"
         color="text.secondary">

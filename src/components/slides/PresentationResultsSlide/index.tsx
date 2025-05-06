@@ -1,18 +1,18 @@
 import { Box, Button, Typography } from "@cgi-learning-hub/ui";
 import StarIcon from "@mui/icons-material/Star";
-import { FC, useRef } from "react";
+import { FC } from "react";
 import { useTranslation } from "react-i18next";
 
 import { QuestionIcon } from "@/components/QuestionIcon";
 import { ResultsGraph } from "@/components/ResultsGraph";
 import { IResultOption } from "@/components/ResultsGraph/types";
-import { useTransformedSizes } from "@/components/slides/PresentationResultsSlide/useTransformedSizes";
 import { PresentationSlide } from "@/components/slides/PresentationSlide";
+import { useSlideSize } from "@/providers/SlideSizeProvider";
 
 import { QuestionIconContainer, slideContentBoxStyle } from "../Slide/style";
 import {
+  HeaderWrapper,
   ScaledButtonContainer,
-  slideHeaderBoxStyle,
   slideHeaderPlayerStyle,
   slideHeaderTitleStyle,
   slideResponsesCountStyle,
@@ -35,7 +35,6 @@ const sampleDataList: IResultOption[] = [
 
 export const PresentationResultsSlide: FC<IPresentationResultsSlideProps> = ({ question }) => {
   const { t } = useTranslation();
-  const parentSlideRef = useRef<HTMLDivElement>(null);
   const {
     questionIconSize,
     textFontSize,
@@ -49,25 +48,25 @@ export const PresentationResultsSlide: FC<IPresentationResultsSlideProps> = ({ q
     graphIconSize,
     graphDividerWidth,
     graphDividerMargin,
-  } = useTransformedSizes(parentSlideRef);
+  } = useSlideSize();
 
   return (
-    <PresentationSlide ref={parentSlideRef} header={false}>
+    <PresentationSlide header={false}>
       <Box
         display="flex"
         justifyContent="space-between"
-        alignItems="center"
+        alignItems="start"
         width="100%"
         height="auto"
         sx={{ overflow: "hidden" }}>
-        <Box sx={slideHeaderBoxStyle}>
+        <HeaderWrapper gap={slideMinPadding}>
           <QuestionIconContainer iconSize={questionIconSize} sx={{ flexShrink: 0 }}>
             <QuestionIcon width="100%" height="100%" questionType={question.type} color="secondary" />
           </QuestionIconContainer>
           <Typography variant="h1" fontSize={titleFontSize} color="secondary" sx={slideHeaderTitleStyle} noWrap>
             {question.title.slice(0, 60)}
           </Typography>
-        </Box>
+        </HeaderWrapper>
         <Box sx={slideHeaderPlayerStyle}>
           <Typography fontSize={headerTextFontSize} color="text.secondary" noWrap>
             {`${t("flashquizz.game.players")} : ${Math.floor(Math.random() * 30) + 1}`}

@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 
 import { Slide } from "@/components/slides/Slide";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
+import { SlideSizeProvider } from "@/providers/SlideSizeProvider";
 
 import { SlidePreviewItem } from "./style";
 import { ISortableQuestionItemProps } from "./types";
@@ -53,11 +54,13 @@ export const SortableQuestionItem: FC<ISortableQuestionItemProps> = ({
           setCurrentQuestion(question);
           handleSidebarClose?.();
         }}>
-        <Slide
-          question={question.id === currentQuestion?.id ? currentQuestion : question}
-          currentQuestionInputs={currentQuestionInputs}
-          isPreview
-        />
+        <SlideSizeProvider id="slide-preview" isPreview>
+          <Slide
+            question={question.id === currentQuestion?.id ? currentQuestion : question}
+            currentQuestionInputs={currentQuestionInputs}
+            isPreview
+          />
+        </SlideSizeProvider>
       </SlidePreviewItem>
     </Box>
   );

@@ -2,17 +2,17 @@ import { Box, SxProps, styled } from "@cgi-learning-hub/ui";
 
 export const headerWrapperStyle: SxProps = {
   display: "flex",
-  alignItems: "center",
+  alignItems: "start",
   width: "100%",
   justifyContent: "space-between",
 };
 
 export const LeftContent = styled(Box, {
-  shouldForwardProp: prop => prop !== "hasMiddleText",
-})<{ hasMiddleText: boolean }>(({ hasMiddleText }) => ({
+  shouldForwardProp: prop => prop !== "hasMiddleText" && prop !== "gap",
+})<{ hasMiddleText: boolean; gap: number }>(({ hasMiddleText, gap }) => ({
   display: "flex",
   alignItems: "center",
-  gap: "2%",
+  gap: gap,
   minWidth: 0,
   flex: 1,
   ...(hasMiddleText && {

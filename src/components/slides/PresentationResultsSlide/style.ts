@@ -1,6 +1,8 @@
 import { Box, SxProps, styled } from "@cgi-learning-hub/ui";
 
-export const slideHeaderBoxStyle: SxProps = {
+export const HeaderWrapper = styled(Box, {
+  shouldForwardProp: prop => prop !== "gap",
+})<{ gap: number }>(({ gap }) => ({
   display: "flex",
   flexDirection: "row",
   alignItems: "center",
@@ -10,8 +12,8 @@ export const slideHeaderBoxStyle: SxProps = {
   minWidth: 0,
   overflow: "hidden",
   width: "65%",
-  gap: "2%",
-};
+  gap: gap,
+}));
 
 export const slideHeaderTitleStyle: SxProps = {
   maxWidth: "100%",

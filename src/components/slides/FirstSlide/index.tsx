@@ -1,6 +1,6 @@
 import { Box, Button, EllipsisWithTooltip, Stack, Typography } from "@cgi-learning-hub/ui";
 import PlayCircleOutlineIcon from "@mui/icons-material/PlayCircleOutline";
-import { FC, useMemo, useRef, useState } from "react";
+import { FC, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import QRCode from "react-qr-code";
 
@@ -9,23 +9,22 @@ import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
 import { METATITLE } from "@/core/consts/const";
 import { columnBoxStyle } from "@/core/style/boxStyles";
 import { FlashquizzColor } from "@/core/style/colors";
+import { useSlideSize } from "@/providers/SlideSizeProvider";
 import { generateCodeRandom } from "@/utils/generateCodeRandom";
 
 import { CodeWrapper, PaperStyled, TitleWrapper } from "./style";
 import { IFirstSlideProps } from "./types";
-import { useTransformedSizes } from "./useTransformedSizes";
 
 export const FirstSlide: FC<IFirstSlideProps> = ({ title, isPreview = false, isPresentation = false }) => {
   const { t } = useTranslation();
-  const parentSlideRef = useRef<HTMLDivElement>(null);
-  const [isFullWidth, setIsFullWidth] = useState<boolean>(true);
   const {
-    slidePadding,
-    logoSize,
-    flashQuizzFontSize,
-    quizzFontSize,
-    quizzWidth,
-    quizzPadding,
+    isFullWidth,
+    slideMaxPadding,
+    firstSlideLogoSize,
+    firstSlideTitleFontSize,
+    firstSlideHeaderFontSize,
+    firstSlideTitleWidth,
+    firstSlidePadding,
     codeWrapperWidth,
     codeWrapperHeight,
     codeWrapperPadding,
@@ -33,10 +32,10 @@ export const FirstSlide: FC<IFirstSlideProps> = ({ title, isPreview = false, isP
     codeWrapperCodeFontSize,
     codeWrapperTextFontSize,
     codeWrapperUrlFontSize,
-    textInfoFontSize,
-    qrCodeSize,
-    buttonIconSize,
-  } = useTransformedSizes(parentSlideRef, setIsFullWidth, isPreview);
+    firstSlideTextInfoFontSize,
+    firstSlideQrCodeSize,
+    firstSlideIconButtonSize,
+  } = useSlideSize();
 
   const codeNumber = useMemo(() => generateCodeRandom(), []);
 
@@ -47,25 +46,25 @@ export const FirstSlide: FC<IFirstSlideProps> = ({ title, isPreview = false, isP
   const qrCodeValue = window.location.hostname;
 
   return (
-    <Box width="100%" height="100%" ref={parentSlideRef} position="relative">
-      <PaperStyled elevation={4} isFullWidth={isFullWidth} padding={slidePadding}>
+    <Box width="100%" height="100%" position="relative">
+      <PaperStyled elevation={4} isFullWidth={isFullWidth} padding={slideMaxPadding}>
         <Box sx={{ ...columnBoxStyle, justifyContent: "space-between" }}>
           <Box display="flex">
-            <Stack width={logoSize} height={logoSize}>
+            <Stack width={firstSlideLogoSize} height={firstSlideLogoSize}>
               <FlashQuizzLogo />
             </Stack>
             <Stack display="flex" flexDirection="column" justifyContent="flex-end">
-              <Typography component="h2" fontSize={flashQuizzFontSize} color={FlashquizzColor.DEFAULT}>
+              <Typography component="h2" fontSize={firstSlideTitleFontSize} color={FlashquizzColor.DEFAULT}>
                 {METATITLE}
               </Typography>
             </Stack>
           </Box>
-          <TitleWrapper width={quizzWidth} paddingLeft={quizzPadding}>
+          <TitleWrapper width={firstSlideTitleWidth} paddingLeft={firstSlidePadding}>
             <EllipsisWithTooltip
               typographyProps={{
                 whiteSpace: "wrap",
                 lineHeight: "1.1",
-                fontSize: quizzFontSize,
+                fontSize: firstSlideHeaderFontSize,
                 display: "-webkit-box",
                 sx: {
                   display: "-webkit-box",
@@ -102,7 +101,7 @@ export const FirstSlide: FC<IFirstSlideProps> = ({ title, isPreview = false, isP
                 {qrCodeValue}
               </Typography>
               {!isPreview && (
-                <Box width={qrCodeSize} height={qrCodeSize} marginInline="1rem">
+                <Box width={firstSlideQrCodeSize} height={firstSlideQrCodeSize} marginInline="1rem">
                   <QRCode style={{ height: "auto", maxWidth: "100%", width: "100%" }} value={qrCodeValue} />
                 </Box>
               )}
@@ -114,7 +113,9 @@ export const FirstSlide: FC<IFirstSlideProps> = ({ title, isPreview = false, isP
                 color="primary"
                 onClick={handleClick}
                 variant="contained"
-                startIcon={<PlayCircleOutlineIcon sx={{ width: buttonIconSize, height: buttonIconSize }} />}
+                startIcon={
+                  <PlayCircleOutlineIcon sx={{ width: firstSlideIconButtonSize, height: firstSlideIconButtonSize }} />
+                }
                 sx={{ fontSize: codeWrapperUrlFontSize }}>
                 {t("flashquizz.game.start.quizz")}
               </Button>
@@ -126,7 +127,7 @@ export const FirstSlide: FC<IFirstSlideProps> = ({ title, isPreview = false, isP
           ) : (
             <Box width="50%">
               {!isPreview && (
-                <Typography fontStyle="italic" fontSize={textInfoFontSize}>
+                <Typography fontStyle="italic" fontSize={firstSlideTextInfoFontSize}>
                   {t("flashquizz.first.slide.text")}
                 </Typography>
               )}

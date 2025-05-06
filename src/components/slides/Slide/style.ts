@@ -37,13 +37,15 @@ export const fileStyle: SxProps = {
   alignItems: "center",
 };
 
-export const slideHeaderBoxStyle: SxProps = {
+export const HeaderWrapper = styled(Box, {
+  shouldForwardProp: prop => prop !== "gap",
+})<{ gap: number }>(({ gap }) => ({
   display: "flex",
-  gap: "2%",
+  gap: gap,
   flexDirection: "row",
   alignItems: "center",
   height: "fit-content",
-};
+}));
 
 export const slideQuestionBoxStyle: SxProps = {
   display: "flex",

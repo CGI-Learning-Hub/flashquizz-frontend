@@ -6,6 +6,7 @@ import { EditSlideQuestion } from "@/components/slides/EditSlideQuestion";
 import { FirstSlide } from "@/components/slides/FirstSlide";
 import { QuestionType } from "@/core/enum/questionType";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
+import { SlideSizeProvider } from "@/providers/SlideSizeProvider";
 
 import { firstSlideStyle } from "./style";
 import { ISlideContainerProps } from "./types";
@@ -16,7 +17,9 @@ export const SlideContainer: FC<ISlideContainerProps> = ({ title }) => {
   if (!currentQuestion) {
     return (
       <Box sx={firstSlideStyle}>
-        <FirstSlide title={title} />
+        <SlideSizeProvider id="first-slide">
+          <FirstSlide title={title} />
+        </SlideSizeProvider>
       </Box>
     );
   }

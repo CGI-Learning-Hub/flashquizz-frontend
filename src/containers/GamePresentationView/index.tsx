@@ -14,6 +14,7 @@ import { PresentationWaitingSlide } from "@/components/slides/PresentationWaitin
 import { Slide } from "@/components/slides/Slide";
 import { useEnvironment } from "@/providers/EnvironmentProvider";
 import { useGameProvider } from "@/providers/GameProvider";
+import { SlideSizeProvider } from "@/providers/SlideSizeProvider";
 
 import { GameState } from "./enums";
 
@@ -96,7 +97,7 @@ export const GamePresentationView: FC = () => {
         buttonIcon={<LogoutIcon />}
       />
       <Box height="100%" width="auto" maxWidth="100%" sx={{ aspectRatio: "16/9" }} position="relative">
-        {slideMap[gameState]}
+        <SlideSizeProvider id="game-presentation">{slideMap[gameState]}</SlideSizeProvider>
       </Box>
     </Box>
   );
