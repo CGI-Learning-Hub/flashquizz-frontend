@@ -8,6 +8,7 @@ import { Theme } from "@/core/types";
 import { ClientLayout } from "@/layouts/ClientLayout";
 import { EnvironmentWrapper } from "@/providers/EnvironmentProvider/EnvironmentWrapper";
 import { IEnvironment } from "@/providers/EnvironmentProvider/types";
+import { GameProvider } from "@/providers/GameProvider";
 import { Session } from "@/types";
 import { getPlatformInfos } from "@/utils/getPlatformInfos";
 
@@ -46,9 +47,12 @@ export default async function RootLayout({
   return (
     <html>
       <body>
-        <EnvironmentWrapper environment={environment}>
-          <ClientLayout session={session}>{children}</ClientLayout>
-        </EnvironmentWrapper>
+        {/* ce provider est mis ici provisoirement pour tester la game */}
+        <GameProvider>
+          <EnvironmentWrapper environment={environment}>
+            <ClientLayout session={session}>{children}</ClientLayout>
+          </EnvironmentWrapper>
+        </GameProvider>
       </body>
     </html>
   );

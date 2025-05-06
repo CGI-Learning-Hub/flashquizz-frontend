@@ -88,7 +88,7 @@ export const Slide: FC<SlideProps> = ({ question, currentQuestionInputs, isPrevi
             )}
             {!isPreview && !isPresentationQuestion && (
               <Typography fontSize={questionFontSize * 0.7} color="primary.main">
-                {t("flashquizz.slide.presentation.responses", { nbResponses: 0, nbMaxResponses: 5 })}
+                {t("flashquizz.slide.presentation.responses", { nbResponses: 3, nbMaxResponses: 5 })}
               </Typography>
             )}
           </Box>

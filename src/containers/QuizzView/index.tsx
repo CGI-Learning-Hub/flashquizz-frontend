@@ -10,7 +10,9 @@ import { QuestionTypeContainer } from "@/containers/QuestionTypeContainer";
 import { Sidebar } from "@/containers/Sidebar";
 import { SlideContainer } from "@/containers/SlideContainer";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
+import { useGameProvider } from "@/providers/GameProvider";
 import { useQuizzProvider } from "@/providers/QuizzProvider";
+import { useSlidesProvider } from "@/providers/SlidesProvider";
 import { useTabsProvider } from "@/providers/TabsProvider";
 import { useGetOneQuizzQuery } from "@/services/api/quizz.service";
 
@@ -20,6 +22,8 @@ export const QuizzView: FC = () => {
   const [sidebarOpen, setSidebarOpen] = useState<boolean>(false);
   const { tabs, handleTab } = useTabsProvider();
   const { currentQuestion } = useCurrentSlideProvider();
+  const { questions, quizzId } = useSlidesProvider();
+  const { setQuestions, setQuizzId } = useGameProvider();
   const router = useRouter();
   const params = useParams();
   const { refetch } = useQuizzProvider();
@@ -43,12 +47,9 @@ export const QuizzView: FC = () => {
   };
 
   const handlePresentationClick = () => {
+    setQuestions(questions.sort((a, b) => a.orderNum - b.orderNum));
+    setQuizzId(quizzId);
     router.push("/game");
-    if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen().catch((error: unknown) => {
-        console.error("Erreur plein écran:", error);
-      });
-    }
   };
 
   return (

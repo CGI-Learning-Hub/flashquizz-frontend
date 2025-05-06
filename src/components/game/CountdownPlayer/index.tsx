@@ -3,7 +3,7 @@ import { FC } from "react";
 
 import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
 
-import { FlashQuizzLogoStyle, containerCountDownPageStyle, containerStyle, countStyle, titleQuizStyle } from "./style";
+import { containerCountDownPageStyle, containerStyle, countStyle, flashQuizzLogoStyle, titleQuizStyle } from "./style";
 import { ICountDownViewProps } from "./types";
 
 export const CountdownPlayer: FC<ICountDownViewProps> = ({ isMobile, count }) => {
@@ -11,8 +11,8 @@ export const CountdownPlayer: FC<ICountDownViewProps> = ({ isMobile, count }) =>
     <>
       <Box sx={containerCountDownPageStyle}>
         <Box display="flex" justifyContent="space-between">
-          <Stack sx={FlashQuizzLogoStyle} order={isMobile ? 0 : 1}>
-            <FlashQuizzLogo color="white" />
+          <Stack sx={flashQuizzLogoStyle} order={isMobile ? 0 : 1}>
+            <FlashQuizzLogo color="common.white" />
           </Stack>
           {!isMobile && (
             <Typography sx={titleQuizStyle} color="common.white">

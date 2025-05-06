@@ -10,7 +10,7 @@ export const containerCountDownPageStyle: SxProps = {
   padding: "2.5%",
 };
 
-export const FlashQuizzLogoStyle: SxProps = {
+export const flashQuizzLogoStyle: SxProps = {
   height: "clamp(2.5rem,3vw,10rem)",
 };
 

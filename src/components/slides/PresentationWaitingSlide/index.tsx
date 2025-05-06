@@ -8,7 +8,11 @@ import { PresentationSlide } from "@/components/slides/PresentationSlide";
 import { IPresentationWaitingSlideProps } from "@/components/slides/PresentationWaitingSlide/types";
 import { useTransformedSizes } from "@/components/slides/PresentationWaitingSlide/useTransformedSizes";
 
-export const PresentationWaitingSlide: FC<IPresentationWaitingSlideProps> = ({ title, timerDuration = 5 }) => {
+export const PresentationWaitingSlide: FC<IPresentationWaitingSlideProps> = ({
+  title,
+  timerDuration = 5,
+  handleEndTimer,
+}) => {
   const theme = useTheme();
   const { t } = useTranslation();
   const parentSlideRef = useRef<HTMLDivElement>(null);
@@ -46,7 +50,7 @@ export const PresentationWaitingSlide: FC<IPresentationWaitingSlideProps> = ({ t
           strokeWidth={timerStrokeWidth}
           fontSize={0}
           color={theme.palette.primary.main as ColorFormat}
-          onComplete={() => {}}
+          onComplete={handleEndTimer}
           showContent={false}
         />
       </Box>

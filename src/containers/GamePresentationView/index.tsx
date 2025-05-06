@@ -1,67 +1,102 @@
 import { Box } from "@cgi-learning-hub/ui";
 import LogoutIcon from "@mui/icons-material/Logout";
-import { FC } from "react";
+import { useRouter } from "next/navigation";
+import { FC, ReactNode, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { GamePresentationHeader } from "@/components/headers/GamePresentationHeader";
 import { FirstSlide } from "@/components/slides/FirstSlide";
+import { PresentationClassementSlide } from "@/components/slides/PresentationClassementSlide";
 import { PresentationEndSlide } from "@/components/slides/PresentationEndSlide";
-// import { PresentationClassementSlide } from "@/components/slides/PresentationClassementSlide";
-// import { PresentationResultsSlide } from "@/components/slides/PresentationResultsSlide";
-// import { PresentationStartSlide } from "@/components/slides/PresentationStartSlide";
-// import { PresentationWaitingSlide } from "@/components/slides/PresentationWaitingSlide";
-// import { Slide } from "@/components/slides/Slide";
-// import { PresentationQuestionSlide } from "@/components/slides/PresentationQuestionSlide";
-// import { QuestionType } from "@/core/enum/questionType";
-// import { useEnvironment } from "@/providers/EnvironmentProvider";
+import { PresentationResultsSlide } from "@/components/slides/PresentationResultsSlide";
+import { PresentationStartSlide } from "@/components/slides/PresentationStartSlide";
+import { PresentationWaitingSlide } from "@/components/slides/PresentationWaitingSlide";
+import { Slide } from "@/components/slides/Slide";
+import { useEnvironment } from "@/providers/EnvironmentProvider";
 import { useGameProvider } from "@/providers/GameProvider";
+
+import { GameState } from "./enums";
 
 export const GamePresentationView: FC = () => {
   const { t } = useTranslation();
-  // const environment = useEnvironment();
-  const { isStarted } = useGameProvider();
+  const { questions, quizzId, currentQuestion, setCurrentQuestion } = useGameProvider();
+  const environment = useEnvironment();
+  const route = useRouter();
 
-  // ! QUESTION
-  // const mockQuestion = {
-  //   id: 5,
-  //   type: QuestionType.MULTIPLE,
-  //   orderNum: 5,
-  //   title: "Question Culture Générale",
-  //   time: 30,
-  //   poll: false,
-  //   scoreable: true,
-  //   questionText: "Quel est la couleur du petit dinosaure",
-  //   mediaFile: null,
-  //   mediaLink: null,
-  //   mediaType: null,
-  //   choices: [],
-  //   completeMediaType: null,
-  // };
+  const [gameState, setGameState] = useState<GameState>(GameState.FIRST);
+
+  const handleTimerEnd = () => {
+    setGameState(GameState.STARTED);
+  };
+
+  const slideMap: Record<GameState, ReactNode> = {
+    [GameState.FIRST]: <FirstSlide title="Le titre de mon quizz" isPresentation />,
+    [GameState.WAITING]: (
+      <PresentationWaitingSlide
+        title="Le quizz va démarrer..."
+        timerDuration={parseInt(environment.transitionTime)}
+        handleEndTimer={handleTimerEnd}
+      />
+    ),
+    [GameState.STARTED]: <PresentationStartSlide question={currentQuestion} />,
+    [GameState.QUESTION]: (
+      <Box width="100%" height="auto" sx={{ aspectRatio: "16/9" }} position="relative">
+        <Slide question={currentQuestion} />
+      </Box>
+    ),
+    [GameState.RESULTS]: <PresentationResultsSlide question={currentQuestion} />,
+    [GameState.CLASSMENT]: <PresentationClassementSlide />,
+    [GameState.ENDED]: <PresentationEndSlide />,
+  };
+
+  // TODELETE AFTER TESTING
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "ArrowLeft") {
+        if (gameState === GameState.STARTED && currentQuestion.orderNum > 1) {
+          setCurrentQuestion(questions[currentQuestion.orderNum - 2]);
+          setGameState(GameState.CLASSMENT);
+          return;
+        }
+        if (gameState > GameState.FIRST) {
+          setGameState(prevState => prevState - 1);
+          return;
+        }
+      }
+      if (event.key === "ArrowRight") {
+        if (gameState === GameState.CLASSMENT && currentQuestion.orderNum < questions.length) {
+          setCurrentQuestion(questions[currentQuestion.orderNum]);
+          setGameState(GameState.STARTED);
+          return;
+        }
+        if (gameState < GameState.ENDED) {
+          setGameState(prevState => prevState + 1);
+          return;
+        }
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [gameState]);
+
+  const handleLeaveGame = () => {
+    setGameState(GameState.FIRST);
+    route.push(questions.length ? `/quizzes/${quizzId}` : "/");
+  };
 
   return (
     <Box height="100%" display="flex" flexDirection="column" alignItems="center">
       <GamePresentationHeader
-        handleClick={() => {}}
+        handleClick={handleLeaveGame}
         buttonText={t("flashquizz.game.stop.presentation")}
         buttonIcon={<LogoutIcon />}
       />
       <Box height="100%" width="auto" maxWidth="100%" sx={{ aspectRatio: "16/9" }} position="relative">
-        {!isStarted && <FirstSlide title="Le titre de mon quizz" isPresentation />}
-        {/* {isStarted && (
-          <PresentationWaitingSlide
-            title="Le quizz va démarrer..."
-            timerDuration={parseInt(environment.transitionTime)}
-          />
-        )} */}
-        {/* {isStarted && <PresentationStartSlide />} */}
-        {/* {isStarted && (
-          <Box width="100%" height="auto" sx={{ aspectRatio: "16/9" }} position="relative">
-            <Slide question={mockQuestion} />
-          </Box>
-        )} */}
-        {/* {isStarted && <PresentationResultsSlide question={mockQuestion} />} */}
-        {/* {isStarted && <PresentationClassementSlide />} */}
-        {isStarted && <PresentationEndSlide />}
+        {slideMap[gameState]}
       </Box>
     </Box>
   );

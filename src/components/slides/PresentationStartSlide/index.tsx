@@ -5,11 +5,11 @@ import { useTranslation } from "react-i18next";
 import { QuestionIcon } from "@/components/QuestionIcon";
 import { PresentationSlide } from "@/components/slides/PresentationSlide";
 import { useTransformedSizes } from "@/components/slides/PresentationStartSlide/useTransformedSizes";
-import { QuestionType } from "@/core/enum/questionType";
 
 import { QuestionIconContainer } from "../Slide/style";
+import { IPresentationStartSlideProps } from "./types";
 
-export const PresentationStartSlide: FC = () => {
+export const PresentationStartSlide: FC<IPresentationStartSlideProps> = ({ question }) => {
   const { t } = useTranslation();
   const parentSlideRef = useRef<HTMLDivElement>(null);
   const { questionIconSize, textFontSize, slidePadding } = useTransformedSizes(parentSlideRef);
@@ -23,17 +23,14 @@ export const PresentationStartSlide: FC = () => {
         <Box display="flex" alignItems="center" flexDirection="column" gap={slidePadding * 0.1}>
           <Box display="flex" alignItems="center" gap=".5rem">
             <QuestionIconContainer iconSize={questionIconSize}>
-              {/* TODO A CHANGER AVEC LA QUESTION */}
-              <QuestionIcon width="100%" height="100%" questionType={QuestionType.MULTIPLE} color="secondary" />
+              <QuestionIcon width="100%" height="100%" questionType={question.type} color="secondary" />
             </QuestionIconContainer>
-            {/* TODO A CHANGER AVEC LA QUESTION */}
             <Typography fontSize={textFontSize} color="secondary.main">
-              {"Question Culture Générale"}
+              {question.title}
             </Typography>
           </Box>
-          {/* TODO A CHANGER AVEC LA QUESTION */}
           <Typography fontSize={textFontSize} color="text.secondary">
-            {t("flashquizz.game.questions.count", { questionsCount: 1, maxQuestions: 5 })}
+            {t("flashquizz.game.questions.count", { questionsCount: question.orderNum, maxQuestions: 5 })}
           </Typography>
         </Box>
         <Box />

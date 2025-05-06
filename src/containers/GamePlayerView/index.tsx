@@ -2,12 +2,12 @@ import { Box, Typography, useMediaQuery } from "@cgi-learning-hub/ui";
 import { FC, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { AnswersDisplay } from "@/components/Game/AnswersDisplay";
-import { BeforeEachQuestion } from "@/components/Game/BeforeEachQuestion";
-import { CountdownPlayer } from "@/components/Game/CountdownPlayer";
-import { PlayerAccess } from "@/components/Game/PlayerAccess";
-import { PlayerPseudo } from "@/components/Game/PlayerPseudo";
-import { SingleQuestionDisplay } from "@/components/Game/SingleQuestionDisplay";
+import { AnswersDisplay } from "@/components/game/AnswersDisplay";
+import { BeforeEachQuestion } from "@/components/game/BeforeEachQuestion";
+import { CountdownPlayer } from "@/components/game/CountdownPlayer";
+import { PlayerAccess } from "@/components/game/PlayerAccess";
+import { PlayerPseudo } from "@/components/game/PlayerPseudo";
+import { SingleQuestionDisplay } from "@/components/game/SingleQuestionDisplay";
 import { HeaderPlayer } from "@/components/headers/HeaderPlayer";
 import { GameLogoutModal } from "@/components/modals/GameLogoutModal";
 import { QuestionType } from "@/core/enum/questionType";
