@@ -13,36 +13,14 @@ import { DisplaySelectedChoices } from "../DisplaySelectedChoices";
 import { containerAnswerDisplayStyle, titleQuestionAnswerStyle } from "./style";
 import { IAnswersDisplayProps } from "./types";
 
-const multipleChoiceAnswers: IChoice[] = [
-  { id: 1, title: "Direction générale de l'administration et de la fonction publique", isCorrect: true },
-  { id: 2, title: "Délégation Générale de l'Agriculture Française Planifiée", isCorrect: false },
-  { id: 3, title: "Direction générale des finances publiques", isCorrect: false },
-  { id: 4, title: "Direction générale de l'aviation et des forces de protection publique", isCorrect: false },
-  { id: 5, title: "Délégation Générale des Affaires Françaises du Pétrole", isCorrect: false },
-  {
-    id: 6,
-    title:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam et fringilla sem, sit amet egestas purus. Sed ullamcorper faucibus cras amet..",
-    isCorrect: false,
-  },
-  { id: 7, title: "Délégation Générale des Affaires Françaises du Pétrole .........", isCorrect: false },
-  { id: 8, title: "Direction générale des forces publiques", isCorrect: false },
-];
-/*const answerBolean: IChoice[] = [
-  { id: 1, title: "Vrai", isCorrect: false },
-  { id: 2, title: "Faux", isCorrect: true },
-];*/
-
-export const AnswersDisplay: FC<IAnswersDisplayProps> = ({ logout, titleQuiz }) => {
+export const AnswersDisplay: FC<IAnswersDisplayProps> = ({ question, logout, titleQuiz, onTimerFinished }) => {
   const { t } = useTranslation();
   const theme = useTheme();
-  const [questionType] = useState<QuestionType>(QuestionType.MULTIPLE);
-  const [choices] = useState<IChoice[]>(multipleChoiceAnswers);
+  const [questionType] = useState<QuestionType>(question.type);
+  const [choices] = useState<IChoice[]>(question.choices);
   const [selectedChoices, setSelectedChoices] = useState<IChoice[]>([]);
   const [isValidated, setIsValidated] = useState<boolean>(false);
-  /*setIsValidated quand la réponse est validée choix sélectionné ou plusieurs choix sélectionnés  */
   const [isTimerFinished, setIsTimerFinished] = useState<boolean>(false);
-  /*setIsFinished quand le timer est terminé ou  que tout le monde à répondu ou que le présentateur à cloturer la réponse*/
   const isMobile = useMediaQuery("(max-width: 576px)");
   const [countdown, setCountdown] = useState(3);
   const [showDisplaySelectedChoices, setShowDisplaySelctedChoices] = useState<boolean>(false);
@@ -57,8 +35,25 @@ export const AnswersDisplay: FC<IAnswersDisplayProps> = ({ logout, titleQuiz }) 
       };
     } else if (countdown === 0 && isValidated) {
       setShowDisplaySelctedChoices(true);
+      const timer = setTimeout(() => {}, 3000);
+      return () => {
+        clearTimeout(timer);
+      };
     }
   }, [countdown, isValidated]);
+
+  useEffect(() => {
+    if (isTimerFinished) {
+      setShowDisplaySelctedChoices(true);
+      const timer = setTimeout(() => {
+        onTimerFinished();
+      }, 3000); // Utilisation du temps configurable
+
+      return () => {
+        clearTimeout(timer);
+      };
+    }
+  }, [isTimerFinished, onTimerFinished]);
 
   const handleChoiceClick = (choiceId: number) => {
     if (isValidated) return;
@@ -86,9 +81,8 @@ export const AnswersDisplay: FC<IAnswersDisplayProps> = ({ logout, titleQuiz }) 
     setIsTimerFinished(true);
   };
 
-  const circleTimer = 30;
   return (
-    <HeaderPlayer handleLogout={logout} titleQuiz={titleQuiz} isMobile={isMobile} timer={circleTimer}>
+    <HeaderPlayer handleLogout={logout} titleQuiz={titleQuiz} isMobile={isMobile} timer={question.time}>
       <Box sx={containerAnswerDisplayStyle}>
         <Box display="flex" justifyContent="space-between" alignItems="center">
           <Typography sx={titleQuestionAnswerStyle}>{"Qui a découvert l'Amérique ?"}</Typography>
@@ -102,7 +96,7 @@ export const AnswersDisplay: FC<IAnswersDisplayProps> = ({ logout, titleQuiz }) 
                 size={70}
                 strokeWidth={4}
                 fontSize={18}
-                duration={circleTimer} //TODO remplacer par question.time
+                duration={question.time} //TODO remplacer par question.time
                 onComplete={handleTimerFinish}
                 color={theme.palette.primary.main as ColorFormat}
                 finishedText={t("flashquizz.game.players.answer.countdown.finished")}

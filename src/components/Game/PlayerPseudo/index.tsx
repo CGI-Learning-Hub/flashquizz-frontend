@@ -1,7 +1,6 @@
-import { Box, Button, ColorPicker, Stack, TextField, Typography } from "@cgi-learning-hub/ui";
+import { Box, Button, ColorPicker, HexaColor, Stack, TextField, Typography } from "@cgi-learning-hub/ui";
 import LogoutIcon from "@mui/icons-material/Logout";
 import PlayCircleIcon from "@mui/icons-material/PlayCircle";
-import { HexaColor } from "node_modules/@cgi-learning-hub/ui/dist/components/ColorPicker/types";
 import { FC, useState } from "react";
 import { useTranslation } from "react-i18next";
 

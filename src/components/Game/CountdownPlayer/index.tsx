@@ -1,13 +1,12 @@
 import { Box, Stack, Typography } from "@cgi-learning-hub/ui";
 import { FC } from "react";
 
-import { CountDown } from "@/components/CountDown";
 import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
 
-import { FlashQuizzLogoStyle, containerCountDownPageStyle, titleQuizStyle } from "./style";
+import { FlashQuizzLogoStyle, containerCountDownPageStyle, containerStyle, countStyle, titleQuizStyle } from "./style";
 import { ICountDownViewProps } from "./types";
 
-export const CountDownView: FC<ICountDownViewProps> = ({ isMobile, handleCompleteCountdown }) => {
+export const CountdownPlayer: FC<ICountDownViewProps> = ({ isMobile, count }) => {
   return (
     <>
       <Box sx={containerCountDownPageStyle}>
@@ -21,7 +20,9 @@ export const CountDownView: FC<ICountDownViewProps> = ({ isMobile, handleComplet
             </Typography>
           )}
         </Box>
-        <CountDown onComplete={handleCompleteCountdown} />
+        <Box sx={containerStyle}>
+          <Typography sx={countStyle}>{count}</Typography>
+        </Box>
       </Box>
     </>
   );

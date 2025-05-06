@@ -27,6 +27,7 @@ export default async function RootLayout({
     theme: theme as Theme,
     maxSizeFile: process.env.NEXT_PUBLIC_LIMIT_MAX_SIZE_FILE ?? "100000000",
     transitionTime: process.env.NEXT_PUBLIC_TRANSITION_TIME ?? "5",
+    countdownPlayer: process.env.NEXT_PUBLIC_COUNTDOWN_PLAYER ?? "3",
     logo,
     headerColor,
     logoutURL,
