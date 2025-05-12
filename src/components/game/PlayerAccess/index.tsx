@@ -58,7 +58,7 @@ export const PlayerAccess: FC<IPlayerAccessProps> = ({ isMobile, setAccess }) =>
             setCode(e.target.value);
           }}
         />
-        <Button color="primary" onClick={handleClick} variant="contained" sx={{ width: "fit-content" }}>
+        <Button color="primary" onClick={handleClick} variant="contained">
           {t("flashquizz.game.players.access")}
         </Button>
         {!isMobile && <BackgroundSlide width="40%" />}

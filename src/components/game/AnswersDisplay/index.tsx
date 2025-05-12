@@ -20,40 +20,33 @@ export const AnswersDisplay: FC<IAnswersDisplayProps> = ({ question, logout, tit
   const [choices] = useState<IChoice[]>(question.choices);
   const [selectedChoices, setSelectedChoices] = useState<IChoice[]>([]);
   const [isValidated, setIsValidated] = useState<boolean>(false);
-  const [isTimerFinished, setIsTimerFinished] = useState<boolean>(false);
   const isMobile = useMediaQuery("(max-width: 576px)");
-  const [countdown, setCountdown] = useState(3);
-  const [showDisplaySelectedChoices, setShowDisplaySelctedChoices] = useState<boolean>(false);
+  const [showResults, setShowResults] = useState<boolean>(false);
+  const [isTimerFinished, setIsTimerFinished] = useState<boolean>(false);
 
   useEffect(() => {
-    if (countdown > 0 && isValidated) {
-      const timer = setTimeout(() => {
-        setCountdown(countdown - 1);
+    let timer: NodeJS.Timeout;
+    if (isValidated) {
+      timer = setTimeout(() => {
+        setShowResults(true);
       }, 1000);
-      return () => {
-        clearTimeout(timer);
-      };
-    } else if (countdown === 0 && isValidated) {
-      setShowDisplaySelctedChoices(true);
-      const timer = setTimeout(() => {}, 3000);
-      return () => {
-        clearTimeout(timer);
-      };
     }
-  }, [countdown, isValidated]);
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [isValidated]);
 
   useEffect(() => {
     if (isTimerFinished) {
-      setShowDisplaySelctedChoices(true);
       const timer = setTimeout(() => {
         onTimerFinished();
-      }, 3000); // Utilisation du temps configurable
+      }, 3000);
 
       return () => {
         clearTimeout(timer);
       };
     }
-  }, [isTimerFinished, onTimerFinished]);
+  }, [isTimerFinished]);
 
   const handleChoiceClick = (choiceId: number) => {
     if (isValidated) return;
@@ -105,7 +98,7 @@ export const AnswersDisplay: FC<IAnswersDisplayProps> = ({ question, logout, tit
           )}
         </Box>
       </Box>
-      {!isTimerFinished && !showDisplaySelectedChoices ? (
+      {!showResults ? (
         <AnswerSelector
           choices={choices}
           questionType={questionType}

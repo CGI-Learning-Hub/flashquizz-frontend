@@ -2,7 +2,9 @@ import { Box, ColorPickerSlotProps, SxProps, styled } from "@cgi-learning-hub/ui
 
 import { IPlayerPseudoContainerProps } from "./types";
 
-export const PlayerPseudoContainer = styled(Box)<IPlayerPseudoContainerProps>(({ isMobile }) => ({
+export const PlayerPseudoContainer = styled(Box, {
+  shouldForwardProp: prop => prop !== "isMobile",
+})<IPlayerPseudoContainerProps>(({ isMobile }) => ({
   display: "flex",
   flexDirection: "column",
   height: "100%",

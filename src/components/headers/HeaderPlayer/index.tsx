@@ -60,7 +60,7 @@ export const HeaderPlayer: FC<IHeaderPlayerProps> = ({ handleLogout, children, t
           )}
         </Box>
 
-        <Box width="200px" display={"flex"} justifyContent="flex-end">
+        <Box display="flex" justifyContent="flex-end">
           <Button
             color="primary"
             onClick={handleLogout}

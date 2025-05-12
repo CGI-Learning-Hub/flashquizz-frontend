@@ -1,4 +1,5 @@
 import { Box, Stack, Typography } from "@cgi-learning-hub/ui";
+import { AnimatePresence, motion } from "framer-motion";
 import { FC } from "react";
 
 import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
@@ -20,7 +21,18 @@ export const CountdownPlayer: FC<ICountDownViewProps> = ({ isMobile, count }) =>
         )}
       </Box>
       <Box sx={containerStyle}>
-        <Typography sx={countStyle}>{count}</Typography>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={count}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{
+              duration: 0.2,
+            }}>
+            <Typography sx={countStyle}>{count}</Typography>
+          </motion.div>
+        </AnimatePresence>
       </Box>
     </Box>
   );

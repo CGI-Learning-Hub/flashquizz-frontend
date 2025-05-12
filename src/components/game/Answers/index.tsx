@@ -29,6 +29,7 @@ export const AnswerSelector: FC<IAnswerSelectorProps> = ({
   const isChoiceSelected = (selectedChoices: IChoice[], choiceId: number) => {
     return selectedChoices.some(choice => choice.id === choiceId);
   };
+
   return (
     <Box display="flex" flexDirection="column" gap="1.5rem">
       <Box display="flex" width="100%" justifyContent="flex-start">

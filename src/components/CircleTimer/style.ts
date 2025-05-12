@@ -1,6 +1,8 @@
 import { Box, styled } from "@cgi-learning-hub/ui";
 
-export const Time = styled(Box)<{ up?: boolean; down?: boolean }>(({ up, down }) => ({
+export const Time = styled(Box, {
+  shouldForwardProp: prop => prop !== "up" && prop !== "down",
+})<{ up?: boolean; down?: boolean }>(({ up, down }) => ({
   position: "absolute",
   left: 0,
   top: 0,

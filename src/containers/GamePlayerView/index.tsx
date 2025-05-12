@@ -1,4 +1,5 @@
 import { Box, Typography, useMediaQuery } from "@cgi-learning-hub/ui";
+import { AnimatePresence, motion } from "framer-motion";
 import { FC, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -107,7 +108,7 @@ export const GamePlayerView: FC = () => {
   const handleAccessQuiz = () => {
     setHasAccessQuiz(true);
     setCurrentStep(QUIZ_STEPS_PLAYER.BEFORE_QUESTION);
-    startCountdown(parseInt(environment.transitionTime));
+    startCountdown(parseInt(environment.transitionTime || "5"));
   };
 
   const moveToNextQuestion = () => {
@@ -119,6 +120,7 @@ export const GamePlayerView: FC = () => {
       setCurrentStep(QUIZ_STEPS_PLAYER.QUIZ_END);
     }
   };
+
   const handleAnswerTimerFinished = () => {
     moveToNextQuestion();
   };
@@ -128,9 +130,11 @@ export const GamePlayerView: FC = () => {
       setIsModalOpen(true);
     }
   };
+
   const { count, startCountdown } = useCountdownPlayer({
     onComplete: handleStepComplete,
   });
+
   const handleLogout = () => {
     setCurrentStep(QUIZ_STEPS_PLAYER.PLAYER_ACCESS);
     setCurrentQuestionIndex(0);
@@ -144,13 +148,14 @@ export const GamePlayerView: FC = () => {
     switch (currentStep) {
       case QUIZ_STEPS_PLAYER.BEFORE_QUESTION:
         setCurrentStep(QUIZ_STEPS_PLAYER.COUNTDOWN);
-        startCountdown(parseInt(environment.countdownPlayer));
+        startCountdown(parseInt(environment.countdownPlayer || "3"));
         break;
       case QUIZ_STEPS_PLAYER.COUNTDOWN:
         setCurrentStep(QUIZ_STEPS_PLAYER.ANSWER_SELECTION);
         break;
     }
   }
+
   const renderCurrentContent = () => {
     const currentQuestion = questions[currentQuestionIndex];
 
@@ -201,7 +206,22 @@ export const GamePlayerView: FC = () => {
 
   return (
     <>
-      {renderCurrentContent()}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={currentStep}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{
+            duration: 0.2,
+          }}
+          style={{
+            width: "100vw",
+            height: "100vh",
+          }}>
+          {renderCurrentContent()}
+        </motion.div>
+      </AnimatePresence>
       <GameLogoutModal
         open={isModalOpen}
         onClose={() => {

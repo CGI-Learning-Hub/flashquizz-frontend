@@ -26,4 +26,5 @@ export const containerStyle: SxProps = {
 export const countStyle: SxProps = {
   fontSize: "clamp(10rem, 10vw, 100rem)",
   color: "common.white",
+  transition: "all 300ms ease-in-out",
 };
