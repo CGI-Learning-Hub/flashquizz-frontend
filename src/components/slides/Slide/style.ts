@@ -14,6 +14,7 @@ export const PaperStyled = styled(Paper, {
   position: "relative",
   backgroundColor: theme.palette.background.paper,
   overflow: "hidden",
+  justifyContent: "space-between",
 }));
 
 export const QuestionIconContainer = styled(Box, {
@@ -35,6 +36,7 @@ export const fileStyle: SxProps = {
   display: "flex",
   justifyContent: "center",
   alignItems: "center",
+  overflow: "hidden",
 };
 
 export const HeaderWrapper = styled(Box, {
@@ -59,6 +61,7 @@ export const slideQuestionBoxStyle: SxProps = {
 
 export const slideContentBoxStyle: SxProps = {
   width: "100%",
+  maxHeight: "90%",
   display: "flex",
   justifyContent: "center",
   flex: 1,

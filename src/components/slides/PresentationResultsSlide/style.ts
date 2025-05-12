@@ -36,7 +36,7 @@ export const slideHeaderPlayerStyle: SxProps = {
 };
 
 export const slideResultsGraphContainerStyle: SxProps = {
-  width: "100%",
+  width: "95%",
   position: "absolute",
   bottom: "15%",
   overflow: "hidden",
@@ -59,7 +59,7 @@ export const ScaledButtonContainer = styled(Box, {
   position: "absolute",
   bottom: 0,
   right: 0,
-  margin: "0 auto",
+  margin: "2px",
   width: "fit-content",
   transform: `scale(${Math.min(scale, 2)})`,
   transformOrigin: "bottom right",

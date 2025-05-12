@@ -12,12 +12,13 @@ import { FlashquizzColor } from "@/core/style/colors";
 import { useSlideSize } from "@/providers/SlideSizeProvider";
 import { generateCodeRandom } from "@/utils/generateCodeRandom";
 
-import { CodeWrapper, PaperStyled, TitleWrapper } from "./style";
+import { CodeWrapper, PaperStyled, ScaledButtonContainer, TitleWrapper } from "./style";
 import { IFirstSlideProps } from "./types";
 
 export const FirstSlide: FC<IFirstSlideProps> = ({ title, isPreview = false, isPresentation = false }) => {
   const { t } = useTranslation();
   const {
+    scale,
     isFullWidth,
     slideMaxPadding,
     firstSlideLogoSize,
@@ -28,13 +29,11 @@ export const FirstSlide: FC<IFirstSlideProps> = ({ title, isPreview = false, isP
     codeWrapperWidth,
     codeWrapperHeight,
     codeWrapperPadding,
-    codeWrapperMarginLeft,
     codeWrapperCodeFontSize,
     codeWrapperTextFontSize,
     codeWrapperUrlFontSize,
     firstSlideTextInfoFontSize,
     firstSlideQrCodeSize,
-    firstSlideIconButtonSize,
   } = useSlideSize();
 
   const codeNumber = useMemo(() => generateCodeRandom(), []);
@@ -59,7 +58,7 @@ export const FirstSlide: FC<IFirstSlideProps> = ({ title, isPreview = false, isP
               </Typography>
             </Stack>
           </Box>
-          <TitleWrapper width={firstSlideTitleWidth} paddingLeft={firstSlidePadding}>
+          <TitleWrapper width={firstSlideTitleWidth} marginLeft={firstSlidePadding}>
             <EllipsisWithTooltip
               typographyProps={{
                 whiteSpace: "wrap",
@@ -81,7 +80,7 @@ export const FirstSlide: FC<IFirstSlideProps> = ({ title, isPreview = false, isP
             width={codeWrapperWidth}
             height={codeWrapperHeight}
             padding={codeWrapperPadding}
-            marginLeft={codeWrapperMarginLeft}>
+            marginLeft={firstSlidePadding}>
             <Box display="flex" alignItems="center">
               <Typography fontSize={codeWrapperCodeFontSize} noWrap={true} width="50%" color="secondary.main">
                 {t("flashquizz.first.slide.code") + "\u00A0:"}
@@ -108,22 +107,23 @@ export const FirstSlide: FC<IFirstSlideProps> = ({ title, isPreview = false, isP
             </Box>
           </CodeWrapper>
           {isPresentation ? (
-            <Box display="flex" alignItems="center" gap="1rem" marginLeft={`${codeWrapperMarginLeft}px`}>
-              <Button
-                color="primary"
-                onClick={handleClick}
-                variant="contained"
-                startIcon={
-                  <PlayCircleOutlineIcon sx={{ width: firstSlideIconButtonSize, height: firstSlideIconButtonSize }} />
-                }
-                sx={{ fontSize: codeWrapperUrlFontSize }}>
-                {t("flashquizz.game.start.quizz")}
-              </Button>
-              <Typography
-                fontSize={
-                  codeWrapperUrlFontSize
-                }>{`${t("flashquizz.game.players")} : ${Math.floor(Math.random() * 30) + 1}`}</Typography>
-            </Box>
+            <>
+              <Box display="flex" alignItems="center" marginLeft={`${firstSlidePadding}px`} position="relative">
+                <ScaledButtonContainer scale={scale}>
+                  <Button
+                    variant="contained"
+                    color="primary"
+                    startIcon={<PlayCircleOutlineIcon />}
+                    onClick={handleClick}>
+                    {t("flashquizz.game.classement")}
+                  </Button>
+                  <Typography
+                    marginLeft="1rem"
+                    noWrap>{`${t("flashquizz.game.players")} : ${Math.floor(Math.random() * 30) + 1}`}</Typography>
+                </ScaledButtonContainer>
+              </Box>
+              <Box />
+            </>
           ) : (
             <Box width="50%">
               {!isPreview && (

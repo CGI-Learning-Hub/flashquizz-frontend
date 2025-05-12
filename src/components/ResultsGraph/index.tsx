@@ -23,6 +23,7 @@ export const ResultsGraph: FC<IResultsGraphProps> = ({
   showCheckIcon = true,
   showValues = true,
   correctAnswerId,
+  graphGap = 6,
   labelFontSize = "0.875rem",
   valuesFontSize = "1rem",
   paddingBottom = 4.6,
@@ -66,7 +67,7 @@ export const ResultsGraph: FC<IResultsGraphProps> = ({
 
   return (
     <Box height={maxHeight} sx={resultsGraphStyle}>
-      <ColorBlocksSection fewResponses={fewResponses}>
+      <ColorBlocksSection fewResponses={fewResponses} graphGap={graphGap}>
         {barItems.map(({ result, isCorrect, barColor, actualHeight }) => (
           <ResultsGraphItem key={result.id} fewResponses={fewResponses}>
             {isCorrect && showCheckIcon && (
@@ -90,9 +91,10 @@ export const ResultsGraph: FC<IResultsGraphProps> = ({
         borderWidth={dividerWidth}
         dividerMargin={dividerMargin}
         normalizedResultsCount={normalizedResults.length}
+        graphGap={graphGap}
       />
 
-      <LabelsSection fewResponses={fewResponses} paddingBottom={paddingBottom}>
+      <LabelsSection fewResponses={fewResponses} paddingBottom={paddingBottom} graphGap={graphGap}>
         {normalizedResults.map(result => (
           <TextLabelWrapper key={`label-${result.id}`} fewResponses={fewResponses}>
             <Typography

@@ -13,10 +13,10 @@ export const PresentationSlide: FC<IPresentationSlideProps> = ({
   middleText,
   middleTextFontSize,
 }) => {
-  const { logoSize, headerTitleFontSize, headerTextFontSize, slideMinPadding } = useSlideSize();
+  const { logoSize, headerTitleFontSize, headerTextFontSize, slideMinPadding, slideMaxPadding } = useSlideSize();
 
   return (
-    <PaperPresentationStyled elevation={4} padding={slideMinPadding * 3}>
+    <PaperPresentationStyled elevation={4} padding={slideMaxPadding}>
       {header && (
         <PresentationSlideHeader
           slidePadding={slideMinPadding}

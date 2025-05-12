@@ -42,6 +42,7 @@ export const PresentationResultsSlide: FC<IPresentationResultsSlideProps> = ({ q
     titleFontSize,
     headerTextFontSize,
     scale,
+    graphGap,
     graphLabelFontSize,
     graphValuesFontSize,
     graphPaddingBottom,
@@ -94,6 +95,7 @@ export const PresentationResultsSlide: FC<IPresentationResultsSlideProps> = ({ q
             maxHeight="100%"
             correctAnswerId={2}
             showCheckIcon={true}
+            graphGap={graphGap}
             valuesFontSize={graphValuesFontSize}
             labelFontSize={graphLabelFontSize}
             paddingBottom={graphPaddingBottom}

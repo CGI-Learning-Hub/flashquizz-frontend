@@ -1,7 +1,7 @@
 import { Box } from "@cgi-learning-hub/ui";
 import LogoutIcon from "@mui/icons-material/Logout";
 import { useRouter } from "next/navigation";
-import { FC, ReactNode, useEffect, useState } from "react";
+import { FC, ReactNode, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { GamePresentationHeader } from "@/components/headers/GamePresentationHeader";
@@ -23,6 +23,8 @@ export const GamePresentationView: FC = () => {
   const { questions, quizzId, currentQuestion, setCurrentQuestion } = useGameProvider();
   const environment = useEnvironment();
   const route = useRouter();
+  const slideRef = useRef<HTMLDivElement>(null);
+  const [slideWidth, setSlideWidth] = useState<number>(0);
 
   const [gameState, setGameState] = useState<GameState>(GameState.FIRST);
 
@@ -49,6 +51,22 @@ export const GamePresentationView: FC = () => {
     [GameState.CLASSMENT]: <PresentationClassementSlide />,
     [GameState.ENDED]: <PresentationEndSlide />,
   };
+
+  useEffect(() => {
+    const resizeObserver = new ResizeObserver(() => {
+      if (slideRef.current) {
+        setSlideWidth(slideRef.current.clientWidth);
+      }
+    });
+
+    if (slideRef.current) {
+      resizeObserver.observe(slideRef.current);
+    }
+
+    return () => {
+      resizeObserver.disconnect();
+    };
+  }, []);
 
   // TODELETE AFTER TESTING
   useEffect(() => {
@@ -95,8 +113,9 @@ export const GamePresentationView: FC = () => {
         handleClick={handleLeaveGame}
         buttonText={t("flashquizz.game.stop.presentation")}
         buttonIcon={<LogoutIcon />}
+        width={slideWidth}
       />
-      <Box height="100%" width="auto" maxWidth="100%" sx={{ aspectRatio: "16/9" }} position="relative">
+      <Box ref={slideRef} height="100%" width="auto" maxWidth="100%" sx={{ aspectRatio: "16/9" }} position="relative">
         <SlideSizeProvider id="game-presentation">{slideMap[gameState]}</SlideSizeProvider>
       </Box>
     </Box>

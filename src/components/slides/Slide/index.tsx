@@ -51,7 +51,7 @@ export const Slide: FC<SlideProps> = ({ question, currentQuestionInputs, isPrevi
 
   return (
     <Box width="100%" height="100%" position="absolute">
-      <PaperStyled elevation={4} padding={slideMinPadding * 3}>
+      <PaperStyled elevation={4} padding={slideMaxPadding}>
         <HeaderWrapper gap={slideMinPadding}>
           <QuestionIconContainer iconSize={questionIconSize}>
             <QuestionIcon width="100%" height="100%" questionType={question.type} color="secondary" />
@@ -65,7 +65,7 @@ export const Slide: FC<SlideProps> = ({ question, currentQuestionInputs, isPrevi
             <Typography
               fontSize={textFontSize * 0.8}
               position="absolute"
-              top={slideMinPadding}
+              top={-3 * slideMinPadding}
               left={slideMinPadding}
               textAlign="center"
               color="text.secondary">
@@ -76,6 +76,7 @@ export const Slide: FC<SlideProps> = ({ question, currentQuestionInputs, isPrevi
             {questionText && (
               <Typography
                 fontSize={isPresentationQuestion ? questionTextFontSize : questionFontSize}
+                textAlign="center"
                 whiteSpace="pre-line">
                 {questionText}
               </Typography>
@@ -97,7 +98,7 @@ export const Slide: FC<SlideProps> = ({ question, currentQuestionInputs, isPrevi
             <Box
               position="absolute"
               top={slideMaxPadding * 0.8}
-              right={slideMaxPadding * 0.8}
+              right={slideMinPadding * 2}
               width="8%"
               height="8%"
               zIndex={10}>
@@ -107,7 +108,7 @@ export const Slide: FC<SlideProps> = ({ question, currentQuestionInputs, isPrevi
               <Box
                 position="absolute"
                 bottom={slideMaxPadding * 0.5}
-                right={slideMaxPadding * 0.8}
+                right={slideMaxPadding}
                 display="flex"
                 flexDirection="column"
                 alignItems="center"

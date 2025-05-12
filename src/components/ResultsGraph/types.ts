@@ -11,6 +11,7 @@ export interface IResultsGraphProps {
   showCheckIcon?: boolean;
   showValues?: boolean;
   correctAnswerId?: string | number;
+  graphGap?: number;
   labelFontSize?: string | number;
   valuesFontSize?: string | number;
   paddingBottom?: number;
@@ -21,11 +22,13 @@ export interface IResultsGraphProps {
 
 export interface IStyledGraphProps {
   fewResponses?: boolean;
+  graphGap: number;
   maxHeight?: number | string;
 }
 
 export interface IStyledGraphItemProps {
   fewResponses?: boolean;
+  graphGap: number;
   paddingBottom?: number;
 }
 

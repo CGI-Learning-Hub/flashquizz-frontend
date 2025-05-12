@@ -49,6 +49,11 @@ export const QuizzView: FC = () => {
   const handlePresentationClick = () => {
     setQuestions(questions.sort((a, b) => a.orderNum - b.orderNum));
     setQuizzId(quizzId);
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch((error: unknown) => {
+        console.error("Erreur plein écran:", error);
+      });
+    }
     router.push("/game");
   };
 

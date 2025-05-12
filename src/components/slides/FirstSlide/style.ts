@@ -1,4 +1,4 @@
-import { Card, EllipsisWithTooltip, Paper, Stack, styled } from "@cgi-learning-hub/ui";
+import { Box, Card, EllipsisWithTooltip, Paper, Stack, styled } from "@cgi-learning-hub/ui";
 
 import { ICodeWrapperProps, IPaperStyledProps } from "./types";
 
@@ -38,6 +38,15 @@ export const QuizzTitle = styled(EllipsisWithTooltip)<{ fontSize: number }>(({ f
   paddingLeft: "1rem",
 }));
 
-export const TitleWrapper = styled(Stack)<{ paddingLeft: number }>(({ paddingLeft }) => ({
-  paddingLeft: paddingLeft,
+export const TitleWrapper = styled(Stack)<{ marginLeft: number }>(({ marginLeft }) => ({
+  marginLeft: marginLeft,
+}));
+
+export const ScaledButtonContainer = styled(Box, {
+  shouldForwardProp: prop => prop !== "scale",
+})<{ scale: number }>(({ scale }) => ({
+  display: "flex",
+  alignItems: "center",
+  transform: `scale(${Math.min(scale, 2)})`,
+  transformOrigin: "left center",
 }));

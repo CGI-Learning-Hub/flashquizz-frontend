@@ -1,10 +1,8 @@
-import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { FC, createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 
 import {
-  FIRST_SLIDE_MAX_BUTTON_ICON_SIZE,
   FIRST_SLIDE_MAX_CODE_WRAPPER_CODE_FONT_SIZE,
   FIRST_SLIDE_MAX_CODE_WRAPPER_HEIGHT,
-  FIRST_SLIDE_MAX_CODE_WRAPPER_MARGIN_LEFT,
   FIRST_SLIDE_MAX_CODE_WRAPPER_PADDING,
   FIRST_SLIDE_MAX_CODE_WRAPPER_TEXT_FONT_SIZE,
   FIRST_SLIDE_MAX_CODE_WRAPPER_URL_FONT_SIZE,
@@ -18,7 +16,6 @@ import {
   FIRST_SLIDE_MAX_TEXT_INFO_FONT_SIZE,
   FIRST_SLIDE_PREVIEW_CODE_WRAPPER_CODE_FONT_SIZE,
   FIRST_SLIDE_PREVIEW_CODE_WRAPPER_HEIGHT,
-  FIRST_SLIDE_PREVIEW_CODE_WRAPPER_MARGIN_LEFT,
   FIRST_SLIDE_PREVIEW_CODE_WRAPPER_PADDING,
   FIRST_SLIDE_PREVIEW_CODE_WRAPPER_TEXT_FONT_SIZE,
   FIRST_SLIDE_PREVIEW_CODE_WRAPPER_URL_FONT_SIZE,
@@ -38,6 +35,7 @@ import {
   PRESENTATION_SLIDE_END_SUBTEXT_FONT_SIZE,
   PRESENTATION_SLIDE_GRAPH_DIVIDER_MARGIN,
   PRESENTATION_SLIDE_GRAPH_DIVIDER_WIDTH,
+  PRESENTATION_SLIDE_GRAPH_GAP,
   PRESENTATION_SLIDE_GRAPH_ICON_SIZE,
   PRESENTATION_SLIDE_GRAPH_LABEL_FONT_SIZE,
   PRESENTATION_SLIDE_GRAPH_PADDING_BOTTOM,
@@ -88,11 +86,7 @@ export const useSlideSize = (): ISlideSizeProviderContextType => {
   return context;
 };
 
-export const SlideSizeProvider: React.FC<ISlideSizeProviderProps> = ({
-  children,
-  id: providedId,
-  isPreview = false,
-}) => {
+export const SlideSizeProvider: FC<ISlideSizeProviderProps> = ({ children, id: providedId, isPreview = false }) => {
   const id = useMemo(() => providedId || crypto.randomUUID(), [providedId]);
   const containerRef = useRef<HTMLDivElement>(null);
   const [parentWidth, setParentWidth] = useState<number>(SLIDE_MAX_WIDTH);
@@ -172,9 +166,6 @@ export const SlideSizeProvider: React.FC<ISlideSizeProviderProps> = ({
       codeWrapperPadding: isPreview
         ? FIRST_SLIDE_PREVIEW_CODE_WRAPPER_PADDING
         : transformSizeWithRatio(FIRST_SLIDE_MAX_CODE_WRAPPER_PADDING),
-      codeWrapperMarginLeft: isPreview
-        ? FIRST_SLIDE_PREVIEW_CODE_WRAPPER_MARGIN_LEFT
-        : transformSizeWithRatio(FIRST_SLIDE_MAX_CODE_WRAPPER_MARGIN_LEFT),
       codeWrapperCodeFontSize: isPreview
         ? FIRST_SLIDE_PREVIEW_CODE_WRAPPER_CODE_FONT_SIZE
         : transformSizeWithRatio(FIRST_SLIDE_MAX_CODE_WRAPPER_CODE_FONT_SIZE),
@@ -188,7 +179,6 @@ export const SlideSizeProvider: React.FC<ISlideSizeProviderProps> = ({
       firstSlideQrCodeSize: isPreview
         ? FIRST_SLIDE_MAX_QR_CODE_SIZE
         : transformSizeWithRatio(FIRST_SLIDE_MAX_QR_CODE_SIZE),
-      firstSlideIconButtonSize: transformSizeWithRatio(FIRST_SLIDE_MAX_BUTTON_ICON_SIZE),
       headerTitleFontSize: transformSizeWithRatio(PRESENTATION_SLIDE_HEADER_TITLE_FONT_SIZE),
       headerTextFontSize: transformSizeWithRatio(PRESENTATION_SLIDE_HEADER_TEXT_FONT_SIZE),
       titleFontSize: isPreview
@@ -200,6 +190,7 @@ export const SlideSizeProvider: React.FC<ISlideSizeProviderProps> = ({
       questionTextFontSize: isPreview
         ? SLIDE_PREVIEW_QUESTION_TEXT_FONT_SIZE
         : transformSizeWithRatio(PRESENTATION_SLIDE_TEXT_FONT_SIZE),
+      graphGap: transformSizeWithRatio(PRESENTATION_SLIDE_GRAPH_GAP),
       graphLabelFontSize: transformSizeWithRatio(PRESENTATION_SLIDE_GRAPH_LABEL_FONT_SIZE),
       graphValuesFontSize: transformSizeWithRatio(PRESENTATION_SLIDE_GRAPH_VALUES_FONT_SIZE),
       graphPaddingBottom: transformSizeWithRatio(PRESENTATION_SLIDE_GRAPH_PADDING_BOTTOM),

@@ -21,11 +21,15 @@ export const ResultsGraphWrapper = styled(Box, {
 }));
 
 export const CustomDivider = styled(Divider, {
-  shouldForwardProp: prop => !["borderWidth", "dividerMargin", "normalizedResultsCount"].includes(prop as string),
-})<{ borderWidth?: number; dividerMargin?: number; normalizedResultsCount: number }>(
-  ({ theme, borderWidth = 2, dividerMargin = 1.5, normalizedResultsCount }) => ({
+  shouldForwardProp: prop =>
+    !["borderWidth", "dividerMargin", "normalizedResultsCount", "graphGap"].includes(prop as string),
+})<{ borderWidth?: number; dividerMargin?: number; normalizedResultsCount: number; graphGap: number }>(
+  ({ theme, borderWidth = 2, dividerMargin = 1.5, normalizedResultsCount, graphGap }) => ({
     width: "100%",
-    maxWidth: normalizedResultsCount > 4 ? "100%" : `${normalizedResultsCount * 12.5}%`,
+    maxWidth:
+      normalizedResultsCount > 4
+        ? "100%"
+        : `calc(${normalizedResultsCount * 12.5}% + ${graphGap * (normalizedResultsCount - 1) * 2}px)`,
     marginTop: dividerMargin,
     marginBottom: dividerMargin * 3,
     borderBottomWidth: borderWidth,
@@ -35,25 +39,25 @@ export const CustomDivider = styled(Divider, {
 );
 
 export const ColorBlocksSection = styled(Box, {
-  shouldForwardProp: prop => !["fewResponses"].includes(prop as string),
-})<IStyledGraphProps>(({ fewResponses }) => ({
+  shouldForwardProp: prop => !["fewResponses", "graphGap"].includes(prop as string),
+})<IStyledGraphProps>(({ fewResponses, graphGap }) => ({
   display: "flex",
   justifyContent: fewResponses ? "center" : "space-between",
   alignItems: "flex-end",
   width: "100%",
   flex: "1 1 auto",
-  gap: fewResponses ? 6 : 4,
+  gap: fewResponses ? graphGap * 2 : graphGap,
   maxWidth: fewResponses ? "80%" : "100%",
   minHeight: "50px",
 }));
 
 export const LabelsSection = styled(Box, {
-  shouldForwardProp: prop => !["fewResponses", "paddingBottom"].includes(prop as string),
-})<IStyledGraphItemProps>(({ fewResponses, paddingBottom }) => ({
+  shouldForwardProp: prop => !["fewResponses", "paddingBottom", "graphGap"].includes(prop as string),
+})<IStyledGraphItemProps>(({ fewResponses, paddingBottom, graphGap }) => ({
   display: "flex",
   justifyContent: fewResponses ? "center" : "space-between",
   width: "100%",
-  gap: fewResponses ? 6 : 4,
+  gap: fewResponses ? graphGap * 2 : graphGap,
   height: `${paddingBottom}em`,
   marginInline: fewResponses ? "auto" : 0,
   maxWidth: fewResponses ? "80%" : "100%",
