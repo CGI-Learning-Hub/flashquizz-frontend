@@ -5,3 +5,7 @@ export interface IPlayerPseudoProps {
   setAccessQuiz: Dispatch<SetStateAction<boolean>>;
   isMobile: boolean;
 }
+
+export interface IPlayerPseudoContainerProps {
+  isMobile: boolean;
+}

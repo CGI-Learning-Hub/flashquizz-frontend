@@ -1,41 +1,51 @@
-import { SxProps } from "@cgi-learning-hub/ui";
+import { Box, ColorPickerSlotProps, SxProps, styled } from "@cgi-learning-hub/ui";
 
-export const boxContainerPlayerPseudoStyle = (isMobile: boolean): SxProps => {
-  return {
-    display: "flex",
-    flexDirection: "column",
-    height: "100%",
-    width: isMobile ? "100%" : "70%",
-    gap: "12rem",
-    paddingLeft: "10%",
-    paddingTop: "1%",
-    paddingRight: isMobile ? "5%" : "none",
-  };
+import { IPlayerPseudoContainerProps } from "./types";
+
+export const PlayerPseudoContainer = styled(Box)<IPlayerPseudoContainerProps>(({ isMobile }) => ({
+  display: "flex",
+  flexDirection: "column",
+  height: "100%",
+  width: isMobile ? "100%" : "70%",
+  alignItems: isMobile ? "center" : "flex-start",
+  padding: "3% 6%",
+  justifyContent: "space-between",
+}));
+
+export const headerStyle: SxProps = {
+  width: "100%",
+  display: "flex",
+  justifyContent: "space-between",
+  zIndex: 1,
+  alignItems: "center",
 };
 
-export const boxMetaTitleStyle: SxProps = {
+export const bottomStyle: SxProps = {
   display: "flex",
-  alignItems: "center",
-  gap: ".5rem",
+  flexDirection: "column",
+  gap: "5rem",
+  alignItems: "inherit",
 };
 
 export const metaTitlePseudoStyle: SxProps = {
-  width: "100%",
   fontSize: "clamp(1.5rem, 2.5vw, 3.5rem);",
 };
 export const titleQuizStyle: SxProps = {
-  fontSize: "clamp(2rem, 3vw, 3rem)",
+  fontSize: "clamp(1.8rem, 3vw, 3rem)",
 };
 
 export const buttonLogoutStyle: SxProps = {
-  fontSize: "clamp(.6rem, 1vw, 1.5rem);",
-};
-
-export const logoutIconStyle: SxProps = {
-  fontSize: "clamp(.8rem, 1vw, 2rem) !important;",
+  height: "fit-content",
+  padding: "0.2rem 1rem",
 };
 
 export const buttonStyle: SxProps = {
   fontSize: "clamp(0.8rem, 1vw, .8rem)",
   width: "11rem",
+};
+
+export const colorPickerStyle: ColorPickerSlotProps = {
+  circlePickerBox: {
+    width: "177px",
+  },
 };

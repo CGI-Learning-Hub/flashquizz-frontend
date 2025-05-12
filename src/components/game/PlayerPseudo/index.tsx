@@ -1,7 +1,7 @@
 import { Box, Button, ColorPicker, HexaColor, Stack, TextField, Typography } from "@cgi-learning-hub/ui";
 import LogoutIcon from "@mui/icons-material/Logout";
 import PlayCircleIcon from "@mui/icons-material/PlayCircle";
-import { FC, useState } from "react";
+import { FC, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { BackgroundSlide } from "@/components/SVG/BackgroundSlide";
@@ -11,11 +11,12 @@ import { FlashquizzColor } from "@/core/style/colors";
 
 import { firstColor } from "./const";
 import {
-  boxContainerPlayerPseudoStyle,
-  boxMetaTitleStyle,
+  PlayerPseudoContainer,
+  bottomStyle,
   buttonLogoutStyle,
   buttonStyle,
-  logoutIconStyle,
+  colorPickerStyle,
+  headerStyle,
   metaTitlePseudoStyle,
   titleQuizStyle,
 } from "./style";
@@ -30,29 +31,36 @@ export const PlayerPseudo: FC<IPlayerPseudoProps> = ({ logout, isMobile, setAcce
     setAccessQuiz(true);
   };
 
+  const flashquizzLogoSize = useMemo(() => {
+    if (isMobile) return "40px";
+    return "60px";
+  }, [isMobile]);
+
   return (
-    <Box sx={boxContainerPlayerPseudoStyle(isMobile)}>
-      <Box sx={boxMetaTitleStyle} zIndex={1}>
-        <Stack height="50%">
-          <FlashQuizzLogo width="40px" height="40px" />
-        </Stack>
-        <Typography component="h1" sx={metaTitlePseudoStyle} color={FlashquizzColor.DEFAULT}>
-          {METATITLE}
-        </Typography>
+    <PlayerPseudoContainer isMobile={isMobile}>
+      <Box sx={headerStyle}>
+        <Box display="flex" alignItems="center" gap={2}>
+          <Stack height="100%">
+            <FlashQuizzLogo width={flashquizzLogoSize} height={flashquizzLogoSize} />
+          </Stack>
+          <Typography fontFamily="Comfortaa" component="h1" sx={metaTitlePseudoStyle} color={FlashquizzColor.DEFAULT}>
+            {METATITLE}
+          </Typography>
+        </Box>
         <Button
           color="primary"
           onClick={logout}
           sx={buttonLogoutStyle}
           variant="text"
-          startIcon={<LogoutIcon sx={logoutIconStyle} />}>
+          startIcon={!isMobile && <LogoutIcon />}>
           {t("flashquizz.game.players.log.out")}
         </Button>
       </Box>
-      <Box display="flex" flexDirection="column" gap="5rem">
+      <Box sx={bottomStyle}>
         <Typography component="h1" sx={titleQuizStyle}>
           {"Quiz de culture générale" /*TODO: add quiz.tittle*/}
         </Typography>
-        <Box display="flex" flexDirection="column" gap="2rem">
+        <Box display="flex" flexDirection="column" gap="2rem" alignItems="inherit">
           <Box display="flex" alignItems="center">
             <TextField
               sx={{ width: "16rem" }}
@@ -72,7 +80,7 @@ export const PlayerPseudo: FC<IPlayerPseudoProps> = ({ logout, isMobile, setAcce
                 setPseudo(e.target.value);
               }}
             />
-            <ColorPicker value={color} onChange={setColor} />
+            <ColorPicker slotProps={colorPickerStyle} value={color} onChange={setColor} />
           </Box>
           <Button
             sx={buttonStyle}
@@ -84,7 +92,8 @@ export const PlayerPseudo: FC<IPlayerPseudoProps> = ({ logout, isMobile, setAcce
           </Button>
         </Box>
       </Box>
+      <Box />
       {!isMobile && <BackgroundSlide width="40%" />}
-    </Box>
+    </PlayerPseudoContainer>
   );
 };

@@ -137,6 +137,7 @@ export const GamePlayerView: FC = () => {
     setHasAccess(false);
     setHasAccessQuiz(false);
     setIsFinished(false);
+    setIsModalOpen(false);
   };
 
   function handleStepComplete() {

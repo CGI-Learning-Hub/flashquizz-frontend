@@ -26,7 +26,11 @@ export const PlayerAccess: FC<IPlayerAccessProps> = ({ isMobile, setAccess }) =>
       alignItems="center">
       <Box display="flex" flexDirection="column" justifyContent="center" alignItems="center">
         <FlashQuizzLogo width="40%" height="40%" />
-        <Typography component="h1" fontSize={{ xs: 25, sm: 50, md: 75 }} color={FlashquizzColor.DEFAULT}>
+        <Typography
+          fontFamily="Comfortaa"
+          component="h1"
+          fontSize={{ xs: 25, sm: 50, md: 75 }}
+          color={FlashquizzColor.DEFAULT}>
           {METATITLE}
         </Typography>
       </Box>
