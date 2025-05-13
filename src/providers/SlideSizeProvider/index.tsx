@@ -218,7 +218,10 @@ export const SlideSizeProvider: FC<ISlideSizeProviderProps> = ({ children, id: p
 
   return (
     <SlideSizeContext.Provider value={value}>
-      <div ref={containerRef} data-slide-id={id} style={{ width: "100%", height: "100%", position: "relative" }}>
+      <div
+        ref={containerRef}
+        data-slide-id={id}
+        style={{ width: "100%", height: providedId === "first-slide" ? "auto" : "100%", position: "relative" }}>
         {children}
       </div>
     </SlideSizeContext.Provider>

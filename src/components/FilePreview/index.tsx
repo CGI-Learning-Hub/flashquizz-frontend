@@ -23,7 +23,13 @@ export const FilePreview: FC<IPreviewFileProps> = ({
   return (
     <FilePreviewContainer isAudio={mediaType === MediaType.AUDIO}>
       {mediaType === MediaType.IMAGE ? (
-        <Box component="img" src={questionFileUrl} alt="Preview" sx={nonAudioStyle} position="relative" />
+        // <Box component="img" src={questionFileUrl} alt="Preview" sx={nonAudioStyle} position="relative" />
+        <img
+          style={{ width: "auto", height: "100%", objectFit: "contain", position: "relative" }}
+          src={questionFileUrl}
+          alt="Preview"
+          loading="lazy"
+        />
       ) : mediaType === MediaType.VIDEO ? (
         <Box component="video" controls={!!handleReset || !isIntoSlidePreview} sx={nonAudioStyle}>
           <source src={questionFileUrl} type={completeMediaType ?? "video/mp4"} />

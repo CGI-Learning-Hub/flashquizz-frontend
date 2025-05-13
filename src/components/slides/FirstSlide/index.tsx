@@ -115,7 +115,7 @@ export const FirstSlide: FC<IFirstSlideProps> = ({ title, isPreview = false, isP
                     color="primary"
                     startIcon={<PlayCircleOutlineIcon />}
                     onClick={handleClick}>
-                    {t("flashquizz.game.classement")}
+                    {t("flashquizz.game.start.quizz")}
                   </Button>
                   <Typography
                     marginLeft="1rem"

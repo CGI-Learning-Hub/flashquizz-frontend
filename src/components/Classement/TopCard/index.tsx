@@ -19,6 +19,7 @@ export const TopCard: FC<ITopCardProps> = ({
   borderRadius,
 }) => {
   const { t } = useTranslation();
+  const podiumHeight = 2 * podiumTextFontSize * 1.2;
   return (
     <TopCardWrapper
       position={position}
@@ -28,11 +29,7 @@ export const TopCard: FC<ITopCardProps> = ({
       borderLeftSize={podiumBorderLeftSize}
       borderRadius={borderRadius}>
       {position === 1 && <CrownIcon width={podiumIconSize} height={podiumIconSize} />}
-      <Box
-        display="flex"
-        flexDirection="column"
-        justifyContent="center"
-        height={`calc(2 * ${podiumTextFontSize}px * 1.2)`}>
+      <Box display="flex" flexDirection="column" justifyContent="center" height={podiumHeight} width="95%">
         <Typography fontSize={podiumTextFontSize} sx={topCardUsernameStyle}>
           {username}
         </Typography>

@@ -1,10 +1,12 @@
 import { Box } from "@cgi-learning-hub/ui";
 import LogoutIcon from "@mui/icons-material/Logout";
+import { AnimatePresence, motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { FC, ReactNode, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { GamePresentationHeader } from "@/components/headers/GamePresentationHeader";
+import { StopPresentationModal } from "@/components/modals/StopPresentationModal";
 import { FirstSlide } from "@/components/slides/FirstSlide";
 import { PresentationClassementSlide } from "@/components/slides/PresentationClassementSlide";
 import { PresentationEndSlide } from "@/components/slides/PresentationEndSlide";
@@ -27,6 +29,7 @@ export const GamePresentationView: FC = () => {
   const [slideWidth, setSlideWidth] = useState<number>(0);
 
   const [gameState, setGameState] = useState<GameState>(GameState.FIRST);
+  const [openStopPresentationModal, setOpenStopPresentationModal] = useState(false);
 
   const handleTimerEnd = () => {
     setGameState(GameState.STARTED);
@@ -110,14 +113,36 @@ export const GamePresentationView: FC = () => {
   return (
     <Box height="100%" display="flex" flexDirection="column" alignItems="center">
       <GamePresentationHeader
-        handleClick={handleLeaveGame}
+        handleClick={() => {
+          setOpenStopPresentationModal(true);
+        }}
         buttonText={t("flashquizz.game.stop.presentation")}
         buttonIcon={<LogoutIcon />}
         width={slideWidth}
       />
       <Box ref={slideRef} height="100%" width="auto" maxWidth="100%" sx={{ aspectRatio: "16/9" }} position="relative">
-        <SlideSizeProvider id="game-presentation">{slideMap[gameState]}</SlideSizeProvider>
+        <SlideSizeProvider id="game-presentation">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={gameState}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{
+                duration: 0.1,
+              }}>
+              {slideMap[gameState]}
+            </motion.div>
+          </AnimatePresence>
+        </SlideSizeProvider>
       </Box>
+      <StopPresentationModal
+        open={openStopPresentationModal}
+        onClose={() => {
+          setOpenStopPresentationModal(false);
+        }}
+        handleStop={handleLeaveGame}
+      />
     </Box>
   );
 };

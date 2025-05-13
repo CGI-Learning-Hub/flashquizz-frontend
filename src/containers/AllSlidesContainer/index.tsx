@@ -154,7 +154,11 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle, ha
         <DndContext
           sensors={sensors}
           onDragStart={handleDragStart}
-          onDragEnd={() => handleDragEnd}
+          onDragEnd={(event: DragEndEvent) => {
+            handleDragEnd(event).catch((error: unknown) => {
+              console.error("Error handling drag end:", error);
+            });
+          }}
           modifiers={[restrictToVerticalAxis]}>
           <SortableContext items={questions.map(q => q.id)} strategy={verticalListSortingStrategy}>
             {questions.map((question, index) => (

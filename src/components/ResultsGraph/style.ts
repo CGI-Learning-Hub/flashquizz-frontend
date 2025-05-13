@@ -1,4 +1,5 @@
 import { Box, Divider, SxProps, styled } from "@cgi-learning-hub/ui";
+import { motion } from "framer-motion";
 
 import { IIconCheckWrapperProps, IStyledGraphItemProps, IStyledGraphProps } from "./types";
 
@@ -77,7 +78,7 @@ export const ResultsGraphItem = styled(Box, {
   position: "relative",
 }));
 
-export const ResultBar = styled(Box, {
+export const ResultBar = styled(motion.div, {
   shouldForwardProp: prop => !["backgroundColor", "count"].includes(prop as string),
 })<{ backgroundColor: string; count: number }>(({ backgroundColor, count }) => ({
   width: "100%",

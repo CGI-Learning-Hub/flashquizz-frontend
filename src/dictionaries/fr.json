@@ -168,6 +168,8 @@
   "flashquizz.game.players.finished.quiz.exit": "Vous pouvez quitter cette page",
   "flashquizz.game.players.answer.no.answer": "Vous n'avez pas répondu à la question",
   "flashquizz.game.next.question": "Question suivante",
+  "flashquizz.game.stop.presentation.text": "Si vous arrêter le mode présentation, cette session de quiz sera clôturée.Vous ne pourrez plus retourner dessus.\nVous devez alors créer une nouvelle session (une nouvelle session est créée automatiquement au lancement du mode présentation).\n\nVoulez-vous vraiment clôturer la session ?",
+  "flashquizz.game.close.presentation": "Fermer la session",
 
   "flashquizz.logout": "Se déconnecter"
 }

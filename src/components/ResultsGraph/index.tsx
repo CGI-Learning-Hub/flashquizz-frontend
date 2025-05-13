@@ -1,5 +1,6 @@
 import { Box, Typography } from "@cgi-learning-hub/ui";
 import CheckCircleIcon from "@mui/icons-material/CheckCircleOutline";
+import { motion } from "framer-motion";
 import { FC, useMemo } from "react";
 
 import { BAR_COLORS } from "@/core/consts/const";
@@ -70,19 +71,35 @@ export const ResultsGraph: FC<IResultsGraphProps> = ({
       <ColorBlocksSection fewResponses={fewResponses} graphGap={graphGap}>
         {barItems.map(({ result, isCorrect, barColor, actualHeight }) => (
           <ResultsGraphItem key={result.id} fewResponses={fewResponses}>
-            {isCorrect && showCheckIcon && (
-              <IconCheckWrapper iconSize={iconSize}>
-                <CheckCircleIcon sx={{ width: iconSize, height: iconSize }} />
-              </IconCheckWrapper>
-            )}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 1, duration: 0.3, ease: "easeInOut" }}
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+              }}>
+              {isCorrect && showCheckIcon && (
+                <IconCheckWrapper iconSize={iconSize}>
+                  <CheckCircleIcon sx={{ width: iconSize, height: iconSize }} />
+                </IconCheckWrapper>
+              )}
 
-            {showValues && (
-              <Typography variant="subtitle1" fontWeight="bold" mb={0.5} fontSize={valuesFontSize}>
-                {result.count}
-              </Typography>
-            )}
+              {showValues && (
+                <Typography variant="subtitle1" fontWeight="bold" mb={0.5} fontSize={valuesFontSize}>
+                  {result.count}
+                </Typography>
+              )}
+            </motion.div>
 
-            <ResultBar height={`${actualHeight}%`} backgroundColor={barColor} count={result.count} />
+            <ResultBar
+              initial={{ height: 0 }}
+              animate={{ height: `${actualHeight}%` }}
+              transition={{ duration: 0.5, ease: "easeInOut" }}
+              backgroundColor={barColor}
+              count={result.count}
+            />
           </ResultsGraphItem>
         ))}
       </ColorBlocksSection>

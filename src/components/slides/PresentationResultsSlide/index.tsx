@@ -108,13 +108,12 @@ export const PresentationResultsSlide: FC<IPresentationResultsSlideProps> = ({ q
         <Typography fontSize={textFontSize} bottom={slideMinPadding * 4} left="50%" sx={slideResponsesCountStyle}>
           {t("flashquizz.game.nb.responses", { nbResponses: 1 })}
         </Typography>
-
-        <ScaledButtonContainer scale={scale}>
-          <Button variant="contained" color="primary" startIcon={<StarIcon />}>
-            {t("flashquizz.game.classement")}
-          </Button>
-        </ScaledButtonContainer>
       </Box>
+      <ScaledButtonContainer scale={scale}>
+        <Button variant="contained" color="primary" startIcon={<StarIcon />}>
+          {t("flashquizz.game.classement")}
+        </Button>
+      </ScaledButtonContainer>
     </PresentationSlide>
   );
 };
