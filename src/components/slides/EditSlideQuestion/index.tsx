@@ -24,6 +24,7 @@ import { QuestionIcon } from "@/components/QuestionIcon";
 import { AllModalContainer } from "@/containers/AllModalContainer";
 import { timeOptions } from "@/core/consts/const";
 import { QuestionType } from "@/core/enum/questionType";
+import { useDefaultChoices } from "@/core/hooks/useDefaultChoices";
 import { fileUrl, isInitialQuestion } from "@/core/utils";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 import { useEnvironment } from "@/providers/EnvironmentProvider";
@@ -54,6 +55,8 @@ export const EditSlideQuestion: FC<IEditSlideQuestionProps> = ({ question }) => 
   } = useCurrentSlideProvider();
   const { openModal } = useModalProvider();
   const environment = useEnvironment();
+  const { defaultMultipleChoices, defaultBooleanChoices, defaultUniqueChoices, defaultPresentationChoices } =
+    useDefaultChoices();
   const dislayMaxSizeFile = (Number(environment.maxSizeFile) / 1000000).toString();
   const [localTitle, setLocalTitle] = useState<string>(currentQuestionInputs?.title || "");
   const [localQuestionText, setLocalQuestionText] = useState<string>(currentQuestionInputs?.questionText || "");
@@ -64,7 +67,15 @@ export const EditSlideQuestion: FC<IEditSlideQuestionProps> = ({ question }) => 
   };
 
   const handleDelete = () => {
-    if (isInitialQuestion(question)) {
+    if (
+      isInitialQuestion(
+        question,
+        defaultMultipleChoices,
+        defaultBooleanChoices,
+        defaultUniqueChoices,
+        defaultPresentationChoices,
+      )
+    ) {
       return void handleDeleteCurrentQuestion();
     }
     openModal(ModalEnum.DELETE_QUESTION);

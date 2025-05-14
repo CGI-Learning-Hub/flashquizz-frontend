@@ -59,7 +59,7 @@ export const UniqueChoice: FC = () => {
             fontSize=".9rem"
             color="grey.dark"
             marginRight={currentQuestion.choices.length > MIN_CHOICES_LENGTH ? "5.5rem" : "2rem"}>
-            {t("flashquizz.slide.choice.right.label")}
+            {t("flashquizz.slide.choice.right.label.unique")}
           </Typography>
         )}
       </Box>

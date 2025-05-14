@@ -4,6 +4,7 @@ export const firstBoxTitleAndLogout: SxProps = {
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
+  width: "100%",
   gap: "clamp(0.5rem, 1vw, 1rem)",
 };
 export const metaTitleStyle: SxProps = {

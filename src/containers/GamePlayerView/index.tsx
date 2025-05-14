@@ -95,7 +95,7 @@ const QUIZ_STEPS_PLAYER = {
 };
 
 export const GamePlayerView: FC = () => {
-  const isMobile = useMediaQuery("(max-width: 430px)");
+  const isMobile = useMediaQuery("(max-width: 500px)");
   const { hasAccess, setHasAccess, hasAccessQuiz, setHasAccessQuiz } = usePlayerProvider();
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [currentStep, setCurrentStep] = useState(QUIZ_STEPS_PLAYER.PLAYER_ACCESS);
@@ -218,6 +218,7 @@ export const GamePlayerView: FC = () => {
           style={{
             width: "100vw",
             height: "100vh",
+            padding: "10px",
           }}>
           {renderCurrentContent()}
         </motion.div>

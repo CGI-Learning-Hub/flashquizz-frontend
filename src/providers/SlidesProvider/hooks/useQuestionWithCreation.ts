@@ -2,6 +2,7 @@ import { SerializedError } from "@reduxjs/toolkit";
 import { FetchBaseQueryError } from "@reduxjs/toolkit/query";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
+import { useDefaultChoices } from "@/core/hooks/useDefaultChoices";
 import { useInitialQuestion } from "@/core/hooks/useInitialQuestion";
 import { useCreateQuestionMutation, useGetAllQuestionQuery } from "@/services/api/questions";
 import { IQuestion } from "@/types/model/Question.model";
@@ -20,11 +21,12 @@ export const useQuestionsWithCreation = (
   setQuestions: (questions: IQuestion[]) => void,
   markQuestionForSelection: (orderNum: number | null) => void,
 ) => {
+  const { defaultMultipleChoices } = useDefaultChoices();
   const [errorCode, setErrorCode] = useState<string | null>(null);
   const [createQuestion] = useCreateQuestionMutation();
   // Fetch all questions for the quizz.
   const { data: questions = [], isLoading: questionsLoading, error } = useGetAllQuestionQuery({ quizzId });
-  const { initialMultipleQuestion } = useInitialQuestion();
+  const { initialMultipleQuestion } = useInitialQuestion(defaultMultipleChoices);
 
   const isCreateQuestionError = !questionsLoading && !questions.length && !errorCode && !error;
   // Sort the questions by orderNum.

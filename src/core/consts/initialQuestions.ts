@@ -1,15 +1,13 @@
 import { IQuestionInputs } from "@/providers/CurrentSlideProvider/types";
+import { IChoice } from "@/types/model/Choice.model";
 import { IQuestion } from "@/types/model/Question.model";
 
 import { QuestionType } from "../enum/questionType";
-import {
-  defaultBooleanChoices,
-  defaultMultipleChoices,
-  defaultPresentationChoices,
-  defaultUniqueChoices,
-} from "./initialChoices";
 
-export const initialMultipleQuestion = (currentQuestion: IQuestion | null): IQuestionInputs | null => {
+export const initialMultipleQuestion = (
+  currentQuestion: IQuestion | null,
+  defaultMultipleChoices: IChoice[],
+): IQuestionInputs | null => {
   if (!currentQuestion) return null;
   if (currentQuestion.type === QuestionType.MULTIPLE) return { ...currentQuestion, file: null };
 
@@ -22,7 +20,10 @@ export const initialMultipleQuestion = (currentQuestion: IQuestion | null): IQue
   };
 };
 
-export const initialUniqueQuestion = (currentQuestion: IQuestion | null): IQuestionInputs | null => {
+export const initialUniqueQuestion = (
+  currentQuestion: IQuestion | null,
+  defaultUniqueChoices: IChoice[],
+): IQuestionInputs | null => {
   if (!currentQuestion) return null;
   if (currentQuestion.type === QuestionType.UNIQUE) return { ...currentQuestion, file: null };
 
@@ -40,7 +41,10 @@ export const initialUniqueQuestion = (currentQuestion: IQuestion | null): IQuest
   };
 };
 
-export const initialBooleanQuestion = (currentQuestion: IQuestion | null): IQuestionInputs | null => {
+export const initialBooleanQuestion = (
+  currentQuestion: IQuestion | null,
+  defaultBooleanChoices: IChoice[],
+): IQuestionInputs | null => {
   if (!currentQuestion) return null;
   if (currentQuestion.type === QuestionType.BOOLEAN) return { ...currentQuestion, file: null };
 
@@ -53,7 +57,10 @@ export const initialBooleanQuestion = (currentQuestion: IQuestion | null): IQues
   };
 };
 
-export const initialPresentationQuestion = (currentQuestion: IQuestion | null): IQuestionInputs | null => {
+export const initialPresentationQuestion = (
+  currentQuestion: IQuestion | null,
+  defaultPresentationChoices: IChoice[],
+): IQuestionInputs | null => {
   if (!currentQuestion) return null;
   if (currentQuestion.type === QuestionType.PRESENTATION) return { ...currentQuestion, file: null };
 

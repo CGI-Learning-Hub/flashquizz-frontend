@@ -36,10 +36,10 @@ export const GamePresentationView: FC = () => {
   };
 
   const slideMap: Record<GameState, ReactNode> = {
-    [GameState.FIRST]: <FirstSlide title="Le titre de mon quizz" isPresentation />,
+    [GameState.FIRST]: <FirstSlide title="Le titre de mon quiz" isPresentation />,
     [GameState.WAITING]: (
       <PresentationWaitingSlide
-        title="Le quizz va démarrer..."
+        title="Le quiz va démarrer..."
         timerDuration={parseInt(environment.transitionTime)}
         handleEndTimer={handleTimerEnd}
       />

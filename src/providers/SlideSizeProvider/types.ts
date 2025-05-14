@@ -56,6 +56,7 @@ export interface ISlideSizeProviderContextType {
   listItemPadding: number;
   listItemBorderRadius: number;
   listItemGap: number;
+  imageHeight: number;
 }
 
 export interface ISlideSizeProviderProps {

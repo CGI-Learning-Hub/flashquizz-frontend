@@ -13,8 +13,7 @@ import {
   TYPE,
 } from "@/core/consts/const";
 import { QuestionType } from "@/core/enum/questionType";
-
-import { defaultMultipleChoices } from "../consts/initialChoices";
+import { IChoice } from "@/types/model/Choice.model";
 
 const copyFormData = (formData: FormData) => {
   const newFormData = new FormData();
@@ -24,7 +23,7 @@ const copyFormData = (formData: FormData) => {
   return newFormData;
 };
 
-export const useInitialQuestion = () => {
+export const useInitialQuestion = (defaultMultipleChoices: IChoice[]) => {
   const basicQuestion = new FormData();
   basicQuestion.append(TITLE, DEFAULT_TITLE);
   basicQuestion.append(TIME, DEFAULT_TIME.toString());

@@ -53,10 +53,10 @@ export const CurrentSlideProvider: FC<ICurrentSlideProviderProps> = ({ children 
     if (lastCreatedOrderNum !== null && questions.length > 0) {
       const newQuestion = questions.find(q => q.orderNum > lastCreatedOrderNum);
       if (newQuestion) {
-        setCurrentQuestion(newQuestion);
         markQuestionForSelection(null);
 
         setTimeout(() => {
+          setCurrentQuestion(newQuestion);
           if (addSlideButtonRef.current) {
             addSlideButtonRef.current.scrollIntoView({
               behavior: "smooth",

@@ -12,6 +12,7 @@ import { QuestionIcon } from "@/components/QuestionIcon";
 import { ChooseZoneModal } from "@/components/modals/ChooseZoneModal";
 import { AllModalContainer } from "@/containers/AllModalContainer";
 import { MAX_LENGTH_QUESTION } from "@/core/consts/const";
+import { useDefaultChoices } from "@/core/hooks/useDefaultChoices";
 import { isInitialQuestion, transformQuestionText } from "@/core/utils";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 import { useEnvironment } from "@/providers/EnvironmentProvider";
@@ -36,6 +37,8 @@ export const EditSlidePresentation: FC<EditSlidePresentationProps> = ({ question
     handleDeleteCurrentQuestion,
   } = useCurrentSlideProvider();
   const { openModal } = useModalProvider();
+  const { defaultMultipleChoices, defaultBooleanChoices, defaultUniqueChoices, defaultPresentationChoices } =
+    useDefaultChoices();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const environment = useEnvironment();
   const dislayMaxSizeFile = (Number(environment.maxSizeFile) / 1000000).toString();
@@ -80,7 +83,15 @@ export const EditSlidePresentation: FC<EditSlidePresentationProps> = ({ question
   };
 
   const handleDeleteQuestion = () => {
-    if (isInitialQuestion(question)) {
+    if (
+      isInitialQuestion(
+        question,
+        defaultMultipleChoices,
+        defaultBooleanChoices,
+        defaultUniqueChoices,
+        defaultPresentationChoices,
+      )
+    ) {
       return void handleDeleteCurrentQuestion();
     }
     openModal(ModalEnum.DELETE_QUESTION);
@@ -192,7 +203,7 @@ export const EditSlidePresentation: FC<EditSlidePresentationProps> = ({ question
           )}
         </Box>
       )}
-      <Box display="flex" justifyContent="flex-end">
+      <Box display="flex" justifyContent="flex-end" marginTop={hasTextZone ? "auto" : "0"}>
         <Button variant="outlined" color="primary" startIcon={<DeleteIcon />} onClick={handleDeleteQuestion}>
           {t("flashquizz.delete")}
         </Button>

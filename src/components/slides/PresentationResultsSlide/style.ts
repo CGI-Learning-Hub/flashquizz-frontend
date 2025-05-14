@@ -8,10 +8,10 @@ export const HeaderWrapper = styled(Box, {
   alignItems: "center",
   height: "auto",
   flex: 1,
-  maxWidth: "70%",
+  maxWidth: "85%",
   minWidth: 0,
   overflow: "hidden",
-  width: "65%",
+  width: "80%",
   gap: gap,
 }));
 
@@ -23,7 +23,6 @@ export const slideHeaderTitleStyle: SxProps = {
   whiteSpace: "nowrap",
   flexShrink: 1,
   flexGrow: 0,
-  width: "85%",
   display: "block",
   maxHeight: "100%",
 };

@@ -12,6 +12,9 @@ export const containerCountDownPageStyle: SxProps = {
 
 export const flashQuizzLogoStyle: SxProps = {
   height: "clamp(2.5rem,3vw,10rem)",
+  width: "auto",
+  maxWidth: "100px",
+  flexShrink: 0,
 };
 
 export const titleQuizStyle: SxProps = {

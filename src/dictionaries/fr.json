@@ -123,6 +123,7 @@
 
   "flashquizz.slide.choice.label": "Réponses",
   "flashquizz.slide.choice.right.label": "Bonne(s) réponse(s) :",
+  "flashquizz.slide.choice.right.label.unique": "Bonne réponse :",
   "flashquizz.slide.choice.add": "+ Ajouter une nouvelle réponse",
   "flashquizz.slide.choice.true": "Vrai",
   "flashquizz.slide.choice.false": "Faux",
@@ -133,7 +134,7 @@
   "flashquizz.error.quizz.dont.exist": "Le quiz n'existe pas",
   "flashquizz.error.quizz.dont.exist.description": "Le quiz que vous recherchez n'existe pas ou a été supprimé.",
   "flashquizz.error.quizz.unauthorized": "Ce quiz ne vous appartient pas",
-  "flashquizz.error.quizz.unauthorized.description": "Vous n'êtes pas autorisé à accéder à ce quizz",
+  "flashquizz.error.quizz.unauthorized.description": "Vous n'êtes pas autorisé à accéder à ce quiz",
 
   "flashquizz.game.classement": "Classement",
   "flashquizz.game.stop.presentation": "Arrêter la présentation",

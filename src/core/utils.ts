@@ -1,3 +1,4 @@
+import { IChoice } from "@/types/model/Choice.model";
 import { IQuestion } from "@/types/model/Question.model";
 
 import {
@@ -10,12 +11,6 @@ import {
   MAX_CHARACTERS_PER_LINE,
   MAX_LINES_QUESTION_TEXT,
 } from "./consts/const";
-import {
-  defaultBooleanChoices,
-  defaultMultipleChoices,
-  defaultPresentationChoices,
-  defaultUniqueChoices,
-} from "./consts/initialChoices";
 import { EventKey } from "./enum/eventKey";
 import { QuestionType } from "./enum/questionType";
 
@@ -56,7 +51,13 @@ export const isDeletePressed = (event: React.KeyboardEvent) => {
   return event.key === (EventKey.DELETE as string);
 };
 
-export const isInitialQuestion = (question: IQuestion) => {
+export const isInitialQuestion = (
+  question: IQuestion,
+  defaultMultipleChoices: IChoice[],
+  defaultBooleanChoices: IChoice[],
+  defaultUniqueChoices: IChoice[],
+  defaultPresentationChoices: IChoice[],
+) => {
   switch (question.type) {
     case QuestionType.MULTIPLE:
       if (

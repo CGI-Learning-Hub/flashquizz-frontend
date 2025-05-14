@@ -41,6 +41,7 @@ export const Slide: FC<SlideProps> = ({ question, currentQuestionInputs, isPrevi
     timerSlideSize,
     timerSlideStrokeWidth,
     timerSlideFontSize,
+    imageHeight,
   } = useSlideSize();
 
   const isCurrentQuestion = currentQuestionInputs?.id === question.id;
@@ -57,7 +58,7 @@ export const Slide: FC<SlideProps> = ({ question, currentQuestionInputs, isPrevi
             <QuestionIcon width="100%" height="100%" questionType={question.type} color="secondary" />
           </QuestionIconContainer>
           <Typography variant="h1" fontSize={titleFontSize} color="secondary" sx={slideHeaderTitleStyle} noWrap>
-            {title.slice(0, 60)}
+            {title}
           </Typography>
         </HeaderWrapper>
         <Box sx={slideContentBoxStyle}>
@@ -82,7 +83,7 @@ export const Slide: FC<SlideProps> = ({ question, currentQuestionInputs, isPrevi
               </Typography>
             )}
             {question.mediaFile && (
-              <Box sx={fileStyle}>
+              <Box sx={{ ...fileStyle, height: imageHeight }}>
                 <FilePreview question={question} isIntoSlidePreview={isPreview} />
               </Box>
             )}

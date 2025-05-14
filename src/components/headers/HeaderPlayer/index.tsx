@@ -27,7 +27,7 @@ export const HeaderPlayer: FC<IHeaderPlayerProps> = ({ handleLogout, children, t
   return (
     <Box display="flex" flexDirection="column" height="100%" padding="2.5%">
       <Box sx={firstBoxTitleAndLogout}>
-        <Box display="flex" alignItems="center" gap={1} width="200px">
+        <Box display="flex" alignItems="center" gap={1}>
           <Stack sx={logoStyle}>
             <FlashQuizzLogo width="40px" height="40px" />
           </Stack>

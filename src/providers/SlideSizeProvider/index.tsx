@@ -43,6 +43,7 @@ import {
   PRESENTATION_SLIDE_HEADER_MIDDLETEXT_FONT_SIZE,
   PRESENTATION_SLIDE_HEADER_TEXT_FONT_SIZE,
   PRESENTATION_SLIDE_HEADER_TITLE_FONT_SIZE,
+  PRESENTATION_SLIDE_IMAGE_HEIGHT,
   PRESENTATION_SLIDE_LOGO_SIZE,
   PRESENTATION_SLIDE_PODIUM_GAP,
   PRESENTATION_SLIDE_PODIUM_HEIGHT,
@@ -212,6 +213,7 @@ export const SlideSizeProvider: FC<ISlideSizeProviderProps> = ({ children, id: p
       listItemPadding: transformSizeWithRatio(PRESENTATION_SLIDE_CLASSEMENT_PADDING),
       listItemBorderRadius: transformSizeWithRatio(PRESENTATION_SLIDE_CLASSEMENT_BORDER_RADIUS),
       listItemGap: transformSizeWithRatio(PRESENTATION_SLIDE_CLASSEMENT_GAP),
+      imageHeight: transformSizeWithRatio(PRESENTATION_SLIDE_IMAGE_HEIGHT),
     }),
     [containerRef, parentWidth, parentHeight, sizeRatio],
   );

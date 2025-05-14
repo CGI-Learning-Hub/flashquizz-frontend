@@ -30,7 +30,6 @@ export const QuestionIconContainer = styled(Box, {
 
 export const fileStyle: SxProps = {
   width: "70%",
-  height: "auto",
   maxHeight: "80%",
   objectFit: "contain",
   display: "flex",

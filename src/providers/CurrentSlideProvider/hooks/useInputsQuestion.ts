@@ -24,6 +24,7 @@ import {
   initialUniqueQuestion,
 } from "@/core/consts/initialQuestions";
 import { QuestionType } from "@/core/enum/questionType";
+import { useDefaultChoices } from "@/core/hooks/useDefaultChoices";
 import { useCreateChoiceMutation, useDeleteChoiceMutation, useUpdateChoiceMutation } from "@/services/api/choices";
 import { ICreateChoicePayload } from "@/services/api/choices/types";
 import { useUpdateQuestionMutation } from "@/services/api/questions";
@@ -37,6 +38,8 @@ export const useInputsQuestion = (currentQuestion: IQuestion | null, quizzId: st
   const [createNewChoice] = useCreateChoiceMutation();
   const [updateChoice] = useUpdateChoiceMutation();
   const [deleteChoice] = useDeleteChoiceMutation();
+  const { defaultMultipleChoices, defaultBooleanChoices, defaultUniqueChoices, defaultPresentationChoices } =
+    useDefaultChoices();
 
   const updateQuestionField = (body: FormData) => {
     void updateQuestion({
@@ -319,13 +322,13 @@ export const useInputsQuestion = (currentQuestion: IQuestion | null, quizzId: st
   useEffect(() => {
     if (!currentQuestion) return;
     if (!multipleQuestionInputs || multipleQuestionInputs.id !== currentQuestion.id)
-      setMultipleQuestionInputs(initialMultipleQuestion(currentQuestion));
+      setMultipleQuestionInputs(initialMultipleQuestion(currentQuestion, defaultMultipleChoices));
     if (!uniqueQuestionInputs || uniqueQuestionInputs.id !== currentQuestion.id)
-      setUniqueQuestionInputs(initialUniqueQuestion(currentQuestion));
+      setUniqueQuestionInputs(initialUniqueQuestion(currentQuestion, defaultUniqueChoices));
     if (!booleanQuestionInputs || booleanQuestionInputs.id !== currentQuestion.id)
-      setBooleanQuestionInputs(initialBooleanQuestion(currentQuestion));
+      setBooleanQuestionInputs(initialBooleanQuestion(currentQuestion, defaultBooleanChoices));
     if (!presentationQuestionInputs || presentationQuestionInputs.id !== currentQuestion.id)
-      setPresentationQuestionInputs(initialPresentationQuestion(currentQuestion));
+      setPresentationQuestionInputs(initialPresentationQuestion(currentQuestion, defaultPresentationChoices));
     setCurrentQuestionInputs(getQuestionInputs(currentQuestion.type));
   }, [
     currentQuestion,
