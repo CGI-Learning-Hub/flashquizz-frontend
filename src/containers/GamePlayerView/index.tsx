@@ -218,7 +218,6 @@ export const GamePlayerView: FC = () => {
           style={{
             width: "100vw",
             height: "100vh",
-            padding: "10px",
           }}>
           {renderCurrentContent()}
         </motion.div>

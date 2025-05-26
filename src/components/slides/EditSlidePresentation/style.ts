@@ -26,23 +26,26 @@ export const iconButtonStyle: SxProps = {
   position: "absolute",
   right: "-36px",
   top: "-10px",
+  zIndex: 1,
 };
 
 export const paperStyle: SxProps = {
   display: "flex",
   flexDirection: "column",
   padding: "1rem 2rem 2rem 2rem",
-  marginBottom: "2rem",
   backgroundColor: "background.paper",
-  aspectRatio: "16 / 9",
   minWidth: 0,
-  width: "auto",
+  width: "100%",
   height: "auto",
   justifyContent: "space-between",
   gap: "1rem",
+  "@media (max-width: 950px)": {
+    aspectRatio: "auto",
+    height: "100%",
+  },
 };
 
 export const textFieldStyleWrapperStyle: SxProps = {
-  maxHeight: "80%",
+  height: "100%",
   position: "relative",
 };

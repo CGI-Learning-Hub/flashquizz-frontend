@@ -120,7 +120,14 @@ export const GamePresentationView: FC = () => {
         buttonIcon={<LogoutIcon />}
         width={slideWidth}
       />
-      <Box ref={slideRef} height="100%" width="auto" maxWidth="100%" sx={{ aspectRatio: "16/9" }} position="relative">
+      <Box
+        ref={slideRef}
+        height="100%"
+        maxHeight="90%"
+        width="auto"
+        maxWidth="100%"
+        sx={{ aspectRatio: "16/9" }}
+        position="relative">
         <SlideSizeProvider id="game-presentation">
           <AnimatePresence mode="wait">
             <motion.div

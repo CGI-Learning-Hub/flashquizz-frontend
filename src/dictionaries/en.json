@@ -122,7 +122,8 @@
   "flashquizz.slide.question.characters": "characters",
 
   "flashquizz.slide.choice.label": "Answers",
-  "flashquizz.slide.choice.right.label": "Correct answer :",
+  "flashquizz.slide.choice.right.label": "Correct answer(s) :",
+  "flashquizz.slide.choice.right.label.unique": "Correct answer :",
   "flashquizz.slide.choice.add": "+ Add a new answer",
   "flashquizz.slide.choice.true": "True",
   "flashquizz.slide.choice.false": "False",

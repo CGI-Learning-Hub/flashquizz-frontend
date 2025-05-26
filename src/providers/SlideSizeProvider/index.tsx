@@ -1,4 +1,4 @@
-import { FC, createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { FC, createContext, useContext, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import {
   FIRST_SLIDE_MAX_CODE_WRAPPER_CODE_FONT_SIZE,
@@ -90,20 +90,57 @@ export const useSlideSize = (): ISlideSizeProviderContextType => {
 export const SlideSizeProvider: FC<ISlideSizeProviderProps> = ({ children, id: providedId, isPreview = false }) => {
   const id = useMemo(() => providedId || crypto.randomUUID(), [providedId]);
   const containerRef = useRef<HTMLDivElement>(null);
-  const [parentWidth, setParentWidth] = useState<number>(SLIDE_MAX_WIDTH);
-  const [parentHeight, setParentHeight] = useState<number>(SLIDE_MAX_HEIGHT);
-  const [sizeRatio, setSizeRatio] = useState<number>(1);
-  const [isFullWidth, setIsFullWidth] = useState<boolean>(false);
 
-  useEffect(() => {
-    const resizeObserver = new ResizeObserver(() => {
-      const width = containerRef.current?.clientWidth;
-      const height = containerRef.current?.clientHeight;
+  const [isInitialized, setIsInitialized] = useState(false);
 
-      if (width && height) {
-        setParentWidth(width);
-        setParentHeight(height);
+  const getInitialDimensions = () => {
+    if (typeof window !== "undefined") {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      const estimatedWidth = Math.min(vw * 0.8, SLIDE_MAX_WIDTH);
+      const estimatedHeight = Math.min(vh * 0.8, SLIDE_MAX_HEIGHT);
+
+      return { width: estimatedWidth, height: estimatedHeight };
+    }
+    return { width: SLIDE_MAX_WIDTH, height: SLIDE_MAX_HEIGHT };
+  };
+
+  const initialDimensions = useMemo(() => getInitialDimensions(), []);
+
+  const [parentWidth, setParentWidth] = useState<number>(initialDimensions.width);
+  const [parentHeight, setParentHeight] = useState<number>(initialDimensions.height);
+  const [sizeRatio, setSizeRatio] = useState<number>(() => {
+    return Math.min(initialDimensions.width / SLIDE_MAX_WIDTH, initialDimensions.height / SLIDE_MAX_HEIGHT);
+  });
+  const [isFullWidth, setIsFullWidth] = useState<boolean>(() => {
+    return initialDimensions.width / initialDimensions.height < SLIDE_RATIO;
+  });
+
+  useLayoutEffect(() => {
+    const updateDimensions = () => {
+      if (containerRef.current) {
+        const { clientWidth, clientHeight } = containerRef.current;
+
+        if (clientWidth && clientHeight) {
+          setParentWidth(clientWidth);
+          setParentHeight(clientHeight);
+
+          const ratio = Math.min(clientWidth / SLIDE_MAX_WIDTH, clientHeight / SLIDE_MAX_HEIGHT);
+          setSizeRatio(ratio);
+          setIsFullWidth(clientWidth / clientHeight < SLIDE_RATIO);
+
+          if (!isInitialized) {
+            setIsInitialized(true);
+          }
+        }
       }
+    };
+
+    updateDimensions();
+
+    const resizeObserver = new ResizeObserver(() => {
+      updateDimensions();
     });
 
     if (containerRef.current) {
@@ -113,13 +150,7 @@ export const SlideSizeProvider: FC<ISlideSizeProviderProps> = ({ children, id: p
     return () => {
       resizeObserver.disconnect();
     };
-  }, []);
-
-  useEffect(() => {
-    const ratio = Math.min(parentWidth / SLIDE_MAX_WIDTH, parentHeight / SLIDE_MAX_HEIGHT);
-    setSizeRatio(ratio);
-    setIsFullWidth(!!parentWidth && !!parentHeight && parentWidth / parentHeight < SLIDE_RATIO);
-  }, [parentWidth, parentHeight]);
+  }, [isInitialized]);
 
   const transformSizeWithRatio = (baseSize: number): number => {
     return transformSize(baseSize, sizeRatio);
@@ -133,6 +164,7 @@ export const SlideSizeProvider: FC<ISlideSizeProviderProps> = ({ children, id: p
       parentHeight,
       isFullWidth,
       scale: sizeRatio,
+      isReady: isInitialized,
       textFontSize: transformSizeWithRatio(PRESENTATION_SLIDE_TEXT_FONT_SIZE),
       questionIconSize: isPreview
         ? SLIDE_PREVIEW_QUESTION_ICON_SIZE
@@ -215,7 +247,7 @@ export const SlideSizeProvider: FC<ISlideSizeProviderProps> = ({ children, id: p
       listItemGap: transformSizeWithRatio(PRESENTATION_SLIDE_CLASSEMENT_GAP),
       imageHeight: transformSizeWithRatio(PRESENTATION_SLIDE_IMAGE_HEIGHT),
     }),
-    [containerRef, parentWidth, parentHeight, sizeRatio],
+    [id, containerRef, parentWidth, parentHeight, sizeRatio, isFullWidth, isInitialized, isPreview],
   );
 
   return (
@@ -223,9 +255,20 @@ export const SlideSizeProvider: FC<ISlideSizeProviderProps> = ({ children, id: p
       <div
         ref={containerRef}
         data-slide-id={id}
-        style={{ width: "100%", height: providedId === "first-slide" ? "auto" : "100%", position: "relative" }}>
+        style={{
+          width: "100%",
+          height: "100%",
+          position: "relative",
+          opacity: isInitialized ? 1 : 0,
+          transition: isInitialized ? "opacity 0.1s ease-in" : "none",
+        }}>
         {children}
       </div>
     </SlideSizeContext.Provider>
   );
+};
+
+export const useSlideReady = () => {
+  const { isReady } = useSlideSize();
+  return isReady;
 };

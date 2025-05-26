@@ -48,4 +48,4 @@ export const COUNTDOWN_BEFORE_ANSWERS = 5;
 export const BAR_COLORS = ["#1ABC9C", "#2ECC71", "#3498DB", "#9B59B6", "#F1C40F", "#E67E22", "#E74C3C", "#34495E"];
 
 export const MAX_LINES_QUESTION_TEXT = 17;
-export const MAX_CHARACTERS_PER_LINE = 100;
+export const MAX_CHARACTERS_PER_LINE = 95;

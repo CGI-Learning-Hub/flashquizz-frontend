@@ -53,7 +53,7 @@ export const UniqueChoice: FC = () => {
           </Typography>
           {":"}
         </Typography>
-        {!currentQuestion.poll && !!currentQuestion.choices.length && (
+        {!currentQuestion.poll && (
           <Typography
             gutterBottom
             fontSize=".9rem"

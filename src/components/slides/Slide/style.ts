@@ -52,7 +52,6 @@ export const slideQuestionBoxStyle: SxProps = {
   display: "flex",
   flexDirection: "column",
   alignContent: "center",
-  alignItems: "center",
   justifyContent: "space-evenly",
   gap: "2%",
   height: "100%",

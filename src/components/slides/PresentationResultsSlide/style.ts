@@ -8,7 +8,7 @@ export const HeaderWrapper = styled(Box, {
   alignItems: "center",
   height: "auto",
   flex: 1,
-  maxWidth: "85%",
+  maxWidth: "84%",
   minWidth: 0,
   overflow: "hidden",
   width: "80%",

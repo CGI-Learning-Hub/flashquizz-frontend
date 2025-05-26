@@ -24,8 +24,6 @@ export const MultipleChoice: FC = () => {
 
   if (!currentQuestion) return null;
 
-  const nbCorrectAnswers = currentQuestion.choices.filter(choice => choice.isCorrect).length;
-
   return (
     <Box>
       <Box sx={choicesTitleWrapperSx}>
@@ -36,7 +34,7 @@ export const MultipleChoice: FC = () => {
           </Typography>
           {":"}
         </Typography>
-        {!currentQuestion.poll && !!currentQuestion.choices.length && !!nbCorrectAnswers && (
+        {!currentQuestion.poll && (
           <Typography
             gutterBottom
             fontSize=".9rem"

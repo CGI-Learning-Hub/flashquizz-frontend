@@ -34,6 +34,7 @@ export const FirstSlide: FC<IFirstSlideProps> = ({ title, isPreview = false, isP
     codeWrapperUrlFontSize,
     firstSlideTextInfoFontSize,
     firstSlideQrCodeSize,
+    isReady,
   } = useSlideSize();
 
   const codeNumber = useMemo(() => generateCodeRandom(), []);
@@ -43,6 +44,10 @@ export const FirstSlide: FC<IFirstSlideProps> = ({ title, isPreview = false, isP
   };
 
   const qrCodeValue = window.location.hostname;
+
+  if (!isReady) {
+    return null;
+  }
 
   return (
     <Box width="100%" height="100%" position="relative">

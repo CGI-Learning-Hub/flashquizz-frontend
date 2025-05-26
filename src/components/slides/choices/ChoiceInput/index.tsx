@@ -37,13 +37,13 @@ export const ChoiceInput: FC<IChoiceInputProps> = ({ index, choice }) => {
       event.preventDefault();
       handleBlur();
 
-      const allInteractiveElements = Array.from(
-        document.querySelectorAll('input, button, select, textarea, [tabindex]:not([tabindex="-1"])'),
+      const inputs = Array.from(document.querySelectorAll('input[type="text"]')).filter(
+        (el): el is HTMLInputElement => el instanceof HTMLInputElement,
       );
+      const currentIndex = inputs.findIndex(el => el === event.target);
 
-      const currentIndex = allInteractiveElements.findIndex(el => el === event.target);
-      if (currentIndex !== -1 && currentIndex < allInteractiveElements.length - 1) {
-        (allInteractiveElements[currentIndex + 1] as HTMLElement).focus();
+      if (currentIndex !== -1 && currentIndex < inputs.length - 1) {
+        inputs[currentIndex + 1].focus();
       }
     }
   };

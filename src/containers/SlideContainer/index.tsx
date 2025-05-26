@@ -16,11 +16,11 @@ export const SlideContainer: FC<ISlideContainerProps> = ({ title }) => {
 
   if (!currentQuestion) {
     return (
-      <Box sx={firstSlideStyle}>
-        <SlideSizeProvider id="first-slide">
+      <SlideSizeProvider id="first-slide-container">
+        <Box sx={firstSlideStyle}>
           <FirstSlide title={title} />
-        </SlideSizeProvider>
-      </Box>
+        </Box>
+      </SlideSizeProvider>
     );
   }
 

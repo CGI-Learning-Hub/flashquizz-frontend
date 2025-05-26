@@ -2,7 +2,7 @@ import { Box, Button, Dropzone, IconButton, Loader, Paper, TextField } from "@cg
 import AddCircleIcon from "@mui/icons-material/AddCircle";
 import CloseIcon from "@mui/icons-material/Close";
 import DeleteIcon from "@mui/icons-material/Delete";
-import { ChangeEvent, FC, useEffect, useState } from "react";
+import { ChangeEvent, FC, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { FileRejection } from "react-dropzone";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
@@ -11,7 +11,7 @@ import { FilePreview } from "@/components/FilePreview";
 import { QuestionIcon } from "@/components/QuestionIcon";
 import { ChooseZoneModal } from "@/components/modals/ChooseZoneModal";
 import { AllModalContainer } from "@/containers/AllModalContainer";
-import { MAX_LENGTH_QUESTION } from "@/core/consts/const";
+import { MAX_CHARACTERS_PER_LINE, MAX_LENGTH_QUESTION, MAX_LINES_QUESTION_TEXT } from "@/core/consts/const";
 import { useDefaultChoices } from "@/core/hooks/useDefaultChoices";
 import { isInitialQuestion, transformQuestionText } from "@/core/utils";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
@@ -46,6 +46,10 @@ export const EditSlidePresentation: FC<EditSlidePresentationProps> = ({ question
   const [hasMediaZone, setHasMediaZone] = useState<boolean>(!!question.mediaFile);
   const [localTitle, setLocalTitle] = useState<string>(currentQuestionInputs?.title || "");
   const [localQuestionText, setLocalQuestionText] = useState<string>(currentQuestionInputs?.questionText || "");
+
+  const [cursorPosition, setCursorPosition] = useState<number>(0);
+  const questionTextInputRef = useRef<HTMLInputElement>(null);
+  const shouldRestoreCursor = useRef<boolean>(false);
 
   const handleCreateMediaZone = () => {
     setHasMediaZone(true);
@@ -99,6 +103,11 @@ export const EditSlidePresentation: FC<EditSlidePresentationProps> = ({ question
 
   const handleLocalQuestionTextChange = (event: ChangeEvent<HTMLInputElement>) => {
     const value = transformQuestionText(event.target.value);
+    const currentCursorPosition = event.target.selectionStart || 0;
+
+    setCursorPosition(currentCursorPosition);
+    shouldRestoreCursor.current = true;
+
     setLocalQuestionText(value);
     handleQuestionTextChange(value);
   };
@@ -108,6 +117,89 @@ export const EditSlidePresentation: FC<EditSlidePresentationProps> = ({ question
     setLocalTitle(value);
     handleTitleChange(value);
   };
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (
+      event.key === "ArrowUp" ||
+      event.key === "ArrowDown" ||
+      event.key === "ArrowLeft" ||
+      event.key === "ArrowRight" ||
+      event.key === "Home" ||
+      event.key === "End" ||
+      event.key === "PageUp" ||
+      event.key === "PageDown" ||
+      event.key === "Backspace" ||
+      event.key === "Delete" ||
+      event.key === "Tab" ||
+      event.key === "Escape"
+    ) {
+      return;
+    }
+
+    const currentValue = (event.target as HTMLInputElement).value;
+    const cursorPos = (event.target as HTMLInputElement).selectionStart || 0;
+
+    const newValue =
+      event.key === "Enter"
+        ? currentValue.slice(0, cursorPos) + "\n" + currentValue.slice(cursorPos)
+        : event.key.length === 1
+          ? currentValue.slice(0, cursorPos) + event.key + currentValue.slice(cursorPos)
+          : currentValue;
+
+    if (event.key !== "Enter" && event.key.length !== 1) {
+      return;
+    }
+
+    const lines = newValue.split("\n");
+    const nbLines = lines.length;
+    const maxCharacters = lines.reduce((max, line) => Math.max(max, line.length), 0);
+
+    if (nbLines > MAX_LINES_QUESTION_TEXT) {
+      event.preventDefault();
+      return;
+    }
+
+    if (event.key.length === 1 && event.key !== " ") {
+      const currentLines = currentValue.split("\n");
+      const lineIndex = currentValue.substring(0, cursorPos).split("\n").length - 1;
+      const currentLine = currentLines[lineIndex] || "";
+
+      if (currentLine.length >= MAX_CHARACTERS_PER_LINE) {
+        if (currentLines.length >= MAX_LINES_QUESTION_TEXT) {
+          event.preventDefault();
+          return;
+        }
+
+        event.preventDefault();
+        const newValueWithLineBreak =
+          currentValue.slice(0, cursorPos) + "\n" + event.key + currentValue.slice(cursorPos);
+
+        setLocalQuestionText(newValueWithLineBreak);
+        handleQuestionTextChange(newValueWithLineBreak);
+
+        setTimeout(() => {
+          if (questionTextInputRef.current) {
+            const newCursorPos = cursorPos + 2;
+            questionTextInputRef.current.setSelectionRange(newCursorPos, newCursorPos);
+          }
+        }, 0);
+
+        return;
+      }
+    }
+
+    if (maxCharacters > MAX_CHARACTERS_PER_LINE) {
+      event.preventDefault();
+    }
+  };
+
+  useLayoutEffect(() => {
+    if (questionTextInputRef.current && shouldRestoreCursor.current && hasTextZone) {
+      const input = questionTextInputRef.current;
+      input.setSelectionRange(cursorPosition, cursorPosition);
+      shouldRestoreCursor.current = false;
+    }
+  }, [localQuestionText, cursorPosition, hasTextZone]);
 
   useEffect(() => {
     setLocalTitle(question.title);
@@ -157,17 +249,31 @@ export const EditSlidePresentation: FC<EditSlidePresentationProps> = ({ question
             label={t("flashquizz.modal.add.zone.text")}
             fullWidth
             multiline
-            minRows={5}
-            maxRows={12}
             value={localQuestionText}
             onChange={handleLocalQuestionTextChange}
+            onKeyDown={handleKeyDown}
             onBlur={handleQuestionTextBlur}
+            inputRef={questionTextInputRef}
+            sx={{
+              height: "100%",
+              "& .MuiOutlinedInput-root": {
+                height: "100%",
+                alignItems: "flex-start",
+              },
+              "& .MuiOutlinedInput-input": {
+                height: "100% !important",
+                overflow: "auto !important",
+                overflowY: "auto !important",
+              },
+            }}
             slotProps={{
               htmlInput: {
                 style: {
                   fontSize: "1.3rem",
+                  height: "100%",
+                  overflow: "auto",
                   overflowY: "auto",
-                  flexGrow: 1,
+                  resize: "none",
                 },
               },
             }}

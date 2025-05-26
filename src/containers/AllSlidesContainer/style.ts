@@ -6,6 +6,7 @@ export const AllSlidesPaper = styled(Paper, {
   display: "flex",
   flexDirection: "column",
   width: isSmallestScreen ? "100%" : "17.7rem",
+  minWidth: isSmallestScreen ? "100%" : "17.7rem",
   alignItems: "center",
   maxHeight: "100%",
   flexShrink: "1",

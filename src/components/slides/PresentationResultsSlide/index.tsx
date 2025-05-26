@@ -65,7 +65,7 @@ export const PresentationResultsSlide: FC<IPresentationResultsSlideProps> = ({ q
             <QuestionIcon width="100%" height="100%" questionType={question.type} color="secondary" />
           </QuestionIconContainer>
           <Typography variant="h1" fontSize={titleFontSize} color="secondary" sx={slideHeaderTitleStyle} noWrap>
-            {question.title}
+            {question.title.slice(0, 55)}
           </Typography>
         </HeaderWrapper>
         <Box sx={slideHeaderPlayerStyle}>

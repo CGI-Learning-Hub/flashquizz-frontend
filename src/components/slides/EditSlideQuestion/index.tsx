@@ -22,7 +22,7 @@ import { toast } from "react-toastify";
 
 import { QuestionIcon } from "@/components/QuestionIcon";
 import { AllModalContainer } from "@/containers/AllModalContainer";
-import { timeOptions } from "@/core/consts/const";
+import { MAX_LENGTH_QUESTION, timeOptions } from "@/core/consts/const";
 import { QuestionType } from "@/core/enum/questionType";
 import { useDefaultChoices } from "@/core/hooks/useDefaultChoices";
 import { fileUrl, isInitialQuestion } from "@/core/utils";
@@ -153,6 +153,7 @@ export const EditSlideQuestion: FC<IEditSlideQuestionProps> = ({ question }) => 
           value={localQuestionText}
           onChange={handleLocalQuestionTextChange}
           onBlur={handleQuestionTextBlur}
+          slotProps={{ htmlInput: { maxLength: MAX_LENGTH_QUESTION } }}
         />
       </Box>
       <Box sx={imageAndResponsesContainerStyle}>
