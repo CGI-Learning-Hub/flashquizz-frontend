@@ -9,10 +9,7 @@ import { Header } from "@/components/headers/Header";
 import { customErrorWrapper, linkStyle } from "./style";
 import { ICustomErrorProps } from "./types";
 
-export const CustomError: FC<ICustomErrorProps> = ({
-  titleI18nKey = "flashquizz.error.page.not.found",
-  descriptionI18nKey = "flashquizz.error.page.not.found.description",
-}) => {
+export const CustomError: FC<ICustomErrorProps> = ({ titleI18nKey, descriptionI18nKey }) => {
   const { t } = useTranslation();
   return (
     <Box sx={customErrorWrapper}>
@@ -25,8 +22,8 @@ export const CustomError: FC<ICustomErrorProps> = ({
           <EmptyState
             image={<EmptyState404 />}
             title={t(titleI18nKey)}
-            description={t(descriptionI18nKey)}
             color="primary.main"
+            description={descriptionI18nKey && t(descriptionI18nKey)}
           />
         </Box>
       </Box>

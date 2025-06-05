@@ -16,8 +16,8 @@ import { IAnswersDisplayProps } from "./types";
 export const AnswersDisplay: FC<IAnswersDisplayProps> = ({ question, logout, titleQuiz, onTimerFinished }) => {
   const { t } = useTranslation();
   const theme = useTheme();
-  const [questionType] = useState<QuestionType>(question.type);
-  const [choices] = useState<IChoice[]>(question.choices);
+  const [questionType] = useState<QuestionType>(question?.type ?? QuestionType.MULTIPLE);
+  const [choices] = useState<IChoice[]>(question?.choices ?? []);
   const [selectedChoices, setSelectedChoices] = useState<IChoice[]>([]);
   const [isValidated, setIsValidated] = useState<boolean>(false);
   const isMobile = useMediaQuery("(max-width: 576px)");
@@ -73,6 +73,10 @@ export const AnswersDisplay: FC<IAnswersDisplayProps> = ({ question, logout, tit
   const handleTimerFinish = () => {
     setIsTimerFinished(true);
   };
+
+  if (!question) {
+    return null;
+  }
 
   return (
     <HeaderPlayer handleLogout={logout} titleQuiz={titleQuiz} isMobile={isMobile} timer={question.time}>

@@ -14,6 +14,10 @@ export const PresentationStartSlide: FC<IPresentationStartSlideProps> = ({ quest
   const { t } = useTranslation();
   const { questionIconSize, textFontSize, slideMaxPadding } = useSlideSize();
 
+  if (!question) {
+    return null;
+  }
+
   return (
     <PresentationSlide>
       <Box display="flex" flexDirection="column" justifyContent="space-evenly" alignItems="center" height="100%">

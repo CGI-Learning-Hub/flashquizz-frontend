@@ -15,7 +15,9 @@ export const renderWithProviders = (ui: React.ReactElement, { ...renderOptions }
     const session = {
       user: { name: "", email: "", image: undefined },
       token: "coucou",
+      roles: [],
       isManager: true,
+      expires: new Date().toISOString(),
     };
 
     return <ClientLayout session={session}>{children}</ClientLayout>;

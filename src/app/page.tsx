@@ -1,18 +1,25 @@
-import { Metadata } from "next";
+"use client";
 
-import { HomePage } from "@/containers/HomePage";
-import { QuizzActionBarContainer } from "@/containers/QuizzActionBarContainer";
-import { METATITLE } from "@/core/consts/const";
+import { Box } from "@cgi-learning-hub/ui";
+import { useRouter } from "next/navigation";
+import { toast } from "react-toastify";
 
-export const metadata: Metadata = {
-  title: METATITLE,
-};
+import { PlayerAccess } from "@/components/game/PlayerAccess";
 
 export default function Home() {
+  const router = useRouter();
+
+  const handleValidate = (code: string) => {
+    if (code) {
+      router.push(`/game/${code}`);
+    } else {
+      toast.error("flashquizz.error.codeRequired");
+    }
+  };
+
   return (
-    <>
-      <HomePage />
-      <QuizzActionBarContainer />
-    </>
+    <Box width="100vw" height="100vh" padding="2rem">
+      <PlayerAccess handleValidate={handleValidate} />
+    </Box>
   );
 }

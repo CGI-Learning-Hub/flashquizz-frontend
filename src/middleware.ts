@@ -8,5 +8,5 @@ export const getProviders = () => process.env.NEXTAUTH_PROVIDERS?.split(",");
 export default withAuthProvider(getProviders() as LiteralUnion<RedirectableProviderType | BuiltInProviderType>[]);
 
 export const config = {
-  matcher: ["/"],
+  matcher: ["/quiz", "/quiz/:path*"],
 };

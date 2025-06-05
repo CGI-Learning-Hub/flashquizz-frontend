@@ -51,6 +51,10 @@ export const PresentationResultsSlide: FC<IPresentationResultsSlideProps> = ({ q
     graphDividerMargin,
   } = useSlideSize();
 
+  if (!question) {
+    return null;
+  }
+
   return (
     <PresentationSlide header={false}>
       <Box

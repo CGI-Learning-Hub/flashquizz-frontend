@@ -1,7 +1,7 @@
 import { IQuestion } from "@/types/model/Question.model";
 
 export interface IPresentationResultsSlideProps {
-  question: IQuestion;
+  question: IQuestion | null;
 }
 
 export interface IPresentationTransformedSizes {

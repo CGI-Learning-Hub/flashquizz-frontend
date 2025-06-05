@@ -44,6 +44,10 @@ export const Slide: FC<SlideProps> = ({ question, currentQuestionInputs, isPrevi
     imageHeight,
   } = useSlideSize();
 
+  if (!question) {
+    return null;
+  }
+
   const isCurrentQuestion = currentQuestionInputs?.id === question.id;
   const isPresentationQuestion = question.type === QuestionType.PRESENTATION;
 

@@ -5,6 +5,8 @@ export type Session = {
   token: string;
   error?: string;
   isManager: boolean;
+  roles: string[];
+  expires: string;
 };
 
 export interface IModalProps {

@@ -108,11 +108,12 @@ export const authOptions: AuthOptions = {
         if (account && account.access_token && account.id_token && account.expires_at && account.refresh_token) {
           const tokenData = jwtDecode(account.access_token);
 
-          const isManager = tokenData.resource_access?.console?.roles.includes("manager") || false;
+          const isManager = tokenData.resource_access?.flashquizz?.roles.includes("manager") || false;
 
           token.roles = [
             ...(tokenData.realm_access?.roles || []),
-            ...(tokenData.resource_access?.console?.roles || []),
+            ...(tokenData.resource_access?.flashquizz?.roles || []),
+            ...(tokenData.resource_access?.["flashquizz-frontend"]?.roles || []),
           ];
           token.provider = account.provider;
           token.access_token = account.access_token;

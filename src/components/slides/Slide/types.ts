@@ -2,7 +2,7 @@ import { IQuestionInputs } from "@/providers/CurrentSlideProvider/types";
 import { IQuestion } from "@/types/model/Question.model";
 
 export type SlideProps = {
-  question: IQuestion;
+  question: IQuestion | null;
   isPreview?: boolean;
   currentQuestionInputs?: IQuestionInputs | null;
 };

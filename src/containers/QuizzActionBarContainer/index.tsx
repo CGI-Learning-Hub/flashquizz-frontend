@@ -71,7 +71,7 @@ export const QuizzActionBarContainer: FC = () => {
       if (!selectedQuizzes.length) {
         return toast.error(t("flashquizz.notification.error.anyResource"));
       }
-      router.push(`/quizzes/${selectedQuizzes[0].id}`);
+      router.push(`/quiz/${selectedQuizzes[0].id}`);
     },
     edit: () => {
       if (!selectedQuizzes.length) {

@@ -1,6 +1,11 @@
-import { Dispatch, SetStateAction } from "react";
-
 export interface IPlayerAccessProps {
+  handleValidate: (code: string) => void;
+}
+
+export interface IContainerProps {
   isMobile: boolean;
-  setAccess: Dispatch<SetStateAction<boolean>>;
+}
+
+export interface IFormWrapperProps {
+  isMobile: boolean;
 }

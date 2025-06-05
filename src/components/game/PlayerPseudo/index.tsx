@@ -22,14 +22,11 @@ import {
 } from "./style";
 import { IPlayerPseudoProps } from "./types";
 
-export const PlayerPseudo: FC<IPlayerPseudoProps> = ({ logout, isMobile, setAccessQuiz }) => {
+export const PlayerPseudo: FC<IPlayerPseudoProps> = ({ logout, isMobile }) => {
   const [pseudo, setPseudo] = useState<string>("");
   const [color, setColor] = useState<HexaColor>(firstColor);
 
   const { t } = useTranslation();
-  const handleSavePseudo = () => {
-    setAccessQuiz(true);
-  };
 
   const flashquizzLogoSize = useMemo(() => {
     if (isMobile) return "40px";
@@ -85,7 +82,7 @@ export const PlayerPseudo: FC<IPlayerPseudoProps> = ({ logout, isMobile, setAcce
           <Button
             sx={buttonStyle}
             color="primary"
-            onClick={handleSavePseudo}
+            onClick={() => {}}
             variant="contained"
             startIcon={<PlayCircleIcon sx={{ mr: 1 }} />}>
             {t("flashquizz.game.players.pseudo.access")}

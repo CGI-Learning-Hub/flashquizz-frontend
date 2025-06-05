@@ -7,5 +7,5 @@ export interface IPresentationStartTransformedSizes {
 }
 
 export interface IPresentationStartSlideProps {
-  question: IQuestion;
+  question: IQuestion | null;
 }

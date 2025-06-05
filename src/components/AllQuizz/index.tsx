@@ -63,7 +63,7 @@ export const AllQuizz: FC<IAllQuizzProps> = ({
   }, [handleObserver]);
 
   const openQuizz = (quizz: IAllQuizzResponse) => {
-    router.push(`/quizzes/${quizz.id}`);
+    router.push(`/quiz/${quizz.id}`);
   };
 
   return (

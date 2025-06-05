@@ -3,6 +3,8 @@ import PlayCircleIcon from "@mui/icons-material/PlayCircle";
 import { Box, useMediaQuery } from "@mui/material";
 import { useParams, useRouter } from "next/navigation";
 import { FC, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { toast } from "react-toastify";
 
 import { HomeHeader } from "@/components/headers/HomeHeader";
 import { AllSlidesContainer } from "@/containers/AllSlidesContainer";
@@ -10,26 +12,26 @@ import { QuestionTypeContainer } from "@/containers/QuestionTypeContainer";
 import { Sidebar } from "@/containers/Sidebar";
 import { SlideContainer } from "@/containers/SlideContainer";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
-import { useGameProvider } from "@/providers/GameProvider";
 import { useQuizzProvider } from "@/providers/QuizzProvider";
-import { useSlidesProvider } from "@/providers/SlidesProvider";
 import { useTabsProvider } from "@/providers/TabsProvider";
+import { useCreateGameMutation } from "@/services/api/game";
 import { useGetOneQuizzQuery } from "@/services/api/quizz.service";
 
 import { containerWrapperStyle, quizzViewContainerStyle, quizzViewWrapperStyle } from "./style";
+import { CreateGameResponse } from "./types";
 
 export const QuizzView: FC = () => {
+  const { t } = useTranslation();
   const [sidebarOpen, setSidebarOpen] = useState<boolean>(false);
   const { tabs, handleTab } = useTabsProvider();
   const { currentQuestion } = useCurrentSlideProvider();
-  const { questions, quizzId } = useSlidesProvider();
-  const { setQuestions, setQuizzId } = useGameProvider();
   const router = useRouter();
   const params = useParams();
   const { refetch } = useQuizzProvider();
   const { data: quizz } = useGetOneQuizzQuery(params.quizzId as string, {
     refetchOnMountOrArgChange: true,
   });
+  const [createGame] = useCreateGameMutation();
   const isSmallestScreen = useMediaQuery("(max-width: 950px)");
 
   const handleMenuClick = () => {
@@ -46,15 +48,29 @@ export const QuizzView: FC = () => {
     router.push("/");
   };
 
-  const handlePresentationClick = () => {
-    setQuestions(questions.sort((a, b) => a.orderNum - b.orderNum));
-    setQuizzId(quizzId);
+  const handlePresentationClick = async () => {
+    const response = (await createGame({ quizzId: params.quizzId as string })) as unknown as CreateGameResponse;
+
+    if ("error" in response && response.error) {
+      console.error("Erreur lors de la création du jeu:", response.error);
+      toast.error(t("flashquizz.error.createGame"));
+      return;
+    }
+
+    const gameCode = response.data?.code;
+    if (!gameCode) {
+      console.error("Code du jeu manquant dans la réponse.");
+      toast.error(t("flashquizz.error.invalidGameCode"));
+      return;
+    }
+
     if (!document.fullscreenElement) {
       document.documentElement.requestFullscreen().catch((error: unknown) => {
         console.error("Erreur plein écran:", error);
       });
     }
-    router.push("/game");
+
+    router.push(`/game/${gameCode}`);
   };
 
   return (
@@ -64,7 +80,9 @@ export const QuizzView: FC = () => {
         onMenuClick={handleMenuClick}
         onHandleClick={handleClick}
         isVisibleButton={true}
-        onActionClick={handlePresentationClick}
+        onActionClick={() => {
+          void handlePresentationClick();
+        }}
         buttonText={"flashquizz.presentation"}
         separatorIcon={<KeyboardArrowRightIcon sx={{ fontSize: " 2rem", color: theme => theme.palette.grey.main }} />}
         buttonIcon={<PlayCircleIcon sx={{ mr: 1 }} />}

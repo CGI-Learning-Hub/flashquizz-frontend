@@ -1,47 +1,44 @@
-import { Box, Button, TextField, Typography } from "@cgi-learning-hub/ui";
+import { Box, Button, TextField, Typography, useMediaQuery } from "@cgi-learning-hub/ui";
 import { FC, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { BackgroundSlide } from "@/components/SVG/BackgroundSlide";
 import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
 import { METATITLE } from "@/core/consts/const";
-import { FlashquizzColor } from "@/core/style/colors";
+import { isEnterPressed, isValidCode } from "@/core/utils";
 
+import { Container, FormWrapper, buttonStyle, logoWrapperStyle, textFieldStyle, titleStyle } from "./style";
 import { IPlayerAccessProps } from "./types";
 
-export const PlayerAccess: FC<IPlayerAccessProps> = ({ isMobile, setAccess }) => {
+export const PlayerAccess: FC<IPlayerAccessProps> = ({ handleValidate }) => {
+  const isMobile = useMediaQuery("(max-width: 500px)");
   const [code, setCode] = useState<string>("");
   const { t } = useTranslation();
-  const handleClick = () => {
-    setAccess(true);
+
+  const handleCodeValidation = () => {
+    if (isValidCode(code)) {
+      handleValidate(code);
+    }
   };
+
+  const handleCodeChange = (value: string) => {
+    const numericValue = value.replace(/\D/g, "").slice(0, 6);
+    setCode(numericValue);
+  };
+
+  const isCodeValid = isValidCode(code);
+
   return (
-    <Box
-      display="flex"
-      flexDirection="column"
-      height="100%"
-      width={isMobile ? "100%" : "60%"}
-      justifyContent="center"
-      gap="3rem"
-      alignItems="center">
-      <Box display="flex" flexDirection="column" justifyContent="center" alignItems="center">
+    <Container isMobile={isMobile}>
+      <Box sx={logoWrapperStyle}>
         <FlashQuizzLogo width="40%" height="40%" />
-        <Typography
-          fontFamily="Comfortaa"
-          component="h1"
-          fontSize={{ xs: 25, sm: 50, md: 75 }}
-          color={FlashquizzColor.DEFAULT}>
+        <Typography component="h1" sx={titleStyle}>
           {METATITLE}
         </Typography>
       </Box>
-      <Box
-        display="flex"
-        justifyContent="center"
-        gap="2rem"
-        flexDirection={isMobile ? "column" : "row"}
-        alignItems={isMobile ? "center" : undefined}>
+      <FormWrapper isMobile={isMobile}>
         <TextField
-          sx={{ width: "fit-content" }}
+          sx={textFieldStyle}
           color="primary"
           variant="outlined"
           label={t("flashquizz.game.players.access.code")}
@@ -54,15 +51,25 @@ export const PlayerAccess: FC<IPlayerAccessProps> = ({ isMobile, setAccess }) =>
             },
           }}
           value={code}
+          onKeyDown={e => {
+            if (isEnterPressed(e) && isCodeValid) {
+              handleCodeValidation();
+            }
+          }}
           onChange={e => {
-            setCode(e.target.value);
+            handleCodeChange(e.target.value);
           }}
         />
-        <Button color="primary" onClick={handleClick} variant="contained">
+        <Button
+          sx={buttonStyle}
+          color="primary"
+          onClick={handleCodeValidation}
+          variant="contained"
+          disabled={!isCodeValid}>
           {t("flashquizz.game.players.access")}
         </Button>
         {!isMobile && <BackgroundSlide width="40%" />}
-      </Box>
-    </Box>
+      </FormWrapper>
+    </Container>
   );
 };

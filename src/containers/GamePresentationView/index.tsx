@@ -22,7 +22,7 @@ import { GameState } from "./enums";
 
 export const GamePresentationView: FC = () => {
   const { t } = useTranslation();
-  const { questions, quizzId, currentQuestion, setCurrentQuestion } = useGameProvider();
+  const { currentQuestion } = useGameProvider();
   const environment = useEnvironment();
   const route = useRouter();
   const slideRef = useRef<HTMLDivElement>(null);
@@ -71,43 +71,9 @@ export const GamePresentationView: FC = () => {
     };
   }, []);
 
-  // TODELETE AFTER TESTING
-  useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "ArrowLeft") {
-        if (gameState === GameState.STARTED && currentQuestion.orderNum > 1) {
-          setCurrentQuestion(questions[currentQuestion.orderNum - 2]);
-          setGameState(GameState.CLASSMENT);
-          return;
-        }
-        if (gameState > GameState.FIRST) {
-          setGameState(prevState => prevState - 1);
-          return;
-        }
-      }
-      if (event.key === "ArrowRight") {
-        if (gameState === GameState.CLASSMENT && currentQuestion.orderNum < questions.length) {
-          setCurrentQuestion(questions[currentQuestion.orderNum]);
-          setGameState(GameState.STARTED);
-          return;
-        }
-        if (gameState < GameState.ENDED) {
-          setGameState(prevState => prevState + 1);
-          return;
-        }
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [gameState]);
-
   const handleLeaveGame = () => {
     setGameState(GameState.FIRST);
-    route.push(questions.length ? `/quizzes/${quizzId}` : "/");
+    route.push("/");
   };
 
   return (

@@ -1,42 +1,45 @@
 "use client";
 
 import { Box } from "@cgi-learning-hub/ui";
-import { FC, useEffect } from "react";
+import { signIn, useSession } from "next-auth/react";
+import { useParams } from "next/navigation";
+import { FC } from "react";
 
+import { getHostResolver } from "@/auth.mapper";
+import { CustomError } from "@/components/CustomError";
 import { GamePlayerView } from "@/containers/GamePlayerView";
 import { GamePresentationView } from "@/containers/GamePresentationView";
 import { useGameProvider } from "@/providers/GameProvider";
+import { useGetGameByCodeQuery } from "@/services/api/game";
 
 export const GameView: FC = () => {
-  const { isAuthor, setIsAuthor } = useGameProvider();
+  const { isAuthor } = useGameProvider();
+  const params = useParams();
+  const { data: session } = useSession();
+  const { data: game, isLoading } = useGetGameByCodeQuery(params.code as string, {
+    refetchOnMountOrArgChange: true,
+  });
 
-  /*
-    ICI SERONT LES APPELS WEBSOCKETS
+  if (isLoading) {
+    return null;
+  }
 
-    socket?.on("connect") ...etc
+  if (!game) {
+    return (
+      <CustomError
+        titleI18nKey="flashquizz.error.game.dont.exist"
+        descriptionI18nKey="flashquizz.error.game.dont.exist.description"
+      />
+    );
+  }
 
-    socket?.on("members", (newMembers: User[]) => {
-      setMembers(newMembers)
+  if (!session && !game.quizz.public) {
+    void signIn(getHostResolver(window.location.hostname), {
+      redirect: false,
+      callbackUrl: window.location.origin,
     });
-  */
-
-  // TODELETE AFTER TESTING
-  useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "a") {
-        setIsAuthor(true);
-      }
-      if (event.key === "p") {
-        setIsAuthor(false);
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [setIsAuthor]);
+    return null;
+  }
 
   return (
     <Box width="100vw" height="100vh" padding={isAuthor ? "2rem" : "0rem"}>

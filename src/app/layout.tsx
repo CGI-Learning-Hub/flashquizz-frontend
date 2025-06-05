@@ -6,9 +6,9 @@ import { ReactNode } from "react";
 import { authOptions } from "@/auth.config";
 import { Theme } from "@/core/types";
 import { ClientLayout } from "@/layouts/ClientLayout";
+import { SessionLayout } from "@/layouts/SessionLayout";
 import { EnvironmentWrapper } from "@/providers/EnvironmentProvider/EnvironmentWrapper";
 import { IEnvironment } from "@/providers/EnvironmentProvider/types";
-import { GameProvider } from "@/providers/GameProvider";
 import { Session } from "@/types";
 import { getPlatformInfos } from "@/utils/getPlatformInfos";
 
@@ -34,25 +34,14 @@ export default async function RootLayout({
     logoutURL,
   };
 
-  if (!session) {
-    return (
-      <html lang={locale}>
-        <body className={inter.className}>
-          <p>Non authentifié</p>
-        </body>
-      </html>
-    );
-  }
-
   return (
-    <html>
-      <body>
-        {/* ce provider est mis ici provisoirement pour tester la game */}
-        <GameProvider>
-          <EnvironmentWrapper environment={environment}>
+    <html lang={locale}>
+      <body className={inter.className}>
+        <EnvironmentWrapper environment={environment}>
+          <SessionLayout session={session}>
             <ClientLayout session={session}>{children}</ClientLayout>
-          </EnvironmentWrapper>
-        </GameProvider>
+          </SessionLayout>
+        </EnvironmentWrapper>
       </body>
     </html>
   );

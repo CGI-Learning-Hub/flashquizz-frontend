@@ -49,3 +49,5 @@ export const BAR_COLORS = ["#1ABC9C", "#2ECC71", "#3498DB", "#9B59B6", "#F1C40F"
 
 export const MAX_LINES_QUESTION_TEXT = 17;
 export const MAX_CHARACTERS_PER_LINE = 95;
+
+export const PRIVATE_ROUTES = ["/quiz"];

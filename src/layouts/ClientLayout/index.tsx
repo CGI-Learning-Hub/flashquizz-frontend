@@ -5,6 +5,7 @@ import { Loader } from "@cgi-learning-hub/ui";
 import { CssBaseline } from "@mui/material";
 import "dayjs/locale/fr";
 import { signIn } from "next-auth/react";
+import { usePathname } from "next/navigation";
 import { FC, useEffect, useState } from "react";
 import { I18nextProvider } from "react-i18next";
 import { Provider } from "react-redux";
@@ -21,6 +22,7 @@ import { QuizzProvider } from "@/providers/QuizzProvider";
 import { QuizzSelectedProvider } from "@/providers/QuizzSelectedProvider";
 import { TabsProvider } from "@/providers/TabsProvider";
 import { setToken, store } from "@/stores/store";
+import { isPrivateRoute } from "@/utils/isPrivateRoute";
 
 import { ClientLayoutWrapper, LoaderWrapper } from "./style";
 import { IClientLayoutProps } from "./types";
@@ -28,20 +30,26 @@ import { IClientLayoutProps } from "./types";
 export const ClientLayout: FC<IClientLayoutProps> = ({ session, children }) => {
   const [isTokenSet, setIsTokenSet] = useState(false);
   const environment = useEnvironment();
+  const pathname = usePathname();
 
   useEffect(() => {
-    if (session.error === "RefreshAccessTokenError") {
-      return void signIn(getHostResolver(window.location.hostname), {
-        redirect: false,
-        callbackUrl: window.location.origin,
-      });
-    }
-    if (session.token) {
-      store.dispatch(setToken(session.token));
+    if (isPrivateRoute(pathname)) {
+      if (!session || session.error === "RefreshAccessTokenError") {
+        void signIn(getHostResolver(window.location.hostname), {
+          redirect: false,
+          callbackUrl: window.location.origin,
+        });
+        return;
+      }
+
+      if (session.token) {
+        store.dispatch(setToken(session.token));
+        setIsTokenSet(true);
+      }
+    } else {
       setIsTokenSet(true);
-      return;
     }
-  }, [session]);
+  }, [session, pathname]);
 
   if (!isTokenSet) {
     return (

@@ -4,5 +4,5 @@ import { Session } from "@/types";
 
 export interface IClientLayoutProps {
   children: ReactNode;
-  session: Session;
+  session: Session | null;
 }
