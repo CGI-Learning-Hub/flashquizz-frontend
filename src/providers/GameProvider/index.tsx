@@ -17,9 +17,9 @@ export const useGameProvider = () => {
 };
 
 export const GameProvider: FC<IGameProviderProps> = ({ children }) => {
-  const [isStarted, setIsStarted] = useState<boolean>(true); // ws
-  const [isAuthor, setIsAuthor] = useState<boolean>(false); // ws
-  const [currentQuestion, setCurrentQuestion] = useState<IQuestion | null>(null); // ws
+  const [isStarted, setIsStarted] = useState<boolean>(false);
+  const [isAuthor, setIsAuthor] = useState<boolean>(false);
+  const [currentQuestion, setCurrentQuestion] = useState<IQuestion | null>(null);
 
   const value = useMemo<IGameProviderContext>(
     () => ({

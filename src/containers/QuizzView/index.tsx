@@ -45,7 +45,7 @@ export const QuizzView: FC = () => {
   const handleClick = () => {
     handleTab(tabs[0]);
     void refetch();
-    router.push("/");
+    router.push("/quiz");
   };
 
   const handlePresentationClick = async () => {

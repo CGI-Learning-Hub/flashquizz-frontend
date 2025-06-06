@@ -13,7 +13,7 @@ const defaultTheme = createTheme();
 export const renderWithProviders = (ui: React.ReactElement, { ...renderOptions } = {}) => {
   function Wrapper({ children }: PropsWithChildren) {
     const session = {
-      user: { name: "", email: "", image: undefined },
+      user: { id: "", name: "", email: "", image: undefined },
       token: "coucou",
       roles: [],
       isManager: true,

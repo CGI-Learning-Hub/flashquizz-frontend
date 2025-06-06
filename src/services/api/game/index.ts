@@ -7,7 +7,7 @@ export const gameApi = emptySplitApi.injectEndpoints({
   endpoints: builder => ({
     createGame: builder.mutation<void, ICreateGamePayload>({
       query: ({ quizzId }) => ({
-        url: `/game/quizz/${quizzId}`,
+        url: `/quizz/${quizzId}/game/`,
         method: "POST",
       }),
       invalidatesTags: [Tags.GAME],

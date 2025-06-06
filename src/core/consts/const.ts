@@ -51,3 +51,5 @@ export const MAX_LINES_QUESTION_TEXT = 17;
 export const MAX_CHARACTERS_PER_LINE = 95;
 
 export const PRIVATE_ROUTES = ["/quiz"];
+
+export const MESSAGE = "message";

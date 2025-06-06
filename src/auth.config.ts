@@ -34,6 +34,7 @@ declare module "next-auth" {
     error?: string;
     roles: string[];
     sub?: string;
+    user: { name: string; email: string; image: string | undefined; id: string };
   }
 }
 
@@ -115,6 +116,7 @@ export const authOptions: AuthOptions = {
             ...(tokenData.resource_access?.flashquizz?.roles || []),
             ...(tokenData.resource_access?.["flashquizz-frontend"]?.roles || []),
           ];
+          token.sub = tokenData.sub;
           token.provider = account.provider;
           token.access_token = account.access_token;
           token.id_token = account.id_token;
@@ -140,6 +142,10 @@ export const authOptions: AuthOptions = {
         provider: token.provider,
         isManager: token.isManager as boolean,
         error: token.error,
+        user: {
+          ...session.user,
+          id: token.sub,
+        },
       };
     },
   },

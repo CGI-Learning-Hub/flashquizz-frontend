@@ -1,7 +1,7 @@
 import { ChangeEventHandler, MouseEventHandler } from "react";
 
 export type Session = {
-  user: { name: string; email: string; image: string | undefined };
+  user: { name: string; email: string; image: string | undefined; id: string };
   token: string;
   error?: string;
   isManager: boolean;
@@ -12,6 +12,12 @@ export type Session = {
 export interface IModalProps {
   isOpen: boolean;
   handleClose: () => void;
+}
+
+export interface IPageProps {
+  params: {
+    code: string;
+  };
 }
 
 export type OnChange = ChangeEventHandler<HTMLInputElement>;
