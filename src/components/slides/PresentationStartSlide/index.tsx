@@ -31,7 +31,7 @@ export const PresentationStartSlide: FC<IPresentationStartSlideProps> = ({ quest
           gap={slideMaxPadding * 0.1}
           maxWidth="90%"
           minWidth="0">
-          <Box display="flex" alignItems="center" gap=".5rem" width="100%" minWidth={0}>
+          <Box display="flex" alignItems="center" gap=".5rem" minWidth={0}>
             <QuestionIconContainer iconSize={questionIconSize}>
               <QuestionIcon width="100%" height="100%" questionType={question.type} color="secondary" />
             </QuestionIconContainer>

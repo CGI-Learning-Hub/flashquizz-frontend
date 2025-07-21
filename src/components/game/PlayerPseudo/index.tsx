@@ -35,6 +35,12 @@ export const PlayerPseudo: FC<IPlayerPseudoProps> = ({ logout, isMobile, handleA
     return "60px";
   }, [isMobile]);
 
+  const handlePseudoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.value.length <= 25) {
+      setPseudo(e.target.value);
+    }
+  };
+
   return (
     <PlayerPseudoContainer isMobile={isMobile}>
       <Box sx={headerStyle}>
@@ -75,11 +81,13 @@ export const PlayerPseudo: FC<IPlayerPseudoProps> = ({ logout, isMobile, handleA
                 inputLabel: {
                   shrink: true,
                 },
+                htmlInput: {
+                  maxLength: 25,
+                },
               }}
               value={pseudo}
-              onChange={e => {
-                setPseudo(e.target.value);
-              }}
+              onChange={handlePseudoChange}
+              helperText={`${pseudo.length}/25`}
             />
             <ColorPicker slotProps={colorPickerStyle} value={color} onChange={setColor} />
           </Box>
