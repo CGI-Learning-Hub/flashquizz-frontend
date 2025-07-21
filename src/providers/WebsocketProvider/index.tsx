@@ -7,9 +7,9 @@ import { IWebSocketContextType, IWebSocketProviderProps } from "./types";
 
 const WebSocketContext = createContext<IWebSocketContextType | null>(null);
 
-export const useWebSocketContext = () => {
+export const useWebSocket = () => {
   const context = useContext(WebSocketContext);
-  if (!context) throw new Error("useWebSocketContext must be used within a WebSocketProvider");
+  if (!context) throw new Error("useWebSocket must be used within a WebSocketProvider");
   return context;
 };
 
@@ -20,7 +20,6 @@ export const WebSocketProvider = ({ code, children }: IWebSocketProviderProps) =
   useEffect(() => {
     if (!code) return;
     const socket = new WebSocket(`${process.env.NEXT_PUBLIC_API_SERVER_WS}/code/${code}`);
-    setWs(socket);
 
     socket.onopen = () => {
       setIsConnected(true);
@@ -33,6 +32,8 @@ export const WebSocketProvider = ({ code, children }: IWebSocketProviderProps) =
     socket.onclose = () => {
       setIsConnected(false);
     };
+
+    setWs(socket);
 
     return () => {
       socket.close();

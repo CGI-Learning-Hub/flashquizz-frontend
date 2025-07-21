@@ -1,7 +1,8 @@
 import { Tags } from "@/services/enum";
+import { IGame } from "@/types/model/Game.model";
 
 import { emptySplitApi } from "../emptySplitApi.service";
-import { ICreateGamePayload, IGame } from "./types";
+import { ICreateGamePayload } from "./types";
 
 export const gameApi = emptySplitApi.injectEndpoints({
   endpoints: builder => ({

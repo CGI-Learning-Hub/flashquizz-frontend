@@ -8,6 +8,7 @@ import { BackgroundSlide } from "@/components/SVG/BackgroundSlide";
 import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
 import { METATITLE } from "@/core/consts/const";
 import { FlashquizzColor } from "@/core/style/colors";
+import { useGameProvider } from "@/providers/GameProvider";
 
 import { firstColor } from "./const";
 import {
@@ -22,9 +23,10 @@ import {
 } from "./style";
 import { IPlayerPseudoProps } from "./types";
 
-export const PlayerPseudo: FC<IPlayerPseudoProps> = ({ logout, isMobile }) => {
+export const PlayerPseudo: FC<IPlayerPseudoProps> = ({ logout, isMobile, handleAccess }) => {
   const [pseudo, setPseudo] = useState<string>("");
   const [color, setColor] = useState<HexaColor>(firstColor);
+  const { game } = useGameProvider();
 
   const { t } = useTranslation();
 
@@ -54,9 +56,11 @@ export const PlayerPseudo: FC<IPlayerPseudoProps> = ({ logout, isMobile }) => {
         </Button>
       </Box>
       <Box sx={bottomStyle}>
-        <Typography component="h1" sx={titleQuizStyle}>
-          {"Quiz de culture générale" /*TODO: add quiz.tittle*/}
-        </Typography>
+        {game?.quizz.title && (
+          <Typography component="h1" sx={titleQuizStyle}>
+            {game.quizz.title}
+          </Typography>
+        )}
         <Box display="flex" flexDirection="column" gap="2rem" alignItems="inherit">
           <Box display="flex" alignItems="center">
             <TextField
@@ -82,7 +86,9 @@ export const PlayerPseudo: FC<IPlayerPseudoProps> = ({ logout, isMobile }) => {
           <Button
             sx={buttonStyle}
             color="primary"
-            onClick={() => {}}
+            onClick={() => {
+              handleAccess(pseudo, color);
+            }}
             variant="contained"
             startIcon={<PlayCircleIcon sx={{ mr: 1 }} />}>
             {t("flashquizz.game.players.pseudo.access")}

@@ -1,6 +1,6 @@
 import { Box, Button, EllipsisWithTooltip, Stack, Typography } from "@cgi-learning-hub/ui";
 import PlayCircleOutlineIcon from "@mui/icons-material/PlayCircleOutline";
-import { FC, useMemo } from "react";
+import { FC } from "react";
 import { useTranslation } from "react-i18next";
 import QRCode from "react-qr-code";
 
@@ -15,7 +15,13 @@ import { generateCodeRandom } from "@/utils/generateCodeRandom";
 import { CodeWrapper, PaperStyled, ScaledButtonContainer, TitleWrapper } from "./style";
 import { IFirstSlideProps } from "./types";
 
-export const FirstSlide: FC<IFirstSlideProps> = ({ title, isPreview = false, isPresentation = false }) => {
+export const FirstSlide: FC<IFirstSlideProps> = ({
+  title,
+  code = generateCodeRandom(),
+  isPreview = false,
+  isPresentation = false,
+  gameMembers = [],
+}) => {
   const { t } = useTranslation();
   const {
     scale,
@@ -37,13 +43,11 @@ export const FirstSlide: FC<IFirstSlideProps> = ({ title, isPreview = false, isP
     isReady,
   } = useSlideSize();
 
-  const codeNumber = useMemo(() => generateCodeRandom(), []);
-
   const handleClick = () => {
     console.log("Démarrer le quizz");
   };
 
-  const qrCodeValue = window.location.hostname;
+  const qrCodeValue = `${window.location.hostname}/game/${code}`;
 
   if (!isReady) {
     return null;
@@ -92,7 +96,7 @@ export const FirstSlide: FC<IFirstSlideProps> = ({ title, isPreview = false, isP
               </Typography>
               {isPresentation ? (
                 <Typography fontSize={codeWrapperCodeFontSize} width="50%" color="secondary.main">
-                  {codeNumber}
+                  {code}
                 </Typography>
               ) : (
                 <Typography marginLeft="1rem" fontSize={codeWrapperTextFontSize} width="50%" color="text.secondary">
@@ -102,7 +106,7 @@ export const FirstSlide: FC<IFirstSlideProps> = ({ title, isPreview = false, isP
             </Box>
             <Box display="flex" alignItems="center">
               <Typography fontSize={codeWrapperUrlFontSize} width="50%" color="secondary.main" flex={1}>
-                {qrCodeValue}
+                {window.location.hostname}
               </Typography>
               {!isPreview && (
                 <Box width={firstSlideQrCodeSize} height={firstSlideQrCodeSize} marginInline="1rem">
@@ -124,7 +128,7 @@ export const FirstSlide: FC<IFirstSlideProps> = ({ title, isPreview = false, isP
                   </Button>
                   <Typography
                     marginLeft="1rem"
-                    noWrap>{`${t("flashquizz.game.players")} : ${Math.floor(Math.random() * 30) + 1}`}</Typography>
+                    noWrap>{`${t("flashquizz.game.players")} : ${gameMembers.length}`}</Typography>
                 </ScaledButtonContainer>
               </Box>
               <Box />

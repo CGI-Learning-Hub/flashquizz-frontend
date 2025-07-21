@@ -1,0 +1,66 @@
+import { Box, HexaColor, Typography } from "@cgi-learning-hub/ui";
+import { ReactNode } from "react";
+
+import { AnswersDisplay } from "@/components/game/AnswersDisplay";
+import { BeforeEachQuestion } from "@/components/game/BeforeEachQuestion";
+import { CountdownPlayer } from "@/components/game/CountdownPlayer";
+import { PlayerPseudo } from "@/components/game/PlayerPseudo";
+import { SingleQuestionDisplay } from "@/components/game/SingleQuestionDisplay";
+import { HeaderPlayer } from "@/components/headers/HeaderPlayer";
+import { IQuizGameState } from "@/core/enum/gameState";
+import { IQuestion } from "@/types/model/Question.model";
+
+interface ISlideMapProps {
+  isMobile: boolean;
+  currentQuestion: IQuestion | null;
+  handleLogoutModal: () => void;
+  handleAccess: (pseudo: string, color: HexaColor) => void;
+  handleLogout: () => void;
+  t: (key: string) => string;
+}
+
+export const createPlayerSlideMap = ({
+  isMobile,
+  currentQuestion,
+  handleLogoutModal,
+  handleAccess,
+  handleLogout,
+  t,
+}: ISlideMapProps): Record<IQuizGameState, ReactNode> => ({
+  [IQuizGameState.PLAYER_ACCESS]: (
+    <PlayerPseudo isMobile={isMobile} logout={handleLogoutModal} handleAccess={handleAccess} />
+  ),
+  [IQuizGameState.WAITING]: (
+    <BeforeEachQuestion
+      handleLogout={handleLogoutModal}
+      i18nKeyText="flashquizz.game.players.first.message.to.wait.next.question"
+    />
+  ),
+  [IQuizGameState.BEFORE_QUESTION]: (
+    <BeforeEachQuestion
+      handleLogout={handleLogoutModal}
+      i18nKeyText="flashquizz.game.players.second.message.to.wait.next.question"
+    />
+  ),
+  [IQuizGameState.COUNTDOWN]: <CountdownPlayer isMobile={isMobile} count={0} />,
+  [IQuizGameState.QUESTION_DISPLAY]: <SingleQuestionDisplay handleLogout={handleLogoutModal} isMobile={isMobile} />,
+  [IQuizGameState.ANSWER_SELECTION]: (
+    <AnswersDisplay question={currentQuestion} logout={handleLogoutModal} onTimerFinished={() => {}} />
+  ),
+  [IQuizGameState.SHOW_RESULTS]: (
+    <AnswersDisplay question={currentQuestion} logout={handleLogoutModal} onTimerFinished={() => {}} />
+  ),
+  [IQuizGameState.SHOW_RANKING]: (
+    <AnswersDisplay question={currentQuestion} logout={handleLogoutModal} onTimerFinished={() => {}} />
+  ),
+  [IQuizGameState.QUIZ_END]: (
+    <HeaderPlayer handleLogout={handleLogout}>
+      <Box display="flex" flexDirection="column" justifyContent="center" alignItems="center" flex="1">
+        <Typography fontSize="2.8rem" textAlign="center">
+          {t("flashquizz.game.players.finished.quiz")}
+        </Typography>
+        <Typography fontStyle="italic">{t("flashquizz.game.players.finished.quiz.exit")}</Typography>
+      </Box>
+    </HeaderPlayer>
+  ),
+});

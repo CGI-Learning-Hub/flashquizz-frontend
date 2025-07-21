@@ -8,6 +8,7 @@ import { CircleTimer } from "@/components/CircleTimer";
 import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
 import { METATITLE } from "@/core/consts/const";
 import { FlashquizzColor } from "@/core/style/colors";
+import { useGameProvider } from "@/providers/GameProvider";
 
 import {
   boxTitleOrCountStyle,
@@ -21,8 +22,9 @@ import {
 } from "./style";
 import { IHeaderPlayerProps } from "./types";
 
-export const HeaderPlayer: FC<IHeaderPlayerProps> = ({ handleLogout, children, titleQuiz, isMobile, timer }) => {
+export const HeaderPlayer: FC<IHeaderPlayerProps> = ({ handleLogout, children, isMobile, timer }) => {
   const { t } = useTranslation();
+  const { myUser, game } = useGameProvider();
   const theme = useTheme();
   return (
     <Box display="flex" flexDirection="column" height="100%" padding="2.5%">
@@ -39,11 +41,11 @@ export const HeaderPlayer: FC<IHeaderPlayerProps> = ({ handleLogout, children, t
         </Box>
 
         <Box sx={boxTitleOrCountStyle}>
-          {titleQuiz && !isMobile ? (
+          {game?.quizz.title && !isMobile ? (
             <EllipsisWithTooltip
               tooltipProps={{ placement: "bottom", arrow: true }}
               typographyProps={titleQuizHeaderStyle}>
-              {titleQuiz} {/*TODO title quiz*/}
+              {game.quizz.title}
             </EllipsisWithTooltip>
           ) : (
             !!timer &&
@@ -71,11 +73,9 @@ export const HeaderPlayer: FC<IHeaderPlayerProps> = ({ handleLogout, children, t
           </Button>
         </Box>
       </Box>
-      {/*TODO conditionner l'affichage du pseudo*/}
       <Box display="flex" justifyContent="flex-end">
-        <Typography component="h3" color="warning" sx={pseudoNameStyle}>
-          {/*TODO color= colorPicker du pseudo*/}
-          {"Pseudo Name" /*TODO ADD PSEUDO NAME*/}
+        <Typography component="h3" color={myUser?.color || "primary"} sx={pseudoNameStyle}>
+          {myUser?.username}
         </Typography>
       </Box>
       {children}

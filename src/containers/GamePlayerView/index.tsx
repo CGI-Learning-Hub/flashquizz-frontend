@@ -1,76 +1,63 @@
-import { Box, Typography, useMediaQuery } from "@cgi-learning-hub/ui";
+import { HexaColor, useMediaQuery } from "@cgi-learning-hub/ui";
 import { AnimatePresence, motion } from "framer-motion";
+import { useSession } from "next-auth/react";
+import { useParams } from "next/navigation";
 import { FC, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { AnswersDisplay } from "@/components/game/AnswersDisplay";
-import { BeforeEachQuestion } from "@/components/game/BeforeEachQuestion";
-import { CountdownPlayer } from "@/components/game/CountdownPlayer";
-import { PlayerPseudo } from "@/components/game/PlayerPseudo";
-import { SingleQuestionDisplay } from "@/components/game/SingleQuestionDisplay";
-import { HeaderPlayer } from "@/components/headers/HeaderPlayer";
 import { GameLogoutModal } from "@/components/modals/GameLogoutModal";
+import { IQuizGameState } from "@/core/enum/gameState";
 import { useGameProvider } from "@/providers/GameProvider";
-
-const QUIZ_STEPS_PLAYER = {
-  PLAYER_ACCESS: "playerAccess",
-  BEFORE_QUESTION: "beforeQueston",
-  COUNTDOWN: "countdown",
-  QUESTION_DISPLAY: "questionDisplay",
-  ANSWER_SELECTION: "answer",
-  QUIZ_END: "quizEnd",
-};
+import { useWebSocket } from "@/providers/WebsocketProvider";
+import { IWebsocketResponseType } from "@/types/websocket/IWebsocketResponseType";
+import { IWebsocketJoinOnlyPayload, IWebsocketJoinPayload } from "@/types/websocket/responses/IWebsocketResponse";
+import { createPlayerSlideMap } from "@/utils/playerSlideMap";
 
 export const GamePlayerView: FC = () => {
   const isMobile = useMediaQuery("(max-width: 500px)");
-  const { currentQuestion } = useGameProvider();
-  const [currentStep, setCurrentStep] = useState(QUIZ_STEPS_PLAYER.PLAYER_ACCESS);
+  const { currentQuestion, currentStep, setCurrentStep } = useGameProvider();
+  const { sendMessage } = useWebSocket();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const { t } = useTranslation();
+  const { data: session } = useSession();
+  const params = useParams();
 
   const handleLogoutModal = () => {
     setIsModalOpen(true);
   };
 
   const handleLogout = () => {
-    setCurrentStep(QUIZ_STEPS_PLAYER.PLAYER_ACCESS);
+    setCurrentStep(IQuizGameState.PLAYER_ACCESS);
     setIsModalOpen(false);
   };
 
-  const renderCurrentContent = () => {
-    switch (currentStep) {
-      case QUIZ_STEPS_PLAYER.PLAYER_ACCESS:
-        return <PlayerPseudo isMobile={isMobile} logout={handleLogoutModal} />;
-      case QUIZ_STEPS_PLAYER.BEFORE_QUESTION:
-        return <BeforeEachQuestion handleLogout={handleLogoutModal} />;
-      case QUIZ_STEPS_PLAYER.COUNTDOWN:
-        return <CountdownPlayer isMobile={isMobile} count={0} />;
-      case QUIZ_STEPS_PLAYER.QUESTION_DISPLAY:
-        return <SingleQuestionDisplay handleLogout={handleLogoutModal} isMobile={isMobile} />;
-      case QUIZ_STEPS_PLAYER.ANSWER_SELECTION:
-        return (
-          <AnswersDisplay
-            question={currentQuestion}
-            logout={handleLogoutModal}
-            titleQuiz={"Quizz de culture générale"} /*TODO ADD title quiz */
-            onTimerFinished={() => {}}
-          />
-        );
-      case QUIZ_STEPS_PLAYER.QUIZ_END:
-        return (
-          <HeaderPlayer handleLogout={handleLogout}>
-            <Box display="flex" flexDirection="column" justifyContent="center" alignItems="center" flex="1">
-              <Typography fontSize="2.8rem" textAlign="center">
-                {t("flashquizz.game.players.finished.quiz")}
-              </Typography>
-              <Typography fontStyle="italic">{t("flashquizz.game.players.finished.quiz.exit")}</Typography>
-            </Box>
-          </HeaderPlayer>
-        );
-      default:
-        return null;
-    }
+  const handleAccess = (pseudo: string, color: HexaColor) => {
+    const user = localStorage.getItem("user");
+    const parsedUser = user ? (JSON.parse(user) as IWebsocketJoinOnlyPayload) : null;
+    const id = parsedUser?.code === params.code ? parsedUser.id : null;
+    const externalId = session ? session.user.id : null;
+
+    const joinMessage: IWebsocketJoinPayload = {
+      type: IWebsocketResponseType.JOIN,
+      payload: {
+        username: pseudo,
+        color,
+        ...(id && { id: id.toString() }),
+        ...(externalId && { externalId }),
+      },
+    };
+
+    sendMessage(JSON.stringify(joinMessage));
   };
+
+  const slideMap = createPlayerSlideMap({
+    isMobile,
+    currentQuestion,
+    handleLogoutModal,
+    handleAccess,
+    handleLogout,
+    t,
+  });
 
   return (
     <>
@@ -87,7 +74,7 @@ export const GamePlayerView: FC = () => {
             width: "100vw",
             height: "100vh",
           }}>
-          {renderCurrentContent()}
+          {slideMap[currentStep]}
         </motion.div>
       </AnimatePresence>
       <GameLogoutModal

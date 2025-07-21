@@ -13,7 +13,7 @@ import { DisplaySelectedChoices } from "../DisplaySelectedChoices";
 import { containerAnswerDisplayStyle, titleQuestionAnswerStyle } from "./style";
 import { IAnswersDisplayProps } from "./types";
 
-export const AnswersDisplay: FC<IAnswersDisplayProps> = ({ question, logout, titleQuiz, onTimerFinished }) => {
+export const AnswersDisplay: FC<IAnswersDisplayProps> = ({ question, logout, onTimerFinished }) => {
   const { t } = useTranslation();
   const theme = useTheme();
   const [questionType] = useState<QuestionType>(question?.type ?? QuestionType.MULTIPLE);
@@ -79,7 +79,7 @@ export const AnswersDisplay: FC<IAnswersDisplayProps> = ({ question, logout, tit
   }
 
   return (
-    <HeaderPlayer handleLogout={logout} titleQuiz={titleQuiz} isMobile={isMobile} timer={question.time}>
+    <HeaderPlayer handleLogout={logout} isMobile={isMobile} timer={question.time}>
       <Box sx={containerAnswerDisplayStyle}>
         <Box display="flex" justifyContent="space-between" alignItems="center">
           <Typography sx={titleQuestionAnswerStyle}>{"Qui a découvert l'Amérique ?"}</Typography>

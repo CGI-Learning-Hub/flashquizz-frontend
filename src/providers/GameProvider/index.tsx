@@ -2,6 +2,9 @@
 
 import { FC, createContext, useContext, useMemo, useState } from "react";
 
+import { IQuizGameState } from "@/core/enum/gameState";
+import { IGame } from "@/types/model/Game.model";
+import { IUserGame } from "@/types/model/IUserGame.model";
 import { IQuestion } from "@/types/model/Question.model";
 
 import { IGameProviderContext, IGameProviderProps } from "./types";
@@ -17,9 +20,13 @@ export const useGameProvider = () => {
 };
 
 export const GameProvider: FC<IGameProviderProps> = ({ children }) => {
+  const [game, setGame] = useState<IGame | null>(null);
+  const [myUser, setMyUser] = useState<IUserGame | null>(null);
+  const [gameMembers, setGameMembers] = useState<IUserGame[]>([]);
   const [isStarted, setIsStarted] = useState<boolean>(false);
   const [isAuthor, setIsAuthor] = useState<boolean>(false);
   const [currentQuestion, setCurrentQuestion] = useState<IQuestion | null>(null);
+  const [currentStep, setCurrentStep] = useState<IQuizGameState>(IQuizGameState.PLAYER_ACCESS);
 
   const value = useMemo<IGameProviderContext>(
     () => ({
@@ -29,8 +36,16 @@ export const GameProvider: FC<IGameProviderProps> = ({ children }) => {
       setIsAuthor,
       currentQuestion,
       setCurrentQuestion,
+      currentStep,
+      setCurrentStep,
+      game,
+      setGame,
+      myUser,
+      setMyUser,
+      gameMembers,
+      setGameMembers,
     }),
-    [isStarted, isAuthor, currentQuestion],
+    [isStarted, isAuthor, currentQuestion, currentStep, game, myUser, gameMembers],
   );
 
   return <GameProviderContext.Provider value={value}>{children}</GameProviderContext.Provider>;

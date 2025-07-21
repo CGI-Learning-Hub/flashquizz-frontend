@@ -2,58 +2,39 @@ import { Box } from "@cgi-learning-hub/ui";
 import LogoutIcon from "@mui/icons-material/Logout";
 import { AnimatePresence, motion } from "framer-motion";
 import { useRouter } from "next/navigation";
-import { FC, ReactNode, useEffect, useRef, useState } from "react";
+import { FC, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { GamePresentationHeader } from "@/components/headers/GamePresentationHeader";
 import { StopPresentationModal } from "@/components/modals/StopPresentationModal";
-import { FirstSlide } from "@/components/slides/FirstSlide";
-import { PresentationClassementSlide } from "@/components/slides/PresentationClassementSlide";
-import { PresentationEndSlide } from "@/components/slides/PresentationEndSlide";
-import { PresentationResultsSlide } from "@/components/slides/PresentationResultsSlide";
-import { PresentationStartSlide } from "@/components/slides/PresentationStartSlide";
-import { PresentationWaitingSlide } from "@/components/slides/PresentationWaitingSlide";
-import { Slide } from "@/components/slides/Slide";
+import { IQuizGameState } from "@/core/enum/gameState";
 import { useEnvironment } from "@/providers/EnvironmentProvider";
 import { useGameProvider } from "@/providers/GameProvider";
 import { SlideSizeProvider } from "@/providers/SlideSizeProvider";
-
-import { GameState } from "./enums";
+import { createPresentationSlideMap } from "@/utils/presentationSlideMap";
 
 export const GamePresentationView: FC = () => {
   const { t } = useTranslation();
-  const { currentQuestion } = useGameProvider();
+  const { currentQuestion, game, gameMembers } = useGameProvider();
   const environment = useEnvironment();
   const route = useRouter();
   const slideRef = useRef<HTMLDivElement>(null);
   const [slideWidth, setSlideWidth] = useState<number>(0);
 
-  const [gameState, setGameState] = useState<GameState>(GameState.FIRST);
+  const [gameState, setGameState] = useState<IQuizGameState>(IQuizGameState.WAITING);
   const [openStopPresentationModal, setOpenStopPresentationModal] = useState(false);
 
   const handleTimerEnd = () => {
-    setGameState(GameState.STARTED);
+    setGameState(IQuizGameState.WAITING);
   };
 
-  const slideMap: Record<GameState, ReactNode> = {
-    [GameState.FIRST]: <FirstSlide title="Le titre de mon quiz" isPresentation />,
-    [GameState.WAITING]: (
-      <PresentationWaitingSlide
-        title="Le quiz va démarrer..."
-        timerDuration={parseInt(environment.transitionTime)}
-        handleEndTimer={handleTimerEnd}
-      />
-    ),
-    [GameState.STARTED]: <PresentationStartSlide question={currentQuestion} />,
-    [GameState.QUESTION]: (
-      <Box width="100%" height="auto" sx={{ aspectRatio: "16/9" }} position="relative">
-        <Slide question={currentQuestion} />
-      </Box>
-    ),
-    [GameState.RESULTS]: <PresentationResultsSlide question={currentQuestion} />,
-    [GameState.CLASSMENT]: <PresentationClassementSlide />,
-    [GameState.ENDED]: <PresentationEndSlide />,
-  };
+  const slideMap = createPresentationSlideMap({
+    game,
+    gameMembers,
+    environment,
+    currentQuestion,
+    handleTimerEnd,
+  });
 
   useEffect(() => {
     const resizeObserver = new ResizeObserver(() => {
@@ -72,7 +53,7 @@ export const GamePresentationView: FC = () => {
   }, []);
 
   const handleLeaveGame = () => {
-    setGameState(GameState.FIRST);
+    setGameState(IQuizGameState.WAITING);
     route.push("/");
   };
 
