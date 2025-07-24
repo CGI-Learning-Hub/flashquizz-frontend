@@ -1,6 +1,6 @@
 import { KeyboardEvent, RefObject } from "react";
 
-import { IQuestion } from "@/types/model/Question.model";
+import { IQuestion } from "@/types/model/IQuestion.model";
 
 export interface ISortableQuestionItemProps {
   question: IQuestion;

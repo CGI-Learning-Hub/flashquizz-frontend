@@ -2,8 +2,8 @@ import { ReactNode } from "react";
 
 import { IQuizGameState } from "@/core/enum/gameState";
 import { IGame } from "@/types/model/Game.model";
+import { IQuestion } from "@/types/model/IQuestion.model";
 import { IUserGame } from "@/types/model/IUserGame.model";
-import { IQuestion } from "@/types/model/Question.model";
 
 export interface IGameProviderProps {
   children: ReactNode;
@@ -22,6 +22,6 @@ export interface IGameProviderContext {
   setGame: (game: IGame | null) => void;
   myUser: IUserGame | null;
   setMyUser: (myUser: IUserGame | null) => void;
-  gameMembers: IUserGame[];
-  setGameMembers: (gameMembers: IUserGame[]) => void;
+  gameMembersSize: number;
+  setGameMembersSize: (gameMembersSize: number) => void;
 }

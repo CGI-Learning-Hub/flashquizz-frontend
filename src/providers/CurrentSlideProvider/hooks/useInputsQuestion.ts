@@ -28,7 +28,7 @@ import { useDefaultChoices } from "@/core/hooks/useDefaultChoices";
 import { useCreateChoiceMutation, useDeleteChoiceMutation, useUpdateChoiceMutation } from "@/services/api/choices";
 import { ICreateChoicePayload } from "@/services/api/choices/types";
 import { useUpdateQuestionMutation } from "@/services/api/questions";
-import { IQuestion } from "@/types/model/Question.model";
+import { IQuestion } from "@/types/model/IQuestion.model";
 
 import { IQuestionInputs } from "../types";
 

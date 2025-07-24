@@ -1,5 +1,6 @@
 "use client";
 
+import { useSession } from "next-auth/react";
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 
 import { useWebSocketHandler } from "./hooks/useWebSocketHandler";
@@ -16,26 +17,37 @@ export const useWebSocket = () => {
 export const WebSocketProvider = ({ code, children }: IWebSocketProviderProps) => {
   const [ws, setWs] = useState<WebSocket | null>(null);
   const [isConnected, setIsConnected] = useState(false);
+  const { data } = useSession();
 
   useEffect(() => {
     if (!code) return;
-    const socket = new WebSocket(`${process.env.NEXT_PUBLIC_API_SERVER_WS}/code/${code}`);
+
+    let isMounted = true;
+
+    const socket = new WebSocket(
+      `${process.env.NEXT_PUBLIC_API_SERVER_WS}/code/${code}${data?.user.id ? `?externalId=${data.user.id}` : ""}`,
+    );
 
     socket.onopen = () => {
-      setIsConnected(true);
+      if (isMounted) {
+        setIsConnected(true);
+        setWs(socket);
+      }
     };
 
     socket.onerror = err => {
       console.error("WebSocket error:", err);
     };
 
-    socket.onclose = () => {
-      setIsConnected(false);
+    socket.onclose = event => {
+      if (isMounted) {
+        setIsConnected(false);
+        setWs(null);
+      }
     };
 
-    setWs(socket);
-
     return () => {
+      isMounted = false;
       socket.close();
     };
   }, [code]);
@@ -45,7 +57,7 @@ export const WebSocketProvider = ({ code, children }: IWebSocketProviderProps) =
       if (ws && ws.readyState === WebSocket.OPEN) {
         ws.send(msg);
       } else {
-        console.warn("WebSocket not connected");
+        console.warn("WebSocket not connected, current state:", ws?.readyState);
       }
     },
     [ws],

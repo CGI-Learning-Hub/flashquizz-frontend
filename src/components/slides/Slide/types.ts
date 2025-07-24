@@ -1,5 +1,5 @@
 import { IQuestionInputs } from "@/providers/CurrentSlideProvider/types";
-import { IQuestion } from "@/types/model/Question.model";
+import { IQuestion } from "@/types/model/IQuestion.model";
 
 export type SlideProps = {
   question: IQuestion | null;

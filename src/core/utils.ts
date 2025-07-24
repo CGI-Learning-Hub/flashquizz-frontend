@@ -1,5 +1,5 @@
 import { IChoice } from "@/types/model/Choice.model";
-import { IQuestion } from "@/types/model/Question.model";
+import { IQuestion } from "@/types/model/IQuestion.model";
 
 import {
   BASE_URL,

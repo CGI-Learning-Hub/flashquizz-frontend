@@ -1,4 +1,4 @@
-import { IRank } from "@/types/model/Rank.model";
+import { IRank } from "@/types/model/IRank.model";
 
 export interface IClassementProps {
   podiumHeight: number;

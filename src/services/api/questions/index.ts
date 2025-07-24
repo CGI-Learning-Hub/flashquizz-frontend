@@ -1,5 +1,5 @@
 import { Tags } from "@/services/enum";
-import { IQuestion } from "@/types/model/Question.model";
+import { IQuestion } from "@/types/model/IQuestion.model";
 import { ICreateQuestionPayload } from "@/types/payload/CreateQuestionPayload";
 import { IDeleteQuestionPayload } from "@/types/payload/DeleteQuestionPayload";
 import { IGetAllQuestionsPayload } from "@/types/payload/GetAllQuestionsPayload";

@@ -4,8 +4,8 @@ import { FC, createContext, useContext, useMemo, useState } from "react";
 
 import { IQuizGameState } from "@/core/enum/gameState";
 import { IGame } from "@/types/model/Game.model";
+import { IQuestion } from "@/types/model/IQuestion.model";
 import { IUserGame } from "@/types/model/IUserGame.model";
-import { IQuestion } from "@/types/model/Question.model";
 
 import { IGameProviderContext, IGameProviderProps } from "./types";
 
@@ -22,7 +22,7 @@ export const useGameProvider = () => {
 export const GameProvider: FC<IGameProviderProps> = ({ children }) => {
   const [game, setGame] = useState<IGame | null>(null);
   const [myUser, setMyUser] = useState<IUserGame | null>(null);
-  const [gameMembers, setGameMembers] = useState<IUserGame[]>([]);
+  const [gameMembersSize, setGameMembersSize] = useState<number>(0);
   const [isStarted, setIsStarted] = useState<boolean>(false);
   const [isAuthor, setIsAuthor] = useState<boolean>(false);
   const [currentQuestion, setCurrentQuestion] = useState<IQuestion | null>(null);
@@ -42,10 +42,10 @@ export const GameProvider: FC<IGameProviderProps> = ({ children }) => {
       setGame,
       myUser,
       setMyUser,
-      gameMembers,
-      setGameMembers,
+      gameMembersSize,
+      setGameMembersSize,
     }),
-    [isStarted, isAuthor, currentQuestion, currentStep, game, myUser, gameMembers],
+    [isStarted, isAuthor, currentQuestion, currentStep, game, myUser, gameMembersSize],
   );
 
   return <GameProviderContext.Provider value={value}>{children}</GameProviderContext.Provider>;

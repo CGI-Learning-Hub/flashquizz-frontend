@@ -1,11 +1,10 @@
-import { IUserGame } from "@/types/model/IUserGame.model";
-
 export interface IFirstSlideProps {
   title?: string;
   isPreview?: boolean;
   isPresentation?: boolean;
   code?: string;
-  gameMembers?: IUserGame[];
+  gameMembersSize?: number;
+  handleClick?: () => void;
 }
 
 export interface IPaperStyledProps {

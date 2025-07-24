@@ -1,4 +1,4 @@
-import { IQuizz } from "@/types/model/Quizz.model";
+import { IQuizz } from "@/types/model/IQuizz.model";
 import { IGetIQuizzPayload } from "@/types/payload/GetQuizzPayload";
 import { IMoveTrashPayload } from "@/types/payload/MoveTrashPayload";
 import { IUpdateIQuizzPayload } from "@/types/payload/UpdateQuizzPayload";

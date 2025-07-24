@@ -1,5 +1,5 @@
 import { MediaType } from "@/core/enum/mediaType";
-import { IQuestion } from "@/types/model/Question.model";
+import { IQuestion } from "@/types/model/IQuestion.model";
 
 import { QuestionResponse } from "./types";
 

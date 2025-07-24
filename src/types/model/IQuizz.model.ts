@@ -1,7 +1,7 @@
 import { RANK } from "@/core/enum/rank";
 import { WINNERS } from "@/core/enum/winners";
 
-import { IQuestion } from "./Question.model";
+import { IQuestion } from "./IQuestion.model";
 
 export interface IQuizz {
   id: number;

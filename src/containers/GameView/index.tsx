@@ -9,6 +9,7 @@ import { getHostResolver } from "@/auth.mapper";
 import { CustomError } from "@/components/CustomError";
 import { GamePlayerView } from "@/containers/GamePlayerView";
 import { GamePresentationView } from "@/containers/GamePresentationView";
+import { ANONYMOUS } from "@/core/consts/const";
 import { useGameProvider } from "@/providers/GameProvider";
 import { useWebSocket } from "@/providers/WebsocketProvider";
 import { useGetGameByCodeQuery } from "@/services/api/game";
@@ -47,7 +48,7 @@ export const GameView: FC = () => {
   };
 
   useEffect(() => {
-    if (!game || isAuthor || hasJoinedRef.current) {
+    if (!game || hasJoinedRef.current) {
       return;
     }
 
@@ -55,15 +56,17 @@ export const GameView: FC = () => {
     const parsedUser = user ? (JSON.parse(user) as IWebsocketJoinOnlyPayload) : null;
     const hasValidLocalStorage = parsedUser?.code === params.code && parsedUser.id;
 
-    if (session && !game.quizz.public && game.quizz.authorId !== session.user.id) {
+    if (session && isAuthor) {
+      sendJoinMessage(session.user.name || ANONYMOUS, undefined, session.user.id);
+    } else if (session && !game.quizz.public && game.quizz.authorId !== session.user.id) {
       const id = hasValidLocalStorage ? parsedUser.id : undefined;
       const externalId = session.user.id;
 
-      sendJoinMessage(session.user.name || "Anonymous", id, externalId);
+      sendJoinMessage(session.user.name || ANONYMOUS, id, externalId);
     } else if (game.quizz.public && hasValidLocalStorage) {
-      sendJoinMessage(parsedUser.username || "Anonymous", parsedUser.id);
+      sendJoinMessage(parsedUser.username || ANONYMOUS, parsedUser.id);
     }
-  }, [game, session, isAuthor, params.code, sendMessage]);
+  }, [game, session, isAuthor, params.code]);
 
   if (isLoading) {
     return null;

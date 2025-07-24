@@ -20,7 +20,8 @@ export const FirstSlide: FC<IFirstSlideProps> = ({
   code = generateCodeRandom(),
   isPreview = false,
   isPresentation = false,
-  gameMembers = [],
+  gameMembersSize = 0,
+  handleClick = () => {},
 }) => {
   const { t } = useTranslation();
   const {
@@ -42,10 +43,6 @@ export const FirstSlide: FC<IFirstSlideProps> = ({
     firstSlideQrCodeSize,
     isReady,
   } = useSlideSize();
-
-  const handleClick = () => {
-    console.log("Démarrer le quizz");
-  };
 
   const qrCodeValue = `${window.location.hostname}/game/${code}`;
 
@@ -128,7 +125,7 @@ export const FirstSlide: FC<IFirstSlideProps> = ({
                   </Button>
                   <Typography
                     marginLeft="1rem"
-                    noWrap>{`${t("flashquizz.game.players")} : ${gameMembers.length}`}</Typography>
+                    noWrap>{`${t("flashquizz.game.players")} : ${gameMembersSize}`}</Typography>
                 </ScaledButtonContainer>
               </Box>
               <Box />

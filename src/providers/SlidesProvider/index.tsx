@@ -4,7 +4,7 @@ import { FC, createContext, useCallback, useContext, useMemo, useRef, useState }
 
 import { CustomError } from "@/components/CustomError";
 import { ErrorCode } from "@/core/enum/errorCode";
-import { IQuestion } from "@/types/model/Question.model";
+import { IQuestion } from "@/types/model/IQuestion.model";
 
 import { useQuestionsWithCreation } from "./hooks/useQuestionWithCreation";
 import { ISlidesProviderContextType, ISlidesProviderProps } from "./types";

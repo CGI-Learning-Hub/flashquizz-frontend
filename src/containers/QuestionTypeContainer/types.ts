@@ -2,7 +2,7 @@ import { SvgIconTypeMap } from "@mui/material";
 import { OverridableComponent } from "@mui/material/OverridableComponent";
 
 import { QuestionType } from "@/core/enum/questionType";
-import { IQuestion } from "@/types/model/Question.model";
+import { IQuestion } from "@/types/model/IQuestion.model";
 
 export type QuestionTypeContainerProps = {
   question: IQuestion;

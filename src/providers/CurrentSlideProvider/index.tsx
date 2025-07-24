@@ -4,7 +4,7 @@ import { toast } from "react-toastify";
 import { QuestionType } from "@/core/enum/questionType";
 import { t } from "@/i18n";
 import { useDeleteQuestionMutation } from "@/services/api/questions";
-import { IQuestion } from "@/types/model/Question.model";
+import { IQuestion } from "@/types/model/IQuestion.model";
 
 import { useSlidesProvider } from "../SlidesProvider";
 import { useInputsQuestion } from "./hooks/useInputsQuestion";

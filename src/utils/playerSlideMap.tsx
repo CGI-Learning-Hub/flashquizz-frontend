@@ -8,7 +8,7 @@ import { PlayerPseudo } from "@/components/game/PlayerPseudo";
 import { SingleQuestionDisplay } from "@/components/game/SingleQuestionDisplay";
 import { HeaderPlayer } from "@/components/headers/HeaderPlayer";
 import { IQuizGameState } from "@/core/enum/gameState";
-import { IQuestion } from "@/types/model/Question.model";
+import { IQuestion } from "@/types/model/IQuestion.model";
 
 interface ISlideMapProps {
   isMobile: boolean;

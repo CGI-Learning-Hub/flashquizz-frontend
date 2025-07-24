@@ -2,7 +2,7 @@ import { SelectChangeEvent } from "@cgi-learning-hub/ui";
 import { ChangeEvent, ReactNode, SetStateAction } from "react";
 
 import { QuestionType } from "@/core/enum/questionType";
-import { IQuestion } from "@/types/model/Question.model";
+import { IQuestion } from "@/types/model/IQuestion.model";
 
 export interface ICurrentSlideProviderProps {
   children: ReactNode;

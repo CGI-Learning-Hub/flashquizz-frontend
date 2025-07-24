@@ -1,5 +1,5 @@
 import { IGameQuestion } from "./IGameQuestion";
-import { IQuizz } from "./Quizz.model";
+import { IQuizz } from "./IQuizz.model";
 
 export interface IGame {
   code: string;

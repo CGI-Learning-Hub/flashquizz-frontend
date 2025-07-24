@@ -11,29 +11,42 @@ import { Slide } from "@/components/slides/Slide";
 import { IQuizGameState } from "@/core/enum/gameState";
 import { IEnvironment } from "@/providers/EnvironmentProvider/types";
 import { IGame } from "@/types/model/Game.model";
-import { IUserGame } from "@/types/model/IUserGame.model";
-import { IQuestion } from "@/types/model/Question.model";
+import { IQuestion } from "@/types/model/IQuestion.model";
 
 interface ISlideMapProps {
   game: IGame | null;
-  gameMembers: IUserGame[];
+  gameMembersSize: number;
   environment: IEnvironment;
   currentQuestion: IQuestion | null;
   handleTimerEnd: () => void;
+  startQuiz?: () => void;
 }
 
 export const createPresentationSlideMap = ({
   game,
-  gameMembers,
+  gameMembersSize,
   environment,
   currentQuestion,
   handleTimerEnd,
+  startQuiz,
 }: ISlideMapProps): Record<IQuizGameState, ReactNode> => ({
   [IQuizGameState.PLAYER_ACCESS]: (
-    <FirstSlide title={game?.quizz.title} isPresentation code={game?.code} gameMembers={gameMembers} />
+    <FirstSlide
+      title={game?.quizz.title}
+      isPresentation
+      code={game?.code}
+      gameMembersSize={gameMembersSize}
+      handleClick={startQuiz}
+    />
   ),
   [IQuizGameState.WAITING]: (
-    <FirstSlide title={game?.quizz.title} isPresentation code={game?.code} gameMembers={gameMembers} />
+    <FirstSlide
+      title={game?.quizz.title}
+      isPresentation
+      code={game?.code}
+      gameMembersSize={gameMembersSize}
+      handleClick={startQuiz}
+    />
   ),
   [IQuizGameState.BEFORE_QUESTION]: (
     <PresentationWaitingSlide

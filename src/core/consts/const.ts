@@ -1,6 +1,6 @@
 import { ITimeOption } from "@/components/slides/EditSlideQuestion/types";
 import { IQuestionInputs } from "@/providers/CurrentSlideProvider/types";
-import { IQuestion } from "@/types/model/Question.model";
+import { IQuestion } from "@/types/model/IQuestion.model";
 
 export const METATITLE: string = "FlashQuizz";
 export const BASE_URL = process.env.NEXT_PUBLIC_API_SERVER;
@@ -53,3 +53,4 @@ export const MAX_CHARACTERS_PER_LINE = 95;
 export const PRIVATE_ROUTES = ["/quiz"];
 
 export const MESSAGE = "message";
+export const ANONYMOUS = "Anonymous";

@@ -28,7 +28,7 @@ import { ModalEnum } from "@/providers/ModalProvider/enums";
 import { SlideSizeProvider } from "@/providers/SlideSizeProvider";
 import { useSlidesProvider } from "@/providers/SlidesProvider";
 import { useUpdateQuestionsOrderMutation } from "@/services/api/questions";
-import { IQuestion } from "@/types/model/Question.model";
+import { IQuestion } from "@/types/model/IQuestion.model";
 
 import { AllSlidesPaper, boxNumberAndSlide, buttonStyle, listStyle, numberStyle } from "./style";
 import { AllSlidesContainerProps } from "./types";

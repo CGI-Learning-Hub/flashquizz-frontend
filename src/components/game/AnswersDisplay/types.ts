@@ -1,4 +1,4 @@
-import { IQuestion } from "@/types/model/Question.model";
+import { IQuestion } from "@/types/model/IQuestion.model";
 
 export interface IAnswersDisplayProps {
   question: IQuestion | null;

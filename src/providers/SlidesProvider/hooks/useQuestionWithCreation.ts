@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useDefaultChoices } from "@/core/hooks/useDefaultChoices";
 import { useInitialQuestion } from "@/core/hooks/useInitialQuestion";
 import { useCreateQuestionMutation, useGetAllQuestionQuery } from "@/services/api/questions";
-import { IQuestion } from "@/types/model/Question.model";
+import { IQuestion } from "@/types/model/IQuestion.model";
 
 const getErrorCode = (error: FetchBaseQueryError | SerializedError | undefined) => {
   if (error) {

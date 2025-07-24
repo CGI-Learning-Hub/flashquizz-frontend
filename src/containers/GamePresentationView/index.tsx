@@ -11,29 +11,36 @@ import { IQuizGameState } from "@/core/enum/gameState";
 import { useEnvironment } from "@/providers/EnvironmentProvider";
 import { useGameProvider } from "@/providers/GameProvider";
 import { SlideSizeProvider } from "@/providers/SlideSizeProvider";
+import { useWebSocket } from "@/providers/WebsocketProvider";
 import { createPresentationSlideMap } from "@/utils/presentationSlideMap";
+import { startQuizzMessage } from "@/utils/websocketMessages/startQuizzMessage";
 
 export const GamePresentationView: FC = () => {
   const { t } = useTranslation();
-  const { currentQuestion, game, gameMembers } = useGameProvider();
+  const { currentQuestion, game, gameMembersSize, currentStep, setCurrentStep } = useGameProvider();
   const environment = useEnvironment();
   const route = useRouter();
+  const { sendMessage } = useWebSocket();
   const slideRef = useRef<HTMLDivElement>(null);
   const [slideWidth, setSlideWidth] = useState<number>(0);
-
-  const [gameState, setGameState] = useState<IQuizGameState>(IQuizGameState.WAITING);
   const [openStopPresentationModal, setOpenStopPresentationModal] = useState(false);
 
   const handleTimerEnd = () => {
-    setGameState(IQuizGameState.WAITING);
+    // à modif dans les futurs tickets
+    console.log("Timer ended");
+  };
+
+  const startQuiz = () => {
+    sendMessage(startQuizzMessage);
   };
 
   const slideMap = createPresentationSlideMap({
     game,
-    gameMembers,
+    gameMembersSize,
     environment,
     currentQuestion,
     handleTimerEnd,
+    startQuiz,
   });
 
   useEffect(() => {
@@ -53,7 +60,7 @@ export const GamePresentationView: FC = () => {
   }, []);
 
   const handleLeaveGame = () => {
-    setGameState(IQuizGameState.WAITING);
+    setCurrentStep(IQuizGameState.WAITING);
     route.push("/");
   };
 
@@ -78,14 +85,14 @@ export const GamePresentationView: FC = () => {
         <SlideSizeProvider id="game-presentation">
           <AnimatePresence mode="wait">
             <motion.div
-              key={gameState}
+              key={currentStep}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{
                 duration: 0.1,
               }}>
-              {slideMap[gameState]}
+              {slideMap[currentStep]}
             </motion.div>
           </AnimatePresence>
         </SlideSizeProvider>
