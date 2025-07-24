@@ -15,4 +15,5 @@ export interface IQuizz {
   deleted: boolean;
   image: string;
   questions: IQuestion[];
+  gameActive?: string;
 }

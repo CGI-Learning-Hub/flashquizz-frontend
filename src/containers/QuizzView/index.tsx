@@ -1,8 +1,9 @@
+import { Loader } from "@cgi-learning-hub/ui";
 import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import PlayCircleIcon from "@mui/icons-material/PlayCircle";
 import { Box, useMediaQuery } from "@mui/material";
 import { useParams, useRouter } from "next/navigation";
-import { FC, useState } from "react";
+import { FC, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 
@@ -73,10 +74,20 @@ export const QuizzView: FC = () => {
     router.push(`/game/${gameCode}`);
   };
 
+  useEffect(() => {
+    if (quizz?.gameActive) {
+      router.push(`/game/${quizz.gameActive}`);
+    }
+  }, [quizz, router]);
+
+  if (!quizz || quizz.gameActive) {
+    return <Loader />;
+  }
+
   return (
     <Box sx={quizzViewWrapperStyle}>
       <HomeHeader
-        title={quizz?.title ?? ""}
+        title={quizz.title}
         onMenuClick={handleMenuClick}
         onHandleClick={handleClick}
         isVisibleButton={true}
@@ -92,10 +103,10 @@ export const QuizzView: FC = () => {
         <AllSlidesContainer handleSidebarClose={handleSidebarClose} />
       </Sidebar>
       <Box sx={quizzViewContainerStyle}>
-        {!isSmallestScreen && <AllSlidesContainer quizzTitle={quizz?.title} />}
+        {!isSmallestScreen && <AllSlidesContainer quizzTitle={quizz.title} />}
         <Box sx={containerWrapperStyle}>
           {!!currentQuestion && <QuestionTypeContainer question={currentQuestion} />}
-          <SlideContainer title={quizz?.title} />
+          <SlideContainer title={quizz.title} />
         </Box>
       </Box>
     </Box>

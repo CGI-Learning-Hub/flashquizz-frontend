@@ -77,10 +77,7 @@ export const Slide: FC<SlideProps> = ({ question, currentQuestionInputs, isPrevi
               {t("flashquizz.game.questions.count", { questionsCount: 1, maxQuestions: 5 })}
             </Typography>
           )}
-          <Box
-            sx={slideQuestionBoxStyle}
-            width={isPresentationQuestion ? "100%" : "70%"}
-            alignItems={isPresentationQuestion ? "flex-start" : "center"}>
+          <Box sx={slideQuestionBoxStyle} width={isPresentationQuestion ? "100%" : "70%"} alignItems="center">
             {questionText && (
               <Typography
                 fontSize={isPresentationQuestion ? questionTextFontSize : questionFontSize}
