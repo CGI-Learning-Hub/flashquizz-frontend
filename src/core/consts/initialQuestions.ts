@@ -1,5 +1,5 @@
 import { IQuestionInputs } from "@/providers/CurrentSlideProvider/types";
-import { IChoice } from "@/types/model/Choice.model";
+import { IChoice } from "@/types/model/IChoice.model";
 import { IQuestion } from "@/types/model/IQuestion.model";
 
 import { QuestionType } from "../enum/questionType";

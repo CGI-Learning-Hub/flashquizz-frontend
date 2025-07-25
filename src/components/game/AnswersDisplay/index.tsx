@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 import { CircleTimer } from "@/components/CircleTimer";
 import { HeaderPlayer } from "@/components/headers/HeaderPlayer";
 import { QuestionType } from "@/core/enum/questionType";
-import { IChoice } from "@/types/model/Choice.model";
+import { IChoice } from "@/types/model/IChoice.model";
 
 import { AnswerSelector } from "../Answers";
 import { DisplaySelectedChoices } from "../DisplaySelectedChoices";

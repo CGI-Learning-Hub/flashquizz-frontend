@@ -1,5 +1,5 @@
 import { Tags } from "@/services/enum";
-import { IGame } from "@/types/model/Game.model";
+import { IGame } from "@/types/model/IGame.model";
 
 import { emptySplitApi } from "../emptySplitApi.service";
 import { ICreateGamePayload } from "./types";

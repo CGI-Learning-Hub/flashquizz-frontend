@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 
 import { isEnterPressed } from "@/core/utils";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
-import { IChoice } from "@/types/model/Choice.model";
+import { IChoice } from "@/types/model/IChoice.model";
 
 import { choiceWrapperSx, choicesTitleWrapperSx, correctAnswerTextSx, radioGroupSx } from "../style";
 

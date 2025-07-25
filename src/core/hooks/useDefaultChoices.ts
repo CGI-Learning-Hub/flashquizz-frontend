@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 
-import { IChoice } from "@/types/model/Choice.model";
+import { IChoice } from "@/types/model/IChoice.model";
 
 export const useDefaultChoices = () => {
   const { t } = useTranslation();

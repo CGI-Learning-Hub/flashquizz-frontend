@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 import { MAX_CHOICES_LENGTH, MAX_LENGTH_QUESTION, MIN_CHOICES_LENGTH } from "@/core/consts/const";
 import { isEnterPressed } from "@/core/utils";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
-import { IChoice } from "@/types/model/Choice.model";
+import { IChoice } from "@/types/model/IChoice.model";
 
 import { ChoiceInput } from "../ChoiceInput";
 import { FormGroupChoices, choiceWrapperSx, choicesTitleWrapperSx, radioGroupSx } from "../style";

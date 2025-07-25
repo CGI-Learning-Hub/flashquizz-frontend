@@ -4,12 +4,13 @@ import { useEffect } from "react";
 import { MESSAGE } from "@/core/consts/const";
 import { useGameProvider } from "@/providers/GameProvider";
 import { IWebsocketResponseType } from "@/types/websocket/IWebsocketResponseType";
+import { IWebsocketCurrentQuestionResponse } from "@/types/websocket/responses/IWebsocketCurrentQuestionResponse";
 import { IWebsocketMembersSizeResponse } from "@/types/websocket/responses/IWebsocketMembersSizeResponse";
 import { IAllWebsocketResponses, IWebsocketJoinResponse } from "@/types/websocket/responses/IWebsocketResponse";
 import { IWebsocketStatusResponse } from "@/types/websocket/responses/IWebsocketStatusResponse";
 
 export function useWebSocketHandler(ws: WebSocket | null) {
-  const { setCurrentStep, setMyUser, setGameMembersSize, isAuthor } = useGameProvider();
+  const { setCurrentStep, setMyUser, setGameMembersSize, isAuthor, setCurrentQuestion } = useGameProvider();
   const params = useParams();
 
   useEffect(() => {
@@ -39,6 +40,16 @@ export function useWebSocketHandler(ws: WebSocket | null) {
           case IWebsocketResponseType.STATUS: {
             const statusMessage = message as IWebsocketStatusResponse;
             setCurrentStep(statusMessage.payload.status);
+            break;
+          }
+          case IWebsocketResponseType.CURRENT_QUESTION: {
+            const currentQuestionMessage = message as IWebsocketCurrentQuestionResponse;
+            setCurrentQuestion({
+              ...currentQuestionMessage.payload.question,
+              begin: currentQuestionMessage.payload.question.begin
+                ? new Date(currentQuestionMessage.payload.question.begin)
+                : null,
+            });
             break;
           }
         }

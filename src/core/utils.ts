@@ -1,4 +1,4 @@
-import { IChoice } from "@/types/model/Choice.model";
+import { IChoice } from "@/types/model/IChoice.model";
 import { IQuestion } from "@/types/model/IQuestion.model";
 
 import {

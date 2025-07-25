@@ -1,7 +1,7 @@
 import { MediaType } from "@/core/enum/mediaType";
 import { QuestionType } from "@/core/enum/questionType";
 
-import { IChoice } from "./Choice.model";
+import { IChoice } from "./IChoice.model";
 
 export interface IQuestion {
   id: number;
@@ -16,4 +16,5 @@ export interface IQuestion {
   mediaType: MediaType | null;
   completeMediaType: string | null;
   choices: IChoice[];
+  begin?: Date | null;
 }

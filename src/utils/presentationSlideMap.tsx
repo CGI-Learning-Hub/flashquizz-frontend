@@ -10,7 +10,7 @@ import { PresentationWaitingSlide } from "@/components/slides/PresentationWaitin
 import { Slide } from "@/components/slides/Slide";
 import { IQuizGameState } from "@/core/enum/gameState";
 import { IEnvironment } from "@/providers/EnvironmentProvider/types";
-import { IGame } from "@/types/model/Game.model";
+import { IGame } from "@/types/model/IGame.model";
 import { IQuestion } from "@/types/model/IQuestion.model";
 
 interface ISlideMapProps {

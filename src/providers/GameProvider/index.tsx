@@ -3,7 +3,7 @@
 import { FC, createContext, useContext, useMemo, useState } from "react";
 
 import { IQuizGameState } from "@/core/enum/gameState";
-import { IGame } from "@/types/model/Game.model";
+import { IGame } from "@/types/model/IGame.model";
 import { IQuestion } from "@/types/model/IQuestion.model";
 import { IUserGame } from "@/types/model/IUserGame.model";
 
