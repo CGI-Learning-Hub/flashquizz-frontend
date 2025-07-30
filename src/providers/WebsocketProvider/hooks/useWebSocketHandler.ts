@@ -8,9 +8,11 @@ import { IWebsocketCurrentQuestionResponse } from "@/types/websocket/responses/I
 import { IWebsocketMembersSizeResponse } from "@/types/websocket/responses/IWebsocketMembersSizeResponse";
 import { IAllWebsocketResponses, IWebsocketJoinResponse } from "@/types/websocket/responses/IWebsocketResponse";
 import { IWebsocketStatusResponse } from "@/types/websocket/responses/IWebsocketStatusResponse";
+import { IWebsocketTimeLeftResponse } from "@/types/websocket/responses/IWebsocketTimeLeftResponse";
 
 export function useWebSocketHandler(ws: WebSocket | null) {
-  const { setCurrentStep, setMyUser, setGameMembersSize, isAuthor, setCurrentQuestion } = useGameProvider();
+  const { setCurrentStep, setMyUser, setGameMembersSize, isAuthor, setCurrentQuestion, setTimeLeft } =
+    useGameProvider();
   const params = useParams();
 
   useEffect(() => {
@@ -51,6 +53,11 @@ export function useWebSocketHandler(ws: WebSocket | null) {
                 : null,
             });
             break;
+          }
+          case IWebsocketResponseType.TIME_LEFT: {
+            const timeLeftMessage = message as IWebsocketTimeLeftResponse;
+            console.log("time left : ", timeLeftMessage);
+            setTimeLeft(timeLeftMessage.payload.time);
           }
         }
       } catch (err) {

@@ -22,14 +22,14 @@ export const FilePreview: FC<IPreviewFileProps> = ({
 
   return (
     <FilePreviewContainer isAudio={mediaType === MediaType.AUDIO}>
-      {mediaType === MediaType.IMAGE ? (
+      {mediaType.startsWith(MediaType.IMAGE) ? (
         // <Box component="img" src={questionFileUrl} alt="Preview" sx={nonAudioStyle} position="relative" />
         <img
           style={{ width: "auto", height: "100%", objectFit: "contain", position: "relative" }}
           src={questionFileUrl}
           alt="Preview"
         />
-      ) : mediaType === MediaType.VIDEO ? (
+      ) : mediaType.startsWith(MediaType.VIDEO) ? (
         <Box component="video" controls={!!handleReset || !isIntoSlidePreview} sx={nonAudioStyle}>
           <source src={questionFileUrl} type={completeMediaType ?? "video/mp4"} />
           {t("flashquizz.slide.presentation.message.information.multimedia", { media: "video" })}

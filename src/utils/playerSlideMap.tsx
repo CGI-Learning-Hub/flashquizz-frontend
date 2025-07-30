@@ -42,7 +42,7 @@ export const createPlayerSlideMap = ({
       i18nKeyText="flashquizz.game.players.second.message.to.wait.next.question"
     />
   ),
-  [IQuizGameState.COUNTDOWN]: <CountdownPlayer isMobile={isMobile} count={0} />,
+  [IQuizGameState.COUNTDOWN]: <CountdownPlayer isMobile={isMobile} />,
   [IQuizGameState.QUESTION_DISPLAY]: <SingleQuestionDisplay handleLogout={handleLogoutModal} isMobile={isMobile} />,
   [IQuizGameState.ANSWER_SELECTION]: (
     <AnswersDisplay question={currentQuestion} logout={handleLogoutModal} onTimerFinished={() => {}} />

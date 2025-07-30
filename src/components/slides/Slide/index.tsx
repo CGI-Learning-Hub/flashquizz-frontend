@@ -1,6 +1,6 @@
 import { Box, Button, Typography, useTheme } from "@cgi-learning-hub/ui";
 import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
-import { FC, useState } from "react";
+import { FC } from "react";
 import { ColorFormat } from "react-countdown-circle-timer";
 import { useTranslation } from "react-i18next";
 
@@ -23,9 +23,13 @@ import {
 } from "./style";
 import { SlideProps } from "./types";
 
-export const Slide: FC<SlideProps> = ({ question, currentQuestionInputs, isPreview = false }) => {
-  // ! TODO: changer en fonction de la question
-  const [showTimer] = useState(true);
+export const Slide: FC<SlideProps> = ({
+  question,
+  currentQuestionInputs,
+  time,
+  showTimer = false,
+  isPreview = false,
+}) => {
   const { t } = useTranslation();
   const theme = useTheme();
 
@@ -122,27 +126,29 @@ export const Slide: FC<SlideProps> = ({ question, currentQuestionInputs, isPrevi
                 zIndex={10}
                 sx={{ transform: `scale(${Math.min(scale, 1.2)})` }}>
                 {showTimer ? (
-                  <CircleTimer
-                    size={timerSlideSize}
-                    strokeWidth={timerSlideStrokeWidth}
-                    fontSize={timerSlideFontSize}
-                    duration={30}
-                    onComplete={() => {}}
-                    color={theme.palette.common.white as ColorFormat}
-                    backgroundColor={"rgba(238, 240, 243, 0.31)" as ColorFormat}
-                  />
-                ) : (
-                  <Button
-                    variant="contained"
-                    color="primary"
-                    startIcon={<KeyboardArrowRightIcon />}
-                    sx={{
-                      backgroundColor: "common.white",
-                      color: "primary.main",
-                    }}>
-                    {t("flashquizz.slide.presentation.next")}
-                  </Button>
-                )}
+                  time ? (
+                    <CircleTimer
+                      size={timerSlideSize}
+                      strokeWidth={timerSlideStrokeWidth}
+                      fontSize={timerSlideFontSize}
+                      duration={time}
+                      onComplete={() => {}}
+                      color={theme.palette.common.white as ColorFormat}
+                      backgroundColor={"rgba(238, 240, 243, 0.31)" as ColorFormat}
+                    />
+                  ) : (
+                    <Button
+                      variant="contained"
+                      color="primary"
+                      startIcon={<KeyboardArrowRightIcon />}
+                      sx={{
+                        backgroundColor: "common.white",
+                        color: "primary.main",
+                      }}>
+                      {t("flashquizz.slide.presentation.next")}
+                    </Button>
+                  )
+                ) : null}
                 <Typography component="span" color="common.white" whiteSpace="nowrap">
                   {t("flashquizz.slide.presentation.code", { code: "123456" })}
                 </Typography>

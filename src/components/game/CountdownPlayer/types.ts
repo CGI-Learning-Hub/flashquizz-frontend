@@ -1,4 +1,5 @@
-export interface ICountDownViewProps {
+export interface ICountdownPlayerProps {
   isMobile: boolean;
-  count: number;
+  onComplete?: () => void;
+  initialCount?: number;
 }

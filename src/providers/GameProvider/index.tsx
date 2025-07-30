@@ -27,6 +27,7 @@ export const GameProvider: FC<IGameProviderProps> = ({ children }) => {
   const [isAuthor, setIsAuthor] = useState<boolean>(false);
   const [currentQuestion, setCurrentQuestion] = useState<IQuestion | null>(null);
   const [currentStep, setCurrentStep] = useState<IQuizGameState>(IQuizGameState.PLAYER_ACCESS);
+  const [timeLeft, setTimeLeft] = useState<number>(0);
 
   const value = useMemo<IGameProviderContext>(
     () => ({
@@ -44,8 +45,10 @@ export const GameProvider: FC<IGameProviderProps> = ({ children }) => {
       setMyUser,
       gameMembersSize,
       setGameMembersSize,
+      timeLeft,
+      setTimeLeft,
     }),
-    [isStarted, isAuthor, currentQuestion, currentStep, game, myUser, gameMembersSize],
+    [isStarted, isAuthor, currentQuestion, currentStep, game, myUser, gameMembersSize, timeLeft],
   );
 
   return <GameProviderContext.Provider value={value}>{children}</GameProviderContext.Provider>;

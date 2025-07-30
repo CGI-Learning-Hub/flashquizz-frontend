@@ -32,6 +32,7 @@ export default async function RootLayout({
     logo,
     headerColor,
     logoutURL,
+    apiServerWs: process.env.NEXT_PUBLIC_API_SERVER_WS,
   };
 
   return (

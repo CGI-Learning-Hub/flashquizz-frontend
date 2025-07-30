@@ -5,4 +5,5 @@ export enum IWebsocketResponseType {
   CURRENT_QUESTION = "CURRENT_QUESTION",
   STATUS = "STATUS",
   ERROR = "ERROR",
+  TIME_LEFT = "TIME_LEFT",
 }

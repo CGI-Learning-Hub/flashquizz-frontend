@@ -1,15 +1,19 @@
-import { Box, CardMedia, Typography } from "@cgi-learning-hub/ui";
+import { Box, Typography } from "@cgi-learning-hub/ui";
 import { FC } from "react";
 import { useTranslation } from "react-i18next";
 
+import { FilePreview } from "@/components/FilePreview";
 import { HeaderPlayer } from "@/components/headers/HeaderPlayer";
+import { useGameProvider } from "@/providers/GameProvider";
 
-import { answerQuestionStyle, boxContainerStyle, questionTextStyle } from "./style";
+import { answerQuestionStyle, boxContainerStyle, filePreviewWrapperStyle, questionTextStyle } from "./style";
 import { ISingleQuestionDisplayProps } from "./types";
 
 export const SingleQuestionDisplay: FC<ISingleQuestionDisplayProps> = ({ handleLogout, isMobile }) => {
   const { t } = useTranslation();
-  const questionFileUrl = "/images/logo.svg"; //TODO  const questionFileUrl = fileUrl(question.file);
+  const { currentQuestion } = useGameProvider();
+
+  if (!currentQuestion) return null;
 
   return (
     <HeaderPlayer handleLogout={handleLogout} isMobile={isMobile}>
@@ -18,14 +22,17 @@ export const SingleQuestionDisplay: FC<ISingleQuestionDisplayProps> = ({ handleL
           {t("flashquizz.game.players.answer.question")}
         </Typography>
 
-        <Typography component="h1" sx={questionTextStyle}>
-          {/*TODO afficher le questionText de la question en cours */}
-          {"Qui a découvert l'Amérique en 1492 ?"}
-        </Typography>
+        {currentQuestion.questionText && (
+          <Typography component="h1" sx={questionTextStyle}>
+            {currentQuestion.questionText}
+          </Typography>
+        )}
 
-        <Box>
-          <CardMedia component="img" image={questionFileUrl} height="auto" />
-        </Box>
+        {currentQuestion.mediaFile && (
+          <Box sx={filePreviewWrapperStyle}>
+            <FilePreview question={currentQuestion} isIntoSlidePreview={false} />
+          </Box>
+        )}
       </Box>
     </HeaderPlayer>
   );
