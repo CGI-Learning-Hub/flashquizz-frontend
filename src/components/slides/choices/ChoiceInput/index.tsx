@@ -9,7 +9,8 @@ import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 import { IChoiceInputProps } from "./types";
 
 export const ChoiceInput: FC<IChoiceInputProps> = ({ index, choice }) => {
-  const { handleUpdateChoice } = useCurrentSlideProvider();
+  const { handleUpdateChoice, currentQuestion, setCurrentQuestion } = useCurrentSlideProvider();
+
   const [localTitle, setLocalTitle] = useState(choice.title);
   const { t } = useTranslation();
 
@@ -18,18 +19,22 @@ export const ChoiceInput: FC<IChoiceInputProps> = ({ index, choice }) => {
   }, [choice.title]);
 
   const handleLocalTitleChange = (event: ChangeEvent<HTMLInputElement>) => {
-    const { value } = event.target;
-    setLocalTitle(value);
+    setLocalTitle(event.target.value);
   };
 
   const handleBlur = () => {
-    if (localTitle) {
-      handleUpdateChoice(choice.id, localTitle, choice.isCorrect);
-      return;
+    const titleToSend = localTitle.trim() ? localTitle : `${t("flashquizz.slide.choice.default")} ${index + 1}`;
+
+    if (currentQuestion) {
+      const updated = {
+        ...currentQuestion,
+        choices: currentQuestion.choices.map(c => (c.id === choice.id ? { ...c, title: titleToSend } : c)),
+      };
+      setCurrentQuestion(updated);
     }
-    const defaultTitle = `${t("flashquizz.slide.choice.default")} ${index + 1}`;
-    setLocalTitle(defaultTitle);
-    handleUpdateChoice(choice.id, defaultTitle, choice.isCorrect);
+
+    setLocalTitle(titleToSend);
+    handleUpdateChoice(choice.id, titleToSend, choice.isCorrect);
   };
 
   const handleKeyDown = (event: KeyboardEvent) => {
@@ -37,12 +42,9 @@ export const ChoiceInput: FC<IChoiceInputProps> = ({ index, choice }) => {
       event.preventDefault();
       handleBlur();
 
-      const inputs = Array.from(document.querySelectorAll('input[type="text"]')).filter(
-        (el): el is HTMLInputElement => el instanceof HTMLInputElement,
-      );
+      const inputs = Array.from(document.querySelectorAll<HTMLInputElement>('input[type="text"]'));
       const currentIndex = inputs.findIndex(el => el === event.target);
-
-      if (currentIndex !== -1 && currentIndex < inputs.length - 1) {
+      if (currentIndex >= 0 && currentIndex < inputs.length - 1) {
         inputs[currentIndex + 1].focus();
       }
     }
@@ -58,11 +60,11 @@ export const ChoiceInput: FC<IChoiceInputProps> = ({ index, choice }) => {
       onChange={handleLocalTitleChange}
       onBlur={handleBlur}
       onKeyDown={handleKeyDown}
-      slotProps={{
-        htmlInput: { maxLength: MAX_LENGTH_QUESTION },
-      }}
       onFocus={event => {
         event.target.select();
+      }}
+      slotProps={{
+        htmlInput: { maxLength: MAX_LENGTH_QUESTION },
       }}
     />
   );
