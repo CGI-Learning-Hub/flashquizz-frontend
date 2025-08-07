@@ -23,7 +23,7 @@ export const ChoiceInput: FC<IChoiceInputProps> = ({ index, choice }) => {
   };
 
   const handleBlur = () => {
-    const titleToSend = localTitle.trim() ? localTitle : `${t("flashquizz.slide.choice.default")} ${index + 1}`;
+    const titleToSend = localTitle.trim() ? localTitle.trim() : `${t("flashquizz.slide.choice.default")} ${index + 1}`;
 
     if (currentQuestion) {
       const updated = {

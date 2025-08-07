@@ -29,6 +29,8 @@ export const Slide: FC<SlideProps> = ({
   showTimer = false,
   isPreview = false,
   showResults = () => {},
+  allAnswersSize = 0,
+  allPlayersSize = 0,
 }) => {
   const { t } = useTranslation();
   const theme = useTheme();
@@ -96,7 +98,10 @@ export const Slide: FC<SlideProps> = ({
             )}
             {!isPreview && !isPresentationQuestion && (
               <Typography fontSize={questionFontSize * 0.7} color="primary.main">
-                {t("flashquizz.slide.presentation.responses", { nbResponses: 3, nbMaxResponses: 5 })}
+                {t("flashquizz.slide.presentation.responses", {
+                  nbResponses: allAnswersSize,
+                  nbMaxResponses: allPlayersSize,
+                })}
               </Typography>
             )}
           </Box>

@@ -31,4 +31,8 @@ export interface IGameProviderContext {
   setValidatedAnswers: (choices: number[]) => void;
   choicesResults: IChoice[] | null;
   setChoicesResults: (choices: IChoice[] | null) => void;
+  allAnswersSize: number;
+  setAllAnswersSize: (size: number) => void;
+  allPlayersSize: number;
+  setAllPlayersSize: (size: number) => void;
 }

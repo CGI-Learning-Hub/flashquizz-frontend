@@ -18,7 +18,8 @@ import { startQuizzMessage } from "@/utils/websocketMessages/startQuizzMessage";
 
 export const GamePresentationView: FC = () => {
   const { t } = useTranslation();
-  const { currentQuestion, game, gameMembersSize, currentStep, setCurrentStep } = useGameProvider();
+  const { currentQuestion, game, gameMembersSize, currentStep, setCurrentStep, allAnswersSize, allPlayersSize } =
+    useGameProvider();
   const environment = useEnvironment();
   const route = useRouter();
   const { sendMessage } = useWebSocket();
@@ -34,6 +35,8 @@ export const GamePresentationView: FC = () => {
     sendMessage(showResultsMessage);
   };
 
+  console.log("allPlayersSize", allPlayersSize);
+
   const slideMap = createPresentationSlideMap({
     game,
     gameMembersSize,
@@ -41,6 +44,8 @@ export const GamePresentationView: FC = () => {
     currentQuestion,
     startQuiz,
     showResults,
+    allAnswersSize,
+    allPlayersSize,
   });
 
   useEffect(() => {

@@ -20,6 +20,8 @@ interface ISlideMapProps {
   currentQuestion: IQuestion | null;
   startQuiz?: () => void;
   showResults?: () => void;
+  allAnswersSize?: number;
+  allPlayersSize?: number;
 }
 
 export const createPresentationSlideMap = ({
@@ -29,6 +31,8 @@ export const createPresentationSlideMap = ({
   currentQuestion,
   startQuiz,
   showResults,
+  allAnswersSize,
+  allPlayersSize,
 }: ISlideMapProps): Record<IQuizGameState, ReactNode> => ({
   [IQuizGameState.PLAYER_ACCESS]: (
     <FirstSlide
@@ -54,12 +58,18 @@ export const createPresentationSlideMap = ({
   [IQuizGameState.COUNTDOWN]: <PresentationStartSlide question={currentQuestion} />,
   [IQuizGameState.QUESTION_DISPLAY]: (
     <Box width="100%" height="auto" sx={{ aspectRatio: "16/9" }} position="relative">
-      <Slide question={currentQuestion} />
+      <Slide question={currentQuestion} allAnswersSize={allAnswersSize} allPlayersSize={allPlayersSize} />
     </Box>
   ),
   [IQuizGameState.ANSWER_SELECTION]: (
     <Box width="100%" height="auto" sx={{ aspectRatio: "16/9" }} position="relative">
-      <Slide question={currentQuestion} showTimer showResults={showResults} />
+      <Slide
+        question={currentQuestion}
+        showTimer
+        showResults={showResults}
+        allAnswersSize={allAnswersSize}
+        allPlayersSize={allPlayersSize}
+      />
     </Box>
   ),
   [IQuizGameState.DISPLAY_RESULTS]: <PresentationResultsSlide question={currentQuestion} />,

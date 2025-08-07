@@ -4,6 +4,8 @@ import { useEffect } from "react";
 import { MESSAGE } from "@/core/consts/const";
 import { useGameProvider } from "@/providers/GameProvider";
 import { IWebsocketResponseType } from "@/types/websocket/IWebsocketResponseType";
+import { IWebsocketAllAnswerResponse } from "@/types/websocket/responses/IWebsocketAllAnswerResponse";
+import { IWebsocketAllPlayerResponse } from "@/types/websocket/responses/IWebsocketAllPlayerResponse";
 import { IWebsocketAnswerResponse } from "@/types/websocket/responses/IWebsocketAnswerResponse";
 import { IWebsocketChoiceResultsResponse } from "@/types/websocket/responses/IWebsocketChoiceResultsResponse";
 import { IWebsocketCurrentQuestionResponse } from "@/types/websocket/responses/IWebsocketCurrentQuestionResponse";
@@ -22,6 +24,8 @@ export function useWebSocketHandler(ws: WebSocket | null) {
     setTimeLeft,
     setValidatedAnswers,
     setChoicesResults,
+    setAllAnswersSize,
+    setAllPlayersSize,
   } = useGameProvider();
   const params = useParams();
 
@@ -80,6 +84,21 @@ export function useWebSocketHandler(ws: WebSocket | null) {
             const choicesResultsMessage = message as IWebsocketChoiceResultsResponse;
             if (choicesResultsMessage.payload.choices.length > 0) {
               setChoicesResults(choicesResultsMessage.payload.choices);
+            }
+            break;
+          }
+          case IWebsocketResponseType.ALL_ANSWERS: {
+            const allAnswersMessage = message as IWebsocketAllAnswerResponse;
+            if (allAnswersMessage.payload.allAnswersSize > 0) {
+              setAllAnswersSize(allAnswersMessage.payload.allAnswersSize);
+            }
+            break;
+          }
+          case IWebsocketResponseType.ALL_PLAYERS: {
+            const allPlayersMessage = message as IWebsocketAllPlayerResponse;
+            console.log("All players message received", allPlayersMessage);
+            if (allPlayersMessage.payload.allPlayersSize > 0) {
+              setAllPlayersSize(allPlayersMessage.payload.allPlayersSize);
             }
             break;
           }

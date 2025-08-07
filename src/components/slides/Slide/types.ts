@@ -7,6 +7,8 @@ export type SlideProps = {
   currentQuestionInputs?: IQuestionInputs | null;
   showTimer?: boolean;
   showResults?: () => void;
+  allAnswersSize?: number;
+  allPlayersSize?: number;
 };
 
 export type IPaperStyledProps = {

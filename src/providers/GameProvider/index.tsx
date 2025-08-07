@@ -31,6 +31,8 @@ export const GameProvider: FC<IGameProviderProps> = ({ children }) => {
   const [timeLeft, setTimeLeft] = useState<number>(0);
   const [validatedAnswers, setValidatedAnswers] = useState<number[]>([]);
   const [choicesResults, setChoicesResults] = useState<IChoice[] | null>(null);
+  const [allAnswersSize, setAllAnswersSize] = useState<number>(0);
+  const [allPlayersSize, setAllPlayersSize] = useState<number>(0);
 
   const value = useMemo<IGameProviderContext>(
     () => ({
@@ -54,6 +56,10 @@ export const GameProvider: FC<IGameProviderProps> = ({ children }) => {
       setValidatedAnswers,
       choicesResults,
       setChoicesResults,
+      allAnswersSize,
+      setAllAnswersSize,
+      allPlayersSize,
+      setAllPlayersSize,
     }),
     [
       isStarted,
@@ -66,6 +72,8 @@ export const GameProvider: FC<IGameProviderProps> = ({ children }) => {
       timeLeft,
       validatedAnswers,
       choicesResults,
+      allAnswersSize,
+      allPlayersSize,
     ],
   );
 
