@@ -54,8 +54,7 @@ export const HeaderPlayer: FC<IHeaderPlayerProps> = ({ handleLogout, children, i
                 size={50}
                 strokeWidth={4}
                 fontSize={18}
-                duration={timer} //TODO remplacer par question.time
-                onComplete={() => {}}
+                defaultDuration={timer}
                 color={theme.palette.primary.main as ColorFormat}
               />
             )

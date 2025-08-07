@@ -18,8 +18,8 @@ interface ISlideMapProps {
   gameMembersSize: number;
   environment: IEnvironment;
   currentQuestion: IQuestion | null;
-  handleTimerEnd: () => void;
   startQuiz?: () => void;
+  showResults?: () => void;
 }
 
 export const createPresentationSlideMap = ({
@@ -27,8 +27,8 @@ export const createPresentationSlideMap = ({
   gameMembersSize,
   environment,
   currentQuestion,
-  handleTimerEnd,
   startQuiz,
+  showResults,
 }: ISlideMapProps): Record<IQuizGameState, ReactNode> => ({
   [IQuizGameState.PLAYER_ACCESS]: (
     <FirstSlide
@@ -49,11 +49,7 @@ export const createPresentationSlideMap = ({
     />
   ),
   [IQuizGameState.BEFORE_QUESTION]: (
-    <PresentationWaitingSlide
-      title="Le quiz va démarrer..."
-      timerDuration={parseInt(environment.transitionTime)}
-      handleEndTimer={handleTimerEnd}
-    />
+    <PresentationWaitingSlide title="Le quiz va démarrer..." timerDuration={parseInt(environment.transitionTime)} />
   ),
   [IQuizGameState.COUNTDOWN]: <PresentationStartSlide question={currentQuestion} />,
   [IQuizGameState.QUESTION_DISPLAY]: (
@@ -63,10 +59,10 @@ export const createPresentationSlideMap = ({
   ),
   [IQuizGameState.ANSWER_SELECTION]: (
     <Box width="100%" height="auto" sx={{ aspectRatio: "16/9" }} position="relative">
-      <Slide question={currentQuestion} />
+      <Slide question={currentQuestion} showTimer showResults={showResults} />
     </Box>
   ),
-  [IQuizGameState.SHOW_RESULTS]: <PresentationResultsSlide question={currentQuestion} />,
-  [IQuizGameState.SHOW_RANKING]: <PresentationClassementSlide />,
-  [IQuizGameState.QUIZ_END]: <PresentationEndSlide />,
+  [IQuizGameState.DISPLAY_RESULTS]: <PresentationResultsSlide question={currentQuestion} />,
+  [IQuizGameState.DISPLAY_RANKING]: <PresentationClassementSlide />,
+  [IQuizGameState.QUIZ_ENDED]: <PresentationEndSlide />,
 });

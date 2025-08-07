@@ -13,6 +13,7 @@ import { useGameProvider } from "@/providers/GameProvider";
 import { SlideSizeProvider } from "@/providers/SlideSizeProvider";
 import { useWebSocket } from "@/providers/WebsocketProvider";
 import { createPresentationSlideMap } from "@/utils/presentationSlideMap";
+import { showResultsMessage } from "@/utils/websocketMessages/showResultsMessage";
 import { startQuizzMessage } from "@/utils/websocketMessages/startQuizzMessage";
 
 export const GamePresentationView: FC = () => {
@@ -25,13 +26,12 @@ export const GamePresentationView: FC = () => {
   const [slideWidth, setSlideWidth] = useState<number>(0);
   const [openStopPresentationModal, setOpenStopPresentationModal] = useState(false);
 
-  const handleTimerEnd = () => {
-    // à modif dans les futurs tickets
-    console.log("Timer ended");
-  };
-
   const startQuiz = () => {
     sendMessage(startQuizzMessage);
+  };
+
+  const showResults = () => {
+    sendMessage(showResultsMessage);
   };
 
   const slideMap = createPresentationSlideMap({
@@ -39,8 +39,8 @@ export const GamePresentationView: FC = () => {
     gameMembersSize,
     environment,
     currentQuestion,
-    handleTimerEnd,
     startQuiz,
+    showResults,
   });
 
   useEffect(() => {

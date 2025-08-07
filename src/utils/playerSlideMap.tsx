@@ -44,16 +44,10 @@ export const createPlayerSlideMap = ({
   ),
   [IQuizGameState.COUNTDOWN]: <CountdownPlayer isMobile={isMobile} />,
   [IQuizGameState.QUESTION_DISPLAY]: <SingleQuestionDisplay handleLogout={handleLogoutModal} isMobile={isMobile} />,
-  [IQuizGameState.ANSWER_SELECTION]: (
-    <AnswersDisplay question={currentQuestion} logout={handleLogoutModal} onTimerFinished={() => {}} />
-  ),
-  [IQuizGameState.SHOW_RESULTS]: (
-    <AnswersDisplay question={currentQuestion} logout={handleLogoutModal} onTimerFinished={() => {}} />
-  ),
-  [IQuizGameState.SHOW_RANKING]: (
-    <AnswersDisplay question={currentQuestion} logout={handleLogoutModal} onTimerFinished={() => {}} />
-  ),
-  [IQuizGameState.QUIZ_END]: (
+  [IQuizGameState.ANSWER_SELECTION]: <AnswersDisplay question={currentQuestion} logout={handleLogoutModal} />,
+  [IQuizGameState.DISPLAY_RESULTS]: <AnswersDisplay question={currentQuestion} logout={handleLogoutModal} />,
+  [IQuizGameState.DISPLAY_RANKING]: <AnswersDisplay question={currentQuestion} logout={handleLogoutModal} />,
+  [IQuizGameState.QUIZ_ENDED]: (
     <HeaderPlayer handleLogout={handleLogout}>
       <Box display="flex" flexDirection="column" justifyContent="center" alignItems="center" flex="1">
         <Typography fontSize="2.8rem" textAlign="center">

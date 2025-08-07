@@ -1,5 +1,5 @@
 import { Box, Typography, useTheme } from "@cgi-learning-hub/ui";
-import { FC, useCallback, useEffect, useState } from "react";
+import { FC, useEffect, useState } from "react";
 import { ColorFormat } from "react-countdown-circle-timer";
 import { useTranslation } from "react-i18next";
 
@@ -8,24 +8,27 @@ import { PresentationSlide } from "@/components/slides/PresentationSlide";
 import { IPresentationWaitingSlideProps } from "@/components/slides/PresentationWaitingSlide/types";
 import { useSlideSize } from "@/providers/SlideSizeProvider";
 
-export const PresentationWaitingSlide: FC<IPresentationWaitingSlideProps> = ({
-  title,
-  timerDuration = 5,
-  handleEndTimer,
-}) => {
+export const PresentationWaitingSlide: FC<IPresentationWaitingSlideProps> = ({ title, timerDuration = 5 }) => {
   const theme = useTheme();
   const { t } = useTranslation();
   const { textFontSize, timerSize, slideMinPadding, timerStrokeWidth } = useSlideSize();
   const [key, setKey] = useState<number>(0);
+  const [remaining, setRemaining] = useState(timerDuration);
 
-  const resetTimer = useCallback(() => {
-    setKey(prevKey => prevKey + 1); // change la clé pour forcer remonter le composant
-  }, []);
-
-  // quand le titre change, on reset le timer
   useEffect(() => {
-    resetTimer();
-  }, [title]);
+    setRemaining(timerDuration);
+    setKey(k => k + 1);
+  }, [title, timerDuration]);
+
+  useEffect(() => {
+    if (remaining <= 0) return;
+    const id = window.setTimeout(() => {
+      setRemaining(r => r - 1);
+    }, 1000);
+    return () => {
+      clearTimeout(id);
+    };
+  }, [remaining]);
 
   return (
     <PresentationSlide>
@@ -44,13 +47,12 @@ export const PresentationWaitingSlide: FC<IPresentationWaitingSlideProps> = ({
         </Typography>
         <CircleTimer
           key={key}
-          duration={timerDuration}
+          defaultDuration={timerDuration}
           size={timerSize}
           strokeWidth={timerStrokeWidth}
           fontSize={0}
           color={theme.palette.primary.main as ColorFormat}
-          onComplete={handleEndTimer}
-          showContent={false}
+          remainingTime={remaining}
         />
       </Box>
     </PresentationSlide>

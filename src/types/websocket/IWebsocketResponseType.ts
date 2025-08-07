@@ -6,4 +6,7 @@ export enum IWebsocketResponseType {
   STATUS = "STATUS",
   ERROR = "ERROR",
   TIME_LEFT = "TIME_LEFT",
+  END_QUESTION_TIME = "END_QUESTION_TIME",
+  ANSWER = "ANSWER",
+  CHOICES_RESULTS = "CHOICES_RESULTS",
 }

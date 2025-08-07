@@ -1,7 +1,6 @@
 export interface IPresentationWaitingSlideProps {
   title: string;
   timerDuration?: number;
-  handleEndTimer: () => void;
 }
 
 export interface IPresentationWaitingTransformedSizes {

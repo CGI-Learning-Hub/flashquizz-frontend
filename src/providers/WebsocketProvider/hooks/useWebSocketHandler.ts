@@ -4,6 +4,8 @@ import { useEffect } from "react";
 import { MESSAGE } from "@/core/consts/const";
 import { useGameProvider } from "@/providers/GameProvider";
 import { IWebsocketResponseType } from "@/types/websocket/IWebsocketResponseType";
+import { IWebsocketAnswerResponse } from "@/types/websocket/responses/IWebsocketAnswerResponse";
+import { IWebsocketChoiceResultsResponse } from "@/types/websocket/responses/IWebsocketChoiceResultsResponse";
 import { IWebsocketCurrentQuestionResponse } from "@/types/websocket/responses/IWebsocketCurrentQuestionResponse";
 import { IWebsocketMembersSizeResponse } from "@/types/websocket/responses/IWebsocketMembersSizeResponse";
 import { IAllWebsocketResponses, IWebsocketJoinResponse } from "@/types/websocket/responses/IWebsocketResponse";
@@ -11,8 +13,16 @@ import { IWebsocketStatusResponse } from "@/types/websocket/responses/IWebsocket
 import { IWebsocketTimeLeftResponse } from "@/types/websocket/responses/IWebsocketTimeLeftResponse";
 
 export function useWebSocketHandler(ws: WebSocket | null) {
-  const { setCurrentStep, setMyUser, setGameMembersSize, isAuthor, setCurrentQuestion, setTimeLeft } =
-    useGameProvider();
+  const {
+    setCurrentStep,
+    setMyUser,
+    setGameMembersSize,
+    isAuthor,
+    setCurrentQuestion,
+    setTimeLeft,
+    setValidatedAnswers,
+    setChoicesResults,
+  } = useGameProvider();
   const params = useParams();
 
   useEffect(() => {
@@ -56,8 +66,22 @@ export function useWebSocketHandler(ws: WebSocket | null) {
           }
           case IWebsocketResponseType.TIME_LEFT: {
             const timeLeftMessage = message as IWebsocketTimeLeftResponse;
-            console.log("time left : ", timeLeftMessage);
             setTimeLeft(timeLeftMessage.payload.time);
+            break;
+          }
+          case IWebsocketResponseType.ANSWER: {
+            const answerMessage = message as IWebsocketAnswerResponse;
+            if (answerMessage.payload.choiceId.length > 0) {
+              setValidatedAnswers(answerMessage.payload.choiceId);
+            }
+            break;
+          }
+          case IWebsocketResponseType.CHOICES_RESULTS: {
+            const choicesResultsMessage = message as IWebsocketChoiceResultsResponse;
+            if (choicesResultsMessage.payload.choices.length > 0) {
+              setChoicesResults(choicesResultsMessage.payload.choices);
+            }
+            break;
           }
         }
       } catch (err) {

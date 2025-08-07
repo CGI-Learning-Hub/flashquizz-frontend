@@ -5,51 +5,30 @@ import { useTranslation } from "react-i18next";
 
 import { CircleTimer } from "@/components/CircleTimer";
 import { HeaderPlayer } from "@/components/headers/HeaderPlayer";
+import { IQuizGameState } from "@/core/enum/gameState";
 import { QuestionType } from "@/core/enum/questionType";
+import { useGameProvider } from "@/providers/GameProvider";
+import { useWebSocket } from "@/providers/WebsocketProvider";
 import { IChoice } from "@/types/model/IChoice.model";
+import { submitChoiceMessage } from "@/utils/websocketMessages/submitChoiceMessage";
 
 import { AnswerSelector } from "../Answers";
 import { DisplaySelectedChoices } from "../DisplaySelectedChoices";
 import { containerAnswerDisplayStyle, titleQuestionAnswerStyle } from "./style";
 import { IAnswersDisplayProps } from "./types";
 
-export const AnswersDisplay: FC<IAnswersDisplayProps> = ({ question, logout, onTimerFinished }) => {
+export const AnswersDisplay: FC<IAnswersDisplayProps> = ({ question, logout }) => {
   const { t } = useTranslation();
   const theme = useTheme();
+  const { validatedAnswers, timeLeft, currentStep, choicesResults } = useGameProvider();
+  const { sendMessage } = useWebSocket();
   const [questionType] = useState<QuestionType>(question?.type ?? QuestionType.MULTIPLE);
   const [choices] = useState<IChoice[]>(question?.choices ?? []);
   const [selectedChoices, setSelectedChoices] = useState<IChoice[]>([]);
-  const [isValidated, setIsValidated] = useState<boolean>(false);
   const isMobile = useMediaQuery("(max-width: 576px)");
-  const [showResults, setShowResults] = useState<boolean>(false);
-  const [isTimerFinished, setIsTimerFinished] = useState<boolean>(false);
-
-  useEffect(() => {
-    let timer: NodeJS.Timeout;
-    if (isValidated) {
-      timer = setTimeout(() => {
-        setShowResults(true);
-      }, 1000);
-    }
-    return () => {
-      clearTimeout(timer);
-    };
-  }, [isValidated]);
-
-  useEffect(() => {
-    if (isTimerFinished) {
-      const timer = setTimeout(() => {
-        onTimerFinished();
-      }, 3000);
-
-      return () => {
-        clearTimeout(timer);
-      };
-    }
-  }, [isTimerFinished]);
 
   const handleChoiceClick = (choiceId: number) => {
-    if (isValidated) return;
+    if (validatedAnswers.length) return;
     const clickedChoice = choices.find(choice => choice.id === choiceId);
     if (!clickedChoice) return;
     if (questionType === QuestionType.MULTIPLE) {
@@ -62,16 +41,25 @@ export const AnswersDisplay: FC<IAnswersDisplayProps> = ({ question, logout, onT
       setSelectedChoices(newSelections);
     } else {
       setSelectedChoices([clickedChoice]);
-      setIsValidated(true);
     }
   };
 
-  const handleValidate = () => {
-    setIsValidated(true);
-  };
+  const hasResults = Array.isArray(choicesResults) && choicesResults.length > 0;
+  const displayChoices = hasResults ? choicesResults : choices;
+  const displayTimerFinished = hasResults ? timeLeft === 0 : false;
 
-  const handleTimerFinish = () => {
-    setIsTimerFinished(true);
+  useEffect(() => {
+    if (
+      (questionType === QuestionType.UNIQUE || questionType === QuestionType.BOOLEAN) &&
+      timeLeft === 0 &&
+      validatedAnswers.length === 0
+    ) {
+      handleValidate();
+    }
+  }, [questionType, timeLeft]);
+
+  const handleValidate = () => {
+    sendMessage(JSON.stringify(submitChoiceMessage(selectedChoices.map(choice => choice.id))));
   };
 
   if (!question) {
@@ -82,8 +70,7 @@ export const AnswersDisplay: FC<IAnswersDisplayProps> = ({ question, logout, onT
     <HeaderPlayer handleLogout={logout} isMobile={isMobile} timer={question.time}>
       <Box sx={containerAnswerDisplayStyle}>
         <Box display="flex" justifyContent="space-between" alignItems="center">
-          <Typography sx={titleQuestionAnswerStyle}>{"Qui a découvert l'Amérique ?"}</Typography>
-          {/*TODO add question.questionText*/}
+          <Typography sx={titleQuestionAnswerStyle}>{question.questionText}</Typography>
           {!isMobile && (
             <Box display="flex" alignItems="center" gap="1rem">
               <Typography fontSize="clamp(.7rem, 1.1vw, 2rem)" color="text.secondary">
@@ -93,8 +80,7 @@ export const AnswersDisplay: FC<IAnswersDisplayProps> = ({ question, logout, onT
                 size={70}
                 strokeWidth={4}
                 fontSize={18}
-                duration={question.time} //TODO remplacer par question.time
-                onComplete={handleTimerFinish}
+                defaultDuration={question.time}
                 color={theme.palette.primary.main as ColorFormat}
                 finishedText={t("flashquizz.game.players.answer.countdown.finished")}
               />
@@ -102,22 +88,22 @@ export const AnswersDisplay: FC<IAnswersDisplayProps> = ({ question, logout, onT
           )}
         </Box>
       </Box>
-      {!showResults ? (
+      {validatedAnswers.length === 0 && currentStep === IQuizGameState.ANSWER_SELECTION ? (
         <AnswerSelector
           choices={choices}
           questionType={questionType}
           selectedChoices={selectedChoices}
           onChoiceClick={handleChoiceClick}
           handleValidate={handleValidate}
-          isValidated={isValidated}
+          isValidated={!!validatedAnswers.length}
         />
       ) : (
         <DisplaySelectedChoices
-          isTimerFinished={isTimerFinished}
-          isValidated={isValidated}
-          selectedChoices={selectedChoices}
+          isTimerFinished={displayTimerFinished}
+          isValidated={!!validatedAnswers.length}
+          selectedChoices={validatedAnswers}
           questionType={questionType}
-          choices={choices}
+          choices={displayChoices}
         />
       )}
     </HeaderPlayer>

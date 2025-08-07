@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 
 import { IQuizGameState } from "@/core/enum/gameState";
+import { IChoice } from "@/types/model/IChoice.model";
 import { IGame } from "@/types/model/IGame.model";
 import { IQuestion } from "@/types/model/IQuestion.model";
 import { IUserGame } from "@/types/model/IUserGame.model";
@@ -26,4 +27,8 @@ export interface IGameProviderContext {
   setGameMembersSize: (gameMembersSize: number) => void;
   timeLeft: number;
   setTimeLeft: (time: number) => void;
+  validatedAnswers: number[];
+  setValidatedAnswers: (choices: number[]) => void;
+  choicesResults: IChoice[] | null;
+  setChoicesResults: (choices: IChoice[] | null) => void;
 }

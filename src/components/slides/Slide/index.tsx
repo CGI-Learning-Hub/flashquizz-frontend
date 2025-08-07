@@ -26,9 +26,9 @@ import { SlideProps } from "./types";
 export const Slide: FC<SlideProps> = ({
   question,
   currentQuestionInputs,
-  time,
   showTimer = false,
   isPreview = false,
+  showResults = () => {},
 }) => {
   const { t } = useTranslation();
   const theme = useTheme();
@@ -126,18 +126,18 @@ export const Slide: FC<SlideProps> = ({
                 zIndex={10}
                 sx={{ transform: `scale(${Math.min(scale, 1.2)})` }}>
                 {showTimer ? (
-                  time ? (
+                  question.time ? (
                     <CircleTimer
                       size={timerSlideSize}
                       strokeWidth={timerSlideStrokeWidth}
                       fontSize={timerSlideFontSize}
-                      duration={time}
-                      onComplete={() => {}}
+                      defaultDuration={question.time}
                       color={theme.palette.common.white as ColorFormat}
                       backgroundColor={"rgba(238, 240, 243, 0.31)" as ColorFormat}
                     />
                   ) : (
                     <Button
+                      onClick={showResults}
                       variant="contained"
                       color="primary"
                       startIcon={<KeyboardArrowRightIcon />}

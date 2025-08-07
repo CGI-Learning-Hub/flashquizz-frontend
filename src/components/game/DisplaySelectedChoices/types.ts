@@ -4,7 +4,7 @@ import { IChoice } from "@/types/model/IChoice.model";
 export interface IDisplaySelectedChoices {
   isTimerFinished: boolean;
   isValidated: boolean;
-  selectedChoices: IChoice[];
+  selectedChoices: number[];
   questionType: QuestionType;
-  choices: IChoice[];
+  choices: IChoice[] | null;
 }

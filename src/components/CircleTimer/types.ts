@@ -1,15 +1,15 @@
 import { ColorFormat } from "react-countdown-circle-timer";
 
 export type ICircleTimerProps = {
+  defaultDuration: number;
   size: number;
   strokeWidth: number;
   fontSize: number;
-  duration: number;
-  onComplete: () => void;
   backgroundColor?: ColorFormat;
-  color?: ColorFormat;
   showContent?: boolean;
+  color?: ColorFormat;
   finishedText?: string;
+  remainingTime?: number;
 };
 
 export type RenderTimeProps = {

@@ -6,7 +6,7 @@ export type SlideProps = {
   isPreview?: boolean;
   currentQuestionInputs?: IQuestionInputs | null;
   showTimer?: boolean;
-  time?: number;
+  showResults?: () => void;
 };
 
 export type IPaperStyledProps = {
