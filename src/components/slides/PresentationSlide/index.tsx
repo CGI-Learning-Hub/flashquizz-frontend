@@ -12,6 +12,8 @@ export const PresentationSlide: FC<IPresentationSlideProps> = ({
   header = true,
   middleText,
   middleTextFontSize,
+  quizzTitle,
+  gameMembersSize,
 }) => {
   const { logoSize, headerTitleFontSize, headerTextFontSize, slideMinPadding, slideMaxPadding } = useSlideSize();
 
@@ -25,6 +27,8 @@ export const PresentationSlide: FC<IPresentationSlideProps> = ({
           headerTextFontSize={headerTextFontSize}
           middleText={middleText}
           middleTextFontSize={middleTextFontSize}
+          quizzTitle={quizzTitle}
+          gameMembersSize={gameMembersSize}
         />
       )}
       <Box flexGrow={1} position="relative" display="flex" flexDirection="column" maxHeight={"100%"} overflow="hidden">

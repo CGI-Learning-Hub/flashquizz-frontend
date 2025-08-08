@@ -10,7 +10,12 @@ import { QuestionIconContainer } from "../Slide/style";
 import { slideTypoStyle } from "./style";
 import { IPresentationStartSlideProps } from "./types";
 
-export const PresentationStartSlide: FC<IPresentationStartSlideProps> = ({ question }) => {
+export const PresentationStartSlide: FC<IPresentationStartSlideProps> = ({
+  question,
+  maxQuestionSize,
+  gameMembersSize,
+  quizzTitle,
+}) => {
   const { t } = useTranslation();
   const { questionIconSize, textFontSize, slideMaxPadding } = useSlideSize();
 
@@ -19,7 +24,7 @@ export const PresentationStartSlide: FC<IPresentationStartSlideProps> = ({ quest
   }
 
   return (
-    <PresentationSlide>
+    <PresentationSlide gameMembersSize={gameMembersSize} quizzTitle={quizzTitle}>
       <Box display="flex" flexDirection="column" justifyContent="space-evenly" alignItems="center" height="100%">
         <Typography fontSize={textFontSize} color="text.primary">
           {t("flashquizz.game.lets.go")}
@@ -40,7 +45,7 @@ export const PresentationStartSlide: FC<IPresentationStartSlideProps> = ({ quest
             </Typography>
           </Box>
           <Typography fontSize={textFontSize} color="text.secondary">
-            {t("flashquizz.game.questions.count", { questionsCount: question.orderNum, maxQuestions: 5 })}
+            {t("flashquizz.game.questions.count", { questionsCount: question.orderNum, maxQuestions: maxQuestionSize })}
           </Typography>
         </Box>
         <Box />

@@ -41,7 +41,7 @@ export const AnswersDisplay: FC<IAnswersDisplayProps> = ({ question, logout }) =
       setSelectedChoices(newSelections);
     } else {
       setSelectedChoices([clickedChoice]);
-      handleValidate();
+      handleValidate([clickedChoice]);
     }
   };
 
@@ -49,8 +49,9 @@ export const AnswersDisplay: FC<IAnswersDisplayProps> = ({ question, logout }) =
   const displayChoices = hasResults ? choicesResults : choices;
   const displayTimerFinished = hasResults ? timeLeft === 0 : false;
 
-  const handleValidate = () => {
-    sendMessage(JSON.stringify(submitChoiceMessage(selectedChoices.map(choice => choice.id))));
+  const handleValidate = (choices: IChoice[] = selectedChoices) => {
+    console.log("CHOICES ===", choices);
+    sendMessage(JSON.stringify(submitChoiceMessage(choices.map(choice => choice.id))));
   };
 
   if (!question) {

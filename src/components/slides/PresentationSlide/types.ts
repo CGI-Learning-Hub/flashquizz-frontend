@@ -5,6 +5,8 @@ export interface IPresentationSlideProps {
   header?: boolean;
   middleText?: string;
   middleTextFontSize?: number;
+  quizzTitle?: string;
+  gameMembersSize?: number;
 }
 
 export interface IPresentationTransformedSizes {

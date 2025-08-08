@@ -9,6 +9,7 @@ import { IWebsocketAllPlayerResponse } from "@/types/websocket/responses/IWebsoc
 import { IWebsocketAnswerResponse } from "@/types/websocket/responses/IWebsocketAnswerResponse";
 import { IWebsocketChoiceResultsResponse } from "@/types/websocket/responses/IWebsocketChoiceResultsResponse";
 import { IWebsocketCurrentQuestionResponse } from "@/types/websocket/responses/IWebsocketCurrentQuestionResponse";
+import { IWebsocketMaxQuestionResponse } from "@/types/websocket/responses/IWebsocketMaxQuestionResponse";
 import { IWebsocketMembersSizeResponse } from "@/types/websocket/responses/IWebsocketMembersSizeResponse";
 import { IAllWebsocketResponses, IWebsocketJoinResponse } from "@/types/websocket/responses/IWebsocketResponse";
 import { IWebsocketStatusResponse } from "@/types/websocket/responses/IWebsocketStatusResponse";
@@ -26,6 +27,7 @@ export function useWebSocketHandler(ws: WebSocket | null) {
     setChoicesResults,
     setAllAnswersSize,
     setAllPlayersSize,
+    setMaxQuestionSize,
   } = useGameProvider();
   const params = useParams();
 
@@ -35,6 +37,8 @@ export function useWebSocketHandler(ws: WebSocket | null) {
     const handleMessage = (event: MessageEvent<string>) => {
       try {
         const message: IAllWebsocketResponses = JSON.parse(event.data) as IAllWebsocketResponses;
+
+        console.log("message", message);
 
         switch (message.type) {
           case IWebsocketResponseType.JOIN: {
@@ -96,10 +100,14 @@ export function useWebSocketHandler(ws: WebSocket | null) {
           }
           case IWebsocketResponseType.ALL_PLAYERS: {
             const allPlayersMessage = message as IWebsocketAllPlayerResponse;
-            console.log("All players message received", allPlayersMessage);
             if (allPlayersMessage.payload.allPlayersSize > 0) {
               setAllPlayersSize(allPlayersMessage.payload.allPlayersSize);
             }
+            break;
+          }
+          case IWebsocketResponseType.MAX_QUESTION: {
+            const maxQuestionMessage = message as IWebsocketMaxQuestionResponse;
+            setMaxQuestionSize(maxQuestionMessage.payload.maxQuestion);
             break;
           }
         }

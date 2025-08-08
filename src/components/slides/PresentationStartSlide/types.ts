@@ -8,4 +8,7 @@ export interface IPresentationStartTransformedSizes {
 
 export interface IPresentationStartSlideProps {
   question: IQuestion | null;
+  maxQuestionSize?: number;
+  gameMembersSize: number;
+  quizzTitle?: string;
 }

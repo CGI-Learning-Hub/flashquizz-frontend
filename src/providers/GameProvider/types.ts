@@ -35,4 +35,6 @@ export interface IGameProviderContext {
   setAllAnswersSize: (size: number) => void;
   allPlayersSize: number;
   setAllPlayersSize: (size: number) => void;
+  maxQuestionSize: number;
+  setMaxQuestionSize: (size: number) => void;
 }

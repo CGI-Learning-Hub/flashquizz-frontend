@@ -8,7 +8,14 @@ import { PresentationSlide } from "@/components/slides/PresentationSlide";
 import { IPresentationWaitingSlideProps } from "@/components/slides/PresentationWaitingSlide/types";
 import { useSlideSize } from "@/providers/SlideSizeProvider";
 
-export const PresentationWaitingSlide: FC<IPresentationWaitingSlideProps> = ({ title, timerDuration = 5 }) => {
+export const PresentationWaitingSlide: FC<IPresentationWaitingSlideProps> = ({
+  game,
+  gameMembersSize,
+  maxQuestionSize,
+  currentQuestionNumber,
+  title,
+  timerDuration = 5,
+}) => {
   const theme = useTheme();
   const { t } = useTranslation();
   const { textFontSize, timerSize, slideMinPadding, timerStrokeWidth } = useSlideSize();
@@ -31,7 +38,7 @@ export const PresentationWaitingSlide: FC<IPresentationWaitingSlideProps> = ({ t
   }, [remaining]);
 
   return (
-    <PresentationSlide>
+    <PresentationSlide gameMembersSize={gameMembersSize} quizzTitle={game?.quizz.title}>
       <Typography
         fontSize={textFontSize * 0.8}
         position="absolute"
@@ -39,7 +46,7 @@ export const PresentationWaitingSlide: FC<IPresentationWaitingSlideProps> = ({ t
         left="0"
         textAlign="center"
         color="text.secondary">
-        {t("flashquizz.game.questions.count", { questionsCount: 1, maxQuestions: 5 }) /* TODO à changer */}
+        {t("flashquizz.game.questions.count", { questionsCount: currentQuestionNumber, maxQuestions: maxQuestionSize })}
       </Typography>
       <Box display="flex" flexDirection="column" justifyContent="center" alignItems="center" height="100%">
         <Typography fontSize={textFontSize} marginBottom={slideMinPadding * 0.5}>

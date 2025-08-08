@@ -6,7 +6,7 @@ export interface IAnswerSelectorProps {
   questionType: QuestionType;
   selectedChoices: IChoice[];
   onChoiceClick: (id: number) => void;
-  handleValidate?: () => void;
+  handleValidate: () => void;
   isValidated: boolean;
 }
 

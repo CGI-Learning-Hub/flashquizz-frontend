@@ -14,9 +14,10 @@ export const PresentationSlideHeader: FC<IPresentationSlideHeaderProps> = ({
   middleText,
   middleTextFontSize = 18,
   slidePadding,
+  quizzTitle,
+  gameMembersSize,
 }) => {
   const { t } = useTranslation();
-  // const { members } = useGameProvider(); // TODO a implementer quand la game sera mise en place
 
   return (
     <Box sx={headerWrapperStyle}>
@@ -25,9 +26,8 @@ export const PresentationSlideHeader: FC<IPresentationSlideHeaderProps> = ({
           <FlashQuizzLogo width={logoSize} height={logoSize} />
         </Box>
         <Box sx={titleWrapperStyle}>
-          {/* TODO a implementer quand la game sera mise en place */}
           <Typography fontSize={headerTitleFontSize} noWrap>
-            {"Quizz de culture générale"}
+            {quizzTitle}
           </Typography>
         </Box>
       </LeftContent>
@@ -40,7 +40,7 @@ export const PresentationSlideHeader: FC<IPresentationSlideHeaderProps> = ({
 
       <RightContent hasMiddleText={!!middleText}>
         <Typography fontSize={headerTextFontSize} color="text.secondary" noWrap>
-          {`${t("flashquizz.game.players")} : ${Math.floor(Math.random() * 30) + 1}`}
+          {`${t("flashquizz.game.players")} : ${gameMembersSize}`}
         </Typography>
       </RightContent>
     </Box>

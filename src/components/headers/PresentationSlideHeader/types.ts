@@ -5,4 +5,6 @@ export interface IPresentationSlideHeaderProps {
   slidePadding: number;
   middleText?: string;
   middleTextFontSize?: number;
+  quizzTitle?: string;
+  gameMembersSize?: number;
 }

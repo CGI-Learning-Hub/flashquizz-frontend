@@ -2,7 +2,7 @@ import { Box, Typography } from "@cgi-learning-hub/ui";
 import CancelIcon from "@mui/icons-material/Cancel";
 import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
 import { AnimatePresence, motion } from "framer-motion";
-import { FC, useMemo } from "react";
+import { FC, useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
 import { QuestionType } from "@/core/enum/questionType";
@@ -28,6 +28,11 @@ export const DisplaySelectedChoices: FC<IDisplaySelectedChoices> = ({
         : [],
     [selectedChoices, choices],
   );
+
+  useEffect(() => {
+    console.log("isValidated", isValidated);
+    console.log("isTimerFinished", isTimerFinished);
+  }, [isValidated, isTimerFinished]);
 
   if (!choices || choices.length === 0) {
     return null;

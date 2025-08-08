@@ -22,6 +22,7 @@ interface ISlideMapProps {
   showResults?: () => void;
   allAnswersSize?: number;
   allPlayersSize?: number;
+  maxQuestionSize?: number;
 }
 
 export const createPresentationSlideMap = ({
@@ -33,6 +34,7 @@ export const createPresentationSlideMap = ({
   showResults,
   allAnswersSize,
   allPlayersSize,
+  maxQuestionSize,
 }: ISlideMapProps): Record<IQuizGameState, ReactNode> => ({
   [IQuizGameState.PLAYER_ACCESS]: (
     <FirstSlide
@@ -53,12 +55,32 @@ export const createPresentationSlideMap = ({
     />
   ),
   [IQuizGameState.BEFORE_QUESTION]: (
-    <PresentationWaitingSlide title="Le quiz va démarrer..." timerDuration={parseInt(environment.transitionTime)} />
+    <PresentationWaitingSlide
+      title="Le quiz va démarrer..."
+      timerDuration={parseInt(environment.transitionTime)}
+      gameMembersSize={gameMembersSize}
+      game={game}
+      currentQuestionNumber={currentQuestion?.orderNum}
+      maxQuestionSize={maxQuestionSize}
+    />
   ),
-  [IQuizGameState.COUNTDOWN]: <PresentationStartSlide question={currentQuestion} />,
+  [IQuizGameState.COUNTDOWN]: (
+    <PresentationStartSlide
+      question={currentQuestion}
+      maxQuestionSize={maxQuestionSize}
+      gameMembersSize={gameMembersSize}
+      quizzTitle={game?.quizz.title}
+    />
+  ),
   [IQuizGameState.QUESTION_DISPLAY]: (
     <Box width="100%" height="auto" sx={{ aspectRatio: "16/9" }} position="relative">
-      <Slide question={currentQuestion} allAnswersSize={allAnswersSize} allPlayersSize={allPlayersSize} />
+      <Slide
+        question={currentQuestion}
+        allAnswersSize={allAnswersSize}
+        allPlayersSize={allPlayersSize}
+        currentQuestionNumber={currentQuestion?.orderNum}
+        maxQuestionSize={maxQuestionSize}
+      />
     </Box>
   ),
   [IQuizGameState.ANSWER_SELECTION]: (
@@ -69,6 +91,8 @@ export const createPresentationSlideMap = ({
         showResults={showResults}
         allAnswersSize={allAnswersSize}
         allPlayersSize={allPlayersSize}
+        currentQuestionNumber={currentQuestion?.orderNum}
+        maxQuestionSize={maxQuestionSize}
       />
     </Box>
   ),

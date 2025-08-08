@@ -9,6 +9,8 @@ export type SlideProps = {
   showResults?: () => void;
   allAnswersSize?: number;
   allPlayersSize?: number;
+  maxQuestionSize?: number;
+  currentQuestionNumber?: number;
 };
 
 export type IPaperStyledProps = {

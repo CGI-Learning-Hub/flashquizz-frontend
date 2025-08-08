@@ -73,7 +73,9 @@ export const AnswerSelector: FC<IAnswerSelectorProps> = ({
           <Button
             color="primary"
             variant="contained"
-            onClick={handleValidate}
+            onClick={() => {
+              handleValidate();
+            }}
             disabled={isValidated || selectedChoices.length === 0}>
             {t("flashquizz.validate")}
           </Button>

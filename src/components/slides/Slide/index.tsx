@@ -31,6 +31,8 @@ export const Slide: FC<SlideProps> = ({
   showResults = () => {},
   allAnswersSize = 0,
   allPlayersSize = 0,
+  maxQuestionSize = 0,
+  currentQuestionNumber = 0,
 }) => {
   const { t } = useTranslation();
   const theme = useTheme();
@@ -80,7 +82,10 @@ export const Slide: FC<SlideProps> = ({
               left={slideMinPadding}
               textAlign="center"
               color="text.secondary">
-              {t("flashquizz.game.questions.count", { questionsCount: 1, maxQuestions: 5 })}
+              {t("flashquizz.game.questions.count", {
+                questionsCount: currentQuestionNumber,
+                maxQuestions: maxQuestionSize,
+              })}
             </Typography>
           )}
           <Box sx={slideQuestionBoxStyle} width={isPresentationQuestion ? "100%" : "70%"} alignItems="center">
