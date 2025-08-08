@@ -83,8 +83,7 @@ export const GameView: FC = () => {
 
   if (!session && !game.quizz.public) {
     void signIn(getHostResolver(window.location.hostname), {
-      redirect: false,
-      callbackUrl: window.location.origin,
+      callbackUrl: window.location.href,
     });
     return null;
   }

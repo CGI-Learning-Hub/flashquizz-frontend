@@ -1,5 +1,5 @@
 import { Box, Typography, useMediaQuery, useTheme } from "@cgi-learning-hub/ui";
-import { FC, useEffect, useState } from "react";
+import { FC, useState } from "react";
 import { ColorFormat } from "react-countdown-circle-timer";
 import { useTranslation } from "react-i18next";
 
@@ -41,22 +41,13 @@ export const AnswersDisplay: FC<IAnswersDisplayProps> = ({ question, logout }) =
       setSelectedChoices(newSelections);
     } else {
       setSelectedChoices([clickedChoice]);
+      handleValidate();
     }
   };
 
   const hasResults = Array.isArray(choicesResults) && choicesResults.length > 0;
   const displayChoices = hasResults ? choicesResults : choices;
   const displayTimerFinished = hasResults ? timeLeft === 0 : false;
-
-  useEffect(() => {
-    if (
-      (questionType === QuestionType.UNIQUE || questionType === QuestionType.BOOLEAN) &&
-      timeLeft === 0 &&
-      validatedAnswers.length === 0
-    ) {
-      handleValidate();
-    }
-  }, [questionType, timeLeft]);
 
   const handleValidate = () => {
     sendMessage(JSON.stringify(submitChoiceMessage(selectedChoices.map(choice => choice.id))));

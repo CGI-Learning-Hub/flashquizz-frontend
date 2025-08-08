@@ -36,8 +36,7 @@ export const ClientLayout: FC<IClientLayoutProps> = ({ session, children }) => {
     if (isPrivateRoute(pathname)) {
       if (!session || session.error === "RefreshAccessTokenError") {
         void signIn(getHostResolver(window.location.hostname), {
-          redirect: false,
-          callbackUrl: window.location.origin,
+          callbackUrl: window.location.href,
         });
         return;
       }
