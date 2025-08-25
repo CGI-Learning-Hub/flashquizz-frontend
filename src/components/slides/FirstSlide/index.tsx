@@ -89,7 +89,7 @@ export const FirstSlide: FC<IFirstSlideProps> = ({
             marginLeft={firstSlidePadding}>
             <Box display="flex" alignItems="center">
               <Typography fontSize={codeWrapperCodeFontSize} noWrap={true} width="50%" color="secondary.main">
-                {t("flashquizz.first.slide.code") + "\u00A0:"}
+                {t("flashquizz.first.slide.code") + ":"}
               </Typography>
               {isPresentation ? (
                 <Typography fontSize={codeWrapperCodeFontSize} width="50%" color="secondary.main">

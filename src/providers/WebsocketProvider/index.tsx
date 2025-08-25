@@ -1,7 +1,8 @@
 "use client";
 
 import { useSession } from "next-auth/react";
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import React, { createContext, useContext, useMemo } from "react";
+import { default as useWebSocketFlashquizz } from "react-use-websocket";
 
 import { useEnvironment } from "../EnvironmentProvider";
 import { useWebSocketHandler } from "./hooks/useWebSocketHandler";
@@ -16,63 +17,35 @@ export const useWebSocket = () => {
 };
 
 export const WebSocketProvider = ({ code, children }: IWebSocketProviderProps) => {
-  const [ws, setWs] = useState<WebSocket | null>(null);
-  const [isConnected, setIsConnected] = useState(false);
   const environment = useEnvironment();
   const { data } = useSession();
 
-  useEffect(() => {
-    if (!code) return;
-
-    let isMounted = true;
-
-    const socket = new WebSocket(
-      `${environment.apiServerWs}/code/${code}${data?.user.id ? `?externalId=${data.user.id}` : ""}`,
-    );
-
-    socket.onopen = () => {
-      if (isMounted) {
-        setIsConnected(true);
-        setWs(socket);
-      }
-    };
-
-    socket.onerror = err => {
-      console.error("WebSocket error:", err);
-    };
-
-    socket.onclose = () => {
-      if (isMounted) {
-        setIsConnected(false);
-        setWs(null);
-      }
-    };
-
-    return () => {
-      isMounted = false;
-      socket.close();
-    };
-  }, [code]);
-
-  const sendMessage = useCallback(
-    (msg: string) => {
-      if (ws && ws.readyState === WebSocket.OPEN) {
-        ws.send(msg);
-      } else {
-        console.warn("WebSocket not connected, current state:", ws?.readyState);
-      }
+  const { sendMessage, lastMessage, readyState } = useWebSocketFlashquizz(
+    `${environment.apiServerWs}/code/${code}${data?.user.id ? `?externalId=${data.user.id}` : ""}`,
+    {
+      onOpen: () => {
+        console.log("WebSocket connected");
+      },
+      onClose: () => {
+        console.log("WebSocket disconnected");
+      },
+      onError: (error: Event) => {
+        console.error("WebSocket error:", error);
+      },
+      reconnectInterval: 3000,
+      reconnectAttempts: 10,
+      shouldReconnect: () => true,
     },
-    [ws],
   );
 
-  useWebSocketHandler(ws);
+  useWebSocketHandler(lastMessage);
 
   const value: IWebSocketContextType = useMemo(
     () => ({
       sendMessage,
-      isConnected,
+      readyState,
     }),
-    [isConnected],
+    [readyState],
   );
 
   return <WebSocketContext.Provider value={value}>{children}</WebSocketContext.Provider>;

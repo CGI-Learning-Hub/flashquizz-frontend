@@ -1,7 +1,8 @@
+/* eslint-disable max-depth */
 import { useParams } from "next/navigation";
 import { useEffect } from "react";
 
-import { MESSAGE } from "@/core/consts/const";
+import { IQuizGameState } from "@/core/enum/gameState";
 import { useGameProvider } from "@/providers/GameProvider";
 import { IWebsocketResponseType } from "@/types/websocket/IWebsocketResponseType";
 import { IWebsocketAllAnswerResponse } from "@/types/websocket/responses/IWebsocketAllAnswerResponse";
@@ -15,8 +16,9 @@ import { IAllWebsocketResponses, IWebsocketJoinResponse } from "@/types/websocke
 import { IWebsocketStatusResponse } from "@/types/websocket/responses/IWebsocketStatusResponse";
 import { IWebsocketTimeLeftResponse } from "@/types/websocket/responses/IWebsocketTimeLeftResponse";
 
-export function useWebSocketHandler(ws: WebSocket | null) {
+export function useWebSocketHandler(lastMessage: MessageEvent<string> | null) {
   const {
+    currentStep,
     setCurrentStep,
     setMyUser,
     setGameMembersSize,
@@ -32,13 +34,15 @@ export function useWebSocketHandler(ws: WebSocket | null) {
   const params = useParams();
 
   useEffect(() => {
-    if (!ws) return;
-
-    const handleMessage = (event: MessageEvent<string>) => {
-      try {
-        const message: IAllWebsocketResponses = JSON.parse(event.data) as IAllWebsocketResponses;
+    try {
+      if (lastMessage) {
+        const message: IAllWebsocketResponses = JSON.parse(lastMessage.data) as IAllWebsocketResponses;
 
         console.log("message", message);
+
+        if (!isAuthor && currentStep === IQuizGameState.PLAYER_ACCESS && message.type !== IWebsocketResponseType.JOIN) {
+          return;
+        }
 
         switch (message.type) {
           case IWebsocketResponseType.JOIN: {
@@ -50,6 +54,7 @@ export function useWebSocketHandler(ws: WebSocket | null) {
               ...(joinMessage.payload.color ? { color: joinMessage.payload.color } : {}),
             });
             localStorage.setItem("user", JSON.stringify({ ...joinMessage.payload, code: params.code }));
+            setCurrentStep(IQuizGameState.WAITING);
             break;
           }
           case IWebsocketResponseType.MEMBERS_SIZE: {
@@ -111,14 +116,9 @@ export function useWebSocketHandler(ws: WebSocket | null) {
             break;
           }
         }
-      } catch (err) {
-        console.error("WebSocket parse error", err);
       }
-    };
-
-    ws.addEventListener(MESSAGE, handleMessage);
-    return () => {
-      ws.removeEventListener(MESSAGE, handleMessage);
-    };
-  }, [ws]);
+    } catch (err) {
+      console.error("WebSocket parse error", err);
+    }
+  }, [lastMessage]);
 }

@@ -29,10 +29,10 @@ export const DisplaySelectedChoices: FC<IDisplaySelectedChoices> = ({
     [selectedChoices, choices],
   );
 
-  useEffect(() => {
-    console.log("isValidated", isValidated);
-    console.log("isTimerFinished", isTimerFinished);
-  }, [isValidated, isTimerFinished]);
+  const indexById = useMemo(
+    () => new Map((Array.isArray(choices) ? choices : []).map((c, i) => [c.id, i] as const)),
+    [choices],
+  );
 
   if (!choices || choices.length === 0) {
     return null;
@@ -57,12 +57,12 @@ export const DisplaySelectedChoices: FC<IDisplaySelectedChoices> = ({
                     : t("flashquizz.game.players.answer.your.answers")}
                 </Typography>
 
-                {selectedChoiceObjects.map((choice, idx) => (
+                {selectedChoiceObjects.map(choice => (
                   <Typography key={choice.id} fontSize="1.2rem" align="center" fontWeight={500} sx={answerStyle}>
                     {choice.title}
                     <Box component="span" sx={{ whiteSpace: "nowrap" }}>
                       {questionType !== QuestionType.BOOLEAN &&
-                        ` (${t("flashquizz.game.players.answer")}${getChoiceLetter(questionType, idx)})`}
+                        ` (${t("flashquizz.game.players.answer")}${getChoiceLetter(questionType, indexById.get(choice.id) ?? 0)})`}
                     </Box>
                     {questionType === QuestionType.MULTIPLE &&
                       isTimerFinished &&
