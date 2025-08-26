@@ -1,6 +1,6 @@
 {
   "name": "flashquizz-frontend",
-  "version": "0.5.0",
+  "version": "0.5-dev",
   "private": true,
   "docker": {
     "group": "app-flashquizz"
