@@ -2,7 +2,7 @@ import { Box, Typography } from "@cgi-learning-hub/ui";
 import CancelIcon from "@mui/icons-material/Cancel";
 import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
 import { AnimatePresence, motion } from "framer-motion";
-import { FC, useEffect, useMemo } from "react";
+import { FC, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
 import { QuestionType } from "@/core/enum/questionType";
@@ -18,6 +18,7 @@ export const DisplaySelectedChoices: FC<IDisplaySelectedChoices> = ({
   selectedChoices,
   questionType,
   choices,
+  currentQuestion,
 }) => {
   const { t } = useTranslation();
 
@@ -66,6 +67,7 @@ export const DisplaySelectedChoices: FC<IDisplaySelectedChoices> = ({
                     </Box>
                     {questionType === QuestionType.MULTIPLE &&
                       isTimerFinished &&
+                      !currentQuestion?.poll &&
                       (choice.isCorrect ? (
                         <CheckCircleOutlineIcon sx={{ marginLeft: "1rem" }} color="success" />
                       ) : (
@@ -74,25 +76,28 @@ export const DisplaySelectedChoices: FC<IDisplaySelectedChoices> = ({
                   </Typography>
                 ))}
 
-                {questionType !== QuestionType.MULTIPLE && isTimerFinished && selectedChoiceObjects[0] && (
-                  <>
-                    {selectedChoiceObjects[0].isCorrect ? (
-                      <>
-                        <CheckCircleOutlineIcon sx={iconStyle} color="success" />
-                        <Typography fontSize="1.2rem" fontStyle="italic">
-                          {t("flashquizz.game.players.answer.correct.answer")}
-                        </Typography>
-                      </>
-                    ) : (
-                      <>
-                        <CancelIcon sx={iconStyle} color="error" />
-                        <Typography fontSize="1.2rem" fontStyle="italic">
-                          {t("flashquizz.game.players.answer.wrong.answer")}
-                        </Typography>
-                      </>
-                    )}
-                  </>
-                )}
+                {questionType !== QuestionType.MULTIPLE &&
+                  isTimerFinished &&
+                  !currentQuestion?.poll &&
+                  selectedChoiceObjects[0] && (
+                    <>
+                      {selectedChoiceObjects[0].isCorrect ? (
+                        <>
+                          <CheckCircleOutlineIcon sx={iconStyle} color="success" />
+                          <Typography fontSize="1.2rem" fontStyle="italic">
+                            {t("flashquizz.game.players.answer.correct.answer")}
+                          </Typography>
+                        </>
+                      ) : (
+                        <>
+                          <CancelIcon sx={iconStyle} color="error" />
+                          <Typography fontSize="1.2rem" fontStyle="italic">
+                            {t("flashquizz.game.players.answer.wrong.answer")}
+                          </Typography>
+                        </>
+                      )}
+                    </>
+                  )}
               </>
             )
           )}

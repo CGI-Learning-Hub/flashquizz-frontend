@@ -20,7 +20,7 @@ import { IAnswersDisplayProps } from "./types";
 export const AnswersDisplay: FC<IAnswersDisplayProps> = ({ question, logout }) => {
   const { t } = useTranslation();
   const theme = useTheme();
-  const { validatedAnswers, timeLeft, currentStep, choicesResults } = useGameProvider();
+  const { validatedAnswers, timeLeft, currentStep, choicesResults, currentQuestion } = useGameProvider();
   const { sendMessage } = useWebSocket();
   const [questionType] = useState<QuestionType>(question?.type ?? QuestionType.MULTIPLE);
   const [choices] = useState<IChoice[]>(question?.choices ?? []);
@@ -50,7 +50,6 @@ export const AnswersDisplay: FC<IAnswersDisplayProps> = ({ question, logout }) =
   const displayTimerFinished = hasResults ? timeLeft === 0 : false;
 
   const handleValidate = (choices: IChoice[] = selectedChoices) => {
-    console.log("CHOICES ===", choices);
     sendMessage(JSON.stringify(submitChoiceMessage(choices.map(choice => choice.id))));
   };
 
@@ -65,7 +64,11 @@ export const AnswersDisplay: FC<IAnswersDisplayProps> = ({ question, logout }) =
           <Typography sx={titleQuestionAnswerStyle}>{question.questionText}</Typography>
           {!isMobile && (
             <Box display="flex" alignItems="center" gap="1rem">
-              <Typography fontSize="clamp(.7rem, 1.1vw, 2rem)" color="text.secondary">
+              <Typography
+                whiteSpace="nowrap"
+                marginLeft=".5rem"
+                fontSize="clamp(.7rem, 1.1vw, 2rem)"
+                color="text.secondary">
                 {t("flashquizz.game.players.answer.timer")}
               </Typography>
               <CircleTimer
@@ -96,6 +99,7 @@ export const AnswersDisplay: FC<IAnswersDisplayProps> = ({ question, logout }) =
           selectedChoices={validatedAnswers}
           questionType={questionType}
           choices={displayChoices}
+          currentQuestion={currentQuestion}
         />
       )}
     </HeaderPlayer>
