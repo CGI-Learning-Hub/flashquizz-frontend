@@ -26,6 +26,7 @@ export const GamePresentationView: FC = () => {
     setCurrentStep,
     allAnswersSize,
     allPlayersSize,
+    allResults,
     maxQuestionSize,
   } = useGameProvider();
   const environment = useEnvironment();
@@ -52,6 +53,7 @@ export const GamePresentationView: FC = () => {
     showResults,
     allAnswersSize,
     allPlayersSize,
+    allResults,
     maxQuestionSize,
   });
 

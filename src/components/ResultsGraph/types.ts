@@ -1,16 +1,10 @@
-export interface IResultOption {
-  id: string | number;
-  label: string;
-  count: number;
-  color?: string;
-}
+import { IChoiceCount } from "@/types/model/IChoiceCount";
 
 export interface IResultsGraphProps {
-  results: IResultOption[];
+  results: IChoiceCount[];
   maxHeight?: number | string;
   showCheckIcon?: boolean;
   showValues?: boolean;
-  correctAnswerId?: string | number;
   graphGap?: number;
   labelFontSize?: string | number;
   valuesFontSize?: string | number;

@@ -23,7 +23,6 @@ export const ResultsGraph: FC<IResultsGraphProps> = ({
   maxHeight = 300,
   showCheckIcon = true,
   showValues = true,
-  correctAnswerId,
   graphGap = 6,
   labelFontSize = "0.875rem",
   valuesFontSize = "1rem",
@@ -52,7 +51,7 @@ export const ResultsGraph: FC<IResultsGraphProps> = ({
 
   const barItems = useMemo(() => {
     return normalizedResults.map((result, index) => {
-      const isCorrect = result.id === correctAnswerId;
+      const isCorrect = result.choice.isCorrect;
       const barColor = BAR_COLORS[index % BAR_COLORS.length];
       const minBarHeight = 6;
       const actualHeight = result.count > 0 ? Math.max(result.heightPercentage, minBarHeight) : 0;
@@ -64,13 +63,13 @@ export const ResultsGraph: FC<IResultsGraphProps> = ({
         actualHeight,
       };
     });
-  }, [normalizedResults, correctAnswerId]);
+  }, [normalizedResults]);
 
   return (
     <Box height={maxHeight} sx={resultsGraphStyle}>
       <ColorBlocksSection fewResponses={fewResponses} graphGap={graphGap}>
         {barItems.map(({ result, isCorrect, barColor, actualHeight }) => (
-          <ResultsGraphItem key={result.id} fewResponses={fewResponses}>
+          <ResultsGraphItem key={result.choice.id} fewResponses={fewResponses}>
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -113,14 +112,14 @@ export const ResultsGraph: FC<IResultsGraphProps> = ({
 
       <LabelsSection fewResponses={fewResponses} paddingBottom={paddingBottom} graphGap={graphGap}>
         {normalizedResults.map(result => (
-          <TextLabelWrapper key={`label-${result.id}`} fewResponses={fewResponses}>
+          <TextLabelWrapper key={`label-${result.choice.id}`} fewResponses={fewResponses}>
             <Typography
               variant="body2"
               textAlign="center"
               fontSize={labelFontSize}
               sx={textLabelStyle}
-              title={result.label}>
-              {result.label}
+              title={result.choice.title}>
+              {result.choice.title}
             </Typography>
           </TextLabelWrapper>
         ))}

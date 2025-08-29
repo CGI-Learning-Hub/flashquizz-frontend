@@ -7,6 +7,7 @@ import { useGameProvider } from "@/providers/GameProvider";
 import { IWebsocketResponseType } from "@/types/websocket/IWebsocketResponseType";
 import { IWebsocketAllAnswerResponse } from "@/types/websocket/responses/IWebsocketAllAnswerResponse";
 import { IWebsocketAllPlayerResponse } from "@/types/websocket/responses/IWebsocketAllPlayerResponse";
+import { IWebsocketAllResultsResponse } from "@/types/websocket/responses/IWebsocketAllResultsResponse";
 import { IWebsocketAnswerResponse } from "@/types/websocket/responses/IWebsocketAnswerResponse";
 import { IWebsocketChoiceResultsResponse } from "@/types/websocket/responses/IWebsocketChoiceResultsResponse";
 import { IWebsocketCurrentQuestionResponse } from "@/types/websocket/responses/IWebsocketCurrentQuestionResponse";
@@ -29,6 +30,7 @@ export function useWebSocketHandler(lastMessage: MessageEvent<string> | null) {
     setChoicesResults,
     setAllAnswersSize,
     setAllPlayersSize,
+    setAllResults,
     setMaxQuestionSize,
   } = useGameProvider();
   const params = useParams();
@@ -113,6 +115,11 @@ export function useWebSocketHandler(lastMessage: MessageEvent<string> | null) {
           case IWebsocketResponseType.MAX_QUESTION: {
             const maxQuestionMessage = message as IWebsocketMaxQuestionResponse;
             setMaxQuestionSize(maxQuestionMessage.payload.maxQuestion);
+            break;
+          }
+          case IWebsocketResponseType.ALL_RESULTS: {
+            const allResultsMessage = message as IWebsocketAllResultsResponse;
+            setAllResults(allResultsMessage.payload);
             break;
           }
         }

@@ -1,11 +1,10 @@
 import { Box, Button, Typography } from "@cgi-learning-hub/ui";
 import StarIcon from "@mui/icons-material/Star";
-import { FC } from "react";
+import { FC, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
 import { QuestionIcon } from "@/components/QuestionIcon";
 import { ResultsGraph } from "@/components/ResultsGraph";
-import { IResultOption } from "@/components/ResultsGraph/types";
 import { PresentationSlide } from "@/components/slides/PresentationSlide";
 import { useSlideSize } from "@/providers/SlideSizeProvider";
 
@@ -20,20 +19,13 @@ import {
 } from "./style";
 import { IPresentationResultsSlideProps } from "./types";
 
-// Exemple de données pour le graphique
-// ! TODO: changer en fonction de la question
-const sampleDataList: IResultOption[] = [
-  { id: 1, label: "Direction générale de l'aviation et de la marine nationale", count: 7 },
-  { id: 2, label: "Délégation Agriculture", count: 2 },
-  { id: 3, label: "Direction administration", count: 5 },
-  { id: 4, label: "Délégation du Gaz", count: 18 },
-  { id: 5, label: "Direction aviation", count: 2 },
-  { id: 6, label: "Direction publique", count: 4 },
-  { id: 7, label: "Forces de protection", count: 2 },
-  { id: 8, label: "Fonction publique", count: 8 },
-];
-
-export const PresentationResultsSlide: FC<IPresentationResultsSlideProps> = ({ question }) => {
+export const PresentationResultsSlide: FC<IPresentationResultsSlideProps> = ({
+  question,
+  allResults,
+  gameMembersSize = 0,
+  maxQuestionSize = 0,
+  currentQuestionNumber = 0,
+}) => {
   const { t } = useTranslation();
   const {
     questionIconSize,
@@ -51,7 +43,9 @@ export const PresentationResultsSlide: FC<IPresentationResultsSlideProps> = ({ q
     graphDividerMargin,
   } = useSlideSize();
 
-  if (!question) {
+  const nbResponses = useMemo(() => allResults?.reduce((acc, cur) => acc + cur.count, 0), [allResults]);
+
+  if (!question || !allResults) {
     return null;
   }
 
@@ -74,7 +68,7 @@ export const PresentationResultsSlide: FC<IPresentationResultsSlideProps> = ({ q
         </HeaderWrapper>
         <Box sx={slideHeaderPlayerStyle}>
           <Typography fontSize={headerTextFontSize} color="text.secondary" noWrap>
-            {`${t("flashquizz.game.players")} : ${Math.floor(Math.random() * 30) + 1}`}
+            {`${t("flashquizz.game.players")} : ${gameMembersSize}`}
           </Typography>
         </Box>
       </Box>
@@ -86,7 +80,10 @@ export const PresentationResultsSlide: FC<IPresentationResultsSlideProps> = ({ q
           left={slideMinPadding}
           textAlign="center"
           color="text.secondary">
-          {t("flashquizz.game.questions.count", { questionsCount: 1, maxQuestions: 5 })}
+          {t("flashquizz.game.questions.count", {
+            questionsCount: currentQuestionNumber,
+            maxQuestions: maxQuestionSize,
+          })}
         </Typography>
 
         <Box
@@ -95,9 +92,8 @@ export const PresentationResultsSlide: FC<IPresentationResultsSlideProps> = ({ q
           right={slideMinPadding}
           sx={slideResultsGraphContainerStyle}>
           <ResultsGraph
-            results={sampleDataList}
+            results={allResults}
             maxHeight="100%"
-            correctAnswerId={2}
             showCheckIcon={true}
             graphGap={graphGap}
             valuesFontSize={graphValuesFontSize}
@@ -110,7 +106,7 @@ export const PresentationResultsSlide: FC<IPresentationResultsSlideProps> = ({ q
         </Box>
 
         <Typography fontSize={textFontSize} bottom={slideMinPadding * 4} left="50%" sx={slideResponsesCountStyle}>
-          {t("flashquizz.game.nb.responses", { nbResponses: 1 })}
+          {t("flashquizz.game.nb.responses", { nbResponses: nbResponses })}
         </Typography>
       </Box>
       <ScaledButtonContainer scale={scale}>

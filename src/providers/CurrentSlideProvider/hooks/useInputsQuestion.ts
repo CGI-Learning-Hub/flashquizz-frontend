@@ -207,6 +207,18 @@ export const useInputsQuestion = (currentQuestion: IQuestion | null, quizzId: st
     const formData = new FormData();
     formData.append(POLL, String(checked));
     updateQuestionField(formData);
+
+    if (checked) {
+      currentQuestion.choices.forEach(choice => {
+        if (choice.isCorrect) {
+          handleUpdateChoice(choice.id, choice.title, false);
+        }
+      });
+    } else {
+      if (currentQuestion.choices[0]) {
+        handleUpdateChoice(currentQuestion.choices[0].id, currentQuestion.choices[0].title, true);
+      }
+    }
   };
 
   const handleFileChange = (file: File | null) => {

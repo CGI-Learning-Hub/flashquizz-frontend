@@ -4,6 +4,7 @@ import { FC, createContext, useContext, useMemo, useState } from "react";
 
 import { IQuizGameState } from "@/core/enum/gameState";
 import { IChoice } from "@/types/model/IChoice.model";
+import { IChoiceCount } from "@/types/model/IChoiceCount";
 import { IGame } from "@/types/model/IGame.model";
 import { IQuestion } from "@/types/model/IQuestion.model";
 import { IUserGame } from "@/types/model/IUserGame.model";
@@ -34,6 +35,7 @@ export const GameProvider: FC<IGameProviderProps> = ({ children }) => {
   const [allAnswersSize, setAllAnswersSize] = useState<number>(0);
   const [allPlayersSize, setAllPlayersSize] = useState<number>(0);
   const [maxQuestionSize, setMaxQuestionSize] = useState<number>(0);
+  const [allResults, setAllResults] = useState<IChoiceCount[] | null>(null);
 
   const value = useMemo<IGameProviderContext>(
     () => ({
@@ -61,6 +63,8 @@ export const GameProvider: FC<IGameProviderProps> = ({ children }) => {
       setAllAnswersSize,
       allPlayersSize,
       setAllPlayersSize,
+      allResults,
+      setAllResults,
       maxQuestionSize,
       setMaxQuestionSize,
     }),
@@ -77,6 +81,7 @@ export const GameProvider: FC<IGameProviderProps> = ({ children }) => {
       choicesResults,
       allAnswersSize,
       allPlayersSize,
+      allResults,
       maxQuestionSize,
     ],
   );

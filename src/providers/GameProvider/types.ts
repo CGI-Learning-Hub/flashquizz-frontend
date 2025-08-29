@@ -2,6 +2,7 @@ import { ReactNode } from "react";
 
 import { IQuizGameState } from "@/core/enum/gameState";
 import { IChoice } from "@/types/model/IChoice.model";
+import { IChoiceCount } from "@/types/model/IChoiceCount";
 import { IGame } from "@/types/model/IGame.model";
 import { IQuestion } from "@/types/model/IQuestion.model";
 import { IUserGame } from "@/types/model/IUserGame.model";
@@ -34,6 +35,8 @@ export interface IGameProviderContext {
   allAnswersSize: number;
   setAllAnswersSize: (size: number) => void;
   allPlayersSize: number;
+  allResults: IChoiceCount[] | null;
+  setAllResults: (choicesCount: IChoiceCount[] | null) => void;
   setAllPlayersSize: (size: number) => void;
   maxQuestionSize: number;
   setMaxQuestionSize: (size: number) => void;
