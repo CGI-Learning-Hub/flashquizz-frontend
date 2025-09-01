@@ -13,6 +13,7 @@ export interface IClassementProps {
   podiumBorderLeftSize: number;
   listItemBorderRadius: number;
   listItemGap: number;
+  rankingList: IRank[];
 }
 
 export interface ITopCardProps {

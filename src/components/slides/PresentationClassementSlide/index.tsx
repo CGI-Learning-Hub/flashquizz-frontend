@@ -8,7 +8,14 @@ import { ScaledButtonContainer } from "@/components/slides/PresentationResultsSl
 import { PresentationSlide } from "@/components/slides/PresentationSlide";
 import { useSlideSize } from "@/providers/SlideSizeProvider";
 
-export const PresentationClassementSlide: FC = () => {
+import { IPresentationClassementSlideProps } from "./types";
+
+export const PresentationClassementSlide: FC<IPresentationClassementSlideProps> = ({
+  currentQuestionNumber = 0,
+  maxQuestionSize = 0,
+  gameMembersSize = 0,
+  rankingList,
+}) => {
   const { t } = useTranslation();
   const {
     textFontSize,
@@ -29,11 +36,16 @@ export const PresentationClassementSlide: FC = () => {
     listItemGap,
   } = useSlideSize();
 
+  if (!rankingList) {
+    return null;
+  }
+
   return (
     <PresentationSlide
       header={true}
       middleText={t("flashquizz.slide.presentation.classement.title")}
-      middleTextFontSize={middleTextFontSize}>
+      middleTextFontSize={middleTextFontSize}
+      gameMembersSize={gameMembersSize}>
       <Typography
         fontSize={textFontSize * 0.8}
         position="absolute"
@@ -41,7 +53,10 @@ export const PresentationClassementSlide: FC = () => {
         left="0"
         textAlign="center"
         color="text.secondary">
-        {t("flashquizz.game.questions.count", { questionsCount: 1, maxQuestions: 5 }) /* TODO à changer */}
+        {t("flashquizz.game.questions.count", {
+          questionsCount: currentQuestionNumber,
+          maxQuestions: maxQuestionSize,
+        })}
       </Typography>
       <Box sx={{ display: "flex", justifyContent: "center", height: "100%", maxHeight: "100%" }}>
         <Classement
@@ -57,6 +72,7 @@ export const PresentationClassementSlide: FC = () => {
           podiumBorderLeftSize={podiumBorderLeftSize}
           listItemBorderRadius={listItemBorderRadius}
           listItemGap={listItemGap}
+          rankingList={rankingList}
         />
       </Box>
       <ScaledButtonContainer scale={scale}>

@@ -46,7 +46,12 @@ export const createPlayerSlideMap = ({
   [IQuizGameState.QUESTION_DISPLAY]: <SingleQuestionDisplay handleLogout={handleLogoutModal} isMobile={isMobile} />,
   [IQuizGameState.ANSWER_SELECTION]: <AnswersDisplay question={currentQuestion} logout={handleLogoutModal} />,
   [IQuizGameState.DISPLAY_RESULTS]: <AnswersDisplay question={currentQuestion} logout={handleLogoutModal} />,
-  [IQuizGameState.DISPLAY_RANKING]: <AnswersDisplay question={currentQuestion} logout={handleLogoutModal} />,
+  [IQuizGameState.DISPLAY_RANKING]: (
+    <BeforeEachQuestion
+      handleLogout={handleLogoutModal}
+      i18nKeyText="flashquizz.game.players.first.message.to.wait.next.question"
+    />
+  ),
   [IQuizGameState.QUIZ_ENDED]: (
     <HeaderPlayer handleLogout={handleLogout}>
       <Box display="flex" flexDirection="column" justifyContent="center" alignItems="center" flex="1">

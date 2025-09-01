@@ -3,7 +3,6 @@ import { FC } from "react";
 
 import { RankItem } from "@/components/Classement/RankItem";
 import { TopCard } from "@/components/Classement/TopCard";
-import { rankingDataList } from "@/core/mock/rankingDataList";
 
 import {
   ListRankingWrapper,
@@ -27,9 +26,10 @@ export const Classement: FC<IClassementProps> = ({
   podiumBorderLeftSize,
   listItemBorderRadius,
   listItemGap,
+  rankingList,
 }) => {
-  const topThrees = rankingDataList.slice(0, 3);
-  const others = rankingDataList.slice(3);
+  const topThrees = rankingList.slice(0, 3);
+  const others = rankingList.slice(3);
 
   return (
     <Box sx={classementListWrapperStyle}>

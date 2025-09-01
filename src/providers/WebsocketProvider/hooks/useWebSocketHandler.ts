@@ -13,6 +13,7 @@ import { IWebsocketChoiceResultsResponse } from "@/types/websocket/responses/IWe
 import { IWebsocketCurrentQuestionResponse } from "@/types/websocket/responses/IWebsocketCurrentQuestionResponse";
 import { IWebsocketMaxQuestionResponse } from "@/types/websocket/responses/IWebsocketMaxQuestionResponse";
 import { IWebsocketMembersSizeResponse } from "@/types/websocket/responses/IWebsocketMembersSizeResponse";
+import { IWebsocketRankingResponse } from "@/types/websocket/responses/IWebsocketRankingResponse";
 import { IAllWebsocketResponses, IWebsocketJoinResponse } from "@/types/websocket/responses/IWebsocketResponse";
 import { IWebsocketStatusResponse } from "@/types/websocket/responses/IWebsocketStatusResponse";
 import { IWebsocketTimeLeftResponse } from "@/types/websocket/responses/IWebsocketTimeLeftResponse";
@@ -32,6 +33,7 @@ export function useWebSocketHandler(lastMessage: MessageEvent<string> | null) {
     setAllPlayersSize,
     setAllResults,
     setMaxQuestionSize,
+    setRankingList,
   } = useGameProvider();
   const params = useParams();
 
@@ -120,6 +122,11 @@ export function useWebSocketHandler(lastMessage: MessageEvent<string> | null) {
           case IWebsocketResponseType.ALL_RESULTS: {
             const allResultsMessage = message as IWebsocketAllResultsResponse;
             setAllResults(allResultsMessage.payload);
+            break;
+          }
+          case IWebsocketResponseType.ALL_RANKS: {
+            const rankingMessage = message as IWebsocketRankingResponse;
+            setRankingList(rankingMessage.payload);
             break;
           }
         }

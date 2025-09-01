@@ -13,6 +13,7 @@ import { IEnvironment } from "@/providers/EnvironmentProvider/types";
 import { IChoiceCount } from "@/types/model/IChoiceCount";
 import { IGame } from "@/types/model/IGame.model";
 import { IQuestion } from "@/types/model/IQuestion.model";
+import { IRank } from "@/types/model/IRank.model";
 
 interface ISlideMapProps {
   game: IGame | null;
@@ -20,11 +21,13 @@ interface ISlideMapProps {
   environment: IEnvironment;
   currentQuestion: IQuestion | null;
   startQuiz?: () => void;
+  showRanking: () => void;
   showResults?: () => void;
   allAnswersSize?: number;
   allPlayersSize?: number;
   allResults: IChoiceCount[] | null;
   maxQuestionSize?: number;
+  rankingList: IRank[] | null;
 }
 
 export const createPresentationSlideMap = ({
@@ -34,10 +37,12 @@ export const createPresentationSlideMap = ({
   currentQuestion,
   startQuiz,
   showResults,
+  showRanking,
   allAnswersSize,
   allPlayersSize,
   allResults,
   maxQuestionSize,
+  rankingList,
 }: ISlideMapProps): Record<IQuizGameState, ReactNode> => ({
   [IQuizGameState.PLAYER_ACCESS]: (
     <FirstSlide
@@ -106,8 +111,16 @@ export const createPresentationSlideMap = ({
       gameMembersSize={gameMembersSize}
       currentQuestionNumber={currentQuestion?.orderNum}
       maxQuestionSize={maxQuestionSize}
+      showRanking={showRanking}
     />
   ),
-  [IQuizGameState.DISPLAY_RANKING]: <PresentationClassementSlide />,
+  [IQuizGameState.DISPLAY_RANKING]: (
+    <PresentationClassementSlide
+      rankingList={rankingList}
+      currentQuestionNumber={currentQuestion?.orderNum}
+      maxQuestionSize={maxQuestionSize}
+      gameMembersSize={gameMembersSize}
+    />
+  ),
   [IQuizGameState.QUIZ_ENDED]: <PresentationEndSlide />,
 });

@@ -25,6 +25,7 @@ export const PresentationResultsSlide: FC<IPresentationResultsSlideProps> = ({
   gameMembersSize = 0,
   maxQuestionSize = 0,
   currentQuestionNumber = 0,
+  showRanking,
 }) => {
   const { t } = useTranslation();
   const {
@@ -110,7 +111,7 @@ export const PresentationResultsSlide: FC<IPresentationResultsSlideProps> = ({
         </Typography>
       </Box>
       <ScaledButtonContainer scale={scale}>
-        <Button variant="contained" color="primary" startIcon={<StarIcon />}>
+        <Button variant="contained" color="primary" startIcon={<StarIcon />} onClick={showRanking}>
           {t("flashquizz.game.classement")}
         </Button>
       </ScaledButtonContainer>

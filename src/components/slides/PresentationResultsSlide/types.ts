@@ -7,6 +7,7 @@ export interface IPresentationResultsSlideProps {
   maxQuestionSize?: number;
   currentQuestionNumber?: number;
   allResults: IChoiceCount[] | null;
+  showRanking: () => void;
 }
 
 export interface IPresentationTransformedSizes {

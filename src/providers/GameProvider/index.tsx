@@ -7,6 +7,7 @@ import { IChoice } from "@/types/model/IChoice.model";
 import { IChoiceCount } from "@/types/model/IChoiceCount";
 import { IGame } from "@/types/model/IGame.model";
 import { IQuestion } from "@/types/model/IQuestion.model";
+import { IRank } from "@/types/model/IRank.model";
 import { IUserGame } from "@/types/model/IUserGame.model";
 
 import { IGameProviderContext, IGameProviderProps } from "./types";
@@ -36,6 +37,7 @@ export const GameProvider: FC<IGameProviderProps> = ({ children }) => {
   const [allPlayersSize, setAllPlayersSize] = useState<number>(0);
   const [maxQuestionSize, setMaxQuestionSize] = useState<number>(0);
   const [allResults, setAllResults] = useState<IChoiceCount[] | null>(null);
+  const [rankingList, setRankingList] = useState<IRank[] | null>(null);
 
   const value = useMemo<IGameProviderContext>(
     () => ({
@@ -67,6 +69,8 @@ export const GameProvider: FC<IGameProviderProps> = ({ children }) => {
       setAllResults,
       maxQuestionSize,
       setMaxQuestionSize,
+      rankingList,
+      setRankingList,
     }),
     [
       isStarted,
@@ -83,6 +87,7 @@ export const GameProvider: FC<IGameProviderProps> = ({ children }) => {
       allPlayersSize,
       allResults,
       maxQuestionSize,
+      rankingList,
     ],
   );
 

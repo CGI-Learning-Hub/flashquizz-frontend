@@ -5,6 +5,7 @@ import { IChoice } from "@/types/model/IChoice.model";
 import { IChoiceCount } from "@/types/model/IChoiceCount";
 import { IGame } from "@/types/model/IGame.model";
 import { IQuestion } from "@/types/model/IQuestion.model";
+import { IRank } from "@/types/model/IRank.model";
 import { IUserGame } from "@/types/model/IUserGame.model";
 
 export interface IGameProviderProps {
@@ -40,4 +41,6 @@ export interface IGameProviderContext {
   setAllPlayersSize: (size: number) => void;
   maxQuestionSize: number;
   setMaxQuestionSize: (size: number) => void;
+  rankingList: IRank[] | null;
+  setRankingList: (list: IRank[] | null) => void;
 }

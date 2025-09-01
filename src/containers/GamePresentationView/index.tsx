@@ -13,6 +13,7 @@ import { useGameProvider } from "@/providers/GameProvider";
 import { SlideSizeProvider } from "@/providers/SlideSizeProvider";
 import { useWebSocket } from "@/providers/WebsocketProvider";
 import { createPresentationSlideMap } from "@/utils/presentationSlideMap";
+import { showRankingMessage } from "@/utils/websocketMessages/showRankingMessage";
 import { showResultsMessage } from "@/utils/websocketMessages/showResultsMessage";
 import { startQuizzMessage } from "@/utils/websocketMessages/startQuizzMessage";
 
@@ -28,6 +29,7 @@ export const GamePresentationView: FC = () => {
     allPlayersSize,
     allResults,
     maxQuestionSize,
+    rankingList,
   } = useGameProvider();
   const environment = useEnvironment();
   const route = useRouter();
@@ -44,6 +46,10 @@ export const GamePresentationView: FC = () => {
     sendMessage(showResultsMessage);
   };
 
+  const showRanking = () => {
+    sendMessage(showRankingMessage);
+  };
+
   const slideMap = createPresentationSlideMap({
     game,
     gameMembersSize,
@@ -51,10 +57,12 @@ export const GamePresentationView: FC = () => {
     currentQuestion,
     startQuiz,
     showResults,
+    showRanking,
     allAnswersSize,
     allPlayersSize,
     allResults,
     maxQuestionSize,
+    rankingList,
   });
 
   useEffect(() => {

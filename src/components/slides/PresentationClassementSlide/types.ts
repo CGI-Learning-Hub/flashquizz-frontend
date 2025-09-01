@@ -1,3 +1,5 @@
+import { IRank } from "@/types/model/IRank.model";
+
 export interface IPresentationClassementTransformedSizes {
   titleFontSize: number;
   slidePadding: number;
@@ -15,4 +17,11 @@ export interface IPresentationClassementTransformedSizes {
   podiumBorderLeftSize: number;
   listItemBorderRadius: number;
   listItemGap: number;
+}
+
+export interface IPresentationClassementSlideProps {
+  currentQuestionNumber?: number;
+  maxQuestionSize?: number;
+  gameMembersSize?: number;
+  rankingList: IRank[] | null;
 }
