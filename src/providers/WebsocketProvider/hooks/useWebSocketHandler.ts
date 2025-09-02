@@ -69,6 +69,9 @@ export function useWebSocketHandler(lastMessage: MessageEvent<string> | null) {
           case IWebsocketResponseType.STATUS: {
             const statusMessage = message as IWebsocketStatusResponse;
             setCurrentStep(statusMessage.payload.status);
+            if (statusMessage.payload.status === IQuizGameState.BEFORE_QUESTION) {
+              setValidatedAnswers([]);
+            }
             break;
           }
           case IWebsocketResponseType.CURRENT_QUESTION: {

@@ -149,6 +149,7 @@
   "flashquizz.game.lets.go": "C'est parti !!",
   "flashquizz.game.questions.count": "Question {{ questionsCount }} sur {{ maxQuestions }}",
   "flashquizz.game.nb.responses": "Nombre de réponses : {{ nbResponses }}",
+  "flashquizz.game.presentation.quizz.start": "Le quiz va démarrer...",
   "flashquizz.game.players.access": "Se connecter",
   "flashquizz.game.players.access.code": "Code d'accès",
   "flashquizz.game.players.code.example": "Ex: 123456",
@@ -177,6 +178,7 @@
   "flashquizz.game.next.question": "Question suivante",
   "flashquizz.game.stop.presentation.text": "Si vous arrêtez le mode présentation, cette session de quiz sera clôturée.Vous ne pourrez plus retourner dessus.\nVous devrez alors créer une nouvelle session (une nouvelle session est créée automatiquement au lancement du mode présentation).\n\nVoulez-vous vraiment clôturer la session ?",
   "flashquizz.game.close.presentation": "Fermer la session",
+  "flashquizz.game.next": "Suivant",
 
   "flashquizz.logout": "Se déconnecter"
 }

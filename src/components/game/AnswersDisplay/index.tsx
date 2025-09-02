@@ -1,5 +1,5 @@
 import { Box, Typography, useMediaQuery, useTheme } from "@cgi-learning-hub/ui";
-import { FC, useState } from "react";
+import { FC, useEffect, useMemo, useState } from "react";
 import { ColorFormat } from "react-countdown-circle-timer";
 import { useTranslation } from "react-i18next";
 
@@ -22,40 +22,49 @@ export const AnswersDisplay: FC<IAnswersDisplayProps> = ({ question, logout }) =
   const theme = useTheme();
   const { validatedAnswers, timeLeft, currentStep, choicesResults, currentQuestion } = useGameProvider();
   const { sendMessage } = useWebSocket();
-  const [questionType] = useState<QuestionType>(question?.type ?? QuestionType.MULTIPLE);
-  const [choices] = useState<IChoice[]>(question?.choices ?? []);
   const [selectedChoices, setSelectedChoices] = useState<IChoice[]>([]);
   const isMobile = useMediaQuery("(max-width: 576px)");
+  const [choices, setChoices] = useState<IChoice[]>(question?.choices ?? []);
+
+  const questionType = question?.type ?? QuestionType.MULTIPLE;
+
+  useEffect(() => {
+    setSelectedChoices([]);
+    setChoices(question?.choices ?? []);
+  }, [question?.id]);
+
+  const canShowResults = currentStep === IQuizGameState.DISPLAY_RESULTS;
+  const resultsMatchCurrent =
+    Array.isArray(choicesResults) &&
+    choicesResults.length > 0 &&
+    choicesResults.every(r => choices.some(c => c.id === r.id));
+
+  const hasResults = canShowResults && resultsMatchCurrent;
+
+  const displayChoices = useMemo(() => (hasResults ? choicesResults : choices), [hasResults, choicesResults, choices]);
+
+  const displayTimerFinished = hasResults ? timeLeft === 0 : false;
+
+  const handleValidate = (choicesToSends: IChoice[] = selectedChoices) => {
+    sendMessage(JSON.stringify(submitChoiceMessage(choicesToSends.map(c => c.id))));
+  };
 
   const handleChoiceClick = (choiceId: number) => {
     if (validatedAnswers.length) return;
-    const clickedChoice = choices.find(choice => choice.id === choiceId);
-    if (!clickedChoice) return;
+    const clicked = choices.find(c => c.id === choiceId);
+    if (!clicked) return;
+
     if (questionType === QuestionType.MULTIPLE) {
-      const isAlreadySelected = selectedChoices.some(choice => choice.id === choiceId);
-
-      const newSelections = isAlreadySelected
-        ? selectedChoices.filter(choise => choise.id !== choiceId)
-        : [...selectedChoices, clickedChoice];
-
-      setSelectedChoices(newSelections);
+      setSelectedChoices(prevList =>
+        prevList.some(c => c.id === choiceId) ? prevList.filter(c => c.id !== choiceId) : [...prevList, clicked],
+      );
     } else {
-      setSelectedChoices([clickedChoice]);
-      handleValidate([clickedChoice]);
+      setSelectedChoices([clicked]);
+      handleValidate([clicked]);
     }
   };
 
-  const hasResults = Array.isArray(choicesResults) && choicesResults.length > 0;
-  const displayChoices = hasResults ? choicesResults : choices;
-  const displayTimerFinished = hasResults ? timeLeft === 0 : false;
-
-  const handleValidate = (choices: IChoice[] = selectedChoices) => {
-    sendMessage(JSON.stringify(submitChoiceMessage(choices.map(choice => choice.id))));
-  };
-
-  if (!question) {
-    return null;
-  }
+  if (!question) return null;
 
   return (
     <HeaderPlayer handleLogout={logout} isMobile={isMobile} timer={question.time}>
@@ -64,11 +73,7 @@ export const AnswersDisplay: FC<IAnswersDisplayProps> = ({ question, logout }) =
           <Typography sx={titleQuestionAnswerStyle}>{question.questionText}</Typography>
           {!isMobile && (
             <Box display="flex" alignItems="center" gap="1rem">
-              <Typography
-                whiteSpace="nowrap"
-                marginLeft=".5rem"
-                fontSize="clamp(.7rem, 1.1vw, 2rem)"
-                color="text.secondary">
+              <Typography whiteSpace="nowrap" ml=".5rem" fontSize="clamp(.7rem, 1.1vw, 2rem)" color="text.secondary">
                 {t("flashquizz.game.players.answer.timer")}
               </Typography>
               <CircleTimer
@@ -83,8 +88,10 @@ export const AnswersDisplay: FC<IAnswersDisplayProps> = ({ question, logout }) =
           )}
         </Box>
       </Box>
+
       {validatedAnswers.length === 0 && currentStep === IQuizGameState.ANSWER_SELECTION ? (
         <AnswerSelector
+          key={question.id}
           choices={choices}
           questionType={questionType}
           selectedChoices={selectedChoices}
@@ -94,6 +101,7 @@ export const AnswersDisplay: FC<IAnswersDisplayProps> = ({ question, logout }) =
         />
       ) : (
         <DisplaySelectedChoices
+          key={`r-${question.id}`}
           isTimerFinished={displayTimerFinished}
           isValidated={!!validatedAnswers.length}
           selectedChoices={validatedAnswers}

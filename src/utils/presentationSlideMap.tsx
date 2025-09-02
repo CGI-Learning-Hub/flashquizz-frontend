@@ -1,4 +1,5 @@
 import { Box } from "@mui/material";
+import { TFunction } from "i18next";
 import { ReactNode } from "react";
 
 import { FirstSlide } from "@/components/slides/FirstSlide";
@@ -23,11 +24,13 @@ interface ISlideMapProps {
   startQuiz?: () => void;
   showRanking: () => void;
   showResults?: () => void;
+  showNextQuestion: () => void;
   allAnswersSize?: number;
   allPlayersSize?: number;
   allResults: IChoiceCount[] | null;
   maxQuestionSize?: number;
   rankingList: IRank[] | null;
+  t: TFunction;
 }
 
 export const createPresentationSlideMap = ({
@@ -38,11 +41,13 @@ export const createPresentationSlideMap = ({
   startQuiz,
   showResults,
   showRanking,
+  showNextQuestion,
   allAnswersSize,
   allPlayersSize,
   allResults,
   maxQuestionSize,
   rankingList,
+  t,
 }: ISlideMapProps): Record<IQuizGameState, ReactNode> => ({
   [IQuizGameState.PLAYER_ACCESS]: (
     <FirstSlide
@@ -64,7 +69,11 @@ export const createPresentationSlideMap = ({
   ),
   [IQuizGameState.BEFORE_QUESTION]: (
     <PresentationWaitingSlide
-      title="Le quiz va démarrer..."
+      title={
+        currentQuestion?.orderNum === 1
+          ? t("flashquizz.game.presentation.quizz.start")
+          : t("flashquizz.game.players.second.message.to.wait.next.question")
+      }
       timerDuration={parseInt(environment.transitionTime)}
       gameMembersSize={gameMembersSize}
       game={game}
@@ -106,21 +115,25 @@ export const createPresentationSlideMap = ({
   ),
   [IQuizGameState.DISPLAY_RESULTS]: (
     <PresentationResultsSlide
+      quizz={game?.quizz}
       question={currentQuestion}
       allResults={allResults}
       gameMembersSize={gameMembersSize}
       currentQuestionNumber={currentQuestion?.orderNum}
       maxQuestionSize={maxQuestionSize}
       showRanking={showRanking}
+      showNextQuestion={showNextQuestion}
     />
   ),
   [IQuizGameState.DISPLAY_RANKING]: (
     <PresentationClassementSlide
+      quizz={game?.quizz}
       rankingList={rankingList}
       currentQuestionNumber={currentQuestion?.orderNum}
       maxQuestionSize={maxQuestionSize}
       gameMembersSize={gameMembersSize}
+      showNextQuestion={showNextQuestion}
     />
   ),
-  [IQuizGameState.QUIZ_ENDED]: <PresentationEndSlide />,
+  [IQuizGameState.QUIZ_ENDED]: <PresentationEndSlide showResult={showResults} />,
 });

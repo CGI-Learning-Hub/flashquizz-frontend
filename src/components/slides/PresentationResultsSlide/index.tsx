@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { QuestionIcon } from "@/components/QuestionIcon";
 import { ResultsGraph } from "@/components/ResultsGraph";
 import { PresentationSlide } from "@/components/slides/PresentationSlide";
+import { RANK } from "@/core/enum/rank";
 import { useSlideSize } from "@/providers/SlideSizeProvider";
 
 import { QuestionIconContainer, slideContentBoxStyle } from "../Slide/style";
@@ -20,12 +21,14 @@ import {
 import { IPresentationResultsSlideProps } from "./types";
 
 export const PresentationResultsSlide: FC<IPresentationResultsSlideProps> = ({
+  quizz,
   question,
   allResults,
   gameMembersSize = 0,
   maxQuestionSize = 0,
   currentQuestionNumber = 0,
   showRanking,
+  showNextQuestion,
 }) => {
   const { t } = useTranslation();
   const {
@@ -111,9 +114,15 @@ export const PresentationResultsSlide: FC<IPresentationResultsSlideProps> = ({
         </Typography>
       </Box>
       <ScaledButtonContainer scale={scale}>
-        <Button variant="contained" color="primary" startIcon={<StarIcon />} onClick={showRanking}>
-          {t("flashquizz.game.classement")}
-        </Button>
+        {quizz?.displayRanking === RANK.EVERYTIME ? (
+          <Button variant="contained" color="primary" startIcon={<StarIcon />} onClick={showRanking}>
+            {t("flashquizz.game.classement")}
+          </Button>
+        ) : (
+          <Button variant="contained" color="primary" onClick={showNextQuestion}>
+            {t("flashquizz.game.next")}
+          </Button>
+        )}
       </ScaledButtonContainer>
     </PresentationSlide>
   );

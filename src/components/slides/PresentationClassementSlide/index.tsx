@@ -6,15 +6,18 @@ import { useTranslation } from "react-i18next";
 import { Classement } from "@/components/Classement";
 import { ScaledButtonContainer } from "@/components/slides/PresentationResultsSlide/style";
 import { PresentationSlide } from "@/components/slides/PresentationSlide";
+import { RANK } from "@/core/enum/rank";
 import { useSlideSize } from "@/providers/SlideSizeProvider";
 
 import { IPresentationClassementSlideProps } from "./types";
 
 export const PresentationClassementSlide: FC<IPresentationClassementSlideProps> = ({
+  quizz,
   currentQuestionNumber = 0,
   maxQuestionSize = 0,
   gameMembersSize = 0,
   rankingList,
+  showNextQuestion,
 }) => {
   const { t } = useTranslation();
   const {
@@ -75,11 +78,13 @@ export const PresentationClassementSlide: FC<IPresentationClassementSlideProps> 
           rankingList={rankingList}
         />
       </Box>
-      <ScaledButtonContainer scale={scale}>
-        <Button variant="contained" color="primary" startIcon={<PlayCircleFilledIcon />}>
-          {t("flashquizz.game.next.question")}
-        </Button>
-      </ScaledButtonContainer>
+      {quizz?.displayRanking === RANK.EVERYTIME && currentQuestionNumber !== maxQuestionSize && (
+        <ScaledButtonContainer scale={scale}>
+          <Button variant="contained" color="primary" startIcon={<PlayCircleFilledIcon />} onClick={showNextQuestion}>
+            {t("flashquizz.game.next.question")}
+          </Button>
+        </ScaledButtonContainer>
+      )}
     </PresentationSlide>
   );
 };

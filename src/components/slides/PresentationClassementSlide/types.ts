@@ -1,3 +1,4 @@
+import { IQuizz } from "@/types/model/IQuizz.model";
 import { IRank } from "@/types/model/IRank.model";
 
 export interface IPresentationClassementTransformedSizes {
@@ -20,8 +21,10 @@ export interface IPresentationClassementTransformedSizes {
 }
 
 export interface IPresentationClassementSlideProps {
+  quizz?: IQuizz;
   currentQuestionNumber?: number;
   maxQuestionSize?: number;
   gameMembersSize?: number;
   rankingList: IRank[] | null;
+  showNextQuestion: () => void;
 }
