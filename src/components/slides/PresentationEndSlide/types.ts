@@ -1,4 +1,4 @@
-import { IQuizz } from "@/types/model/IQuizz.model";
+import { IGame } from "@/types/model/IGame.model";
 
 export interface IPresentationEndTransformedSizes {
   textFontSize: number;
@@ -8,6 +8,7 @@ export interface IPresentationEndTransformedSizes {
 }
 
 export interface IPresentationEndSlide {
-  quizz?: IQuizz;
-  showResult?: () => void;
+  showRanking?: () => void;
+  gameMembersSize?: number;
+  game?: IGame | null;
 }

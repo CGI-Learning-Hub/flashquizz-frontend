@@ -106,7 +106,7 @@
   "flashquizz.slide.presentation.classement.score": "{{ score }} pts",
   "flashquizz.slide.presentation.finished": "Le quiz est terminé !",
   "flashquizz.slide.presentation.final.ranking": "Classement final",
-  "flashquizz.slide.presentation.end.stop.presentation": "Sinon, vous pouvez arrêter la présentation",
+  "flashquizz.slide.presentation.end.stop.presentation": "Vous pouvez arrêter la présentation",
   
   "flashquizz.slide.question": "Question",
   "flashquizz.slide.question.label": "Enoncé de votre question",

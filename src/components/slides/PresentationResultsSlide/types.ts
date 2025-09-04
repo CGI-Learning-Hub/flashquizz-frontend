@@ -8,6 +8,7 @@ export interface IPresentationResultsSlideProps {
   gameMembersSize?: number;
   maxQuestionSize?: number;
   currentQuestionNumber?: number;
+  allAnswersSize?: number;
   allResults: IChoiceCount[] | null;
   showRanking: () => void;
   showNextQuestion: () => void;

@@ -121,6 +121,7 @@ export const createPresentationSlideMap = ({
       gameMembersSize={gameMembersSize}
       currentQuestionNumber={currentQuestion?.orderNum}
       maxQuestionSize={maxQuestionSize}
+      allAnswersSize={allAnswersSize}
       showRanking={showRanking}
       showNextQuestion={showNextQuestion}
     />
@@ -128,6 +129,7 @@ export const createPresentationSlideMap = ({
   [IQuizGameState.DISPLAY_RANKING]: (
     <PresentationClassementSlide
       quizz={game?.quizz}
+      game={game}
       rankingList={rankingList}
       currentQuestionNumber={currentQuestion?.orderNum}
       maxQuestionSize={maxQuestionSize}
@@ -135,5 +137,7 @@ export const createPresentationSlideMap = ({
       showNextQuestion={showNextQuestion}
     />
   ),
-  [IQuizGameState.QUIZ_ENDED]: <PresentationEndSlide showResult={showResults} />,
+  [IQuizGameState.QUIZ_ENDED]: (
+    <PresentationEndSlide showRanking={showRanking} gameMembersSize={gameMembersSize} game={game} />
+  ),
 });

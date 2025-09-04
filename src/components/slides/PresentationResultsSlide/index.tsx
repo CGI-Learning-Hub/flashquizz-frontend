@@ -1,6 +1,6 @@
 import { Box, Button, Typography } from "@cgi-learning-hub/ui";
 import StarIcon from "@mui/icons-material/Star";
-import { FC, useMemo } from "react";
+import { FC } from "react";
 import { useTranslation } from "react-i18next";
 
 import { QuestionIcon } from "@/components/QuestionIcon";
@@ -27,6 +27,7 @@ export const PresentationResultsSlide: FC<IPresentationResultsSlideProps> = ({
   gameMembersSize = 0,
   maxQuestionSize = 0,
   currentQuestionNumber = 0,
+  allAnswersSize = 0,
   showRanking,
   showNextQuestion,
 }) => {
@@ -46,8 +47,6 @@ export const PresentationResultsSlide: FC<IPresentationResultsSlideProps> = ({
     graphDividerWidth,
     graphDividerMargin,
   } = useSlideSize();
-
-  const nbResponses = useMemo(() => allResults?.reduce((acc, cur) => acc + cur.count, 0), [allResults]);
 
   if (!question || !allResults) {
     return null;
@@ -110,11 +109,11 @@ export const PresentationResultsSlide: FC<IPresentationResultsSlideProps> = ({
         </Box>
 
         <Typography fontSize={textFontSize} bottom={slideMinPadding * 4} left="50%" sx={slideResponsesCountStyle}>
-          {t("flashquizz.game.nb.responses", { nbResponses: nbResponses })}
+          {t("flashquizz.game.nb.responses", { nbResponses: allAnswersSize })}
         </Typography>
       </Box>
       <ScaledButtonContainer scale={scale}>
-        {quizz?.displayRanking === RANK.EVERYTIME ? (
+        {quizz?.displayRanking === RANK.EVERYTIME && currentQuestionNumber !== maxQuestionSize ? (
           <Button variant="contained" color="primary" startIcon={<StarIcon />} onClick={showRanking}>
             {t("flashquizz.game.classement")}
           </Button>

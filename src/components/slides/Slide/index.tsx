@@ -136,7 +136,7 @@ export const Slide: FC<SlideProps> = ({
                 zIndex={10}
                 sx={{ transform: `scale(${Math.min(scale, 1.2)})` }}>
                 {showTimer ? (
-                  question.time ? (
+                  question.time !== -1 ? (
                     <CircleTimer
                       size={timerSlideSize}
                       strokeWidth={timerSlideStrokeWidth}

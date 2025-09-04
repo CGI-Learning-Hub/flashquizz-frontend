@@ -71,7 +71,7 @@ export const AnswersDisplay: FC<IAnswersDisplayProps> = ({ question, logout }) =
       <Box sx={containerAnswerDisplayStyle}>
         <Box display="flex" justifyContent="space-between" alignItems="center">
           <Typography sx={titleQuestionAnswerStyle}>{question.questionText}</Typography>
-          {!isMobile && (
+          {!isMobile && question.time !== -1 && (
             <Box display="flex" alignItems="center" gap="1rem">
               <Typography whiteSpace="nowrap" ml=".5rem" fontSize="clamp(.7rem, 1.1vw, 2rem)" color="text.secondary">
                 {t("flashquizz.game.players.answer.timer")}

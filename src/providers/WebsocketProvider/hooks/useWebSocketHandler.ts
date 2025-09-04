@@ -105,9 +105,7 @@ export function useWebSocketHandler(lastMessage: MessageEvent<string> | null) {
           }
           case IWebsocketResponseType.ALL_ANSWERS: {
             const allAnswersMessage = message as IWebsocketAllAnswerResponse;
-            if (allAnswersMessage.payload.allAnswersSize > 0) {
-              setAllAnswersSize(allAnswersMessage.payload.allAnswersSize);
-            }
+            setAllAnswersSize(allAnswersMessage.payload.allAnswersSize);
             break;
           }
           case IWebsocketResponseType.ALL_PLAYERS: {

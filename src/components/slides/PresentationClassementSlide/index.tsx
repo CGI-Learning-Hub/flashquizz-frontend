@@ -13,6 +13,7 @@ import { IPresentationClassementSlideProps } from "./types";
 
 export const PresentationClassementSlide: FC<IPresentationClassementSlideProps> = ({
   quizz,
+  game,
   currentQuestionNumber = 0,
   maxQuestionSize = 0,
   gameMembersSize = 0,
@@ -48,7 +49,8 @@ export const PresentationClassementSlide: FC<IPresentationClassementSlideProps> 
       header={true}
       middleText={t("flashquizz.slide.presentation.classement.title")}
       middleTextFontSize={middleTextFontSize}
-      gameMembersSize={gameMembersSize}>
+      gameMembersSize={gameMembersSize}
+      quizzTitle={game?.quizz.title}>
       <Typography
         fontSize={textFontSize * 0.8}
         position="absolute"
