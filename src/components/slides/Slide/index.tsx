@@ -138,6 +138,7 @@ export const Slide: FC<SlideProps> = ({
                 {showTimer ? (
                   question.time !== -1 ? (
                     <CircleTimer
+                      questionId={question.id}
                       size={timerSlideSize}
                       strokeWidth={timerSlideStrokeWidth}
                       fontSize={timerSlideFontSize}

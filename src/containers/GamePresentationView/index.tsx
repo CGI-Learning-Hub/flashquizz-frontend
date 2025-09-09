@@ -1,13 +1,11 @@
 import { Box } from "@cgi-learning-hub/ui";
 import LogoutIcon from "@mui/icons-material/Logout";
 import { AnimatePresence, motion } from "framer-motion";
-import { useRouter } from "next/navigation";
 import { FC, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { GamePresentationHeader } from "@/components/headers/GamePresentationHeader";
 import { StopPresentationModal } from "@/components/modals/StopPresentationModal";
-import { IQuizGameState } from "@/core/enum/gameState";
 import { useEnvironment } from "@/providers/EnvironmentProvider";
 import { useGameProvider } from "@/providers/GameProvider";
 import { SlideSizeProvider } from "@/providers/SlideSizeProvider";
@@ -17,6 +15,7 @@ import { showNextQuestionMessage } from "@/utils/websocketMessages/showNextQuest
 import { showRankingMessage } from "@/utils/websocketMessages/showRankingMessage";
 import { showResultsMessage } from "@/utils/websocketMessages/showResultsMessage";
 import { startQuizzMessage } from "@/utils/websocketMessages/startQuizzMessage";
+import { stopGameMessage } from "@/utils/websocketMessages/stopGameMessage";
 
 export const GamePresentationView: FC = () => {
   const { t } = useTranslation();
@@ -25,7 +24,6 @@ export const GamePresentationView: FC = () => {
     game,
     gameMembersSize,
     currentStep,
-    setCurrentStep,
     allAnswersSize,
     allPlayersSize,
     allResults,
@@ -33,7 +31,6 @@ export const GamePresentationView: FC = () => {
     rankingList,
   } = useGameProvider();
   const environment = useEnvironment();
-  const route = useRouter();
   const { sendMessage } = useWebSocket();
   const slideRef = useRef<HTMLDivElement>(null);
   const [slideWidth, setSlideWidth] = useState<number>(0);
@@ -53,6 +50,10 @@ export const GamePresentationView: FC = () => {
 
   const showNextQuestion = () => {
     sendMessage(showNextQuestionMessage);
+  };
+
+  const handleLeaveGame = () => {
+    sendMessage(stopGameMessage);
   };
 
   const slideMap = createPresentationSlideMap({
@@ -87,11 +88,6 @@ export const GamePresentationView: FC = () => {
       resizeObserver.disconnect();
     };
   }, []);
-
-  const handleLeaveGame = () => {
-    setCurrentStep(IQuizGameState.WAITING);
-    route.push("/");
-  };
 
   return (
     <Box height="100%" display="flex" flexDirection="column" alignItems="center">

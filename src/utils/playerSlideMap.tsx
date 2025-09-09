@@ -62,4 +62,5 @@ export const createPlayerSlideMap = ({
       </Box>
     </HeaderPlayer>
   ),
+  [IQuizGameState.STOPPED]: <Box></Box>,
 });

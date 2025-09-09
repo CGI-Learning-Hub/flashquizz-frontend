@@ -1,5 +1,5 @@
 /* eslint-disable max-depth */
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { useEffect } from "react";
 
 import { IQuizGameState } from "@/core/enum/gameState";
@@ -36,6 +36,7 @@ export function useWebSocketHandler(lastMessage: MessageEvent<string> | null) {
     setRankingList,
   } = useGameProvider();
   const params = useParams();
+  const router = useRouter();
 
   useEffect(() => {
     try {
@@ -71,6 +72,8 @@ export function useWebSocketHandler(lastMessage: MessageEvent<string> | null) {
             setCurrentStep(statusMessage.payload.status);
             if (statusMessage.payload.status === IQuizGameState.BEFORE_QUESTION) {
               setValidatedAnswers([]);
+            } else if (statusMessage.payload.status === IQuizGameState.STOPPED) {
+              router.push(isAuthor ? "/quiz" : "/");
             }
             break;
           }

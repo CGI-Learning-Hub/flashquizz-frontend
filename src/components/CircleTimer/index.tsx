@@ -8,6 +8,7 @@ import { Time } from "./style";
 import { ICircleTimerProps } from "./types";
 
 export const CircleTimer: FC<ICircleTimerProps> = ({
+  questionId,
   defaultDuration,
   size,
   strokeWidth,
@@ -21,19 +22,23 @@ export const CircleTimer: FC<ICircleTimerProps> = ({
   const theme = useTheme();
   const { timeLeft } = useGameProvider();
 
-  const initial =
-    typeof overrideRemaining === "number"
-      ? overrideRemaining
-      : typeof timeLeft === "number"
-        ? timeLeft
-        : defaultDuration;
+  const shouldUseOverride = typeof overrideRemaining === "number";
+  const shouldUseProvider = typeof timeLeft === "number" && timeLeft > 0;
+
+  const initial = shouldUseOverride
+    ? overrideRemaining
+    : shouldUseProvider
+      ? Math.min(timeLeft, defaultDuration)
+      : undefined;
+
+  const resetKey = `${questionId}-${defaultDuration}`;
 
   return (
     <CountdownCircleTimer
-      key={initial}
-      isPlaying={true}
+      key={resetKey}
+      isPlaying
       duration={defaultDuration}
-      initialRemainingTime={initial}
+      {...(initial !== undefined ? { initialRemainingTime: initial } : {})}
       colors={color ?? (theme.palette.primary.main as ColorFormat)}
       size={size}
       strokeWidth={strokeWidth}

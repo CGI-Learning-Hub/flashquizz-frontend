@@ -1,6 +1,7 @@
 import { ColorFormat } from "react-countdown-circle-timer";
 
 export type ICircleTimerProps = {
+  questionId?: number;
   defaultDuration: number;
   size: number;
   strokeWidth: number;

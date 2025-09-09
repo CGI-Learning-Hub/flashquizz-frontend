@@ -27,8 +27,8 @@ export interface IGameProviderContext {
   setMyUser: (myUser: IUserGame | null) => void;
   gameMembersSize: number;
   setGameMembersSize: (gameMembersSize: number) => void;
-  timeLeft: number;
-  setTimeLeft: (time: number) => void;
+  timeLeft: number | null;
+  setTimeLeft: (time: number | null) => void;
   validatedAnswers: number[];
   setValidatedAnswers: (choices: number[]) => void;
   choicesResults: IChoice[] | null;

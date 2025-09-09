@@ -22,7 +22,7 @@ import {
 } from "./style";
 import { IHeaderPlayerProps } from "./types";
 
-export const HeaderPlayer: FC<IHeaderPlayerProps> = ({ handleLogout, children, isMobile, timer }) => {
+export const HeaderPlayer: FC<IHeaderPlayerProps> = ({ questionId, handleLogout, children, isMobile, timer }) => {
   const { t } = useTranslation();
   const { myUser, game } = useGameProvider();
   const theme = useTheme();
@@ -51,6 +51,7 @@ export const HeaderPlayer: FC<IHeaderPlayerProps> = ({ handleLogout, children, i
             !!timer &&
             isMobile && (
               <CircleTimer
+                questionId={questionId}
                 size={50}
                 strokeWidth={4}
                 fontSize={18}

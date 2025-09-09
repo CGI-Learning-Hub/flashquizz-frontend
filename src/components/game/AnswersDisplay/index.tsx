@@ -43,7 +43,9 @@ export const AnswersDisplay: FC<IAnswersDisplayProps> = ({ question, logout }) =
 
   const displayChoices = useMemo(() => (hasResults ? choicesResults : choices), [hasResults, choicesResults, choices]);
 
-  const displayTimerFinished = hasResults ? timeLeft === 0 : false;
+  const displayTimerFinished = timeLeft === 0; // hasResults ? timeLeft === 0 : false;
+
+  const timerOverride: number | undefined = hasResults ? 0 : undefined;
 
   const handleValidate = (choicesToSends: IChoice[] = selectedChoices) => {
     sendMessage(JSON.stringify(submitChoiceMessage(choicesToSends.map(c => c.id))));
@@ -67,7 +69,7 @@ export const AnswersDisplay: FC<IAnswersDisplayProps> = ({ question, logout }) =
   if (!question) return null;
 
   return (
-    <HeaderPlayer handleLogout={logout} isMobile={isMobile} timer={question.time}>
+    <HeaderPlayer questionId={question.id} handleLogout={logout} isMobile={isMobile} timer={question.time}>
       <Box sx={containerAnswerDisplayStyle}>
         <Box display="flex" justifyContent="space-between" alignItems="center">
           <Typography sx={titleQuestionAnswerStyle}>{question.questionText}</Typography>
@@ -77,12 +79,14 @@ export const AnswersDisplay: FC<IAnswersDisplayProps> = ({ question, logout }) =
                 {t("flashquizz.game.players.answer.timer")}
               </Typography>
               <CircleTimer
+                questionId={question.id}
                 size={70}
                 strokeWidth={4}
                 fontSize={18}
                 defaultDuration={question.time}
                 color={theme.palette.primary.main as ColorFormat}
                 finishedText={t("flashquizz.game.players.answer.countdown.finished")}
+                remainingTime={timerOverride}
               />
             </Box>
           )}

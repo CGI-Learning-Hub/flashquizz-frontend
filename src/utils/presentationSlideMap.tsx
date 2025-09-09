@@ -140,4 +140,5 @@ export const createPresentationSlideMap = ({
   [IQuizGameState.QUIZ_ENDED]: (
     <PresentationEndSlide showRanking={showRanking} gameMembersSize={gameMembersSize} game={game} />
   ),
+  [IQuizGameState.STOPPED]: <Box></Box>,
 });

@@ -17,4 +17,5 @@ export enum IWebsocketResponseType {
   START_RESULTS = "START_RESULTS",
   START_RANKING = "START_RANKING",
   NEXT_QUESTION = "NEXT_QUESTION",
+  STOP = "STOP",
 }

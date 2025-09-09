@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 
 export interface IHeaderPlayerProps {
+  questionId?: number;
   handleLogout: () => void;
   children: ReactNode;
   isMobile?: boolean;
