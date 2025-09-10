@@ -6,16 +6,16 @@ import { FC, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { GameLogoutModal } from "@/components/modals/GameLogoutModal";
-import { IQuizGameState } from "@/core/enum/gameState";
 import { useGameProvider } from "@/providers/GameProvider";
 import { useWebSocket } from "@/providers/WebsocketProvider";
 import { IWebsocketResponseType } from "@/types/websocket/IWebsocketResponseType";
 import { IWebsocketJoinOnlyPayload, IWebsocketJoinPayload } from "@/types/websocket/responses/IWebsocketResponse";
 import { createPlayerSlideMap } from "@/utils/playerSlideMap";
+import { leaveGameMessage } from "@/utils/websocketMessages/leaveGameMessage";
 
 export const GamePlayerView: FC = () => {
   const isMobile = useMediaQuery("(max-width: 500px)");
-  const { currentQuestion, currentStep, setCurrentStep } = useGameProvider();
+  const { currentQuestion, currentStep } = useGameProvider();
   const { sendMessage } = useWebSocket();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const { t } = useTranslation();
@@ -27,14 +27,13 @@ export const GamePlayerView: FC = () => {
   };
 
   const handleLogout = () => {
-    setCurrentStep(IQuizGameState.PLAYER_ACCESS);
-    setIsModalOpen(false);
+    sendMessage(leaveGameMessage);
   };
 
   const handleAccess = (pseudo: string, color: HexaColor) => {
-    const user = localStorage.getItem("user");
+    const user = localStorage.getItem(`user:${params.code}`);
     const parsedUser = user ? (JSON.parse(user) as IWebsocketJoinOnlyPayload) : null;
-    const id = parsedUser?.code === params.code ? parsedUser.id : null;
+    const id = parsedUser?.id ?? null;
     const externalId = session ? session.user.id : null;
 
     const joinMessage: IWebsocketJoinPayload = {

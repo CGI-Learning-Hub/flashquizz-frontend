@@ -58,7 +58,7 @@ export function useWebSocketHandler(lastMessage: MessageEvent<string> | null) {
               isAuthor: isAuthor,
               ...(joinMessage.payload.color ? { color: joinMessage.payload.color } : {}),
             });
-            localStorage.setItem("user", JSON.stringify({ ...joinMessage.payload, code: params.code }));
+            localStorage.setItem(`user:${params.code}`, JSON.stringify(joinMessage.payload));
             setCurrentStep(IQuizGameState.WAITING);
             break;
           }
@@ -131,6 +131,11 @@ export function useWebSocketHandler(lastMessage: MessageEvent<string> | null) {
           case IWebsocketResponseType.ALL_RANKS: {
             const rankingMessage = message as IWebsocketRankingResponse;
             setRankingList(rankingMessage.payload);
+            break;
+          }
+          case IWebsocketResponseType.LEAVE: {
+            localStorage.removeItem(`user:${params.code}`);
+            router.replace("/");
             break;
           }
         }

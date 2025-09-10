@@ -8,6 +8,7 @@ import { PlayerPseudo } from "@/components/game/PlayerPseudo";
 import { SingleQuestionDisplay } from "@/components/game/SingleQuestionDisplay";
 import { HeaderPlayer } from "@/components/headers/HeaderPlayer";
 import { IQuizGameState } from "@/core/enum/gameState";
+import { QuestionType } from "@/core/enum/questionType";
 import { IQuestion } from "@/types/model/IQuestion.model";
 
 interface ISlideMapProps {
@@ -44,8 +45,24 @@ export const createPlayerSlideMap = ({
   ),
   [IQuizGameState.COUNTDOWN]: <CountdownPlayer isMobile={isMobile} />,
   [IQuizGameState.QUESTION_DISPLAY]: <SingleQuestionDisplay handleLogout={handleLogoutModal} isMobile={isMobile} />,
-  [IQuizGameState.ANSWER_SELECTION]: <AnswersDisplay question={currentQuestion} logout={handleLogoutModal} />,
-  [IQuizGameState.DISPLAY_RESULTS]: <AnswersDisplay question={currentQuestion} logout={handleLogoutModal} />,
+  [IQuizGameState.ANSWER_SELECTION]:
+    currentQuestion?.type === QuestionType.PRESENTATION ? (
+      <BeforeEachQuestion
+        handleLogout={handleLogoutModal}
+        i18nKeyText="flashquizz.game.players.first.message.to.wait.next.question"
+      />
+    ) : (
+      <AnswersDisplay question={currentQuestion} logout={handleLogoutModal} />
+    ),
+  [IQuizGameState.DISPLAY_RESULTS]:
+    currentQuestion?.type === QuestionType.PRESENTATION ? (
+      <BeforeEachQuestion
+        handleLogout={handleLogoutModal}
+        i18nKeyText="flashquizz.game.players.first.message.to.wait.next.question"
+      />
+    ) : (
+      <AnswersDisplay question={currentQuestion} logout={handleLogoutModal} />
+    ),
   [IQuizGameState.DISPLAY_RANKING]: (
     <BeforeEachQuestion
       handleLogout={handleLogoutModal}

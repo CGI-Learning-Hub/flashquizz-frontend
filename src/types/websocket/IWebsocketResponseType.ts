@@ -1,5 +1,6 @@
 export enum IWebsocketResponseType {
   JOIN = "JOIN",
+  LEAVE = "LEAVE",
   START_QUIZ = "START_QUIZ",
   MEMBERS_SIZE = "MEMBERS_SIZE",
   CURRENT_QUESTION = "CURRENT_QUESTION",

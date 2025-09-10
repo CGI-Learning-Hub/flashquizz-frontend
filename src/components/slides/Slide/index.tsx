@@ -16,6 +16,7 @@ import {
   HeaderWrapper,
   PaperStyled,
   QuestionIconContainer,
+  ScaledButtonContainer,
   fileStyle,
   slideContentBoxStyle,
   slideHeaderTitleStyle,
@@ -24,11 +25,13 @@ import {
 import { SlideProps } from "./types";
 
 export const Slide: FC<SlideProps> = ({
+  code,
   question,
   currentQuestionInputs,
   showTimer = false,
   isPreview = false,
   showResults = () => {},
+  showNextQuestion = () => {},
   allAnswersSize = 0,
   allPlayersSize = 0,
   maxQuestionSize = 0,
@@ -111,7 +114,7 @@ export const Slide: FC<SlideProps> = ({
             )}
           </Box>
         </Box>
-        {!isPresentationQuestion && (
+        {!isPresentationQuestion ? (
           <>
             <Box
               position="absolute"
@@ -161,12 +164,18 @@ export const Slide: FC<SlideProps> = ({
                   )
                 ) : null}
                 <Typography component="span" color="common.white" whiteSpace="nowrap">
-                  {t("flashquizz.slide.presentation.code", { code: "123456" })}
+                  {t("flashquizz.slide.presentation.code", { code: code ?? "123456" })}
                 </Typography>
               </Box>
             )}
             <BackgroundSlide width="20%" />
           </>
+        ) : (
+          <ScaledButtonContainer padding={slideMaxPadding} scale={scale}>
+            <Button variant="contained" color="primary" onClick={showNextQuestion}>
+              {t("flashquizz.game.next")}
+            </Button>
+          </ScaledButtonContainer>
         )}
       </PaperStyled>
     </Box>

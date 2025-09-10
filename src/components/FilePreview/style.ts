@@ -7,7 +7,7 @@ export const FilePreviewContainer = styled(Box, {
 })<StyledMediaFileProps>(({ isAudio }) => ({
   display: "flex",
   height: isAudio ? "auto" : "100%",
-  width: isAudio ? "60%" : "auto",
+  width: "60%",
   position: "relative",
   justifyContent: "center",
   alignItems: "center",

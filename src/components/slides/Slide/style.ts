@@ -78,3 +78,16 @@ export const slideHeaderTitleStyle: SxProps = {
   display: "block",
   maxHeight: "100%",
 };
+
+export const ScaledButtonContainer = styled(Box, {
+  shouldForwardProp: prop => prop !== "scale",
+})<{ scale: number; padding: number }>(({ scale, padding }) => ({
+  position: "absolute",
+  padding: 0,
+  bottom: padding,
+  right: padding,
+  margin: "2px",
+  width: "fit-content",
+  transform: `scale(${Math.min(scale, 2)})`,
+  transformOrigin: "bottom right",
+}));

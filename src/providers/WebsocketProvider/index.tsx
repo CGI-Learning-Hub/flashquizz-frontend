@@ -34,6 +34,7 @@ export const WebSocketProvider = ({ code, children }: IWebSocketProviderProps) =
       },
       reconnectInterval: 3000,
       reconnectAttempts: 10,
+      share: true,
       shouldReconnect: () => true,
     },
   );

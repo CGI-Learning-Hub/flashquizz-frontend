@@ -2,6 +2,7 @@ import { IQuestionInputs } from "@/providers/CurrentSlideProvider/types";
 import { IQuestion } from "@/types/model/IQuestion.model";
 
 export type SlideProps = {
+  code?: string;
   question: IQuestion | null;
   isPreview?: boolean;
   currentQuestionInputs?: IQuestionInputs | null;
@@ -11,6 +12,7 @@ export type SlideProps = {
   allPlayersSize?: number;
   maxQuestionSize?: number;
   currentQuestionNumber?: number;
+  showNextQuestion?: () => void;
 };
 
 export type IPaperStyledProps = {

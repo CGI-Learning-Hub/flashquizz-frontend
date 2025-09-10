@@ -14,7 +14,6 @@ export interface IWebsocketJoinOnlyPayload {
   color?: string;
   externalId?: string;
   id?: string;
-  code: string;
 }
 
 export interface IWebsocketJoinResponse extends IWebsocketPayload {

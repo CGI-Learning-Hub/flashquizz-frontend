@@ -68,6 +68,7 @@ export const DisplaySelectedChoices: FC<IDisplaySelectedChoices> = ({
                     {questionType === QuestionType.MULTIPLE &&
                       isTimerFinished &&
                       !currentQuestion?.poll &&
+                      typeof choice.isCorrect === "boolean" &&
                       (choice.isCorrect ? (
                         <CheckCircleOutlineIcon sx={{ marginLeft: "1rem" }} color="success" />
                       ) : (
@@ -79,7 +80,8 @@ export const DisplaySelectedChoices: FC<IDisplaySelectedChoices> = ({
                 {questionType !== QuestionType.MULTIPLE &&
                   isTimerFinished &&
                   !currentQuestion?.poll &&
-                  selectedChoiceObjects[0] && (
+                  selectedChoiceObjects[0] &&
+                  typeof selectedChoiceObjects[0].isCorrect === "boolean" && (
                     <>
                       {selectedChoiceObjects[0].isCorrect ? (
                         <>

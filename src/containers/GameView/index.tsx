@@ -52,9 +52,9 @@ export const GameView: FC = () => {
       return;
     }
 
-    const user = localStorage.getItem("user");
+    const user = localStorage.getItem(`user:${params.code}`);
     const parsedUser = user ? (JSON.parse(user) as IWebsocketJoinOnlyPayload) : null;
-    const hasValidLocalStorage = parsedUser?.code === params.code && parsedUser.id;
+    const hasValidLocalStorage = !!parsedUser?.id;
 
     if (session && isAuthor) {
       sendJoinMessage(session.user.name || ANONYMOUS, undefined, session.user.id);
