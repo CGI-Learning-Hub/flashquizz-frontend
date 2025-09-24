@@ -12,7 +12,7 @@ export interface IQuizz {
   creationDate: Date;
   modificationDate: Date;
   authorId: string;
-  deleted: boolean;
+  trash: boolean;
   image: string;
   questions: IQuestion[];
   gameActive?: string;

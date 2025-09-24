@@ -10,16 +10,16 @@ import { emptySplitApi } from "./emptySplitApi.service";
 export const quizzApi = emptySplitApi.injectEndpoints({
   endpoints: builder => ({
     getQuizz: builder.query<IAllQuizzResponse[], IGetIQuizzPayload>({
-      query: ({ search, page, limit, deleted }: IGetIQuizzPayload) => {
+      query: ({ search, page, limit, trash }: IGetIQuizzPayload) => {
         const params = new URLSearchParams();
         if (search?.trim()) params.append("search", search.trim());
         if (page) params.append("page", page);
         if (limit) params.append("limit", limit);
-        if (typeof deleted === "boolean") params.append("deleted", deleted.toString());
+        if (typeof trash === "boolean") params.append("trash", trash.toString());
         return `/quizz?${params.toString()}`;
       },
       serializeQueryArgs: ({ queryArgs }) => {
-        const tabKey = queryArgs.deleted ? "trash" : "active";
+        const tabKey = queryArgs.trash ? "trash" : "active";
         return `quizz-${tabKey}-${queryArgs.search ?? ""}`;
       },
       merge: (currentCaches, newItems, { arg }) => {
@@ -38,7 +38,7 @@ export const quizzApi = emptySplitApi.injectEndpoints({
         return uniqueItems;
       },
       providesTags: (results, error, arg) => [
-        { type: Tags.QUIZZ, id: `LIST_${arg.search}_${arg.deleted}` },
+        { type: Tags.QUIZZ, id: `LIST_${arg.search}_${arg.trash}` },
         ...(results?.map(quizz => ({
           type: Tags.QUIZZ as const,
           id: quizz.id,

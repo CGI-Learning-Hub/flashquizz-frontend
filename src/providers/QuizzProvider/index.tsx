@@ -28,7 +28,7 @@ export const QuizzProvider: FC<IQuizzProviderProps> = ({ children }) => {
     search,
     page: page.toString(),
     limit: NUMBER_MORE_USERS.toString(),
-    deleted: selectedTab.name === "flashquizz.home.tabs.bin",
+    trash: selectedTab.name === "flashquizz.home.tabs.bin",
   };
 
   const {
