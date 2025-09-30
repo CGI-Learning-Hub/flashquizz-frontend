@@ -82,12 +82,14 @@ export const CreateQuizzModal: FC<ICreateQuizzModalProps> = ({ open, onClose }) 
 
   const handleFile = (fileEmit: File | null) => {
     setFile(fileEmit);
-    setImage(null);
   };
+
   const handleError = (fileRejections: FileRejection[]) => {
-    if (fileRejections.length > 0)
+    if (fileRejections.length > 0) {
       toast.error(t("flashquizz.notification.upload.large.image.error", { maxSizeFile: dislayMaxSizeFile }));
+    }
   };
+
   const onSubmit = async () => {
     if (!file && !image) {
       return;

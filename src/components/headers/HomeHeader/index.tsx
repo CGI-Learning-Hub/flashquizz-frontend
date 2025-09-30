@@ -33,7 +33,7 @@ export const HomeHeader: FC<IHomeHeaderProps> = ({
         <FlashQuizzLogo width="3rem" height="3rem" onClick={onHandleClick} />
         {!isSmallestScreen && <>{separatorIcon}</>}
         <Title sx={{ flex: 1 }}>
-          <NavLink href="/" onClick={onHandleClick}>
+          <NavLink href="/quiz" onClick={onHandleClick}>
             {title}
           </NavLink>
         </Title>
