@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 
 import { GamePresentationHeader } from "@/components/headers/GamePresentationHeader";
 import { StopPresentationModal } from "@/components/modals/StopPresentationModal";
+import { IQuizGameState } from "@/core/enum/gameState";
 import { useEnvironment } from "@/providers/EnvironmentProvider";
 import { useGameProvider } from "@/providers/GameProvider";
 import { SlideSizeProvider } from "@/providers/SlideSizeProvider";
@@ -16,6 +17,8 @@ import { showRankingMessage } from "@/utils/websocketMessages/showRankingMessage
 import { showResultsMessage } from "@/utils/websocketMessages/showResultsMessage";
 import { startQuizzMessage } from "@/utils/websocketMessages/startQuizzMessage";
 import { stopGameMessage } from "@/utils/websocketMessages/stopGameMessage";
+
+import { handleBeforeUnload } from "./utils";
 
 export const GamePresentationView: FC = () => {
   const { t } = useTranslation();
@@ -72,6 +75,22 @@ export const GamePresentationView: FC = () => {
     rankingList,
     t,
   });
+
+  const handleUnload = () => {
+    sendMessage(stopGameMessage);
+  };
+  
+  useEffect(() => {
+    if (currentStep !== IQuizGameState.QUIZ_ENDED) return;
+
+    window.addEventListener("beforeunload", handleBeforeUnload);
+    window.addEventListener("unload", handleUnload);
+
+    return () => {
+      window.removeEventListener("beforeunload", handleBeforeUnload);
+      window.removeEventListener("unload", handleUnload);
+    };
+  }, [sendMessage, currentStep]);
 
   useEffect(() => {
     const resizeObserver = new ResizeObserver(() => {

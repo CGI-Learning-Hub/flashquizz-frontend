@@ -1,6 +1,6 @@
 import { HexaColor, useMediaQuery } from "@cgi-learning-hub/ui";
 import { AnimatePresence, motion } from "framer-motion";
-import { useSession } from "next-auth/react";
+import { signOut, useSession } from "next-auth/react";
 import { useParams } from "next/navigation";
 import { FC, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -28,6 +28,7 @@ export const GamePlayerView: FC = () => {
 
   const handleLogout = () => {
     sendMessage(leaveGameMessage);
+    void signOut({ callbackUrl: "/" });
   };
 
   const handleAccess = (pseudo: string, color: HexaColor) => {
@@ -58,6 +59,10 @@ export const GamePlayerView: FC = () => {
     t,
   });
 
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+  };
+
   return (
     <>
       <AnimatePresence mode="wait">
@@ -76,13 +81,7 @@ export const GamePlayerView: FC = () => {
           {slideMap[currentStep]}
         </motion.div>
       </AnimatePresence>
-      <GameLogoutModal
-        open={isModalOpen}
-        onClose={() => {
-          setIsModalOpen(false);
-        }}
-        handleLogout={handleLogout}
-      />
+      <GameLogoutModal open={isModalOpen} onClose={handleCloseModal} handleLogout={handleLogout} />
     </>
   );
 };
