@@ -22,10 +22,19 @@ import {
 } from "./style";
 import { IHeaderPlayerProps } from "./types";
 
-export const HeaderPlayer: FC<IHeaderPlayerProps> = ({ questionId, handleLogout, children, isMobile, timer }) => {
+export const HeaderPlayer: FC<IHeaderPlayerProps> = ({
+  questionId,
+  handleLogout,
+  children,
+  isMobile,
+  timer,
+  timerOverride,
+}) => {
   const { t } = useTranslation();
   const { myUser, game } = useGameProvider();
   const theme = useTheme();
+  console.log({ timer, isMobile, rentre: !!timer && isMobile });
+
   return (
     <Box display="flex" flexDirection="column" height="100%" padding="2.5%">
       <Box sx={firstBoxTitleAndLogout}>
@@ -57,6 +66,8 @@ export const HeaderPlayer: FC<IHeaderPlayerProps> = ({ questionId, handleLogout,
                 fontSize={18}
                 defaultDuration={timer}
                 color={theme.palette.primary.main as ColorFormat}
+                finishedText={t("flashquizz.game.players.answer.countdown.finished")}
+                remainingTime={timerOverride}
               />
             )
           )}

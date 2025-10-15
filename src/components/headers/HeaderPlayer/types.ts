@@ -6,4 +6,5 @@ export interface IHeaderPlayerProps {
   children: ReactNode;
   isMobile?: boolean;
   timer?: number;
+  timerOverride?: number | undefined;
 }

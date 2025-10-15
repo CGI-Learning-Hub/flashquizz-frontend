@@ -10,5 +10,6 @@ export const containerAnswerDisplayStyle: SxProps = {
 export const titleQuestionAnswerStyle: SxProps = {
   fontSize: "clamp(1rem, 2vw, 3rem)",
   fontWeight: "400",
+  wordBreak: "keep-all",
   "@media(max-width: 576px)": { fontWeight: "600" },
 };

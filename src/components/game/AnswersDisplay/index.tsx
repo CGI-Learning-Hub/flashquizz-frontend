@@ -69,7 +69,12 @@ export const AnswersDisplay: FC<IAnswersDisplayProps> = ({ question, logout }) =
   if (!question) return null;
 
   return (
-    <HeaderPlayer questionId={question.id} handleLogout={logout} isMobile={isMobile} timer={question.time}>
+    <HeaderPlayer
+      questionId={question.id}
+      handleLogout={logout}
+      isMobile={isMobile}
+      timer={question.time}
+      timerOverride={timerOverride}>
       <Box sx={containerAnswerDisplayStyle}>
         <Box display="flex" justifyContent="space-between" alignItems="center">
           <Typography sx={titleQuestionAnswerStyle}>{question.questionText}</Typography>

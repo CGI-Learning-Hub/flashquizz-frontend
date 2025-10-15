@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 import { MediaType } from "@/core/enum/mediaType";
 import { fileUrl } from "@/core/utils";
 
-import { FilePreviewContainer, StyledAudio, StyledIconButton, nonAudioStyle } from "./style";
+import { FilePreviewContainer, StyledAudio, StyledIconButton, videoStyle } from "./style";
 import { IPreviewFileProps } from "./types";
 
 export const FilePreview: FC<IPreviewFileProps> = ({
@@ -21,7 +21,7 @@ export const FilePreview: FC<IPreviewFileProps> = ({
   const questionFileUrl = fileUrl(mediaFile);
 
   return (
-    <FilePreviewContainer isAudio={mediaType === MediaType.AUDIO}>
+    <FilePreviewContainer isAudio={mediaType === MediaType.AUDIO} isIntoPreview={!!isIntoSlidePreview}>
       {mediaType.startsWith(MediaType.IMAGE) ? (
         // <Box component="img" src={questionFileUrl} alt="Preview" sx={nonAudioStyle} position="relative" />
         <img
@@ -30,7 +30,7 @@ export const FilePreview: FC<IPreviewFileProps> = ({
           alt="Preview"
         />
       ) : mediaType.startsWith(MediaType.VIDEO) ? (
-        <Box component="video" controls={!!handleReset || !isIntoSlidePreview} sx={nonAudioStyle}>
+        <Box component="video" controls={!!handleReset || !isIntoSlidePreview} sx={videoStyle}>
           <source src={questionFileUrl} type={completeMediaType ?? "video/mp4"} />
           {t("flashquizz.slide.presentation.message.information.multimedia", { media: "video" })}
         </Box>

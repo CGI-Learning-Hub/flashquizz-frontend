@@ -52,6 +52,7 @@ export function useWebSocketHandler(lastMessage: MessageEvent<string> | null) {
         switch (message.type) {
           case IWebsocketResponseType.JOIN: {
             const joinMessage = message as IWebsocketJoinResponse;
+
             setMyUser({
               id: joinMessage.payload.id,
               username: joinMessage.payload.username,
@@ -59,7 +60,9 @@ export function useWebSocketHandler(lastMessage: MessageEvent<string> | null) {
               ...(joinMessage.payload.color ? { color: joinMessage.payload.color } : {}),
             });
             localStorage.setItem(`user:${params.code}`, JSON.stringify(joinMessage.payload));
-            setCurrentStep(IQuizGameState.WAITING);
+            if (!joinMessage.payload.externalId) {
+              setCurrentStep(IQuizGameState.WAITING);
+            }
             break;
           }
           case IWebsocketResponseType.MEMBERS_SIZE: {

@@ -79,7 +79,7 @@ export const GamePresentationView: FC = () => {
   const handleUnload = () => {
     sendMessage(stopGameMessage);
   };
-  
+
   useEffect(() => {
     if (currentStep !== IQuizGameState.QUIZ_ENDED) return;
 
@@ -136,7 +136,7 @@ export const GamePresentationView: FC = () => {
               transition={{
                 duration: 0.1,
               }}>
-              {slideMap[currentStep]}
+              {!!currentStep && slideMap[currentStep]}
             </motion.div>
           </AnimatePresence>
         </SlideSizeProvider>

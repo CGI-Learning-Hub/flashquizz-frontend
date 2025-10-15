@@ -28,6 +28,7 @@ export const GamePlayerView: FC = () => {
 
   const handleLogout = () => {
     sendMessage(leaveGameMessage);
+    localStorage.removeItem(`user:${params.code}`);
     void signOut({ callbackUrl: "/" });
   };
 
@@ -42,6 +43,7 @@ export const GamePlayerView: FC = () => {
       payload: {
         username: pseudo,
         color,
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-conversion
         ...(id && { id: id.toString() }),
         ...(externalId && { externalId }),
       },
@@ -78,7 +80,7 @@ export const GamePlayerView: FC = () => {
             width: "100vw",
             height: "100vh",
           }}>
-          {slideMap[currentStep]}
+          {!!currentStep && slideMap[currentStep]}
         </motion.div>
       </AnimatePresence>
       <GameLogoutModal open={isModalOpen} onClose={handleCloseModal} handleLogout={handleLogout} />

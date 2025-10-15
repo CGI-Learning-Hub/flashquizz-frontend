@@ -17,6 +17,7 @@ export const answerQuestionStyle: SxProps = {
 export const questionTextStyle: SxProps = {
   fontSize: "clamp(2rem, 2vw, 10rem)",
   textAlign: "center",
+  wordBreak: "keep-all",
 };
 
 export const filePreviewWrapperStyle: SxProps = {

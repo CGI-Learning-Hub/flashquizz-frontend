@@ -23,6 +23,7 @@ import {
   slideQuestionBoxStyle,
 } from "./style";
 import { SlideProps } from "./types";
+import { formatPunctuation } from "./utils";
 
 export const Slide: FC<SlideProps> = ({
   code,
@@ -63,7 +64,8 @@ export const Slide: FC<SlideProps> = ({
   const isPresentationQuestion = question.type === QuestionType.PRESENTATION;
 
   const title = isCurrentQuestion ? currentQuestionInputs.title : question.title;
-  const questionText = isCurrentQuestion ? currentQuestionInputs.questionText : question.questionText;
+  const rawQuestionText = isCurrentQuestion ? currentQuestionInputs.questionText : question.questionText;
+  const questionText = formatPunctuation(rawQuestionText);
 
   return (
     <Box width="100%" height="100%" position="absolute">
