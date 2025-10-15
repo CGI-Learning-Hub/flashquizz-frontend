@@ -34,9 +34,4 @@ export const BACKGROUND_COLORS: Record<Theme, BackgroundColor> = {
     main: "#3498DB",
     dark: "#3986B9",
   },
-  ent1D: {
-    light: "",
-    main: "",
-    dark: "",
-  },
 };
