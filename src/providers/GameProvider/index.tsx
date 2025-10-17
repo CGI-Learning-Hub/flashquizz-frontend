@@ -29,7 +29,7 @@ export const GameProvider: FC<IGameProviderProps> = ({ children }) => {
   const [isStarted, setIsStarted] = useState<boolean>(false);
   const [isAuthor, setIsAuthor] = useState<boolean>(false);
   const [currentQuestion, setCurrentQuestion] = useState<IQuestion | null>(null);
-  const [currentStep, setCurrentStep] = useState<IQuizGameState | null>(null);
+  const [currentStep, setCurrentStep] = useState<IQuizGameState>(IQuizGameState.PLAYER_ACCESS);
   const [timeLeft, setTimeLeft] = useState<number | null>(null);
   const [validatedAnswers, setValidatedAnswers] = useState<number[]>([]);
   const [choicesResults, setChoicesResults] = useState<IChoice[] | null>(null);

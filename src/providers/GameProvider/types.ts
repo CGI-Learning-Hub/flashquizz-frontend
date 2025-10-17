@@ -19,7 +19,7 @@ export interface IGameProviderContext {
   setIsStarted: (isStarted: boolean) => void;
   currentQuestion: IQuestion | null;
   setCurrentQuestion: (currentQuestion: IQuestion) => void;
-  currentStep: IQuizGameState | null;
+  currentStep: IQuizGameState;
   setCurrentStep: (currentStep: IQuizGameState) => void;
   game: IGame | null;
   setGame: (game: IGame | null) => void;
