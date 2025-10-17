@@ -1,11 +1,12 @@
 import { HexaColor, useMediaQuery } from "@cgi-learning-hub/ui";
 import { AnimatePresence, motion } from "framer-motion";
-import { signOut, useSession } from "next-auth/react";
+import { useSession } from "next-auth/react";
 import { useParams } from "next/navigation";
 import { FC, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { GameLogoutModal } from "@/components/modals/GameLogoutModal";
+import { useEnvironment } from "@/providers/EnvironmentProvider";
 import { useGameProvider } from "@/providers/GameProvider";
 import { useWebSocket } from "@/providers/WebsocketProvider";
 import { IWebsocketResponseType } from "@/types/websocket/IWebsocketResponseType";
@@ -21,7 +22,7 @@ export const GamePlayerView: FC = () => {
   const { t } = useTranslation();
   const { data: session } = useSession();
   const params = useParams();
-
+  const { logoutURL } = useEnvironment();
   const handleLogoutModal = () => {
     setIsModalOpen(true);
   };
@@ -29,7 +30,8 @@ export const GamePlayerView: FC = () => {
   const handleLogout = () => {
     sendMessage(leaveGameMessage);
     localStorage.removeItem(`user:${params.code}`);
-    void signOut();
+    const redirectUrl = encodeURIComponent(window.location.origin);
+    window.location.href = `${logoutURL}?post_logout_redirect_uri=${redirectUrl}`;
   };
 
   const handleAccess = (pseudo: string, color: HexaColor) => {
