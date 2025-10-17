@@ -100,6 +100,7 @@ export const AnswersDisplay: FC<IAnswersDisplayProps> = ({ question, logout }) =
 
       {validatedAnswers.length === 0 && currentStep === IQuizGameState.ANSWER_SELECTION ? (
         <AnswerSelector
+          isMobile={isMobile}
           key={question.id}
           choices={choices}
           questionType={questionType}

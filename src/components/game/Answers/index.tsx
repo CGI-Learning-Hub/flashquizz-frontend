@@ -1,4 +1,4 @@
-import { Box, Button, Typography, useTheme } from "@cgi-learning-hub/ui";
+import { Box, Typography, useTheme } from "@cgi-learning-hub/ui";
 import { Grid } from "@mui/material";
 import { FC } from "react";
 import { useTranslation } from "react-i18next";
@@ -8,7 +8,14 @@ import { IChoice } from "@/types/model/IChoice.model";
 
 import { getChoiceLetter } from "../utils";
 import { booleanColors, colorMap } from "./const";
-import { BoxColor, ChoicePaper, boxAnswerLabelStyle } from "./style";
+import {
+  BoxColor,
+  ChoicePaper,
+  StyledCheckbox,
+  ValidateButton,
+  ValidateButtonContainer,
+  boxAnswerLabelStyle,
+} from "./style";
 import { IAnswerSelectorProps } from "./types";
 
 export const AnswerSelector: FC<IAnswerSelectorProps> = ({
@@ -18,6 +25,7 @@ export const AnswerSelector: FC<IAnswerSelectorProps> = ({
   onChoiceClick,
   handleValidate,
   isValidated,
+  isMobile,
 }) => {
   const { t } = useTranslation();
   const theme = useTheme();
@@ -63,23 +71,34 @@ export const AnswerSelector: FC<IAnswerSelectorProps> = ({
                     {questionType === QuestionType.BOOLEAN ? choice.title.toUpperCase() : choice.title}
                   </Typography>
                 </Box>
+                {questionType === QuestionType.MULTIPLE && (
+                  <StyledCheckbox
+                    checked={isSelected}
+                    disabled={isValidated}
+                    color="primary"
+                    onClick={e => {
+                      e.stopPropagation();
+                    }}
+                  />
+                )}
               </ChoicePaper>
             </Grid>
           );
         })}
       </Grid>
       {questionType === QuestionType.MULTIPLE && (
-        <Box sx={{ display: "flex", justifyContent: "flex-end", mb: 2 }}>
-          <Button
+        <ValidateButtonContainer isMobile={isMobile}>
+          <ValidateButton
             color="primary"
             variant="contained"
+            isMobile={isMobile}
             onClick={() => {
               handleValidate();
             }}
             disabled={isValidated || selectedChoices.length === 0}>
             {t("flashquizz.validate")}
-          </Button>
-        </Box>
+          </ValidateButton>
+        </ValidateButtonContainer>
       )}
     </Box>
   );

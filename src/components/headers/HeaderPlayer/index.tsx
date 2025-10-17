@@ -33,7 +33,6 @@ export const HeaderPlayer: FC<IHeaderPlayerProps> = ({
   const { t } = useTranslation();
   const { myUser, game } = useGameProvider();
   const theme = useTheme();
-  console.log({ timer, isMobile, rentre: !!timer && isMobile });
 
   return (
     <Box display="flex" flexDirection="column" height="100%" padding="2.5%">
@@ -58,6 +57,7 @@ export const HeaderPlayer: FC<IHeaderPlayerProps> = ({
             </EllipsisWithTooltip>
           ) : (
             !!timer &&
+            timer !== -1 &&
             isMobile && (
               <CircleTimer
                 questionId={questionId}

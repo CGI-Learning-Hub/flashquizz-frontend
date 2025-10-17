@@ -3,6 +3,7 @@ import { IChoice } from "@/types/model/IChoice.model";
 
 export interface IAnswerSelectorProps {
   choices: IChoice[];
+  isMobile: boolean;
   questionType: QuestionType;
   selectedChoices: IChoice[];
   onChoiceClick: (id: number) => void;

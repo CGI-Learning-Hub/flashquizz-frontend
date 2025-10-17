@@ -29,7 +29,7 @@ export const GamePlayerView: FC = () => {
   const handleLogout = () => {
     sendMessage(leaveGameMessage);
     localStorage.removeItem(`user:${params.code}`);
-    void signOut({ callbackUrl: "/" });
+    void signOut();
   };
 
   const handleAccess = (pseudo: string, color: HexaColor) => {

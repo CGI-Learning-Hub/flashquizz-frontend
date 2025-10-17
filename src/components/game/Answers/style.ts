@@ -1,4 +1,4 @@
-import { Box, Paper, SxProps, styled } from "@cgi-learning-hub/ui";
+import { Box, Button, Checkbox, Paper, SxProps, styled } from "@cgi-learning-hub/ui";
 
 import { IChoicePaperProps } from "./types";
 
@@ -14,6 +14,7 @@ export const ChoicePaper = styled(Paper, {
   border: isSelected ? `2px solid ${letterColor}` : "none",
   opacity: isValidated && !isSelected ? 0.5 : 1,
   transition: "opacity 0.3s",
+  position: "relative",
   "&:hover": {
     boxShadow: isValidated ? "none" : "0 2px 8px rgba(0, 0, 0, 0.1)",
   },
@@ -46,3 +47,34 @@ export const boxAnswerLabelStyle: SxProps = {
   padding: "1rem",
   boxSizing: "border-box",
 };
+
+export const ValidateButtonContainer = styled(Box, {
+  shouldForwardProp: prop => prop !== "isMobile",
+})<{ isMobile?: boolean }>(({ isMobile }) => ({
+  ...(isMobile
+    ? {
+        position: "fixed",
+        bottom: "1rem",
+        right: "1rem",
+        zIndex: 1000,
+      }
+    : {
+        display: "flex",
+        justifyContent: "flex-end",
+        marginBottom: "1rem",
+      }),
+}));
+
+export const ValidateButton = styled(Button, {
+  shouldForwardProp: prop => prop !== "isMobile",
+})<{ isMobile?: boolean }>(({ isMobile }) => ({
+  ...(isMobile && {
+    minWidth: "7.5rem",
+    boxShadow: "0 0.25rem 0.5rem rgba(0, 0, 0, 0.15)",
+  }),
+}));
+
+export const StyledCheckbox = styled(Checkbox)({
+  marginRight: "1rem",
+  padding: "0.5rem",
+});
