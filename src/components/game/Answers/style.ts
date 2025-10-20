@@ -77,4 +77,7 @@ export const ValidateButton = styled(Button, {
 export const StyledCheckbox = styled(Checkbox)({
   marginRight: "1rem",
   padding: "0.5rem",
+  "& .MuiSvgIcon-root": {
+    fontSize: "2rem",
+  },
 });

@@ -15,6 +15,12 @@ export const Header: FC = () => {
   const { t } = useTranslation();
   const headerColor = getThemeColor(theme, environment.headerColor);
 
+  const handleLogout = async () => {
+    await signOut({ redirect: false });
+    const redirectUrl = encodeURIComponent(window.location.origin);
+    window.location.href = `${environment.logoutURL}?post_logout_redirect_uri=${redirectUrl}`;
+  };
+
   return (
     <HeaderWrapper headerColor={headerColor}>
       <Box sx={HeaderImgContainer}>
@@ -26,7 +32,7 @@ export const Header: FC = () => {
         <IconButton
           href={environment.logoutURL ?? ""}
           onClick={() => {
-            return void signOut();
+            return void handleLogout();
           }}
           sx={logoutButtonStyle}>
           <PowerSettingsNewRoundedIcon />

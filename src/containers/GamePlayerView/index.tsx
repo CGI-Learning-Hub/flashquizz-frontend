@@ -30,6 +30,10 @@ export const GamePlayerView: FC = () => {
   const handleLogout = () => {
     sendMessage(leaveGameMessage);
     localStorage.removeItem(`user:${params.code}`);
+    if (!session) {
+      window.location.href = "/";
+      return;
+    }
     const redirectUrl = encodeURIComponent(window.location.origin);
     window.location.href = `${logoutURL}?post_logout_redirect_uri=${redirectUrl}`;
   };
@@ -82,7 +86,7 @@ export const GamePlayerView: FC = () => {
             width: "100vw",
             height: "100vh",
           }}>
-          {!!currentStep && slideMap[currentStep]}
+          {slideMap[currentStep]}
         </motion.div>
       </AnimatePresence>
       <GameLogoutModal open={isModalOpen} onClose={handleCloseModal} handleLogout={handleLogout} />

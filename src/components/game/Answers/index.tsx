@@ -72,14 +72,22 @@ export const AnswerSelector: FC<IAnswerSelectorProps> = ({
                   </Typography>
                 </Box>
                 {questionType === QuestionType.MULTIPLE && (
-                  <StyledCheckbox
-                    checked={isSelected}
-                    disabled={isValidated}
-                    color="primary"
+                  <Box
+                    display="flex"
+                    alignItems="center"
                     onClick={e => {
                       e.stopPropagation();
-                    }}
-                  />
+                    }}>
+                    <StyledCheckbox
+                      checked={isSelected}
+                      disabled={isValidated}
+                      color="primary"
+                      onChange={e => {
+                        e.stopPropagation();
+                        onChoiceClick(choice.id);
+                      }}
+                    />
+                  </Box>
                 )}
               </ChoicePaper>
             </Grid>
