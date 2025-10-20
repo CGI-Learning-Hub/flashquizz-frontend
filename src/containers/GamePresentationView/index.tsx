@@ -136,7 +136,7 @@ export const GamePresentationView: FC = () => {
               transition={{
                 duration: 0.1,
               }}>
-              {!!currentStep && slideMap[currentStep]}
+              {slideMap[currentStep]}
             </motion.div>
           </AnimatePresence>
         </SlideSizeProvider>

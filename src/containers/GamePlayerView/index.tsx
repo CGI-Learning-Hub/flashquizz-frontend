@@ -16,13 +16,14 @@ import { leaveGameMessage } from "@/utils/websocketMessages/leaveGameMessage";
 
 export const GamePlayerView: FC = () => {
   const isMobile = useMediaQuery("(max-width: 500px)");
-  const { currentQuestion, currentStep } = useGameProvider();
+  const { currentQuestion, currentStep, maxQuestionSize } = useGameProvider();
   const { sendMessage } = useWebSocket();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const { t } = useTranslation();
   const { data: session } = useSession();
   const params = useParams();
   const { logoutURL } = useEnvironment();
+
   const handleLogoutModal = () => {
     setIsModalOpen(true);
   };
@@ -65,6 +66,8 @@ export const GamePlayerView: FC = () => {
     handleAccess,
     handleLogout,
     t,
+    currentQuestionNumber: currentQuestion?.orderNum,
+    maxQuestionSize,
   });
 
   const handleCloseModal = () => {
