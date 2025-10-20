@@ -52,6 +52,10 @@ export const PresentationResultsSlide: FC<IPresentationResultsSlideProps> = ({
     return null;
   }
 
+  const canShowRanking = question.scoreable && !question.poll;
+  const shouldShowRankingButton =
+    quizz?.displayRanking === RANK.EVERYTIME && currentQuestionNumber !== maxQuestionSize && canShowRanking;
+
   return (
     <PresentationSlide header={false}>
       <Box
@@ -113,7 +117,7 @@ export const PresentationResultsSlide: FC<IPresentationResultsSlideProps> = ({
         </Typography>
       </Box>
       <ScaledButtonContainer scale={scale}>
-        {quizz?.displayRanking === RANK.EVERYTIME && currentQuestionNumber !== maxQuestionSize ? (
+        {shouldShowRankingButton ? (
           <Button variant="contained" color="primary" startIcon={<StarIcon />} onClick={showRanking}>
             {t("flashquizz.game.classement")}
           </Button>
