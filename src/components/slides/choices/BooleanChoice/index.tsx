@@ -4,23 +4,39 @@ import { useTranslation } from "react-i18next";
 
 import { isEnterPressed } from "@/core/utils";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
+import { useSlidesProvider } from "@/providers/SlidesProvider";
+import { useUpdateAllChoicesMutation } from "@/services/api/choices";
 import { IChoice } from "@/types/model/IChoice.model";
 
 import { choiceWrapperSx, choicesTitleWrapperSx, correctAnswerTextSx, radioGroupSx } from "../style";
 
 export const BooleanChoice: FC = () => {
   const { t } = useTranslation();
-  const { currentQuestion, handleUpdateChoice } = useCurrentSlideProvider();
+  const { quizzId } = useSlidesProvider();
+  const { currentQuestion } = useCurrentSlideProvider();
+  const [updateAllChoices] = useUpdateAllChoicesMutation();
+
   if (!currentQuestion) {
     return null;
   }
 
   const handleCorrectAnswerChange = (newCorrectChoice: IChoice) => {
     if (newCorrectChoice.isCorrect) return;
-    currentQuestion.choices.forEach(choice => {
-      if (choice.isCorrect) handleUpdateChoice(choice.id, choice.title, false);
-    });
-    handleUpdateChoice(newCorrectChoice.id, newCorrectChoice.title, true);
+
+    const body = currentQuestion.choices.map(choice => ({
+      title: choice.title,
+      isCorrect: choice.id === newCorrectChoice.id,
+    }));
+
+    void updateAllChoices({
+      quizzId,
+      questionId: currentQuestion.id,
+      body,
+    })
+      .unwrap()
+      .catch((error: unknown) => {
+        console.error("Erreur lors de la mise à jour des choix", error);
+      });
   };
 
   return (

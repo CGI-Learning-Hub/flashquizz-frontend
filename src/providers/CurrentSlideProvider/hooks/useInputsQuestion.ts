@@ -26,9 +26,9 @@ import {
 } from "@/core/consts/initialQuestions";
 import { QuestionType } from "@/core/enum/questionType";
 import { useDefaultChoices } from "@/core/hooks/useDefaultChoices";
-import { useCreateChoiceMutation, useDeleteChoiceMutation, useUpdateChoiceMutation } from "@/services/api/choices";
-import { ICreateChoicePayload } from "@/services/api/choices/types";
+import { useUpdateAllChoicesMutation } from "@/services/api/choices";
 import { useUpdateQuestionMutation } from "@/services/api/questions";
+import { IChoice } from "@/types/model/IChoice.model";
 import { IQuestion } from "@/types/model/IQuestion.model";
 
 import { IQuestionInputs } from "../types";
@@ -36,9 +36,7 @@ import { IQuestionInputs } from "../types";
 export const useInputsQuestion = (currentQuestion: IQuestion | null, quizzId: string) => {
   const { t } = useTranslation();
   const [updateQuestion] = useUpdateQuestionMutation();
-  const [createNewChoice] = useCreateChoiceMutation();
-  const [updateChoice] = useUpdateChoiceMutation();
-  const [deleteChoice] = useDeleteChoiceMutation();
+  const [updateAllChoices] = useUpdateAllChoicesMutation();
   const { defaultMultipleChoices, defaultBooleanChoices, defaultUniqueChoices, defaultPresentationChoices } =
     useDefaultChoices();
 
@@ -52,6 +50,26 @@ export const useInputsQuestion = (currentQuestion: IQuestion | null, quizzId: st
       .catch((error: unknown) => {
         console.error("An error occurred while updating the question: ", error);
         toast.error(t("flashquizz.notification.drop.file.question"));
+      });
+  };
+
+  const updateChoices = (choices: IChoice[]) => {
+    if (!currentQuestion) return;
+
+    const body = choices.map(choice => ({
+      title: choice.title,
+      isCorrect: choice.isCorrect,
+    }));
+
+    void updateAllChoices({
+      quizzId,
+      questionId: currentQuestion.id,
+      body,
+    })
+      .unwrap()
+      .catch((error: unknown) => {
+        console.error("An error occurred while updating choices: ", error);
+        toast.error(t("flashquizz.notification.error.update.choices"));
       });
   };
 
@@ -122,14 +140,17 @@ export const useInputsQuestion = (currentQuestion: IQuestion | null, quizzId: st
     const formData = new FormData();
     formData.append(TYPE, questionType);
     const newQuestionInputs = getQuestionInputs(questionType);
-    formData.append(CHOICES, JSON.stringify({ choices: newQuestionInputs?.choices }));
-    formData.append(QUESTION_TEXT, newQuestionInputs?.questionText ?? "");
     if (newQuestionInputs?.file) formData.append(MEDIA_FILE, newQuestionInputs.file);
     else if (newQuestionInputs?.mediaFile && newQuestionInputs.completeMediaType) {
       formData.append(EXISTING_MEDIA, newQuestionInputs.mediaFile);
       formData.append(MEDIA_TYPE, newQuestionInputs.completeMediaType);
     } else formData.append(DELETE_MEDIA, true.toString());
+
     updateQuestionField(formData);
+
+    if (newQuestionInputs?.choices) {
+      updateChoices(newQuestionInputs.choices);
+    }
   };
 
   const handleTitleChange = (value: string) => {
@@ -210,17 +231,11 @@ export const useInputsQuestion = (currentQuestion: IQuestion | null, quizzId: st
     const formData = new FormData();
     formData.append(POLL, String(checked));
 
-    if (checked) {
-      currentQuestion.choices.forEach(choice => {
-        if (choice.isCorrect) {
-          handleUpdateChoice(choice.id, choice.title, false);
-        }
-      });
-    } else {
-      if (currentQuestion.choices[0]) {
-        handleUpdateChoice(currentQuestion.choices[0].id, currentQuestion.choices[0].title, true);
-      }
-    }
+    const updatedChoices = currentQuestion.choices.map((choice, index) => ({
+      ...choice,
+      isCorrect: checked ? false : index === 0,
+    }));
+    updateChoices(updatedChoices);
   };
 
   const handleFileChange = (file: File | null) => {
@@ -248,57 +263,35 @@ export const useInputsQuestion = (currentQuestion: IQuestion | null, quizzId: st
 
   const handleCreateChoice = () => {
     if (!currentQuestion || !currentNewChoiceTitle) return;
-    const createChoicePayload: ICreateChoicePayload = {
-      quizzId,
-      questionId: currentQuestion.id,
-      body: {
+
+    const newChoices = [
+      ...currentQuestion.choices,
+      {
+        id: Date.now(),
         title: currentNewChoiceTitle,
         isCorrect: false,
-      },
-    };
-    void createNewChoice(createChoicePayload)
-      .unwrap()
-      .then(() => {
-        setCurrentNewChoiceTitle("");
-      })
-      .catch((error: unknown) => {
-        console.error("An error occurred while updating the question: ", error);
-        toast.error(t("flashquizz.notification.drop.file.question"));
-      });
+      } as IChoice,
+    ];
+
+    updateChoices(newChoices);
+    setCurrentNewChoiceTitle("");
   };
 
   const handleDeleteChoice = (choiceId: number) => {
     if (!currentQuestion) return;
-    const deleteChoicePayload = {
-      quizzId,
-      questionId: currentQuestion.id,
-      choiceId: choiceId,
-    };
-    void deleteChoice(deleteChoicePayload)
-      .unwrap()
-      .catch((error: unknown) => {
-        console.error("An error occurred while deleting the choice: ", error);
-        toast.error(t("flashquizz.notification.drop.file.question"));
-      });
+
+    const newChoices = currentQuestion.choices.filter(choice => choice.id !== choiceId);
+    updateChoices(newChoices);
   };
 
   const handleUpdateChoice = (choiceId: number, title: string, isCorrect: boolean) => {
     if (!currentQuestion) return;
-    const updateChoicePayload = {
-      quizzId,
-      questionId: currentQuestion.id,
-      choiceId: choiceId,
-      body: {
-        title: title,
-        isCorrect: isCorrect,
-      },
-    };
-    void updateChoice(updateChoicePayload)
-      .unwrap()
-      .catch((error: unknown) => {
-        console.error("An error occurred while updating the choice: ", error);
-        toast.error(t("flashquizz.notification.drop.file.question"));
-      });
+
+    const newChoices = currentQuestion.choices.map(choice =>
+      choice.id === choiceId ? { ...choice, title, isCorrect } : choice,
+    );
+
+    updateChoices(newChoices);
   };
 
   useEffect(() => {
@@ -316,7 +309,6 @@ export const useInputsQuestion = (currentQuestion: IQuestion | null, quizzId: st
       case QuestionType.MULTIPLE: {
         setMultipleQuestionInputsField(CHOICES, currentQuestion.choices);
         const newChoices = currentQuestion.choices.map((choice, index) => {
-          // when change multiple to unique, only the first choice is correct
           if (index === 0) return { ...choice, isCorrect: true };
           return { ...choice, isCorrect: false };
         });

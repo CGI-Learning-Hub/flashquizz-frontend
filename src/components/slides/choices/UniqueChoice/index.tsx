@@ -7,6 +7,8 @@ import { useTranslation } from "react-i18next";
 import { MAX_CHOICES_LENGTH, MAX_LENGTH_QUESTION, MIN_CHOICES_LENGTH } from "@/core/consts/const";
 import { isEnterPressed } from "@/core/utils";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
+import { useSlidesProvider } from "@/providers/SlidesProvider";
+import { useUpdateAllChoicesMutation } from "@/services/api/choices";
 import { IChoice } from "@/types/model/IChoice.model";
 
 import { ChoiceInput } from "../ChoiceInput";
@@ -14,14 +16,10 @@ import { FormGroupChoices, choiceWrapperSx, choicesTitleWrapperSx, radioGroupSx 
 
 export const UniqueChoice: FC = () => {
   const { t } = useTranslation();
-  const {
-    currentQuestion,
-    currentNewChoiceTitle,
-    handleNewChoiceTitleChange,
-    handleCreateChoice,
-    handleDeleteChoice,
-    handleUpdateChoice,
-  } = useCurrentSlideProvider();
+  const { quizzId } = useSlidesProvider();
+  const { currentQuestion, currentNewChoiceTitle, handleNewChoiceTitleChange, handleCreateChoice } =
+    useCurrentSlideProvider();
+  const [updateAllChoices] = useUpdateAllChoicesMutation();
 
   if (!currentQuestion) {
     return null;
@@ -29,18 +27,44 @@ export const UniqueChoice: FC = () => {
 
   const handleCorrectAnswerChange = (newCorrectChoice: IChoice) => {
     if (newCorrectChoice.isCorrect) return;
-    currentQuestion.choices.forEach(choice => {
-      if (choice.isCorrect) handleUpdateChoice(choice.id, choice.title, false);
-    });
-    handleUpdateChoice(newCorrectChoice.id, newCorrectChoice.title, true);
+
+    const body = currentQuestion.choices.map(choice => ({
+      title: choice.title,
+      isCorrect: choice.id === newCorrectChoice.id,
+    }));
+
+    void updateAllChoices({
+      quizzId,
+      questionId: currentQuestion.id,
+      body,
+    })
+      .unwrap()
+      .catch((error: unknown) => {
+        console.error("An error occurred while updating choices", error);
+      });
   };
 
   const handleDelete = (choice: IChoice) => {
-    if (choice.isCorrect) {
-      const firstChoice = currentQuestion.choices.filter(c => c.id !== choice.id)[0];
-      handleUpdateChoice(firstChoice.id, firstChoice.title, true);
+    const remainingChoices = currentQuestion.choices.filter(c => c.id !== choice.id);
+
+    if (choice.isCorrect && remainingChoices.length > 0) {
+      remainingChoices[0].isCorrect = true;
     }
-    handleDeleteChoice(choice.id);
+
+    const body = remainingChoices.map(c => ({
+      title: c.title,
+      isCorrect: c.isCorrect,
+    }));
+
+    void updateAllChoices({
+      quizzId,
+      questionId: currentQuestion.id,
+      body,
+    })
+      .unwrap()
+      .catch((error: unknown) => {
+        console.error("An error occurred while deleting choice", error);
+      });
   };
 
   return (
