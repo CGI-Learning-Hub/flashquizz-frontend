@@ -201,13 +201,14 @@ export const useInputsQuestion = (currentQuestion: IQuestion | null, quizzId: st
   const handlePollChange = (e: ChangeEvent<HTMLInputElement>) => {
     const { checked } = e.target;
     if (!currentQuestion) return;
+
     setBooleanQuestionInputsField(POLL, checked);
     setUniqueQuestionInputsField(POLL, checked);
     setMultipleQuestionInputsField(POLL, checked);
     setPresentationQuestionInputsField(POLL, checked);
+
     const formData = new FormData();
     formData.append(POLL, String(checked));
-    updateQuestionField(formData);
 
     if (checked) {
       currentQuestion.choices.forEach(choice => {
