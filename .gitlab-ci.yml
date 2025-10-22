@@ -24,6 +24,25 @@ include:
         - dev
         - test
 
+  - component: $CI_SERVER_FQDN/devops/cicd/gitlab-ci-toolkit/nextjs-build@1.13.0
+    inputs:
+      package-manager: pnpm
+      artifacts:
+        - out
+        - .next
+      only:
+        - dev
+        - tags
+
+  - component: $CI_SERVER_FQDN/devops/cicd/gitlab-ci-toolkit/nextjs-upload-artifact@1.13.0
+    inputs:
+      dependencies:
+        - nextjs-build
+      only:
+        - dev
+        - tags
+
+
 deploy:
   image:
     name: bitnamisecure/kubectl:latest
