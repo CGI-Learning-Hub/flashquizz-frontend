@@ -10,7 +10,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "next build && cp public .next",
+    "build": "next build && cp -R public .next",
     "start": "next start",
     "lint": "eslint .",
     "test": "jest",
