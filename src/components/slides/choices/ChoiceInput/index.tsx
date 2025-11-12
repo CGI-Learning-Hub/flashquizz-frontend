@@ -1,5 +1,5 @@
 import { TextField } from "@cgi-learning-hub/ui";
-import { ChangeEvent, FC, KeyboardEvent, useEffect, useState } from "react";
+import { ChangeEvent, FC, KeyboardEvent, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { MAX_LENGTH_QUESTION } from "@/core/consts/const";
@@ -10,9 +10,9 @@ import { IChoiceInputProps } from "./types";
 
 export const ChoiceInput: FC<IChoiceInputProps> = ({ index, choice }) => {
   const { handleUpdateChoice, currentQuestion, setCurrentQuestion } = useCurrentSlideProvider();
-
   const [localTitle, setLocalTitle] = useState(choice.title);
   const { t } = useTranslation();
+  const isSubmitting = useRef(false);
 
   useEffect(() => {
     setLocalTitle(choice.title);
@@ -23,6 +23,7 @@ export const ChoiceInput: FC<IChoiceInputProps> = ({ index, choice }) => {
   };
 
   const handleBlur = () => {
+    if (isSubmitting.current) return;
     const titleToSend = localTitle.trim() ? localTitle.trim() : `${t("flashquizz.slide.choice.default")} ${index + 1}`;
 
     if (currentQuestion) {
@@ -40,7 +41,9 @@ export const ChoiceInput: FC<IChoiceInputProps> = ({ index, choice }) => {
   const handleKeyDown = (event: KeyboardEvent) => {
     if (event.key === EventKey.ENTER.toString()) {
       event.preventDefault();
+      isSubmitting.current = true;
       handleBlur();
+      isSubmitting.current = false;
 
       const inputs = Array.from(document.querySelectorAll<HTMLInputElement>('input[type="text"]'));
       const currentIndex = inputs.findIndex(el => el === event.target);
