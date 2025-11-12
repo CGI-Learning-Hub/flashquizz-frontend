@@ -20,7 +20,7 @@ pnpm-lock.yaml
 /out/
 # production
 /build
-
+docker/Dockerfile.dev
 # misc
 .DS_Store
 *.pem
