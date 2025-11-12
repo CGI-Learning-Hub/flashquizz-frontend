@@ -19,9 +19,12 @@ export const RankItem: FC<IResultItemProps> = ({
   listItemPadding,
   borderLeftSize,
   borderRadius,
+  isFirstRanking = false,
 }) => {
   const { t } = useTranslation();
   const positionChange = rank.prevPosition - rank.currentPosition;
+  const showPositionChange = !isFirstRanking && positionChange !== 0;
+
   return (
     <RankItemWrapper
       listItemPadding={listItemPadding}
@@ -36,7 +39,7 @@ export const RankItem: FC<IResultItemProps> = ({
         </Box>
 
         <Box width={listItemTextFontSize * 2.5} display="flex" alignItems="center" flexShrink={0}>
-          {positionChange !== 0 && (
+          {showPositionChange && (
             <RankingIndicator direction={positionChange > 0 ? true : false} fontSize={listItemTextFontSize}>
               {positionChange > 0 ? (
                 <>

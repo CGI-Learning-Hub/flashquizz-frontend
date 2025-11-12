@@ -19,6 +19,7 @@ export const PresentationClassementSlide: FC<IPresentationClassementSlideProps> 
   gameMembersSize = 0,
   rankingList,
   showNextQuestion,
+  isFirstRanking = false,
 }) => {
   const { t } = useTranslation();
   const {
@@ -78,6 +79,7 @@ export const PresentationClassementSlide: FC<IPresentationClassementSlideProps> 
           listItemBorderRadius={listItemBorderRadius}
           listItemGap={listItemGap}
           rankingList={rankingList}
+          isFirstRanking={isFirstRanking}
         />
       </Box>
       {quizz?.displayRanking === RANK.EVERYTIME && currentQuestionNumber !== maxQuestionSize && (

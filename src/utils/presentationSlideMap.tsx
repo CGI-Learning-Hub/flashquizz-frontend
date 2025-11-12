@@ -30,6 +30,7 @@ interface ISlideMapProps {
   allResults: IChoiceCount[] | null;
   maxQuestionSize?: number;
   rankingList: IRank[] | null;
+  isFirstRanking?: boolean;
   t: TFunction;
 }
 
@@ -47,6 +48,7 @@ export const createPresentationSlideMap = ({
   allResults,
   maxQuestionSize,
   rankingList,
+  isFirstRanking = false,
   t,
 }: ISlideMapProps): Record<IQuizGameState, ReactNode> => ({
   [IQuizGameState.PLAYER_ACCESS]: (
@@ -139,6 +141,7 @@ export const createPresentationSlideMap = ({
       maxQuestionSize={maxQuestionSize}
       gameMembersSize={gameMembersSize}
       showNextQuestion={showNextQuestion}
+      isFirstRanking={isFirstRanking}
     />
   ),
   [IQuizGameState.QUIZ_ENDED]: (

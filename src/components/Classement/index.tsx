@@ -27,6 +27,7 @@ export const Classement: FC<IClassementProps> = ({
   listItemBorderRadius,
   listItemGap,
   rankingList,
+  isFirstRanking = false,
 }) => {
   const topThrees = rankingList.slice(0, 3);
   const others = rankingList.slice(3);
@@ -68,6 +69,7 @@ export const Classement: FC<IClassementProps> = ({
               listItemPadding={listItemPadding}
               borderLeftSize={podiumBorderLeftSize}
               borderRadius={listItemBorderRadius}
+              isFirstRanking={isFirstRanking}
             />
           ))}
         </ListRankingWrapper>

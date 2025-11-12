@@ -3,9 +3,9 @@ import { IRank } from "@/types/model/IRank.model";
 export interface IClassementProps {
   podiumHeight: number;
   podiumIconSize: number;
-  podiumTextFontSize: number;
   podiumNumberFontSize: number;
   podiumPadding: number;
+  podiumTextFontSize: number;
   podiumGap: number;
   listItemTextFontSize: number;
   listItemIconSize: number;
@@ -14,8 +14,8 @@ export interface IClassementProps {
   listItemBorderRadius: number;
   listItemGap: number;
   rankingList: IRank[];
+  isFirstRanking?: boolean;
 }
-
 export interface ITopCardProps {
   username: string;
   position: number;
@@ -36,4 +36,5 @@ export interface IResultItemProps {
   listItemPadding: number;
   borderLeftSize: number;
   borderRadius: number;
+  isFirstRanking?: boolean;
 }
