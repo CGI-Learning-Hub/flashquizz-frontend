@@ -1,10 +1,14 @@
 "use client";
 
 import { useSession } from "next-auth/react";
-import React, { createContext, useContext, useMemo } from "react";
-import { default as useWebSocketFlashquizz } from "react-use-websocket";
+import React, { createContext, useContext, useEffect, useMemo, useRef } from "react";
+import { ReadyState, default as useWebSocketFlashquizz } from "react-use-websocket";
+
+import { IWebsocketResponseType } from "@/types/websocket/IWebsocketResponseType";
+import { IWebsocketJoinPayload, IWebsocketJoinResponse } from "@/types/websocket/responses/IWebsocketResponse";
 
 import { useEnvironment } from "../EnvironmentProvider";
+import { useGameProvider } from "../GameProvider";
 import { useWebSocketHandler } from "./hooks/useWebSocketHandler";
 import { IWebSocketContextType, IWebSocketProviderProps } from "./types";
 
@@ -19,6 +23,9 @@ export const useWebSocket = () => {
 export const WebSocketProvider = ({ code, children }: IWebSocketProviderProps) => {
   const environment = useEnvironment();
   const { data } = useSession();
+  const { isAuthor } = useGameProvider();
+  const hasJoinedRef = useRef(false);
+  const previousReadyStateRef = useRef<ReadyState>(ReadyState.CONNECTING);
 
   const { sendMessage, lastMessage, readyState } = useWebSocketFlashquizz(
     `${environment.apiServerWs}/code/${code}${data?.user.id ? `?externalId=${data.user.id}` : ""}`,
@@ -28,6 +35,7 @@ export const WebSocketProvider = ({ code, children }: IWebSocketProviderProps) =
       },
       onClose: () => {
         console.log("WebSocket disconnected");
+        hasJoinedRef.current = false;
       },
       onError: (error: Event) => {
         console.error("WebSocket error:", error);
@@ -39,6 +47,54 @@ export const WebSocketProvider = ({ code, children }: IWebSocketProviderProps) =
     },
   );
 
+  useEffect(() => {
+    const isReconnection =
+      previousReadyStateRef.current !== ReadyState.OPEN && readyState === ReadyState.OPEN && hasJoinedRef.current;
+
+    if (readyState === ReadyState.OPEN && (!hasJoinedRef.current || isReconnection)) {
+      const storedUser = localStorage.getItem(`user:${code}`);
+
+      if (storedUser && !isAuthor) {
+        try {
+          const userData = JSON.parse(storedUser) as IWebsocketJoinResponse["payload"];
+
+          const joinMessage: IWebsocketJoinPayload = {
+            type: IWebsocketResponseType.JOIN,
+            payload: {
+              username: userData.username,
+              color: userData.color,
+              id: userData.id.toString(),
+              externalId: data?.user.id,
+            },
+          };
+
+          console.log(isReconnection ? "Reconnecting with JOIN message" : "Initial JOIN message", joinMessage);
+          sendMessage(JSON.stringify(joinMessage));
+          hasJoinedRef.current = true;
+        } catch (error) {
+          console.error("Failed to parse stored user data:", error);
+        }
+      } else if (isAuthor) {
+        const joinMessage: IWebsocketJoinPayload = {
+          type: IWebsocketResponseType.JOIN,
+          payload: {
+            username: data?.user.name ?? "Author",
+            externalId: data?.user.id,
+          },
+        };
+
+        console.log(
+          isReconnection ? "Author reconnecting with JOIN message" : "Author initial JOIN message",
+          joinMessage,
+        );
+        sendMessage(JSON.stringify(joinMessage));
+        hasJoinedRef.current = true;
+      }
+    }
+
+    previousReadyStateRef.current = readyState;
+  }, [readyState, code, sendMessage, data?.user.id, data?.user.name, isAuthor]);
+
   useWebSocketHandler(lastMessage);
 
   const value: IWebSocketContextType = useMemo(
@@ -46,7 +102,7 @@ export const WebSocketProvider = ({ code, children }: IWebSocketProviderProps) =
       sendMessage,
       readyState,
     }),
-    [readyState],
+    [readyState, sendMessage],
   );
 
   return <WebSocketContext.Provider value={value}>{children}</WebSocketContext.Provider>;
