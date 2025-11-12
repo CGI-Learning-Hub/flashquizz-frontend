@@ -230,12 +230,7 @@ export const useInputsQuestion = (currentQuestion: IQuestion | null, quizzId: st
 
     const formData = new FormData();
     formData.append(POLL, String(checked));
-
-    const updatedChoices = currentQuestion.choices.map((choice, index) => ({
-      ...choice,
-      isCorrect: checked ? false : index === 0,
-    }));
-    updateChoices(updatedChoices);
+    updateQuestionField(formData);
   };
 
   const handleFileChange = (file: File | null) => {
