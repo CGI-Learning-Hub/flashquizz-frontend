@@ -49,14 +49,73 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle, ha
     slideItemsRef.current = new Array(questions.length + 1).fill(null) as (HTMLElement | null)[];
   }, [questions]);
 
+  useEffect(() => {
+    const handleGlobalKeyDown = (event: globalThis.KeyboardEvent) => {
+      const target = event.target as HTMLElement;
+      if (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable) {
+        return;
+      }
+
+      const totalItems = questions.length + 1;
+      let currentIndex = 0;
+
+      if (currentQuestion) {
+        const questionIndex = questions.findIndex(q => q.id === currentQuestion.id);
+        if (questionIndex !== -1) {
+          currentIndex = questionIndex + 1;
+        }
+      }
+
+      if (isArrowDownPressed(event as unknown as KeyboardEvent) || isArrowRightPressed(event as unknown as KeyboardEvent)) {
+        event.preventDefault();
+        const nextIndex = (currentIndex + 1) % totalItems;
+        if (nextIndex === 0) {
+          setCurrentQuestion(null);
+        } else {
+          setCurrentQuestion(questions[nextIndex - 1]);
+        }
+        if (slideItemsRef.current[nextIndex]) {
+          slideItemsRef.current[nextIndex]?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+        return;
+      }
+
+      if (isArrowUpPressed(event as unknown as KeyboardEvent) || isArrowLeftPressed(event as unknown as KeyboardEvent)) {
+        event.preventDefault();
+        const prevIndex = (currentIndex - 1 + totalItems) % totalItems;
+        if (prevIndex === 0) {
+          setCurrentQuestion(null);
+        } else {
+          setCurrentQuestion(questions[prevIndex - 1]);
+        }
+        if (slideItemsRef.current[prevIndex]) {
+          slideItemsRef.current[prevIndex]?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+        return;
+      }
+
+      if ((isDeletePressed(event as unknown as KeyboardEvent) || isBackspacePressed(event as unknown as KeyboardEvent)) && currentQuestion) {
+        event.preventDefault();
+        openModal(ModalEnum.DELETE_QUESTION);
+        return;
+      }
+    };
+
+    window.addEventListener("keydown", handleGlobalKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleGlobalKeyDown);
+    };
+  }, [currentQuestion, questions, openModal, setCurrentQuestion]);
+
   const handleKeyDown = (event: KeyboardEvent, question?: IQuestion, index?: number) => {
     const totalItems = questions.length + 1;
-
     const currentIndex = typeof index === "number" ? index : 0;
 
     if (isEnterPressed(event) || isSpacePressed(event)) {
       event.preventDefault();
       setCurrentQuestion(question ?? null);
+      handleSidebarClose?.();
       return;
     }
 
@@ -72,6 +131,11 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle, ha
       const nextIndex = (currentIndex + 1) % totalItems;
       if (slideItemsRef.current[nextIndex]) {
         slideItemsRef.current[nextIndex]?.focus();
+        if (nextIndex === 0) {
+          setCurrentQuestion(null);
+        } else {
+          setCurrentQuestion(questions[nextIndex - 1]);
+        }
       }
       return;
     }
@@ -81,6 +145,11 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle, ha
       const prevIndex = (currentIndex - 1 + totalItems) % totalItems;
       if (slideItemsRef.current[prevIndex]) {
         slideItemsRef.current[prevIndex]?.focus();
+        if (prevIndex === 0) {
+          setCurrentQuestion(null);
+        } else {
+          setCurrentQuestion(questions[prevIndex - 1]);
+        }
       }
       return;
     }
@@ -89,7 +158,7 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle, ha
   const sensors = useSensors(
     useSensor(PointerSensor, {
       activationConstraint: {
-        distance: 8, // Distance minimale pour activer le glissement
+        distance: 8,
       },
     }),
   );
@@ -110,9 +179,7 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle, ha
       ...question,
       orderNum: index + 1,
     }));
-    // Envoyer la mise à jour au serveur
     const questionId = currentQuestion?.id.toString();
-
     const newOrder = newIndex + 1;
     try {
       setQuestions(updatedQuestions);
