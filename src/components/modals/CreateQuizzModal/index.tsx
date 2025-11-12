@@ -21,6 +21,7 @@ import { useCreateQuizzMutation, useGetOneQuizzQuery, useUpdateQuizzMutation } f
 import { MobileLabel } from "./MobileImageLabel";
 import { ContentInput, InputContainer } from "./style";
 import { ICreateQuizzModalProps } from "./types";
+import { ACCEPTED_IMAGE_TYPES, ACCEPTED_MIME_TYPES } from "./utils";
 
 export const CreateQuizzModal: FC<ICreateQuizzModalProps> = ({ open, onClose }) => {
   const { t } = useTranslation();
@@ -81,12 +82,29 @@ export const CreateQuizzModal: FC<ICreateQuizzModalProps> = ({ open, onClose }) 
   };
 
   const handleFile = (fileEmit: File | null) => {
+    if (fileEmit) {
+      if (fileEmit.type === "image/svg+xml" || fileEmit.name.toLowerCase().endsWith(".svg")) {
+        toast.error(t("flashquizz.notification.upload.invalid.type.error"));
+        return;
+      }
+      if (!ACCEPTED_MIME_TYPES.includes(fileEmit.type)) {
+        toast.error(t("flashquizz.notification.upload.invalid.type.error"));
+        return;
+      }
+    }
     setFile(fileEmit);
   };
 
   const handleError = (fileRejections: FileRejection[]) => {
     if (fileRejections.length > 0) {
-      toast.error(t("flashquizz.notification.upload.large.image.error", { maxSizeFile: dislayMaxSizeFile }));
+      const rejection = fileRejections[0];
+      const isSizeError = rejection.errors.some(error => error.code === "file-too-large");
+
+      if (isSizeError) {
+        toast.error(t("flashquizz.notification.upload.large.image.error", { maxSizeFile: dislayMaxSizeFile }));
+      } else {
+        toast.error(t("flashquizz.notification.upload.invalid.type.error"));
+      }
     }
   };
 
@@ -165,6 +183,7 @@ export const CreateQuizzModal: FC<ICreateQuizzModalProps> = ({ open, onClose }) 
               initialFile={fileUrl(image)}
               maxSize={Number(environment.maxSizeFile)}
               onDropRejected={handleError}
+              accept={ACCEPTED_IMAGE_TYPES}
             />
             {!file && !image && (
               <Typography sx={{ color: theme => theme.palette.error.main, fontSize: "0.8rem", marginTop: "0.5rem" }}>

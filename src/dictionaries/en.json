@@ -63,6 +63,7 @@
   "flashquizz.notification.create.quizz.success": "Your quiz has been successfully created",
   "flashquizz.notification.create.quizz.error": "An error occurred while creating your quiz",
   "flashquizz.notification.upload.large.image.error":"Please note, your image must be less than {{maxSizeFile}} MB",
+  "flashquizz.notification.upload.invalid.type.error": "File type is not accepted.",
   "flashquizz.notification.extension.not.authorized": "The extension is not supported",
   "flashquizz.notification.error.anyResource": "You have not selected any quiz",
   "flashquizz.notification.error.duplicate.quizz": "An error occurred while duplicating your quiz",

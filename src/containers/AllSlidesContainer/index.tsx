@@ -66,7 +66,10 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle, ha
         }
       }
 
-      if (isArrowDownPressed(event as unknown as KeyboardEvent) || isArrowRightPressed(event as unknown as KeyboardEvent)) {
+      if (
+        isArrowDownPressed(event as unknown as KeyboardEvent) ||
+        isArrowRightPressed(event as unknown as KeyboardEvent)
+      ) {
         event.preventDefault();
         const nextIndex = (currentIndex + 1) % totalItems;
         if (nextIndex === 0) {
@@ -80,7 +83,10 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle, ha
         return;
       }
 
-      if (isArrowUpPressed(event as unknown as KeyboardEvent) || isArrowLeftPressed(event as unknown as KeyboardEvent)) {
+      if (
+        isArrowUpPressed(event as unknown as KeyboardEvent) ||
+        isArrowLeftPressed(event as unknown as KeyboardEvent)
+      ) {
         event.preventDefault();
         const prevIndex = (currentIndex - 1 + totalItems) % totalItems;
         if (prevIndex === 0) {
@@ -94,7 +100,10 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle, ha
         return;
       }
 
-      if ((isDeletePressed(event as unknown as KeyboardEvent) || isBackspacePressed(event as unknown as KeyboardEvent)) && currentQuestion) {
+      if (
+        (isDeletePressed(event as unknown as KeyboardEvent) || isBackspacePressed(event as unknown as KeyboardEvent)) &&
+        currentQuestion
+      ) {
         event.preventDefault();
         openModal(ModalEnum.DELETE_QUESTION);
         return;
