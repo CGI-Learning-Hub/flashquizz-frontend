@@ -55,7 +55,7 @@ export const AnswerSelector: FC<IAnswerSelectorProps> = ({
           const color = getChoiceColor(questionType, letter, index);
           const isSelected = isChoiceSelected(selectedChoices, choice.id);
           return (
-            <Grid size={{ xs: 1, md: 1 }} key={choice.id}>
+            <Grid size={{ xs: 1, md: 1 }} pb={1} key={choice.id}>
               <ChoicePaper
                 key={choice.id}
                 elevation={4}
