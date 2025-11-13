@@ -38,15 +38,8 @@ export const GamePresentationView: FC = () => {
   const slideRef = useRef<HTMLDivElement>(null);
   const [slideWidth, setSlideWidth] = useState<number>(0);
   const [openStopPresentationModal, setOpenStopPresentationModal] = useState(false);
-  const [rankingDisplayCount, setRankingDisplayCount] = useState(0);
-  const previousStepRef = useRef<IQuizGameState | null>(null);
 
-  useEffect(() => {
-    if (currentStep === IQuizGameState.DISPLAY_RANKING && previousStepRef.current !== IQuizGameState.DISPLAY_RANKING) {
-      setRankingDisplayCount(prev => prev + 1);
-    }
-    previousStepRef.current = currentStep;
-  }, [currentStep]);
+  const isFirstRanking = rankingList?.every(rank => rank.prevPosition === rank.currentPosition) ?? true;
 
   const startQuiz = () => {
     sendMessage(startQuizzMessage);
@@ -82,7 +75,7 @@ export const GamePresentationView: FC = () => {
     allResults,
     maxQuestionSize,
     rankingList,
-    isFirstRanking: rankingDisplayCount === 1,
+    isFirstRanking,
     t,
   });
 

@@ -52,7 +52,6 @@ export const CreateQuizzModal: FC<ICreateQuizzModalProps> = ({ open, onClose }) 
 
   useEffect(() => {
     if (quizz && selectedQuizzes.length === 1) {
-      console.log("quizz", quizz);
       setTitle(quizz.title);
       setIsPublic(quizz.public);
       setRank(quizz.displayRanking);

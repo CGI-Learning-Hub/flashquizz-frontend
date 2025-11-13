@@ -34,7 +34,7 @@ export const createPlayerSlideMap = ({
   maxQuestionSize,
 }: ISlideMapProps): Record<IQuizGameState, ReactNode> => {
   const isLastQuestion = currentQuestionNumber === maxQuestionSize;
-  
+
   return {
     [IQuizGameState.PLAYER_ACCESS]: (
       <PlayerPseudo isMobile={isMobile} logout={handleLogoutModal} handleAccess={handleAccess} />
