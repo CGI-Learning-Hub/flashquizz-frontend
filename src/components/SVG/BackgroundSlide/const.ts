@@ -29,9 +29,16 @@ export const BACKGROUND_COLORS: Record<Theme, BackgroundColor> = {
     main: "#2A9CC8",
     dark: "#0E759C",
   },
+  //wrong values
+  ent1D: {
+    light: "#55BDE6",
+    main: "#2A9CC8",
+    dark: "#0E759C",
+  },
   imt: {
     light: "#52B3F4",
     main: "#3498DB",
     dark: "#3986B9",
   },
+
 };
