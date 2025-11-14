@@ -45,7 +45,7 @@ export const AnswersDisplay: FC<IAnswersDisplayProps> = ({ question, logout }) =
 
   const displayTimerFinished = currentStep === IQuizGameState.DISPLAY_RESULTS || timeLeft === 0;
 
-  const timerOverride: number | undefined = hasResults ? 0 : undefined;
+  const timerOverride: number | undefined = currentStep === IQuizGameState.DISPLAY_RESULTS || hasResults ? 0 : undefined;
 
   const handleValidate = (choicesToSends: IChoice[] = selectedChoices) => {
     sendMessage(JSON.stringify(submitChoiceMessage(choicesToSends.map(c => c.id))));
