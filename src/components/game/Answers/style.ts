@@ -5,7 +5,7 @@ import { IChoicePaperProps } from "./types";
 const excludeChoicePaperProps = ["isSelected", "letterColor", "isValidated"];
 export const ChoicePaper = styled(Paper, {
   shouldForwardProp: prop => !excludeChoicePaperProps.includes(prop as string),
-})<IChoicePaperProps>(({ isSelected, letterColor, isValidated }) => ({
+})<IChoicePaperProps>(({ theme, isSelected, letterColor, isValidated }) => ({
   display: "flex",
   borderRadius: "0.5rem",
   overflow: "hidden",
@@ -13,10 +13,11 @@ export const ChoicePaper = styled(Paper, {
   height: "5rem",
   border: isSelected ? `2px solid ${letterColor}` : "none",
   opacity: isValidated && !isSelected ? 0.5 : 1,
-  transition: "opacity 0.3s",
+  boxShadow: theme.shadows[4],
+  transition: "opacity 0.3s, box-shadow 0.2s",
   position: "relative",
   "&:hover": {
-    boxShadow: isValidated ? "none" : "0 2px 8px rgba(0, 0, 0, 0.1)",
+    boxShadow: isValidated ? theme.shadows[4] : theme.shadows[8],
   },
   "@media (min-width: 1700px)": {
     height: "8rem",

@@ -101,7 +101,7 @@ export const PresentationResultsSlide: FC<IPresentationResultsSlideProps> = ({
           <ResultsGraph
             results={allResults}
             maxHeight="100%"
-            showCheckIcon={true}
+            showCheckIcon={!question.poll}
             graphGap={graphGap}
             valuesFontSize={graphValuesFontSize}
             labelFontSize={graphLabelFontSize}

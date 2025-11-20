@@ -1,3 +1,4 @@
+import type { Viewport } from "next";
 import { getServerSession } from "next-auth";
 import { Inter } from "next/font/google";
 import { headers } from "next/headers";
@@ -13,6 +14,12 @@ import { Session } from "@/types";
 import { getPlatformInfos } from "@/utils/getPlatformInfos";
 
 const inter = Inter({ subsets: ["latin"] });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
 
 export default async function RootLayout({
   children,
