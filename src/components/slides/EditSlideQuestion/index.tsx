@@ -12,6 +12,7 @@ import {
   Select,
   Switch,
   TextField,
+  Tooltip,
   Typography,
 } from "@cgi-learning-hub/ui";
 import DeleteIcon from "@mui/icons-material/Delete";
@@ -130,17 +131,21 @@ export const EditSlideQuestion: FC<IEditSlideQuestionProps> = ({ question }) => 
           </Select>
         </FormControl>
         <FormGroup row>
-          <FormControlLabel
-            control={<Switch checked={question.poll} onChange={handlePollChange} />}
-            label={t("flashquizz.slide.question.poll")}
-            labelPlacement="start"
-          />
-          {!question.poll && (
+          <Tooltip title={t("flashquizz.slide.question.poll.tooltip")} arrow placement="top">
             <FormControlLabel
-              control={<Switch checked={question.scoreable} onChange={handlePointsChange} />}
-              label={t("flashquizz.slide.question.points")}
+              control={<Switch checked={question.poll} onChange={handlePollChange} />}
+              label={t("flashquizz.slide.question.poll")}
               labelPlacement="start"
             />
+          </Tooltip>
+          {!question.poll && (
+            <Tooltip title={t("flashquizz.slide.question.points.tooltip")} arrow placement="top">
+              <FormControlLabel
+                control={<Switch checked={question.scoreable} onChange={handlePointsChange} />}
+                label={t("flashquizz.slide.question.points")}
+                labelPlacement="start"
+              />
+            </Tooltip>
           )}
         </FormGroup>
       </Box>

@@ -121,6 +121,8 @@
   "flashquizz.slide.question.points": "Allow to win points",
   "flashquizz.slide.question.media.information": "PNG, JPEG, GIF, JPG",
   "flashquizz.slide.question.characters": "characters",
+  "flashquizz.slide.question.poll.tooltip": "Allows you to survey respondents. No correct answer is specified",
+  "flashquizz.slide.question.points.tooltip": "This question will not allow respondents to earn points. Unlike survey mode, one (or more) correct answers can still be specified",
 
   "flashquizz.slide.choice.label": "Answers",
   "flashquizz.slide.choice.right.label": "Correct answer(s) :",

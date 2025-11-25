@@ -41,11 +41,13 @@ export const PlayerPseudo: FC<IPlayerPseudoProps> = ({ logout, isMobile, handleA
     }
   };
 
+  const isPseudoValid = pseudo.trim().length > 0;
+
   return (
     <PlayerPseudoContainer isMobile={isMobile}>
       <Box sx={headerStyle}>
-        <Box display="flex" alignItems="center" gap={2}>
-          <Stack height="100%">
+        <Box display="flex" alignItems="center" gap={2} minWidth={0}>
+          <Stack height="100%" flexShrink={0}>
             <FlashQuizzLogo width={flashquizzLogoSize} height={flashquizzLogoSize} />
           </Stack>
           <Typography fontFamily="Comfortaa" component="h1" sx={metaTitlePseudoStyle} color={FlashquizzColor.DEFAULT}>
@@ -67,10 +69,10 @@ export const PlayerPseudo: FC<IPlayerPseudoProps> = ({ logout, isMobile, handleA
             {game.quizz.title}
           </Typography>
         )}
-        <Box display="flex" flexDirection="column" gap="2rem" alignItems="inherit">
-          <Box display="flex" alignItems="center">
+        <Box display="flex" flexDirection="column" gap="2rem" alignItems="inherit" width="100%">
+          <Box display="flex" alignItems="center" flexWrap="wrap" gap={1}>
             <TextField
-              sx={{ width: "16rem" }}
+              sx={{ width: "100%", maxWidth: "16rem" }}
               color="primary"
               label={t("flashquizz.game.players.pseudo.asterisk")}
               variant="outlined"
@@ -98,6 +100,7 @@ export const PlayerPseudo: FC<IPlayerPseudoProps> = ({ logout, isMobile, handleA
               handleAccess(pseudo, color);
             }}
             variant="contained"
+            disabled={!isPseudoValid}
             startIcon={<PlayCircleIcon sx={{ mr: 1 }} />}>
             {t("flashquizz.game.players.pseudo.access")}
           </Button>

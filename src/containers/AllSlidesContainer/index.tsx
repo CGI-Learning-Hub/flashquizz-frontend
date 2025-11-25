@@ -4,7 +4,7 @@ import { restrictToVerticalAxis } from "@dnd-kit/modifiers";
 import { SortableContext, arrayMove, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import AddCircleIcon from "@mui/icons-material/AddCircle";
 import { useParams } from "next/navigation";
-import { FC, KeyboardEvent, useEffect, useRef, useState } from "react";
+import { FC, KeyboardEvent, useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 
@@ -44,74 +44,94 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle, ha
   const slideItemsRef = useRef<(HTMLElement | null)[]>([]);
   const { openModal } = useModalProvider();
   const isSmallestScreen = useMediaQuery("(max-width: 950px)");
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     slideItemsRef.current = new Array(questions.length + 1).fill(null) as (HTMLElement | null)[];
   }, [questions]);
 
-  useEffect(() => {
-    const handleGlobalKeyDown = (event: globalThis.KeyboardEvent) => {
+  const navigateToIndex = useCallback(
+    (index: number) => {
+      if (index === 0) {
+        setCurrentQuestion(null);
+      } else {
+        setCurrentQuestion(questions[index - 1]);
+      }
+      slideItemsRef.current[index]?.focus();
+      slideItemsRef.current[index]?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    },
+    [questions, setCurrentQuestion],
+  );
+
+  const getCurrentIndex = useCallback(() => {
+    if (!currentQuestion) return 0;
+    const questionIndex = questions.findIndex(q => q.id === currentQuestion.id);
+    return questionIndex !== -1 ? questionIndex + 1 : 0;
+  }, [currentQuestion, questions]);
+
+  const handleKeyNavigation = useCallback(
+    (event: globalThis.KeyboardEvent | KeyboardEvent, fromGlobal = false) => {
       const target = event.target as HTMLElement;
 
-      if (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable) {
-        return;
-      }
+      if (fromGlobal) {
+        if (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable) {
+          return;
+        }
 
-      if (event.key === "Tab") {
-        return;
-      }
+        if (event.key === "Tab") {
+          return;
+        }
 
-      const role = target.getAttribute("role");
-      if (role === "radio" || role === "checkbox" || target.tagName === "BUTTON") {
-        return;
+        const role = target.getAttribute("role");
+        if (role === "radio" || role === "checkbox" || target.tagName === "BUTTON") {
+          return;
+        }
       }
 
       const totalItems = questions.length + 1;
-      let currentIndex = 0;
+      const currentIndex = getCurrentIndex();
 
-      if (currentQuestion) {
-        const questionIndex = questions.findIndex(q => q.id === currentQuestion.id);
-        if (questionIndex !== -1) {
-          currentIndex = questionIndex + 1;
-        }
-      }
-
-      if (isArrowDownPressed(event as unknown as KeyboardEvent)) {
+      if (isArrowDownPressed(event as KeyboardEvent) || isArrowRightPressed(event as KeyboardEvent)) {
         event.preventDefault();
         const nextIndex = (currentIndex + 1) % totalItems;
-        if (nextIndex === 0) {
-          setCurrentQuestion(null);
-        } else {
-          setCurrentQuestion(questions[nextIndex - 1]);
-        }
-        if (slideItemsRef.current[nextIndex]) {
-          slideItemsRef.current[nextIndex]?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        }
+        navigateToIndex(nextIndex);
         return;
       }
 
-      if (isArrowUpPressed(event as unknown as KeyboardEvent)) {
+      if (isArrowUpPressed(event as KeyboardEvent) || isArrowLeftPressed(event as KeyboardEvent)) {
         event.preventDefault();
         const prevIndex = (currentIndex - 1 + totalItems) % totalItems;
-        if (prevIndex === 0) {
-          setCurrentQuestion(null);
-        } else {
-          setCurrentQuestion(questions[prevIndex - 1]);
-        }
-        if (slideItemsRef.current[prevIndex]) {
-          slideItemsRef.current[prevIndex]?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        }
+        navigateToIndex(prevIndex);
         return;
       }
 
       if (
-        (isDeletePressed(event as unknown as KeyboardEvent) || isBackspacePressed(event as unknown as KeyboardEvent)) &&
+        (isDeletePressed(event as KeyboardEvent) || isBackspacePressed(event as KeyboardEvent)) &&
         currentQuestion
       ) {
         event.preventDefault();
         openModal(ModalEnum.DELETE_QUESTION);
         return;
       }
+
+      if (isEnterPressed(event as KeyboardEvent) || isSpacePressed(event as KeyboardEvent)) {
+        event.preventDefault();
+        handleSidebarClose?.();
+        return;
+      }
+    },
+    [questions, currentQuestion, getCurrentIndex, navigateToIndex, openModal, handleSidebarClose],
+  );
+
+  useEffect(() => {
+    const handleGlobalKeyDown = (event: globalThis.KeyboardEvent) => {
+      const isInSlideContainer = containerRef.current?.contains(document.activeElement);
+
+      if (isInSlideContainer && slideItemsRef.current.includes(document.activeElement as HTMLElement)) {
+        return;
+      }
+
+      handleKeyNavigation(event, true);
     };
 
     window.addEventListener("keydown", handleGlobalKeyDown);
@@ -119,53 +139,10 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle, ha
     return () => {
       window.removeEventListener("keydown", handleGlobalKeyDown);
     };
-  }, [currentQuestion, questions, openModal, setCurrentQuestion]);
+  }, [handleKeyNavigation]);
 
-  const handleKeyDown = (event: KeyboardEvent, question?: IQuestion, index?: number) => {
-    const totalItems = questions.length + 1;
-    const currentIndex = typeof index === "number" ? index : 0;
-
-    if (isEnterPressed(event) || isSpacePressed(event)) {
-      event.preventDefault();
-      setCurrentQuestion(question ?? null);
-      handleSidebarClose?.();
-      return;
-    }
-
-    if ((isDeletePressed(event) || isBackspacePressed(event)) && question) {
-      event.preventDefault();
-      setCurrentQuestion(question);
-      openModal(ModalEnum.DELETE_QUESTION);
-      return;
-    }
-
-    if (isArrowDownPressed(event) || isArrowRightPressed(event)) {
-      event.preventDefault();
-      const nextIndex = (currentIndex + 1) % totalItems;
-      if (slideItemsRef.current[nextIndex]) {
-        slideItemsRef.current[nextIndex]?.focus();
-        if (nextIndex === 0) {
-          setCurrentQuestion(null);
-        } else {
-          setCurrentQuestion(questions[nextIndex - 1]);
-        }
-      }
-      return;
-    }
-
-    if (isArrowUpPressed(event) || isArrowLeftPressed(event)) {
-      event.preventDefault();
-      const prevIndex = (currentIndex - 1 + totalItems) % totalItems;
-      if (slideItemsRef.current[prevIndex]) {
-        slideItemsRef.current[prevIndex]?.focus();
-        if (prevIndex === 0) {
-          setCurrentQuestion(null);
-        } else {
-          setCurrentQuestion(questions[prevIndex - 1]);
-        }
-      }
-      return;
-    }
+  const handleKeyDown = (event: KeyboardEvent) => {
+    handleKeyNavigation(event, false);
   };
 
   const sensors = useSensors(
@@ -209,19 +186,17 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle, ha
   };
 
   return (
-    <AllSlidesPaper isSmallestScreen={isSmallestScreen} elevation={isSmallestScreen ? 0 : 4}>
+    <AllSlidesPaper isSmallestScreen={isSmallestScreen} elevation={isSmallestScreen ? 0 : 4} ref={containerRef}>
       <Box component="ul" sx={listStyle}>
         <Box sx={boxNumberAndSlide} component="li" tabIndex={-1}>
-          <Box sx={numberStyle}> {ONE}</Box>
+          <Box sx={numberStyle}>{ONE}</Box>
           <SlidePreviewItem
             elevation={4}
             tabIndex={0}
             isActive={!currentQuestion}
             ref={sortableFirstQuestionItemRef}
             aria-label={t("flashquizz.slide.first.slide")}
-            onKeyDown={(event: KeyboardEvent) => {
-              handleKeyDown(event, undefined, 0);
-            }}
+            onKeyDown={handleKeyDown}
             onClick={() => {
               setCurrentQuestion(null);
               handleSidebarClose?.();
