@@ -70,7 +70,7 @@ export const PlayerPseudo: FC<IPlayerPseudoProps> = ({ logout, isMobile, handleA
           </Typography>
         )}
         <Box display="flex" flexDirection="column" gap="2rem" alignItems="inherit" width="100%">
-          <Box display="flex" alignItems="center" flexWrap="wrap" gap={1}>
+          <Box display="flex" alignItems="center">
             <TextField
               sx={{ width: "100%", maxWidth: "16rem" }}
               color="primary"
