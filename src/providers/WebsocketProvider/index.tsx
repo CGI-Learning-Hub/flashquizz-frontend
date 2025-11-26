@@ -26,6 +26,7 @@ export const WebSocketProvider = ({ code, children }: IWebSocketProviderProps) =
   const { isAuthor } = useGameProvider();
   const hasJoinedRef = useRef(false);
   const previousReadyStateRef = useRef<ReadyState>(ReadyState.CONNECTING);
+  const wasDisconnectedRef = useRef(false);
 
   const { sendMessage, lastMessage, readyState } = useWebSocketFlashquizz(
     `${environment.apiServerWs}/code/${code}${data?.user.id ? `?externalId=${data.user.id}` : ""}`,
@@ -36,6 +37,7 @@ export const WebSocketProvider = ({ code, children }: IWebSocketProviderProps) =
       onClose: () => {
         console.log("WebSocket disconnected");
         hasJoinedRef.current = false;
+        wasDisconnectedRef.current = true;
       },
       onError: (error: Event) => {
         console.error("WebSocket error:", error);
@@ -46,6 +48,20 @@ export const WebSocketProvider = ({ code, children }: IWebSocketProviderProps) =
       shouldReconnect: () => true,
     },
   );
+
+  useEffect(() => {
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible" && wasDisconnectedRef.current) {
+        console.log("Page visible after disconnection, forcing reconnection");
+        hasJoinedRef.current = false;
+      }
+    };
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
+  }, []);
 
   useEffect(() => {
     const isReconnection =
@@ -71,6 +87,7 @@ export const WebSocketProvider = ({ code, children }: IWebSocketProviderProps) =
           console.log(isReconnection ? "Reconnecting with JOIN message" : "Initial JOIN message", joinMessage);
           sendMessage(JSON.stringify(joinMessage));
           hasJoinedRef.current = true;
+          wasDisconnectedRef.current = false;
         } catch (error) {
           console.error("Failed to parse stored user data:", error);
         }
@@ -89,6 +106,7 @@ export const WebSocketProvider = ({ code, children }: IWebSocketProviderProps) =
         );
         sendMessage(JSON.stringify(joinMessage));
         hasJoinedRef.current = true;
+        wasDisconnectedRef.current = false;
       }
     }
 
