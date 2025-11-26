@@ -123,7 +123,7 @@
   "flashquizz.slide.question.media.information": "PNG, JPEG, GIF, JPG",
   "flashquizz.slide.question.characters": "caractères",
   "flashquizz.slide.question.poll.tooltip": "Permet de sonder les répondants. Aucune bonne réponse n'est précisée",
-  "flashquizz.slide.question.points.tooltip": "Cette question ne permettra pas aux répondants de gagner des points. Contrairement au mode sondage, une (ou plusieurs) bonne réponse peut quand même être spécifiée",
+  "flashquizz.slide.question.points.tooltip": "Cette question ne permettra pas aux répondants de gagner des points. Contrairement au mode sondage, une ou plusieurs bonnes réponses peuvent quand même être spécifiées",
 
   "flashquizz.slide.choice.label": "Réponses",
   "flashquizz.slide.choice.right.label": "Bonne(s) réponse(s) :",

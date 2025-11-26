@@ -69,19 +69,14 @@ export const CurrentSlideProvider: FC<ICurrentSlideProviderProps> = ({ children 
   }, [questions]);
 
   useEffect(() => {
-    const firstQuestionInput = questions[0];
-
-    // If no question is currently selected, select the first one
     if (!currentQuestion) {
-      setCurrentQuestion(firstQuestionInput);
       return;
     }
 
-    // We look for the current question in the list, with a fallback on the first question
-    const updatedQuestion = questions.find(q => q.id === currentQuestion.id) ?? firstQuestionInput;
+    const updatedQuestion = questions.find(q => q.id === currentQuestion.id) ?? null;
 
     setCurrentQuestion(updatedQuestion);
-    if (updatedQuestion.type === QuestionType.PRESENTATION) {
+    if (updatedQuestion?.type === QuestionType.PRESENTATION) {
       setHasUploadFile(false);
     }
   }, [questions]);

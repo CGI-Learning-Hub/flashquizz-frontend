@@ -105,10 +105,7 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle, ha
         return;
       }
 
-      if (
-        (isDeletePressed(event as KeyboardEvent) || isBackspacePressed(event as KeyboardEvent)) &&
-        currentQuestion
-      ) {
+      if ((isDeletePressed(event as KeyboardEvent) || isBackspacePressed(event as KeyboardEvent)) && currentQuestion) {
         event.preventDefault();
         openModal(ModalEnum.DELETE_QUESTION);
         return;

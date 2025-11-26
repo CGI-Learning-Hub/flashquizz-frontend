@@ -16,7 +16,7 @@ import {
   Typography,
 } from "@cgi-learning-hub/ui";
 import DeleteIcon from "@mui/icons-material/Delete";
-import { ChangeEvent, FC, useEffect, useState } from "react";
+import { ChangeEvent, FC, KeyboardEvent, useEffect, useRef, useState } from "react";
 import { FileRejection } from "react-dropzone";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
@@ -61,6 +61,8 @@ export const EditSlideQuestion: FC<IEditSlideQuestionProps> = ({ question }) => 
   const dislayMaxSizeFile = (Number(environment.maxSizeFile) / 1000000).toString();
   const [localTitle, setLocalTitle] = useState<string>(currentQuestionInputs?.title || "");
   const [localQuestionText, setLocalQuestionText] = useState<string>(currentQuestionInputs?.questionText || "");
+  const titleInputRef = useRef<HTMLInputElement>(null);
+  const questionTextInputRef = useRef<HTMLInputElement>(null);
 
   const handleError = (fileRejections: FileRejection[]) => {
     if (fileRejections.length > 0)
@@ -94,6 +96,21 @@ export const EditSlideQuestion: FC<IEditSlideQuestionProps> = ({ question }) => 
     handleQuestionTextChange(value);
   };
 
+  const handleTitleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      questionTextInputRef.current?.focus();
+    }
+  };
+
+  const handleQuestionTextKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      const firstChoiceInput = document.querySelector<HTMLInputElement>('input[id^="choice-input-"]');
+      firstChoiceInput?.focus();
+    }
+  };
+
   useEffect(() => {
     setLocalTitle(question.title);
     setLocalQuestionText(question.questionText);
@@ -104,6 +121,7 @@ export const EditSlideQuestion: FC<IEditSlideQuestionProps> = ({ question }) => 
       <Box display="flex" alignItems="flex-end" gap="0.5rem">
         <QuestionIcon questionType={question.type} color="secondary" />
         <TextField
+          inputRef={titleInputRef}
           color="primary"
           variant="standard"
           label={t("flashquizz.title")}
@@ -111,6 +129,7 @@ export const EditSlideQuestion: FC<IEditSlideQuestionProps> = ({ question }) => 
           value={localTitle}
           onChange={handleLocalTitleChange}
           onBlur={handleTitleBlur}
+          onKeyDown={handleTitleKeyDown}
           slotProps={{ htmlInput: { maxLength: 100 } }}
         />
       </Box>
@@ -151,6 +170,7 @@ export const EditSlideQuestion: FC<IEditSlideQuestionProps> = ({ question }) => 
       </Box>
       <Box>
         <TextField
+          inputRef={questionTextInputRef}
           color="primary"
           variant="outlined"
           label={t("flashquizz.slide.question.label")}
@@ -158,6 +178,7 @@ export const EditSlideQuestion: FC<IEditSlideQuestionProps> = ({ question }) => 
           value={localQuestionText}
           onChange={handleLocalQuestionTextChange}
           onBlur={handleQuestionTextBlur}
+          onKeyDown={handleQuestionTextKeyDown}
           slotProps={{ htmlInput: { maxLength: MAX_LENGTH_QUESTION } }}
         />
       </Box>
