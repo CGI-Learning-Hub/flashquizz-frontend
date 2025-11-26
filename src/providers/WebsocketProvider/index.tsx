@@ -42,7 +42,7 @@ export const WebSocketProvider = ({ code, children }: IWebSocketProviderProps) =
       onError: (error: Event) => {
         console.error("WebSocket error:", error);
       },
-      reconnectInterval: 3000,
+      reconnectInterval: 1000,
       reconnectAttempts: 10,
       share: true,
       shouldReconnect: () => true,
