@@ -30,7 +30,6 @@ export const Header: FC = () => {
       </Box>
       <Tooltip title={t("flashquizz.logout")}>
         <IconButton
-          href={environment.logoutURL ?? ""}
           onClick={() => {
             return void handleLogout();
           }}

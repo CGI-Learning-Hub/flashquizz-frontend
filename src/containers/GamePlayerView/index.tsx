@@ -2,7 +2,7 @@ import { HexaColor, useMediaQuery } from "@cgi-learning-hub/ui";
 import { AnimatePresence, motion } from "framer-motion";
 import { useSession } from "next-auth/react";
 import { useParams } from "next/navigation";
-import { FC, useState } from "react";
+import { FC, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { GameLogoutModal } from "@/components/modals/GameLogoutModal";
@@ -70,6 +70,10 @@ export const GamePlayerView: FC = () => {
     maxQuestionSize,
   });
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [currentStep]);
+  
   const handleCloseModal = () => {
     setIsModalOpen(false);
   };
