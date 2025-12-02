@@ -1,6 +1,7 @@
 "use client";
 
-import { FC, createContext, useContext, useMemo, useState } from "react";
+import { usePathname } from "next/navigation";
+import { FC, createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 
 import { IAllQuizzResponse } from "@/types/response/AllQuizzResponse";
 
@@ -18,20 +19,28 @@ export const useQuizzSelectedProvider = () => {
 
 export const QuizzSelectedProvider: FC<IQuizzSelectedProviderProps> = ({ children }) => {
   const [selectedQuizzes, setQuizzSelected] = useState<IAllQuizzResponse[]>([]);
+  const pathname = usePathname();
 
-  const toggleQuizzSelection = (quizz: IAllQuizzResponse) => {
+  useEffect(() => {
+    setQuizzSelected([]);
+  }, [pathname]);
+
+  const toggleQuizzSelection = useCallback((quizz: IAllQuizzResponse) => {
     setQuizzSelected(prevQuizzes =>
       prevQuizzes.find(q => q.id === quizz.id) ? prevQuizzes.filter(q => q.id !== quizz.id) : [...prevQuizzes, quizz],
     );
-  };
+  }, []);
 
-  const isQuizzSelected = (quizz: IAllQuizzResponse) => {
-    return selectedQuizzes.some(q => q.id === quizz.id);
-  };
+  const isQuizzSelected = useCallback(
+    (quizz: IAllQuizzResponse) => {
+      return selectedQuizzes.some(q => q.id === quizz.id);
+    },
+    [selectedQuizzes],
+  );
 
-  const resetResources = () => {
+  const resetResources = useCallback(() => {
     setQuizzSelected([]);
-  };
+  }, []);
 
   const value = useMemo<IQuizzSelectedProviderContextType>(
     () => ({
@@ -40,7 +49,7 @@ export const QuizzSelectedProvider: FC<IQuizzSelectedProviderProps> = ({ childre
       isQuizzSelected,
       resetResources,
     }),
-    [selectedQuizzes],
+    [selectedQuizzes, toggleQuizzSelection, isQuizzSelected, resetResources],
   );
 
   return <QuizzSelectedProviderContext.Provider value={value}>{children}</QuizzSelectedProviderContext.Provider>;

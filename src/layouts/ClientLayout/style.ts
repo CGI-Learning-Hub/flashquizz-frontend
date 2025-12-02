@@ -9,7 +9,7 @@ export const LoaderWrapper = styled("div")(() => ({
 }));
 
 export const ClientLayoutWrapper = styled("div")(() => ({
-  height: "100dvh",
+  height: "100vh",
   paddingTop: "env(safe-area-inset-top)",
   paddingBottom: "env(safe-area-inset-bottom)",
 }));

@@ -156,7 +156,9 @@ export const CreateQuizzModal: FC<ICreateQuizzModalProps> = ({ open, onClose }) 
             fontWeight: "600",
             marginBottom: "0.5rem",
           }}>
-          {t("flashquizz.modal.create.quizz.title")}
+          {activeModal === ModalEnum.EDIT_QUIZZ
+            ? t("flashquizz.modal.edit.quizz.title")
+            : t("flashquizz.modal.create.quizz.title")}
         </Typography>
 
         <Typography
@@ -202,6 +204,9 @@ export const CreateQuizzModal: FC<ICreateQuizzModalProps> = ({ open, onClose }) 
                 setTitle(event.target.value);
               }}
               required
+              slotProps={{
+                htmlInput: { maxLength: 200 },
+              }}
             />
             <Box sx={{ marginTop: "1rem" }}>
               <Typography component="span">{t("flashquizz.modal.create.quizz.public")}</Typography>

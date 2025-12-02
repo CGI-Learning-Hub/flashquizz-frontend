@@ -25,8 +25,9 @@ export const HeaderImgContainer: SxProps = {
 };
 
 export const logoutButtonStyle: SxProps = {
-  color: "white",
+  color: "common.white",
+  transition: "all 0.2s ease-in-out",
   "&:hover": {
-    color: "white",
+    transform: "scale(1.1)",
   },
 };

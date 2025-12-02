@@ -6,9 +6,9 @@ export const MainWrapper = styled("div")(() => ({
   flexDirection: "column",
   alignItems: "center",
   width: "100%",
-  minHeight: "calc(100vh - 3.5rem)",
+  minHeight: "calc(100vh - 4rem)",
 }));
 
 export const HomepageStyle: SxProps = {
-  minHeight: "100vh",
+  height: "100vh",
 };
