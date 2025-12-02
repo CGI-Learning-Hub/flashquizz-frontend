@@ -22,6 +22,7 @@ include:
       #   - nextjs-sonarqube-analysis
       only:
         - dev
+        - release-candidate
         - test
 
   - component: $CI_SERVER_FQDN/devops/cicd/gitlab-ci-toolkit/nextjs-build@1.13.0
@@ -33,6 +34,7 @@ include:
         - .next
       only:
         - dev
+        - release-candidate
         - tags
 
   - component: $CI_SERVER_FQDN/devops/cicd/gitlab-ci-toolkit/nextjs-upload-artifact@1.13.0
@@ -42,6 +44,7 @@ include:
         - nextjs-build
       only:
         - dev
+        - release-candidate
         - tags
 
 
@@ -54,6 +57,7 @@ deploy:
     - nextjs-build-docker-image
   only:
     - dev
+    - release-candidate
     - test
   before_script:
     - echo "$KUBE_CONFIG_DEV" | base64 -d > kubeconfig
