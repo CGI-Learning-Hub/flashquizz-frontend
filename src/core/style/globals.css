@@ -20,12 +20,15 @@
   --toastify-text-color-dark: var(--theme-palette-common-white);
 }
 
-@font-face {
-  font-family: "Roboto";
-  src: url("/fonts/Roboto-Regular.ttf") format("opentype");
-  font-weight: 300;
-  font-style: normal;
-}
+@import "@fontsource/roboto/300.css";
+@import "@fontsource/roboto/400.css";
+@import "@fontsource/roboto/500.css";
+@import "@fontsource/roboto/700.css";
+@import "@fontsource/arimo/400.css";
+@import "@fontsource/arimo/500.css";
+@import "@fontsource/arimo/600.css";
+@import "@fontsource/arimo/700.css";
+
 
 @font-face {
   font-family: "Comfortaa";
