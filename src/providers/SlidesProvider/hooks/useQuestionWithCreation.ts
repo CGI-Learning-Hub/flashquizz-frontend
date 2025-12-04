@@ -28,7 +28,6 @@ export const useQuestionsWithCreation = (
   const { data: questions = [], isLoading: questionsLoading, error } = useGetAllQuestionQuery({ quizzId });
   const { initialMultipleQuestion } = useInitialQuestion(defaultMultipleChoices);
 
-  const isCreateQuestionError = !questionsLoading && !questions.length && !errorCode && !error;
   // Sort the questions by orderNum.
   const sortedQuestions = useMemo(() => {
     return [...questions].sort((a, b) => a.orderNum - b.orderNum);
@@ -54,14 +53,6 @@ export const useQuestionsWithCreation = (
     markQuestionForSelection(sortedQuestions.length);
     await createQuestion({ body: initialMultipleQuestion, quizzId });
   }, [sortedQuestions.length, quizzId, createQuestion, markQuestionForSelection]);
-
-  useEffect(() => {
-    if (isCreateQuestionError) {
-      handleCreateQuestion().catch((error: unknown) => {
-        console.error("Failed to create question:", error);
-      });
-    }
-  }, [questionsLoading, questions, errorCode, error, handleCreateQuestion]);
 
   return { handleCreateQuestion, questionsLoading, errorCode };
 };
