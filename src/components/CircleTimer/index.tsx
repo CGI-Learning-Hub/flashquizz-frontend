@@ -31,7 +31,7 @@ export const CircleTimer: FC<ICircleTimerProps> = ({
       ? Math.min(timeLeft, defaultDuration)
       : undefined;
 
-  const resetKey = `${questionId}-${defaultDuration}`;
+  const resetKey = `${questionId}-${defaultDuration}-${initial}`;
 
   return (
     <CountdownCircleTimer

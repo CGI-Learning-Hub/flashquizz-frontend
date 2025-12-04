@@ -46,7 +46,7 @@ export const AnswersDisplay: FC<IAnswersDisplayProps> = ({ question, logout }) =
   const displayTimerFinished = currentStep === IQuizGameState.DISPLAY_RESULTS || timeLeft === 0;
 
   const timerOverride = useMemo<number | undefined>(() => {
-    if (currentStep === IQuizGameState.DISPLAY_RESULTS || hasResults) return 0;
+    if (currentStep === IQuizGameState.DISPLAY_RESULTS && hasResults) return 0;
     if (timeLeft !== null && timeLeft >= 0) return timeLeft;
     return undefined;
   }, [currentStep, hasResults, timeLeft]);
