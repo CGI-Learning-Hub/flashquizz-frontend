@@ -8,4 +8,7 @@ export interface IEnvironment {
   headerColor?: string | null;
   logoutURL?: string | null;
   apiServerWs?: string;
+  keycloakIssuer?: string;
+  keycloakClientId: string | undefined;
+  keycloakPostLogoutRedirectUri: string | undefined;
 }

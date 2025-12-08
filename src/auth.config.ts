@@ -107,6 +107,8 @@ export const authOptions: AuthOptions = {
         }
 
         if (account && account.access_token && account.id_token && account.expires_at && account.refresh_token) {
+          const idTokenDecoded = jwtDecode(account.id_token);
+
           const tokenData = jwtDecode(account.access_token);
 
           const isManager = tokenData.resource_access?.flashquizz?.roles.includes("manager") || false;
@@ -139,6 +141,7 @@ export const authOptions: AuthOptions = {
         ...session,
         roles: token.roles,
         token: token.access_token,
+        idToken: token.id_token,
         provider: token.provider,
         isManager: token.isManager as boolean,
         error: token.error,
@@ -147,14 +150,6 @@ export const authOptions: AuthOptions = {
           id: token.sub,
         },
       };
-    },
-  },
-  events: {
-    async signOut({ token }) {
-      const provider = token?.provider?.toUpperCase();
-      const logOutUrl = new URL(`${process.env[`${provider}_KEYCLOAK_ISSUER`]}/protocol/openid-connect/logout`);
-      logOutUrl.searchParams.set("id_token_hint", token.id_token);
-      await fetch(logOutUrl);
     },
   },
   secret: process.env.NEXTAUTH_SECRET,

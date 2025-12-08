@@ -23,14 +23,22 @@ import { QuizzSelectedProvider } from "@/providers/QuizzSelectedProvider";
 import { TabsProvider } from "@/providers/TabsProvider";
 import { setToken, store } from "@/stores/store";
 import { isPrivateRoute } from "@/utils/isPrivateRoute";
+import { setLogoutCallback } from "@/utils/logoutState";
 
 import { ClientLayoutWrapper, LoaderWrapper } from "./style";
 import { IClientLayoutProps } from "./types";
 
 export const ClientLayout: FC<IClientLayoutProps> = ({ session, children }) => {
   const [isTokenSet, setIsTokenSet] = useState(false);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
+
   const environment = useEnvironment();
   const pathname = usePathname();
+  useEffect(() => {
+    setLogoutCallback(() => {
+      setIsLoggingOut(true);
+    });
+  }, []);
 
   useEffect(() => {
     if (isPrivateRoute(pathname)) {
@@ -50,7 +58,7 @@ export const ClientLayout: FC<IClientLayoutProps> = ({ session, children }) => {
     }
   }, [session, pathname]);
 
-  if (!isTokenSet) {
+  if (!isTokenSet || isLoggingOut) {
     return (
       <ClientLayoutWrapper>
         <LoaderWrapper>

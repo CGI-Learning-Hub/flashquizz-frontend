@@ -39,6 +39,9 @@ export default async function RootLayout({
     headerColor,
     logoutURL,
     apiServerWs: process.env.NEXT_PUBLIC_API_SERVER_WS,
+    keycloakIssuer: process.env[`${session?.provider?.toUpperCase()}_KEYCLOAK_ISSUER`],
+    keycloakClientId: process.env[`${session?.provider?.toUpperCase()}_KEYCLOAK_CLIENT_ID`],
+    keycloakPostLogoutRedirectUri: process.env[`${session?.provider?.toUpperCase()}_KEYCLOAK_POST_LOGOUT_REDIRECT_URI`],
   };
 
   return (
