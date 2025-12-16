@@ -2,17 +2,17 @@ import { Box, SxProps, styled } from "@cgi-learning-hub/ui";
 
 import { ITabWrapperProps } from "./types";
 
-export const TabsWrapperStyle: SxProps = {
+export const TabsWrapper = styled(Box)(({ theme }) => ({
   display: "flex",
   flexDirection: "column",
   width: "15rem",
   padding: "1rem",
   gap: ".5rem",
-  borderRight: "1px solid #E0DAEF",
+  borderRight: `1px solid ${theme.palette.divider}`,
   "@media (max-width: 950px)": {
     display: "none",
   },
-};
+}));
 
 export const TabWrapper = styled(Box, {
   shouldForwardProp: prop => prop !== "isSelected",

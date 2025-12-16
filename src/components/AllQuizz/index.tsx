@@ -111,7 +111,9 @@ export const AllQuizz: FC<IAllQuizzProps> = ({
                           {quizz.questions}
                         </Typography>
                         <Typography color="text.secondary" sx={{ marginLeft: "0.25rem" }}>
-                          {t("flashquizz.quizz.card.questions")}
+                          {quizz.questions <= 1
+                            ? t("flashquizz.quizz.card.questions").slice(0, -1)
+                            : t("flashquizz.quizz.card.questions")}
                         </Typography>
                       </Box>
                     ),

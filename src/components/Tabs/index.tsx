@@ -1,4 +1,4 @@
-import { Box, Typography } from "@cgi-learning-hub/ui";
+import { Typography } from "@cgi-learning-hub/ui";
 import { FC, KeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -6,7 +6,7 @@ import { useQuizzProvider } from "@/providers/QuizzProvider";
 import { useTabsProvider } from "@/providers/TabsProvider";
 import { ITabItem } from "@/providers/TabsProvider/types";
 
-import { TabNameStyle, TabWrapper, TabsWrapperStyle } from "./style";
+import { TabNameStyle, TabWrapper, TabsWrapper } from "./style";
 
 export const Tabs: FC = () => {
   const { t } = useTranslation();
@@ -25,7 +25,7 @@ export const Tabs: FC = () => {
   };
 
   return (
-    <Box sx={TabsWrapperStyle} role="tablist" aria-label={t("Tabs Navigation")}>
+    <TabsWrapper role="tablist" aria-label={t("Tabs Navigation")}>
       {tabs.map((tab: ITabItem, index) => (
         <TabWrapper
           key={`tab-wrapper-${index}`}
@@ -47,6 +47,6 @@ export const Tabs: FC = () => {
           </Typography>
         </TabWrapper>
       ))}
-    </Box>
+    </TabsWrapper>
   );
 };
