@@ -76,7 +76,7 @@ export const HeaderPlayer: FC<IHeaderPlayerProps> = ({
         <Box display="flex" justifyContent="flex-end">
           <Button
             color="primary"
-            onClick={handleLogout}
+            onClick={() => void handleLogout()}
             sx={buttonStyle}
             variant="text"
             startIcon={<LogoutIcon sx={logoutIconStyle} />}>

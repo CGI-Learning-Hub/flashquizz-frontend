@@ -17,7 +17,7 @@ interface ISlideMapProps {
   currentQuestion: IQuestion | null;
   handleLogoutModal: () => void;
   handleAccess: (pseudo: string, color: HexaColor) => void;
-  handleLogout: () => void;
+  handleLogout: () => Promise<void>;
   t: (key: string) => string;
   currentQuestionNumber?: number;
   maxQuestionSize?: number;

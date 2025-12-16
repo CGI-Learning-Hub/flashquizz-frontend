@@ -28,7 +28,7 @@ export const GameLogoutModal: FC<IGameLogoutModalProps> = ({ open, onClose, hand
           <Button onClick={onClose} sx={cancelBtnStyle} variant="text" color="inherit">
             {t("flashquizz.modal.cancel")}
           </Button>
-          <Button variant="contained" color="primary" sx={actionBtnStyle} onClick={handleLogout}>
+          <Button variant="contained" color="primary" sx={actionBtnStyle} onClick={() => void handleLogout()}>
             {t("flashquizz.game.players.log.out.quiz")}
           </Button>
         </Box>

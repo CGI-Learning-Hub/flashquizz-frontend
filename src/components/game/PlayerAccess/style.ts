@@ -46,3 +46,26 @@ export const textFieldStyle: SxProps<Theme> = {
 export const buttonStyle: SxProps<Theme> = {
   minWidth: "120px",
 };
+
+export const userInfoStyle: SxProps<Theme> = {
+  position: "absolute",
+  top: "1rem",
+  left: "1rem",
+  display: "flex",
+  alignItems: "center",
+  gap: "0.5rem",
+  zIndex: 9999,
+};
+
+export const userNameStyle: SxProps<Theme> = {
+  fontSize: "1rem",
+  color: "text.secondary",
+};
+
+export const logoutButtonStyle: SxProps = {
+  color: "primary.main",
+  transition: "all 0.2s ease-in-out",
+  "&:hover": {
+    transform: "scale(1.1)",
+  },
+};
