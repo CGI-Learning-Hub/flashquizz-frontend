@@ -75,7 +75,7 @@ export const AnswersDisplay: FC<IAnswersDisplayProps> = ({ question, logout }) =
   return (
     <HeaderPlayer
       questionId={question.id}
-      handleLogout={logout}
+      handleLogout={logout as () => Promise<void>}
       isMobile={isMobile}
       timer={question.time}
       timerOverride={timerOverride}>

@@ -22,6 +22,7 @@ import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 
 import { QuestionIcon } from "@/components/QuestionIcon";
+import { ACCEPTED_IMAGE_TYPES } from "@/components/modals/CreateQuizzModal/utils";
 import { AllModalContainer } from "@/containers/AllModalContainer";
 import { MAX_LENGTH_QUESTION, timeOptions } from "@/core/consts/const";
 import { QuestionType } from "@/core/enum/questionType";
@@ -65,8 +66,16 @@ export const EditSlideQuestion: FC<IEditSlideQuestionProps> = ({ question }) => 
   const questionTextInputRef = useRef<HTMLInputElement>(null);
 
   const handleError = (fileRejections: FileRejection[]) => {
-    if (fileRejections.length > 0)
-      toast.error(t("flashquizz.notification.upload.large.image.error", { maxSizeFile: dislayMaxSizeFile }));
+    if (fileRejections.length > 0) {
+      const rejection = fileRejections[0];
+      const isSizeError = rejection.errors.some(error => error.code === "file-too-large");
+
+      if (isSizeError) {
+        toast.error(t("flashquizz.notification.upload.large.image.error", { maxSizeFile: dislayMaxSizeFile }));
+      } else {
+        toast.error(t("flashquizz.notification.upload.invalid.type.error"));
+      }
+    }
   };
 
   const handleDelete = () => {
@@ -194,6 +203,7 @@ export const EditSlideQuestion: FC<IEditSlideQuestionProps> = ({ question }) => 
               initialFile={fileUrl(question.mediaFile)}
               maxSize={Number(environment.maxSizeFile)}
               onDropRejected={handleError}
+              accept={ACCEPTED_IMAGE_TYPES}
             />
           ) : (
             <Box height={10} width={10} display="flex" justifyContent="center" alignItems="center">

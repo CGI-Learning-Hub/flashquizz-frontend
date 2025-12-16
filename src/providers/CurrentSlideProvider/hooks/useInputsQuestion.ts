@@ -4,6 +4,7 @@ import { ChangeEvent, Dispatch, SetStateAction, useEffect, useState } from "reac
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 
+import { ACCEPTED_MIME_TYPES } from "@/components/modals/CreateQuizzModal/utils";
 import {
   CHOICES,
   DELETE_MEDIA,
@@ -244,6 +245,14 @@ export const useInputsQuestion = (currentQuestion: IQuestion | null, quizzId: st
     }
     const formData = new FormData();
     if (file) {
+      if (file.type === "image/svg+xml" || file.name.toLowerCase().endsWith(".svg")) {
+        toast.error(t("flashquizz.notification.upload.invalid.type.error"));
+        return;
+      }
+      if (!ACCEPTED_MIME_TYPES.includes(file.type)) {
+        toast.error(t("flashquizz.notification.upload.invalid.type.error"));
+        return;
+      }
       formData.append(MEDIA_FILE, file);
     } else {
       formData.append(DELETE_MEDIA, true.toString());
