@@ -13,7 +13,7 @@ export const BeforeEachQuestion: FC<IBeforeEachQuestionProps> = ({
 }) => {
   const { t } = useTranslation();
   return (
-    <HeaderPlayer handleLogout={handleLogout}>
+    <HeaderPlayer handleLogout={handleLogout as () => Promise<void>}>
       <Box display="flex" justifyContent="center" alignItems="center" flexGrow="1">
         <Typography component="h3" sx={styleTextNextQuestion}>
           {t(i18nKeyText)}

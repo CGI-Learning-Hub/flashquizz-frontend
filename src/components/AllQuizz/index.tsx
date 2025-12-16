@@ -119,7 +119,7 @@ export const AllQuizz: FC<IAllQuizzProps> = ({
                     ),
                   },
                   {
-                    icon: <CalendarIcon sx={{ color: FlashquizzColor.DEFAULT }} />,
+                    icon: <CalendarIcon sx={{ color: "grey.darker" }} />,
                     text: <Typography color="text.secondary">{formatDate(quizz.creationDate)}</Typography>,
                   },
                 ]}

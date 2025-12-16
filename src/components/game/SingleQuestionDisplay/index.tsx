@@ -16,7 +16,7 @@ export const SingleQuestionDisplay: FC<ISingleQuestionDisplayProps> = ({ handleL
   if (!currentQuestion) return null;
 
   return (
-    <HeaderPlayer handleLogout={handleLogout} isMobile={isMobile}>
+    <HeaderPlayer handleLogout={handleLogout as () => Promise<void>} isMobile={isMobile}>
       <Box sx={boxContainerStyle}>
         <Typography component="h3" color="text.secondary" sx={answerQuestionStyle}>
           {t("flashquizz.game.players.answer.question")}
