@@ -19,7 +19,6 @@ export const PresentationClassementSlide: FC<IPresentationClassementSlideProps> 
   gameMembersSize = 0,
   rankingList,
   showNextQuestion,
-  isFirstRanking = false,
 }) => {
   const { t } = useTranslation();
   const {
@@ -40,6 +39,8 @@ export const PresentationClassementSlide: FC<IPresentationClassementSlideProps> 
     podiumBorderLeftSize,
     listItemGap,
   } = useSlideSize();
+
+  const isFirstRanking = quizz?.questions.find(q => q.scoreable)?.orderNum === currentQuestionNumber;
 
   if (!rankingList) {
     return null;

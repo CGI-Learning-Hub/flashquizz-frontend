@@ -41,7 +41,7 @@ export const AnswerSelector: FC<IAnswerSelectorProps> = ({
   return (
     <Box display="flex" flexDirection="column" gap="1.5rem">
       <Box display="flex" width="100%" justifyContent="flex-start">
-        <Typography fontSize="clamp(.8rem, 1vw, 2rem)" color="text.secondary">
+        <Typography fontSize="clamp(.8rem, 2vw, 2rem)" color="text.secondary">
           {questionType === QuestionType.MULTIPLE
             ? t("flashquizz.game.players.answer.select.multiple.type")
             : questionType === QuestionType.UNIQUE
@@ -67,7 +67,7 @@ export const AnswerSelector: FC<IAnswerSelectorProps> = ({
                 isValidated={isValidated}>
                 <BoxColor color={color}>{letter}</BoxColor>
                 <Box sx={boxAnswerLabelStyle}>
-                  <Typography fontSize="clamp(0.8rem, 1vw, 3rem)" variant="body1">
+                  <Typography fontSize="clamp(0.875rem, 2vw, 3rem)" variant="body1">
                     {questionType === QuestionType.BOOLEAN ? choice.title.toUpperCase() : choice.title}
                   </Typography>
                 </Box>

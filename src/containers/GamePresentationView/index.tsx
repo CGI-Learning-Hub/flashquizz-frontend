@@ -39,8 +39,6 @@ export const GamePresentationView: FC = () => {
   const [slideWidth, setSlideWidth] = useState<number>(0);
   const [openStopPresentationModal, setOpenStopPresentationModal] = useState(false);
 
-  const isFirstRanking = rankingList?.every(rank => rank.prevPosition === rank.currentPosition) ?? true;
-
   const startQuiz = () => {
     sendMessage(startQuizzMessage);
   };
@@ -75,7 +73,6 @@ export const GamePresentationView: FC = () => {
     allResults,
     maxQuestionSize,
     rankingList,
-    isFirstRanking,
     t,
   });
 

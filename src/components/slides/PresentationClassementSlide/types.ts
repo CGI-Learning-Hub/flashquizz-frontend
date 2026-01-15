@@ -29,5 +29,4 @@ export interface IPresentationClassementSlideProps {
   gameMembersSize?: number;
   rankingList: IRank[] | null;
   showNextQuestion: () => void;
-  isFirstRanking?: boolean;
 }

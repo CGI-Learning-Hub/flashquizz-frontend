@@ -23,7 +23,7 @@ export const RankItem: FC<IResultItemProps> = ({
 }) => {
   const { t } = useTranslation();
   const positionChange = rank.prevPosition - rank.currentPosition;
-  const showPositionChange = !isFirstRanking && positionChange !== 0;
+  const showPositionChange = rank.currentScore > 0 && !isFirstRanking && positionChange !== 0;
 
   return (
     <RankItemWrapper
