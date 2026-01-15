@@ -1,12 +1,11 @@
 import { HexaColor, useMediaQuery } from "@cgi-learning-hub/ui";
 import { AnimatePresence, motion } from "framer-motion";
-import { signOut, useSession } from "next-auth/react";
+import { useSession } from "next-auth/react";
 import { useParams } from "next/navigation";
 import { FC, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { GameLogoutModal } from "@/components/modals/GameLogoutModal";
-import { useEnvironment } from "@/providers/EnvironmentProvider";
 import { useGameProvider } from "@/providers/GameProvider";
 import { useWebSocket } from "@/providers/WebsocketProvider";
 import { IWebsocketResponseType } from "@/types/websocket/IWebsocketResponseType";
@@ -22,7 +21,6 @@ export const GamePlayerView: FC = () => {
   const { t } = useTranslation();
   const { data: session } = useSession();
   const params = useParams();
-  const environment = useEnvironment();
   const handleLogoutModal = () => {
     setIsModalOpen(true);
   };
@@ -30,29 +28,6 @@ export const GamePlayerView: FC = () => {
   const handleLogout = async () => {
     sendMessage(leaveGameMessage);
     localStorage.removeItem(`user:${params.code}`);
-
-    if (!session) {
-      window.location.href = "/";
-      return;
-    }
-
-    await signOut({ redirect: false });
-
-    const idToken = (session as { idToken?: string }).idToken ?? null;
-    const redirectUrl = encodeURIComponent(window.location.origin);
-    const logOutUrl = new URL(`${environment.keycloakIssuer}/protocol/openid-connect/logout`);
-
-    logOutUrl.searchParams.set("post_logout_redirect_uri", environment.keycloakPostLogoutRedirectUri ?? redirectUrl);
-
-    if (environment.keycloakClientId) {
-      logOutUrl.searchParams.set("client_id", environment.keycloakClientId);
-    }
-
-    if (idToken) {
-      logOutUrl.searchParams.set("id_token_hint", idToken);
-    }
-
-    window.location.href = logOutUrl.toString();
   };
 
   const handleAccess = (pseudo: string, color: HexaColor) => {
