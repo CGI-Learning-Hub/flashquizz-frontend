@@ -1,5 +1,6 @@
 "use client";
 
+import { useSession } from "next-auth/react";
 import { FC, createContext, useContext, useMemo, useState } from "react";
 
 import { IQuizGameState } from "@/core/enum/gameState";
@@ -23,13 +24,17 @@ export const useGameProvider = () => {
 };
 
 export const GameProvider: FC<IGameProviderProps> = ({ children }) => {
+  const { data: session } = useSession();
+
   const [game, setGame] = useState<IGame | null>(null);
   const [myUser, setMyUser] = useState<IUserGame | null>(null);
   const [gameMembersSize, setGameMembersSize] = useState<number>(0);
   const [isStarted, setIsStarted] = useState<boolean>(false);
   const [isAuthor, setIsAuthor] = useState<boolean>(false);
   const [currentQuestion, setCurrentQuestion] = useState<IQuestion | null>(null);
-  const [currentStep, setCurrentStep] = useState<IQuizGameState>(IQuizGameState.PLAYER_ACCESS);
+  const [currentStep, setCurrentStep] = useState<IQuizGameState>(
+    session ? IQuizGameState.WAITING : IQuizGameState.PLAYER_ACCESS,
+  );
   const [timeLeft, setTimeLeft] = useState<number | null>(null);
   const [validatedAnswers, setValidatedAnswers] = useState<number[]>([]);
   const [choicesResults, setChoicesResults] = useState<IChoice[] | null>(null);
