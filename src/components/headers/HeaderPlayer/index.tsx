@@ -51,8 +51,13 @@ export const HeaderPlayer: FC<IHeaderPlayerProps> = ({
         <Box sx={boxTitleOrCountStyle}>
           {game?.quizz.title && !isMobile ? (
             <EllipsisWithTooltip
-              tooltipProps={{ placement: "bottom", arrow: true }}
-              typographyProps={titleQuizHeaderStyle}>
+              slotProps={{
+                text: titleQuizHeaderStyle,
+                tooltip: {
+                  placement: "bottom",
+                  arrow: true,
+                },
+              }}>
               {game.quizz.title}
             </EllipsisWithTooltip>
           ) : (

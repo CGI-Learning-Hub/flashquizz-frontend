@@ -66,18 +66,23 @@ export const FirstSlide: FC<IFirstSlideProps> = ({
           </Box>
           <TitleWrapper width={firstSlideTitleWidth} marginLeft={firstSlidePadding}>
             <EllipsisWithTooltip
-              typographyProps={{
-                whiteSpace: "wrap",
-                lineHeight: "1.1",
-                fontSize: firstSlideHeaderFontSize,
-                display: "-webkit-box",
-                sx: {
+              slotProps={{
+                text: {
+                  whiteSpace: "wrap",
+                  lineHeight: "1.1",
+                  fontSize: firstSlideHeaderFontSize,
                   display: "-webkit-box",
-                  WebkitLineClamp: 3,
-                  WebkitBoxOrient: "vertical",
+                  sx: {
+                    display: "-webkit-box",
+                    WebkitLineClamp: 3,
+                    WebkitBoxOrient: "vertical",
+                  },
                 },
-              }}
-              tooltipProps={{ placement: "bottom", arrow: true }}>
+                tooltip: {
+                  placement: "bottom",
+                  arrow: true,
+                },
+              }}>
               {title}
             </EllipsisWithTooltip>
           </TitleWrapper>

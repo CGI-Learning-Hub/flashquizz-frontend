@@ -70,7 +70,7 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle, ha
   }, [currentQuestion, questions]);
 
   const handleKeyNavigation = useCallback(
-    (event: globalThis.KeyboardEvent | KeyboardEvent, fromGlobal = false) => {
+    (event: globalThis.KeyboardEvent | KeyboardEvent, fromGlobal: boolean) => {
       const target = event.target as HTMLElement;
 
       if (fromGlobal) {

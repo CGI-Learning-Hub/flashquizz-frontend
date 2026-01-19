@@ -38,7 +38,7 @@ export const GameView: FC = () => {
       type: IWebsocketResponseType.JOIN,
       payload: {
         username,
-        ...(id && { id: id.toString() }),
+        ...(id && { id }),
         ...(externalId && { externalId }),
       },
     };
