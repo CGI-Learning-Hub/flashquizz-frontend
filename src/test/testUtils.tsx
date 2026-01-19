@@ -1,6 +1,4 @@
 import { CssBaseline, ThemeProvider, createTheme } from "@mui/material";
-import { LocalizationProvider } from "@mui/x-date-pickers";
-import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { render } from "@testing-library/react";
 import { PropsWithChildren } from "react";
 import { I18nextProvider } from "react-i18next";
@@ -32,7 +30,7 @@ export const renderWithTheme = (ui: React.ReactElement, { ...renderOptions } = {
       <I18nextProvider i18n={getI18nProvider()} defaultNS="swarm">
         <ThemeProvider theme={defaultTheme}>
           <CssBaseline />
-          <LocalizationProvider dateAdapter={AdapterDayjs}>{children}</LocalizationProvider>
+          {children}
         </ThemeProvider>
       </I18nextProvider>
     );

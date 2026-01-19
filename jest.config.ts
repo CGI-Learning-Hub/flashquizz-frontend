@@ -9,7 +9,7 @@ const createJestConfig = nextJest({
 // Add any custom config to be passed to Jest
 const config: Config = {
   coverageProvider: 'v8',
-  testEnvironment: './jest/FixJSDOMEnvironment.ts',
+  testEnvironment: 'jsdom',
   collectCoverage: true,
   coverageDirectory: "coverage",
   coverageReporters: ['cobertura', 'lcov'],
