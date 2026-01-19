@@ -33,20 +33,19 @@ export const AnswersDisplay: FC<IAnswersDisplayProps> = ({ question, logout }) =
     setChoices(question?.choices ?? []);
   }, [question?.id]);
 
-  const canShowResults = currentStep === IQuizGameState.DISPLAY_RESULTS;
   const resultsMatchCurrent =
     Array.isArray(choicesResults) &&
     choicesResults.length > 0 &&
     choicesResults.every(r => choices.some(c => c.id === r.id));
 
-  const hasResults = canShowResults && resultsMatchCurrent;
+  const hasResults = currentStep === IQuizGameState.DISPLAY_RESULTS && resultsMatchCurrent;
 
   const displayChoices = useMemo(() => (hasResults ? choicesResults : choices), [hasResults, choicesResults, choices]);
 
   const displayTimerFinished = currentStep === IQuizGameState.DISPLAY_RESULTS || timeLeft === 0;
 
   const timerOverride = useMemo<number | undefined>(() => {
-    if (currentStep === IQuizGameState.DISPLAY_RESULTS && hasResults) return 0;
+    if (currentStep === IQuizGameState.DISPLAY_RESULTS) return 0;
     if (timeLeft !== null && timeLeft >= 0) return timeLeft;
     return undefined;
   }, [currentStep, hasResults, timeLeft]);
