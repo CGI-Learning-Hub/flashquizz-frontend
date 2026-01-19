@@ -3,6 +3,7 @@ import { FC } from "react";
 
 import { RankItem } from "@/components/Classement/RankItem";
 import { TopCard } from "@/components/Classement/TopCard";
+import { useGameProvider } from "@/providers/GameProvider";
 
 import {
   ListRankingWrapper,
@@ -27,8 +28,9 @@ export const Classement: FC<IClassementProps> = ({
   listItemBorderRadius,
   listItemGap,
   rankingList,
-  isFirstRanking = false,
 }) => {
+  const { countableQuestionIndex } = useGameProvider();
+
   const topThrees = rankingList.slice(0, 3);
   const others = rankingList.slice(3);
 
@@ -69,7 +71,7 @@ export const Classement: FC<IClassementProps> = ({
               listItemPadding={listItemPadding}
               borderLeftSize={podiumBorderLeftSize}
               borderRadius={listItemBorderRadius}
-              isFirstRanking={isFirstRanking}
+              isFirstRanking={countableQuestionIndex === 0}
             />
           ))}
         </ListRankingWrapper>

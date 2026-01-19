@@ -40,8 +40,6 @@ export const PresentationClassementSlide: FC<IPresentationClassementSlideProps> 
     listItemGap,
   } = useSlideSize();
 
-  const isFirstRanking = quizz?.questions.find(q => q.scoreable)?.orderNum === currentQuestionNumber;
-
   if (!rankingList) {
     return null;
   }
@@ -80,7 +78,6 @@ export const PresentationClassementSlide: FC<IPresentationClassementSlideProps> 
           listItemBorderRadius={listItemBorderRadius}
           listItemGap={listItemGap}
           rankingList={rankingList}
-          isFirstRanking={isFirstRanking}
         />
       </Box>
       {quizz?.displayRanking === RANK.EVERYTIME && currentQuestionNumber !== maxQuestionSize && (

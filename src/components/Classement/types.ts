@@ -14,7 +14,6 @@ export interface IClassementProps {
   listItemBorderRadius: number;
   listItemGap: number;
   rankingList: IRank[];
-  isFirstRanking?: boolean;
 }
 export interface ITopCardProps {
   username: string;

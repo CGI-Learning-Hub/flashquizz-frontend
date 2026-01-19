@@ -1,8 +1,6 @@
 import { RANK } from "@/core/enum/rank";
 import { WINNERS } from "@/core/enum/winners";
 
-import { IQuestion } from "./IQuestion.model";
-
 export interface IQuizz {
   id: number;
   title: string;
@@ -14,6 +12,6 @@ export interface IQuizz {
   authorId: string;
   trash: boolean;
   image: string;
-  questions: IQuestion[];
+  questions: number;
   gameActive?: string;
 }

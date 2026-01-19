@@ -1,7 +1,7 @@
 "use client";
 
 import { useSession } from "next-auth/react";
-import { FC, createContext, useContext, useMemo, useState } from "react";
+import { FC, createContext, useContext, useEffect, useMemo, useState } from "react";
 
 import { IQuizGameState } from "@/core/enum/gameState";
 import { IChoice } from "@/types/model/IChoice.model";
@@ -43,6 +43,14 @@ export const GameProvider: FC<IGameProviderProps> = ({ children }) => {
   const [maxQuestionSize, setMaxQuestionSize] = useState<number>(0);
   const [allResults, setAllResults] = useState<IChoiceCount[] | null>(null);
   const [rankingList, setRankingList] = useState<IRank[] | null>(null);
+  const [countableQuestionIds, setCountableQuestionIds] = useState<Set<number>>(new Set());
+  const countableQuestionIndex = countableQuestionIds.size - 1;
+
+  useEffect(() => {
+    if (currentQuestion?.scoreable && !countableQuestionIds.has(currentQuestion.id)) {
+      setCountableQuestionIds(prev => new Set(prev).add(currentQuestion.id));
+    }
+  }, [currentQuestion]);
 
   const value = useMemo<IGameProviderContext>(
     () => ({
@@ -76,6 +84,7 @@ export const GameProvider: FC<IGameProviderProps> = ({ children }) => {
       setMaxQuestionSize,
       rankingList,
       setRankingList,
+      countableQuestionIndex,
     }),
     [
       isStarted,
@@ -93,6 +102,7 @@ export const GameProvider: FC<IGameProviderProps> = ({ children }) => {
       allResults,
       maxQuestionSize,
       rankingList,
+      countableQuestionIndex,
     ],
   );
 

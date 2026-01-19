@@ -43,4 +43,5 @@ export interface IGameProviderContext {
   setMaxQuestionSize: (size: number) => void;
   rankingList: IRank[] | null;
   setRankingList: (list: IRank[] | null) => void;
+  countableQuestionIndex?: number;
 }
