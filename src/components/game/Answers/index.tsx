@@ -67,7 +67,7 @@ export const AnswerSelector: FC<IAnswerSelectorProps> = ({
                 isValidated={isValidated}>
                 <BoxColor color={color}>{letter}</BoxColor>
                 <Box sx={boxAnswerLabelStyle}>
-                  <Typography fontSize="clamp(0.875rem, 2vw, 3rem)" variant="body1">
+                  <Typography fontSize="clamp(0.875rem, 0.75rem + 0.5vw, 1rem)" variant="body1">
                     {questionType === QuestionType.BOOLEAN ? choice.title.toUpperCase() : choice.title}
                   </Typography>
                 </Box>
