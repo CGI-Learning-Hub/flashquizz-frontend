@@ -88,9 +88,13 @@ export const GameView: FC = () => {
     return null;
   }
 
+  if (isAuthor) {
+    return <GamePresentationView />;
+  }
+
   return (
-    <Box width="100vw" height="100vh" padding={isAuthor ? "2rem" : "0rem"}>
-      {isAuthor ? <GamePresentationView /> : <GamePlayerView />}
+    <Box width="100vw" height="100vh">
+      <GamePlayerView />
     </Box>
   );
 };

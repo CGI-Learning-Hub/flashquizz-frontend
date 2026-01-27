@@ -11,29 +11,22 @@ export const PresentationSlide: FC<IPresentationSlideProps> = ({
   children,
   header = true,
   middleText,
-  middleTextFontSize,
   quizzTitle,
   gameMembersSize,
 }) => {
-  const { logoSize, headerTitleFontSize, headerTextFontSize, slideMinPadding, slideMaxPadding } = useSlideSize();
+  const { slideMinPadding, slideMaxPadding } = useSlideSize();
 
   return (
     <PaperPresentationStyled elevation={4} padding={slideMaxPadding}>
       {header && (
         <PresentationSlideHeader
           slidePadding={slideMinPadding}
-          logoSize={logoSize}
-          headerTitleFontSize={headerTitleFontSize}
-          headerTextFontSize={headerTextFontSize}
           middleText={middleText}
-          middleTextFontSize={middleTextFontSize}
           quizzTitle={quizzTitle}
           gameMembersSize={gameMembersSize}
         />
       )}
-      <Box flexGrow={1} position="relative" display="flex" flexDirection="column" maxHeight={"100%"} overflow="hidden">
-        {children}
-      </Box>
+      <Box sx={{ flex: 1, minHeight: 0, overflow: "hidden" }}>{children}</Box>
     </PaperPresentationStyled>
   );
 };

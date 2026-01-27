@@ -8,6 +8,7 @@ import { Slide } from "@/components/slides/Slide";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 import { SlideSizeProvider } from "@/providers/SlideSizeProvider";
 
+import { PaperStyled } from "../slides/Slide/style";
 import { SlidePreviewItem } from "./style";
 import { ISortableQuestionItemProps } from "./types";
 
@@ -55,11 +56,13 @@ export const SortableQuestionItem: FC<ISortableQuestionItemProps> = ({
           handleSidebarClose?.();
         }}>
         <SlideSizeProvider id="slide-preview" isPreview>
-          <Slide
-            question={question.id === currentQuestion?.id ? currentQuestion : question}
-            currentQuestionInputs={currentQuestionInputs}
-            isPreview
-          />
+          <PaperStyled elevation={4} padding={6}>
+            <Slide
+              question={question.id === currentQuestion?.id ? currentQuestion : question}
+              currentQuestionInputs={currentQuestionInputs}
+              isPreview
+            />
+          </PaperStyled>
         </SlideSizeProvider>
       </SlidePreviewItem>
     </Box>

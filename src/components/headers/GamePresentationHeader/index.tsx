@@ -1,21 +1,24 @@
-import { Box, Button } from "@cgi-learning-hub/ui";
+import { Button, Stack } from "@cgi-learning-hub/ui";
+import LogoutIcon from "@mui/icons-material/Logout";
 import { FC } from "react";
+import { useTranslation } from "react-i18next";
 
-import { IGamePresentationHeaderProps } from "@/components/headers/GamePresentationHeader/types";
+import { IGamePresentationHeaderProps } from "./types";
 
-export const GamePresentationHeader: FC<IGamePresentationHeaderProps> = ({
-  handleClick,
-  buttonText,
-  buttonIcon,
-  width,
-}) => {
+export const GamePresentationHeader: FC<IGamePresentationHeaderProps> = ({ width, onClickStop }) => {
+  const { t } = useTranslation();
+
   return (
-    <Box width={width} marginBottom="1rem">
-      <Box marginLeft="auto" width="fit-content">
-        <Button color="primary" onClick={handleClick} variant="contained" startIcon={buttonIcon}>
-          {buttonText}
-        </Button>
-      </Box>
-    </Box>
+    <Stack
+      justifySelf="center"
+      justifyContent="flex-end"
+      sx={{
+        width: width ?? "auto",
+        visibility: width === null ? "hidden" : "visible",
+      }}>
+      <Button variant="contained" color="primary" startIcon={<LogoutIcon />} onClick={onClickStop} sx={{ ml: "auto" }}>
+        {t("flashquizz.game.stop.presentation")}
+      </Button>
+    </Stack>
   );
 };

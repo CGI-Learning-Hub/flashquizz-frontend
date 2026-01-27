@@ -9,7 +9,6 @@ export const PaperStyled = styled(Paper, {
   padding: padding,
   width: isFullWidth ? "100%" : "auto",
   height: isFullWidth ? "auto" : "100%",
-  aspectRatio: "16 / 9",
   position: "relative",
   backgroundColor: theme.palette.background.paper,
   overflow: "hidden",

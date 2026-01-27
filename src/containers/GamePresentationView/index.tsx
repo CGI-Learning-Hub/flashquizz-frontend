@@ -1,11 +1,11 @@
-import { Box } from "@cgi-learning-hub/ui";
-import LogoutIcon from "@mui/icons-material/Logout";
+import { Box, Stack } from "@cgi-learning-hub/ui";
 import { AnimatePresence, motion } from "framer-motion";
 import { FC, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { GamePresentationHeader } from "@/components/headers/GamePresentationHeader";
 import { StopPresentationModal } from "@/components/modals/StopPresentationModal";
+import { PresentationSlide } from "@/components/slides/PresentationSlide";
 import { IQuizGameState } from "@/core/enum/gameState";
 import { useEnvironment } from "@/providers/EnvironmentProvider";
 import { useGameProvider } from "@/providers/GameProvider";
@@ -36,7 +36,7 @@ export const GamePresentationView: FC = () => {
   const environment = useEnvironment();
   const { sendMessage } = useWebSocket();
   const slideRef = useRef<HTMLDivElement>(null);
-  const [slideWidth, setSlideWidth] = useState<number>(0);
+  const [slideWidth, setSlideWidth] = useState<number | null>(null);
   const [openStopPresentationModal, setOpenStopPresentationModal] = useState(false);
 
   const startQuiz = () => {
@@ -109,23 +109,30 @@ export const GamePresentationView: FC = () => {
   }, []);
 
   return (
-    <Box height="100%" display="flex" flexDirection="column" alignItems="center">
+    <Stack
+      alignItems="center"
+      spacing={2}
+      sx={{
+        width: "100%",
+        height: "100%",
+        padding: "2rem",
+        boxSizing: "border-box",
+        overflow: "hidden",
+      }}>
       <GamePresentationHeader
-        handleClick={() => {
+        width={slideWidth}
+        onClickStop={() => {
           setOpenStopPresentationModal(true);
         }}
-        buttonText={t("flashquizz.game.stop.presentation")}
-        buttonIcon={<LogoutIcon />}
-        width={slideWidth}
       />
       <Box
         ref={slideRef}
-        height="100%"
-        maxHeight="90%"
-        width="auto"
-        maxWidth="100%"
-        sx={{ aspectRatio: "16/9" }}
-        position="relative">
+        sx={{
+          aspectRatio: "16/9",
+          maxWidth: "100%",
+          maxHeight: "100%",
+          minHeight: 0,
+        }}>
         <SlideSizeProvider id="game-presentation">
           <AnimatePresence mode="wait">
             <motion.div
@@ -135,8 +142,19 @@ export const GamePresentationView: FC = () => {
               exit={{ opacity: 0 }}
               transition={{
                 duration: 0.1,
-              }}>
-              {slideMap[currentStep]}
+              }}
+              style={{ width: "100%", height: "100%" }}>
+              <PresentationSlide
+                header={![IQuizGameState.WAITING, IQuizGameState.DISPLAY_RESULTS].includes(currentStep)}
+                gameMembersSize={gameMembersSize}
+                quizzTitle={game?.quizz.title}
+                middleText={
+                  currentStep === IQuizGameState.DISPLAY_RANKING
+                    ? t("flashquizz.slide.presentation.classement.title")
+                    : undefined
+                }>
+                {slideMap[currentStep]}
+              </PresentationSlide>
             </motion.div>
           </AnimatePresence>
         </SlideSizeProvider>
@@ -148,6 +166,6 @@ export const GamePresentationView: FC = () => {
         }}
         handleStop={handleLeaveGame}
       />
-    </Box>
+    </Stack>
   );
 };

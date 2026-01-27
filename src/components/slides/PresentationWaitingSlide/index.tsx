@@ -4,13 +4,10 @@ import { ColorFormat } from "react-countdown-circle-timer";
 import { useTranslation } from "react-i18next";
 
 import { CircleTimer } from "@/components/CircleTimer";
-import { PresentationSlide } from "@/components/slides/PresentationSlide";
 import { IPresentationWaitingSlideProps } from "@/components/slides/PresentationWaitingSlide/types";
 import { useSlideSize } from "@/providers/SlideSizeProvider";
 
 export const PresentationWaitingSlide: FC<IPresentationWaitingSlideProps> = ({
-  game,
-  gameMembersSize,
   maxQuestionSize,
   currentQuestionNumber,
   title,
@@ -38,7 +35,7 @@ export const PresentationWaitingSlide: FC<IPresentationWaitingSlideProps> = ({
   }, [remaining]);
 
   return (
-    <PresentationSlide gameMembersSize={gameMembersSize} quizzTitle={game?.quizz.title}>
+    <>
       <Typography
         fontSize={textFontSize * 0.8}
         position="absolute"
@@ -62,6 +59,6 @@ export const PresentationWaitingSlide: FC<IPresentationWaitingSlideProps> = ({
           remainingTime={remaining}
         />
       </Box>
-    </PresentationSlide>
+    </>
   );
 };

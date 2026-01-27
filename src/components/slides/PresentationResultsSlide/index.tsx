@@ -5,7 +5,6 @@ import { useTranslation } from "react-i18next";
 
 import { QuestionIcon } from "@/components/QuestionIcon";
 import { ResultsGraph } from "@/components/ResultsGraph";
-import { PresentationSlide } from "@/components/slides/PresentationSlide";
 import { RANK } from "@/core/enum/rank";
 import { useSlideSize } from "@/providers/SlideSizeProvider";
 
@@ -57,7 +56,7 @@ export const PresentationResultsSlide: FC<IPresentationResultsSlideProps> = ({
     quizz?.displayRanking === RANK.EVERYTIME && currentQuestionNumber !== maxQuestionSize && canShowRanking;
 
   return (
-    <PresentationSlide header={false}>
+    <>
       <Box
         display="flex"
         justifyContent="space-between"
@@ -127,6 +126,6 @@ export const PresentationResultsSlide: FC<IPresentationResultsSlideProps> = ({
           </Button>
         )}
       </ScaledButtonContainer>
-    </PresentationSlide>
+    </>
   );
 };

@@ -4,7 +4,6 @@ export interface IPresentationSlideProps {
   children: ReactNode;
   header?: boolean;
   middleText?: string;
-  middleTextFontSize?: number;
   quizzTitle?: string;
   gameMembersSize?: number;
 }

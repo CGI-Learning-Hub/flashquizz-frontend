@@ -90,32 +90,28 @@ export const createPresentationSlideMap = ({
     />
   ),
   [IQuizGameState.QUESTION_DISPLAY]: (
-    <Box width="100%" height="auto" sx={{ aspectRatio: "16/9" }} position="relative">
-      <Slide
-        code={game?.code}
-        question={currentQuestion}
-        allAnswersSize={allAnswersSize}
-        allPlayersSize={allPlayersSize}
-        currentQuestionNumber={currentQuestion?.orderNum}
-        maxQuestionSize={maxQuestionSize}
-        showNextQuestion={showNextQuestion}
-      />
-    </Box>
+    <Slide
+      code={game?.code}
+      question={currentQuestion}
+      allAnswersSize={allAnswersSize}
+      allPlayersSize={allPlayersSize}
+      currentQuestionNumber={currentQuestion?.orderNum}
+      maxQuestionSize={maxQuestionSize}
+      showNextQuestion={showNextQuestion}
+    />
   ),
   [IQuizGameState.ANSWER_SELECTION]: (
-    <Box width="100%" height="auto" sx={{ aspectRatio: "16/9" }} position="relative">
-      <Slide
-        code={game?.code}
-        question={currentQuestion}
-        showTimer
-        showResults={showResults}
-        allAnswersSize={allAnswersSize}
-        allPlayersSize={allPlayersSize}
-        currentQuestionNumber={currentQuestion?.orderNum}
-        maxQuestionSize={maxQuestionSize}
-        showNextQuestion={showNextQuestion}
-      />
-    </Box>
+    <Slide
+      code={game?.code}
+      question={currentQuestion}
+      showTimer
+      showResults={showResults}
+      allAnswersSize={allAnswersSize}
+      allPlayersSize={allPlayersSize}
+      currentQuestionNumber={currentQuestion?.orderNum}
+      maxQuestionSize={maxQuestionSize}
+      showNextQuestion={showNextQuestion}
+    />
   ),
   [IQuizGameState.DISPLAY_RESULTS]: (
     <PresentationResultsSlide

@@ -9,10 +9,7 @@ export const PaperPresentationStyled = styled(Paper, {
   flexDirection: "column",
   padding: padding,
   width: "100%",
-  height: "auto",
-  aspectRatio: "16 / 9",
-  position: "relative",
+  height: "100%",
   backgroundColor: theme.palette.background.paper,
-  overflow: "hidden",
   boxSizing: "border-box",
 }));

@@ -5,7 +5,6 @@ import { useTranslation } from "react-i18next";
 
 import { Classement } from "@/components/Classement";
 import { ScaledButtonContainer } from "@/components/slides/PresentationResultsSlide/style";
-import { PresentationSlide } from "@/components/slides/PresentationSlide";
 import { RANK } from "@/core/enum/rank";
 import { useSlideSize } from "@/providers/SlideSizeProvider";
 
@@ -13,17 +12,14 @@ import { IPresentationClassementSlideProps } from "./types";
 
 export const PresentationClassementSlide: FC<IPresentationClassementSlideProps> = ({
   quizz,
-  game,
   currentQuestionNumber = 0,
   maxQuestionSize = 0,
-  gameMembersSize = 0,
   rankingList,
   showNextQuestion,
 }) => {
   const { t } = useTranslation();
   const {
     textFontSize,
-    middleTextFontSize,
     slideMinPadding,
     scale,
     podiumTextFontSize,
@@ -45,12 +41,7 @@ export const PresentationClassementSlide: FC<IPresentationClassementSlideProps> 
   }
 
   return (
-    <PresentationSlide
-      header={true}
-      middleText={t("flashquizz.slide.presentation.classement.title")}
-      middleTextFontSize={middleTextFontSize}
-      gameMembersSize={gameMembersSize}
-      quizzTitle={game?.quizz.title}>
+    <>
       <Typography
         fontSize={textFontSize * 0.8}
         position="absolute"
@@ -87,6 +78,6 @@ export const PresentationClassementSlide: FC<IPresentationClassementSlideProps> 
           </Button>
         </ScaledButtonContainer>
       )}
-    </PresentationSlide>
+    </>
   );
 };

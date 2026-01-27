@@ -14,27 +14,16 @@ export const LeftContent = styled(Box, {
   alignItems: "center",
   gap: gap,
   minWidth: 0,
-  flex: 1,
-  ...(hasMiddleText && {
-    width: "40%",
-    flex: "0 0 40%",
-  }),
+  flex: hasMiddleText ? 2 : 4,
 }));
 
-export const titleWrapperStyle: SxProps = {
-  overflow: "hidden",
-  textOverflow: "ellipsis",
-  whiteSpace: "nowrap",
-};
-
 export const middleContentStyle: SxProps = {
-  flex: "0 0 20%",
+  flex: 1,
   textAlign: "center",
   overflow: "hidden",
   textOverflow: "ellipsis",
   whiteSpace: "nowrap",
   minWidth: 0,
-  width: "20%",
 };
 
 export const RightContent = styled(Box, {
@@ -45,9 +34,5 @@ export const RightContent = styled(Box, {
   textOverflow: "ellipsis",
   whiteSpace: "nowrap",
   minWidth: 0,
-  flex: 1,
-  ...(hasMiddleText && {
-    width: "40%",
-    flex: "0 0 40%",
-  }),
+  flex: 2,
 }));
