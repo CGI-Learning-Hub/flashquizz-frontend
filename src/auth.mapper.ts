@@ -12,7 +12,7 @@ export const getResolveProvider = (host: string): string | null => {
 };
 
 export const getHostResolver = (host: string): string => {
-  return host.split(".")[0].replace(/[-_]/g, "");
+  return host.replace(/[-_\.]/g, "_");
 };
 
 export const getHost = (req: NextRequest): string => {
