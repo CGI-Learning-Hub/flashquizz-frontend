@@ -1,47 +1,35 @@
-import { Box, Typography } from "@cgi-learning-hub/ui";
+import { Box, Stack, Typography } from "@cgi-learning-hub/ui";
 import { FC } from "react";
 import { useTranslation } from "react-i18next";
 
 import { QuestionIcon } from "@/components/QuestionIcon";
-import { useSlideSize } from "@/providers/SlideSizeProvider";
 
-import { QuestionIconContainer } from "../Slide/style";
 import { slideTypoStyle } from "./style";
 import { IPresentationStartSlideProps } from "./types";
 
 export const PresentationStartSlide: FC<IPresentationStartSlideProps> = ({ question, maxQuestionSize }) => {
   const { t } = useTranslation();
-  const { questionIconSize, textFontSize, slideMaxPadding } = useSlideSize();
 
   if (!question) {
     return null;
   }
 
   return (
-    <Box display="flex" flexDirection="column" justifyContent="space-evenly" alignItems="center" height="100%">
-      <Typography fontSize={textFontSize} color="text.primary">
+    <Stack alignItems="center" height="100%">
+      <Typography fontSize="2.3cqw" color="text.primary" sx={{ flex: 1, alignContent: "center" }}>
         {t("flashquizz.game.lets.go")}
       </Typography>
-      <Box
-        display="flex"
-        alignItems="center"
-        flexDirection="column"
-        gap={slideMaxPadding * 0.1}
-        maxWidth="90%"
-        minWidth="0">
-        <Box display="flex" alignItems="center" gap=".5rem" minWidth={0}>
-          <QuestionIconContainer iconSize={questionIconSize}>
-            <QuestionIcon width="100%" height="100%" questionType={question.type} color="secondary" />
-          </QuestionIconContainer>
-          <Typography fontSize={textFontSize} sx={slideTypoStyle} color="secondary.main">
-            {question.title}
-          </Typography>
-        </Box>
-        <Typography fontSize={textFontSize} color="text.secondary">
-          {t("flashquizz.game.questions.count", { questionsCount: question.orderNum, maxQuestions: maxQuestionSize })}
+      <Stack direction="row" alignItems="center" spacing="1.5cqw">
+        <QuestionIcon questionType={question.type} color="secondary" sx={{ fontSize: "2.2cqw" }} />
+        <Typography fontSize="2.3cqw" color="secondary.main" sx={slideTypoStyle}>
+          {question.title}
         </Typography>
-      </Box>
+      </Stack>
+      <Typography fontSize="1.7cqw" color="text.secondary" sx={{ marginTop: "1.2cqw" }}>
+        {t("flashquizz.game.questions.count", { questionsCount: question.orderNum, maxQuestions: maxQuestionSize })}
+      </Typography>
       <Box />
-    </Box>
+      <Stack flex={1} />
+    </Stack>
   );
 };

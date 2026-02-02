@@ -85,7 +85,7 @@
   "flashquizz.notification.drop.file.question": "Une erreur est survenue lors de l'enregistrement de votre fichier",
   "flashquizz.notification.drag.and.drop.questions.list": "Une erreur est survenue lors de l'enregistrement du nouvel ordre de vos questions",
 
-  "flashquizz.first.slide.code": "Code ",
+  "flashquizz.first.slide.code": "Code :",
   "flashquizz.first.slide.text.generate.code": "Le code sera généré au lancement du quiz",
   "flashquizz.first.slide.url": "www.flashquizz.fr",
   "flashquizz.first.slide.text": "Cette diapositive sera affichée en début de quiz lorsque vous lancerez le mode présentation.",
@@ -150,7 +150,7 @@
   "flashquizz.game.classement": "Classement",
   "flashquizz.game.stop.presentation": "Arrêter la présentation",
   "flashquizz.game.start.quizz": "Démarrer le quiz",
-  "flashquizz.game.players": "Participants",
+  "flashquizz.game.playerCount": "Participants : {{count}}",
   "flashquizz.game.lets.go": "C'est parti !!",
   "flashquizz.game.questions.count": "Question {{ questionsCount }} sur {{ maxQuestions }}",
   "flashquizz.game.nb.responses": "Nombre de réponses : {{ nbResponses }}",

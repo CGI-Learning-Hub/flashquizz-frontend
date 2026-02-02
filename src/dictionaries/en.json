@@ -85,7 +85,7 @@
   "flashquizz.notification.drop.file.question": "An error occurred while saving your file.",
   "flashquizz.notification.drag.and.drop.questions.list": "An error occurred while saving the new order of your questions.",
   
-  "flashquizz.first.slide.code": "Code ",
+  "flashquizz.first.slide.code": "Code:",
   "flashquizz.first.slide.text.generate.code": "The code will be generated at the start of the quiz.",
   "flashquizz.first.slide.url": "www.flashquizz.fr",
   "flashquizz.first.slide.text": "This is the first slide of your quiz.",
@@ -149,7 +149,7 @@
   "flashquizz.game.classement": "Classement",
   "flashquizz.game.stop.presentation": "Stop presentation",
   "flashquizz.game.start.quizz": "Start quiz",
-  "flashquizz.game.players": "Players",
+  "flashquizz.game.playerCount": "Players: {{count}}",
   "flashquizz.game.lets.go": "Let's go !!",
   "flashquizz.game.questions.count": "Question {{ questionsCount }} of {{ maxQuestions }}",
   "flashquizz.game.nb.responses": "Number of responses : {{ nbResponses }}",

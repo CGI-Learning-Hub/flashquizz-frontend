@@ -7,10 +7,3 @@ export interface IPresentationSlideProps {
   quizzTitle?: string;
   gameMembersSize?: number;
 }
-
-export interface IPresentationTransformedSizes {
-  logoSize: number;
-  headerTitleFontSize: number;
-  headerTextFontSize: number;
-  slidePadding: number;
-}

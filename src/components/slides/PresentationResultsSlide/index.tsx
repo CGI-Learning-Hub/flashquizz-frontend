@@ -1,4 +1,4 @@
-import { Box, Button, Typography } from "@cgi-learning-hub/ui";
+import { Stack, Typography } from "@cgi-learning-hub/ui";
 import StarIcon from "@mui/icons-material/Star";
 import { FC } from "react";
 import { useTranslation } from "react-i18next";
@@ -6,17 +6,9 @@ import { useTranslation } from "react-i18next";
 import { QuestionIcon } from "@/components/QuestionIcon";
 import { ResultsGraph } from "@/components/ResultsGraph";
 import { RANK } from "@/core/enum/rank";
-import { useSlideSize } from "@/providers/SlideSizeProvider";
 
-import { QuestionIconContainer, slideContentBoxStyle } from "../Slide/style";
-import {
-  HeaderWrapper,
-  ScaledButtonContainer,
-  slideHeaderPlayerStyle,
-  slideHeaderTitleStyle,
-  slideResponsesCountStyle,
-  slideResultsGraphContainerStyle,
-} from "./style";
+import { StyledButton } from "../Slide/style";
+import { slideHeaderTitleStyle } from "./style";
 import { IPresentationResultsSlideProps } from "./types";
 
 export const PresentationResultsSlide: FC<IPresentationResultsSlideProps> = ({
@@ -31,21 +23,6 @@ export const PresentationResultsSlide: FC<IPresentationResultsSlideProps> = ({
   showNextQuestion,
 }) => {
   const { t } = useTranslation();
-  const {
-    questionIconSize,
-    textFontSize,
-    slideMinPadding,
-    titleFontSize,
-    headerTextFontSize,
-    scale,
-    graphGap,
-    graphLabelFontSize,
-    graphValuesFontSize,
-    graphPaddingBottom,
-    graphIconSize,
-    graphDividerWidth,
-    graphDividerMargin,
-  } = useSlideSize();
 
   if (!question || !allResults) {
     return null;
@@ -56,76 +33,43 @@ export const PresentationResultsSlide: FC<IPresentationResultsSlideProps> = ({
     quizz?.displayRanking === RANK.EVERYTIME && currentQuestionNumber !== maxQuestionSize && canShowRanking;
 
   return (
-    <>
-      <Box
-        display="flex"
-        justifyContent="space-between"
-        alignItems="start"
-        width="100%"
-        height="auto"
-        sx={{ overflow: "hidden" }}>
-        <HeaderWrapper gap={slideMinPadding}>
-          <QuestionIconContainer iconSize={questionIconSize} sx={{ flexShrink: 0 }}>
-            <QuestionIcon width="100%" height="100%" questionType={question.type} color="secondary" />
-          </QuestionIconContainer>
-          <Typography variant="h1" fontSize={titleFontSize} color="secondary" sx={slideHeaderTitleStyle} noWrap>
+    <Stack sx={{ height: "100%" }}>
+      <Stack direction="row" justifyContent="space-between" width="100%" height="auto" sx={{ overflow: "hidden" }}>
+        <Stack direction="row" alignItems="center" spacing="1.4cqw">
+          <QuestionIcon questionType={question.type} color="secondary" sx={{ fontSize: "2.2cqw" }} />
+          <Typography variant="h1" fontSize="1.7cqw" color="secondary" sx={slideHeaderTitleStyle} noWrap>
             {question.title.slice(0, 55)}
           </Typography>
-        </HeaderWrapper>
-        <Box sx={slideHeaderPlayerStyle}>
-          <Typography fontSize={headerTextFontSize} color="text.secondary" noWrap>
-            {`${t("flashquizz.game.players")} : ${gameMembersSize}`}
-          </Typography>
-        </Box>
-      </Box>
-      <Box sx={slideContentBoxStyle}>
-        <Typography
-          fontSize={textFontSize * 0.8}
-          position="absolute"
-          top={slideMinPadding}
-          left={slideMinPadding}
-          textAlign="center"
-          color="text.secondary">
+        </Stack>
+        <Typography fontSize="1.4cqw" color="text.secondary" noWrap>
+          {t("flashquizz.game.playerCount", { count: gameMembersSize })}
+        </Typography>
+      </Stack>
+      <Stack flex={1} justifyContent="space-between" sx={{ marginTop: "1.5cqw" }}>
+        <Typography fontSize="1.7cqw" color="text.secondary">
           {t("flashquizz.game.questions.count", {
             questionsCount: currentQuestionNumber,
             maxQuestions: maxQuestionSize,
           })}
         </Typography>
-
-        <Box
-          top={slideMinPadding * 3 + 20}
-          left={slideMinPadding}
-          right={slideMinPadding}
-          sx={slideResultsGraphContainerStyle}>
-          <ResultsGraph
-            results={allResults}
-            maxHeight="100%"
-            showCheckIcon={!question.poll}
-            graphGap={graphGap}
-            valuesFontSize={graphValuesFontSize}
-            labelFontSize={graphLabelFontSize}
-            paddingBottom={graphPaddingBottom}
-            iconSize={graphIconSize}
-            dividerWidth={graphDividerWidth}
-            dividerMargin={graphDividerMargin}
-          />
-        </Box>
-
-        <Typography fontSize={textFontSize} bottom={slideMinPadding * 4} left="50%" sx={slideResponsesCountStyle}>
-          {t("flashquizz.game.nb.responses", { nbResponses: allAnswersSize })}
-        </Typography>
-      </Box>
-      <ScaledButtonContainer scale={scale}>
-        {shouldShowRankingButton ? (
-          <Button variant="contained" color="primary" startIcon={<StarIcon />} onClick={showRanking}>
-            {t("flashquizz.game.classement")}
-          </Button>
-        ) : (
-          <Button variant="contained" color="primary" onClick={showNextQuestion}>
-            {t("flashquizz.game.next")}
-          </Button>
-        )}
-      </ScaledButtonContainer>
-    </>
+        <Stack alignItems="center">
+          <ResultsGraph results={allResults} showCheckIcon={!question.poll} />
+          <Typography fontSize="1.4cqw" color="text.secondary">
+            {t("flashquizz.game.nb.responses", { nbResponses: allAnswersSize })}
+          </Typography>
+        </Stack>
+        <Stack alignItems="flex-end">
+          {shouldShowRankingButton ? (
+            <StyledButton variant="contained" color="primary" startIcon={<StarIcon />} onClick={showRanking}>
+              {t("flashquizz.game.classement")}
+            </StyledButton>
+          ) : (
+            <StyledButton variant="contained" color="primary" onClick={showNextQuestion}>
+              {t("flashquizz.game.next")}
+            </StyledButton>
+          )}
+        </Stack>
+      </Stack>
+    </Stack>
   );
 };

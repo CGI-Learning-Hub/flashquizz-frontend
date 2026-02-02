@@ -1,6 +1,6 @@
-import { Box, Stack } from "@cgi-learning-hub/ui";
+import { Stack } from "@cgi-learning-hub/ui";
 import { AnimatePresence, motion } from "framer-motion";
-import { FC, useEffect, useRef, useState } from "react";
+import { FC, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { GamePresentationHeader } from "@/components/headers/GamePresentationHeader";
@@ -9,7 +9,7 @@ import { PresentationSlide } from "@/components/slides/PresentationSlide";
 import { IQuizGameState } from "@/core/enum/gameState";
 import { useEnvironment } from "@/providers/EnvironmentProvider";
 import { useGameProvider } from "@/providers/GameProvider";
-import { SlideSizeProvider } from "@/providers/SlideSizeProvider";
+import { SlideContainerProvider } from "@/providers/SlideContainerProvider";
 import { useWebSocket } from "@/providers/WebsocketProvider";
 import { createPresentationSlideMap } from "@/utils/presentationSlideMap";
 import { showNextQuestionMessage } from "@/utils/websocketMessages/showNextQuestionMessage";
@@ -35,8 +35,6 @@ export const GamePresentationView: FC = () => {
   } = useGameProvider();
   const environment = useEnvironment();
   const { sendMessage } = useWebSocket();
-  const slideRef = useRef<HTMLDivElement>(null);
-  const [slideWidth, setSlideWidth] = useState<number | null>(null);
   const [openStopPresentationModal, setOpenStopPresentationModal] = useState(false);
 
   const startQuiz = () => {
@@ -92,25 +90,10 @@ export const GamePresentationView: FC = () => {
     };
   }, [sendMessage, currentStep]);
 
-  useEffect(() => {
-    const resizeObserver = new ResizeObserver(() => {
-      if (slideRef.current) {
-        setSlideWidth(slideRef.current.clientWidth);
-      }
-    });
-
-    if (slideRef.current) {
-      resizeObserver.observe(slideRef.current);
-    }
-
-    return () => {
-      resizeObserver.disconnect();
-    };
-  }, []);
-
   return (
     <Stack
       alignItems="center"
+      justifyContent="center"
       spacing={2}
       sx={{
         width: "100%",
@@ -119,46 +102,41 @@ export const GamePresentationView: FC = () => {
         boxSizing: "border-box",
         overflow: "hidden",
       }}>
-      <GamePresentationHeader
-        width={slideWidth}
-        onClickStop={() => {
-          setOpenStopPresentationModal(true);
-        }}
-      />
-      <Box
-        ref={slideRef}
-        sx={{
-          aspectRatio: "16/9",
-          maxWidth: "100%",
-          maxHeight: "100%",
-          minHeight: 0,
-        }}>
-        <SlideSizeProvider id="game-presentation">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={currentStep}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{
-                duration: 0.1,
-              }}
-              style={{ width: "100%", height: "100%" }}>
-              <PresentationSlide
-                header={![IQuizGameState.WAITING, IQuizGameState.DISPLAY_RESULTS].includes(currentStep)}
-                gameMembersSize={gameMembersSize}
-                quizzTitle={game?.quizz.title}
-                middleText={
-                  currentStep === IQuizGameState.DISPLAY_RANKING
-                    ? t("flashquizz.slide.presentation.classement.title")
-                    : undefined
-                }>
-                {slideMap[currentStep]}
-              </PresentationSlide>
-            </motion.div>
-          </AnimatePresence>
-        </SlideSizeProvider>
-      </Box>
+      <SlideContainerProvider
+        aspectRatio={16 / 9}
+        HeaderComponent={
+          <GamePresentationHeader
+            onClickStop={() => {
+              setOpenStopPresentationModal(true);
+            }}
+          />
+        }>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentStep}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.1 }}
+            style={{ width: "100%", height: "100%" }}>
+            <PresentationSlide
+              header={
+                ![IQuizGameState.WAITING, IQuizGameState.ANSWER_SELECTION, IQuizGameState.DISPLAY_RESULTS].includes(
+                  currentStep,
+                )
+              }
+              gameMembersSize={gameMembersSize}
+              quizzTitle={game?.quizz.title}
+              middleText={
+                currentStep === IQuizGameState.DISPLAY_RANKING
+                  ? t("flashquizz.slide.presentation.classement.title")
+                  : undefined
+              }>
+              {slideMap[currentStep]}
+            </PresentationSlide>
+          </motion.div>
+        </AnimatePresence>
+      </SlideContainerProvider>
       <StopPresentationModal
         open={openStopPresentationModal}
         onClose={() => {

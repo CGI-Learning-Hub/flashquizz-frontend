@@ -8,6 +8,7 @@ export const SlidePreviewItem = styled(Paper, {
   marginTop: "1rem",
   width: "13.6rem",
   height: "7.65rem",
+  containerType: "inline-size",
   cursor: "pointer",
   position: "relative",
   "&::after": {

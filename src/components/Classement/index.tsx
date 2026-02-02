@@ -1,81 +1,47 @@
-import { Box } from "@cgi-learning-hub/ui";
+import { Stack } from "@cgi-learning-hub/ui";
 import { FC } from "react";
 
 import { RankItem } from "@/components/Classement/RankItem";
 import { TopCard } from "@/components/Classement/TopCard";
 import { useGameProvider } from "@/providers/GameProvider";
 
-import {
-  ListRankingWrapper,
-  classementListWrapperStyle,
-  otherRankingListStyle,
-  podiumStyle,
-  topCardStyle,
-} from "./style";
 import { IClassementProps } from "./types";
 
-export const Classement: FC<IClassementProps> = ({
-  podiumHeight,
-  podiumIconSize,
-  podiumNumberFontSize,
-  podiumPadding,
-  podiumTextFontSize,
-  podiumGap,
-  listItemTextFontSize,
-  listItemIconSize,
-  listItemPadding,
-  podiumBorderLeftSize,
-  listItemBorderRadius,
-  listItemGap,
-  rankingList,
-}) => {
+export const Classement: FC<IClassementProps> = ({ rankingList }) => {
   const { countableQuestionIndex } = useGameProvider();
 
-  const topThrees = rankingList.slice(0, 3);
+  const [gold, silver, bronze] = rankingList.slice(0, 3);
+  const podium = [silver, gold, bronze].filter(Boolean);
   const others = rankingList.slice(3);
 
   return (
-    <Box sx={classementListWrapperStyle}>
-      <Box flexShrink={0} height={podiumHeight}>
-        <Box sx={podiumStyle} mb={listItemGap} gap={podiumGap}>
-          {[1, 0, 2].map(
-            index =>
-              topThrees[index] && (
-                <Box sx={topCardStyle} key={crypto.randomUUID()}>
-                  <TopCard
-                    position={topThrees[index].currentPosition}
-                    score={topThrees[index].currentScore}
-                    username={topThrees[index].username}
-                    color={topThrees[index]?.color ?? "transparent"}
-                    podiumIconSize={podiumIconSize}
-                    podiumTextFontSize={podiumTextFontSize}
-                    podiumNumberFontSize={podiumNumberFontSize}
-                    podiumPadding={podiumPadding}
-                    podiumBorderLeftSize={podiumBorderLeftSize}
-                    borderRadius={listItemBorderRadius}
-                  />
-                </Box>
-              ),
-          )}
-        </Box>
-      </Box>
-
-      <Box sx={otherRankingListStyle}>
-        <ListRankingWrapper listItemGap={listItemGap}>
-          {others.map(item => (
-            <RankItem
-              key={item.id}
-              rank={item}
-              listItemTextFontSize={listItemTextFontSize}
-              listItemIconSize={listItemIconSize}
-              listItemPadding={listItemPadding}
-              borderLeftSize={podiumBorderLeftSize}
-              borderRadius={listItemBorderRadius}
-              isFirstRanking={countableQuestionIndex === 0}
-            />
-          ))}
-        </ListRankingWrapper>
-      </Box>
-    </Box>
+    <Stack spacing="1.2cqw" sx={{ height: "100%", minHeight: 0 }}>
+      <Stack
+        component="ol"
+        direction="row"
+        flexShrink={0}
+        justifyContent="space-between"
+        alignItems="flex-end"
+        spacing="1.7cqw"
+        sx={{ height: "16cqw", paddingX: "0.4cqw" }}>
+        {podium.map(item => (
+          <TopCard key={item.id} rank={item} />
+        ))}
+      </Stack>
+      <Stack
+        component="ol"
+        start={4}
+        flex={1}
+        spacing="0.6cqw"
+        sx={{ minHeight: 0, overflowY: "auto", padding: "0.4cqw" }}>
+        {others.map(item => (
+          <RankItem
+            key={item.id}
+            rank={item}
+            showPositionChange={!!countableQuestionIndex && countableQuestionIndex > 0}
+          />
+        ))}
+      </Stack>
+    </Stack>
   );
 };

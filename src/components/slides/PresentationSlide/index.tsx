@@ -1,11 +1,8 @@
-import { Box } from "@cgi-learning-hub/ui";
+import { Box, Paper } from "@cgi-learning-hub/ui";
 import { FC } from "react";
 
 import { PresentationSlideHeader } from "@/components/headers/PresentationSlideHeader";
 import { IPresentationSlideProps } from "@/components/slides/PresentationSlide/types";
-import { useSlideSize } from "@/providers/SlideSizeProvider";
-
-import { PaperPresentationStyled } from "./style";
 
 export const PresentationSlide: FC<IPresentationSlideProps> = ({
   children,
@@ -14,19 +11,21 @@ export const PresentationSlide: FC<IPresentationSlideProps> = ({
   quizzTitle,
   gameMembersSize,
 }) => {
-  const { slideMinPadding, slideMaxPadding } = useSlideSize();
-
   return (
-    <PaperPresentationStyled elevation={4} padding={slideMaxPadding}>
-      {header && (
-        <PresentationSlideHeader
-          slidePadding={slideMinPadding}
-          middleText={middleText}
-          quizzTitle={quizzTitle}
-          gameMembersSize={gameMembersSize}
-        />
-      )}
-      <Box sx={{ flex: 1, minHeight: 0, overflow: "hidden" }}>{children}</Box>
-    </PaperPresentationStyled>
+    <Paper
+      elevation={4}
+      sx={{
+        display: "flex",
+        flexDirection: "column",
+        padding: "2.3cqw 2.7cqw",
+        boxSizing: "border-box",
+        width: "100%",
+        height: "100%",
+      }}>
+      {header ? (
+        <PresentationSlideHeader middleText={middleText} quizzTitle={quizzTitle} gameMembersSize={gameMembersSize} />
+      ) : null}
+      <Box sx={{ flex: 1, minHeight: 0 }}>{children}</Box>
+    </Paper>
   );
 };

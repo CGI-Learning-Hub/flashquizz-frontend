@@ -8,10 +8,3 @@ export interface IPresentationWaitingSlideProps {
   maxQuestionSize?: number;
   currentQuestionNumber?: number;
 }
-
-export interface IPresentationWaitingTransformedSizes {
-  textFontSize: number;
-  timerSize: number;
-  slidePadding: number;
-  timerStrokeWidth: number;
-}

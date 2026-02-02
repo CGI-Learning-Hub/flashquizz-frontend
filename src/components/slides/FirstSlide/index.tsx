@@ -1,18 +1,16 @@
-import { Box, Button, EllipsisWithTooltip, Stack, Typography } from "@cgi-learning-hub/ui";
+import { EllipsisWithTooltip, Stack, Typography } from "@cgi-learning-hub/ui";
 import PlayCircleOutlineIcon from "@mui/icons-material/PlayCircleOutline";
 import { FC } from "react";
 import { useTranslation } from "react-i18next";
-import QRCode from "react-qr-code";
 
+import { CodeCard } from "@/components/CodeCard";
 import { BackgroundSlide } from "@/components/SVG/BackgroundSlide";
 import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
 import { METATITLE } from "@/core/consts/const";
-import { columnBoxStyle } from "@/core/style/boxStyles";
 import { FlashquizzColor } from "@/core/style/colors";
-import { useSlideSize } from "@/providers/SlideSizeProvider";
 import { generateCodeRandom } from "@/utils/generateCodeRandom";
 
-import { CodeWrapper, ScaledButtonContainer, TitleWrapper } from "./style";
+import { StyledButton } from "../Slide/style";
 import { IFirstSlideProps } from "./types";
 
 export const FirstSlide: FC<IFirstSlideProps> = ({
@@ -24,51 +22,22 @@ export const FirstSlide: FC<IFirstSlideProps> = ({
   handleClick = () => {},
 }) => {
   const { t } = useTranslation();
-  const {
-    scale,
-    isFullWidth,
-    slideMaxPadding,
-    firstSlideLogoSize,
-    firstSlideTitleFontSize,
-    firstSlideHeaderFontSize,
-    firstSlideTitleWidth,
-    firstSlidePadding,
-    codeWrapperWidth,
-    codeWrapperHeight,
-    codeWrapperPadding,
-    codeWrapperCodeFontSize,
-    codeWrapperTextFontSize,
-    codeWrapperUrlFontSize,
-    firstSlideTextInfoFontSize,
-    firstSlideQrCodeSize,
-    isReady,
-  } = useSlideSize();
-
-  const qrCodeValue = `${window.location.hostname}/game/${code}`;
-
-  if (!isReady) {
-    return null;
-  }
 
   return (
-    <Box sx={columnBoxStyle}>
-      <Box display="flex">
-        <Stack width={firstSlideLogoSize} height={firstSlideLogoSize}>
-          <FlashQuizzLogo />
-        </Stack>
-        <Stack display="flex" flexDirection="column" justifyContent="flex-end">
-          <Typography component="h2" fontSize={firstSlideTitleFontSize} color={FlashquizzColor.DEFAULT}>
-            {METATITLE}
-          </Typography>
-        </Stack>
-      </Box>
-      <TitleWrapper width={firstSlideTitleWidth} marginLeft={firstSlidePadding}>
+    <Stack sx={{ width: "55%", height: "100%" }}>
+      <Stack direction="row" alignItems="flex-end" spacing="1.2cqw">
+        <FlashQuizzLogo width="7cqw" />
+        <Typography component="h2" fontSize="2.4cqw" color={FlashquizzColor.DEFAULT}>
+          {METATITLE}
+        </Typography>
+      </Stack>
+      <Stack flex={1} justifyContent="space-evenly" sx={{ margin: "0 3.4cqw" }}>
         <EllipsisWithTooltip
           slotProps={{
             text: {
               whiteSpace: "wrap",
               lineHeight: "1.1",
-              fontSize: firstSlideHeaderFontSize,
+              fontSize: "2.8cqw",
               display: "-webkit-box",
               sx: {
                 display: "-webkit-box",
@@ -83,60 +52,27 @@ export const FirstSlide: FC<IFirstSlideProps> = ({
           }}>
           {title}
         </EllipsisWithTooltip>
-      </TitleWrapper>
-      <CodeWrapper
-        elevation={4}
-        width={codeWrapperWidth}
-        height={codeWrapperHeight}
-        padding={codeWrapperPadding}
-        marginLeft={firstSlidePadding}>
-        <Box display="flex" alignItems="center">
-          <Typography fontSize={codeWrapperCodeFontSize} noWrap={true} width="50%" color="secondary.main">
-            {t("flashquizz.first.slide.code") + ":"}
+        <CodeCard isPreview={isPreview} isPresentation={isPresentation} code={code} />
+        {isPresentation ? (
+          <Stack direction="row" alignItems="center" spacing="1.7cqw">
+            <StyledButton
+              variant="contained"
+              color="primary"
+              startIcon={<PlayCircleOutlineIcon />}
+              onClick={handleClick}>
+              {t("flashquizz.game.start.quizz")}
+            </StyledButton>
+            <Typography fontSize="1.4cqw" noWrap>
+              {t("flashquizz.game.playerCount", { count: gameMembersSize })}
+            </Typography>
+          </Stack>
+        ) : (
+          <Typography fontStyle="italic" fontSize="1.4cqw">
+            {t("flashquizz.first.slide.text")}
           </Typography>
-          {isPresentation ? (
-            <Typography fontSize={codeWrapperCodeFontSize} width="50%" color="secondary.main">
-              {code}
-            </Typography>
-          ) : (
-            <Typography marginLeft="1rem" fontSize={codeWrapperTextFontSize} width="50%" color="text.secondary">
-              {t("flashquizz.first.slide.text.generate.code")}
-            </Typography>
-          )}
-        </Box>
-        <Box display="flex" alignItems="center">
-          <Typography fontSize={codeWrapperUrlFontSize} width="50%" color="secondary.main" flex={1}>
-            {window.location.hostname}
-          </Typography>
-          {!isPreview && (
-            <Box width={firstSlideQrCodeSize} height={firstSlideQrCodeSize} marginInline="1rem">
-              <QRCode style={{ height: "auto", maxWidth: "100%", width: "100%" }} value={qrCodeValue} />
-            </Box>
-          )}
-        </Box>
-      </CodeWrapper>
-      {isPresentation ? (
-        <>
-          <Box display="flex" alignItems="center" marginLeft={`${firstSlidePadding}px`} position="relative">
-            <ScaledButtonContainer scale={scale}>
-              <Button variant="contained" color="primary" startIcon={<PlayCircleOutlineIcon />} onClick={handleClick}>
-                {t("flashquizz.game.start.quizz")}
-              </Button>
-              <Typography marginLeft="1rem" noWrap>{`${t("flashquizz.game.players")} : ${gameMembersSize}`}</Typography>
-            </ScaledButtonContainer>
-          </Box>
-          <Box />
-        </>
-      ) : (
-        <Box width="50%">
-          {!isPreview && (
-            <Typography fontStyle="italic" fontSize={firstSlideTextInfoFontSize}>
-              {t("flashquizz.first.slide.text")}
-            </Typography>
-          )}
-        </Box>
-      )}
+        )}
+      </Stack>
       <BackgroundSlide />
-    </Box>
+    </Stack>
   );
 };

@@ -1,45 +1,54 @@
-import { Box, Typography } from "@cgi-learning-hub/ui";
+import { Card, Typography } from "@cgi-learning-hub/ui";
 import { FC } from "react";
 import { useTranslation } from "react-i18next";
 
-import { TopCardWrapper, topCardUsernameStyle } from "@/components/Classement/style";
+import { topCardUsernameStyle } from "@/components/Classement/style";
 import { ITopCardProps } from "@/components/Classement/types";
 import { CrownIcon } from "@/components/SVG/CrownIcon";
 
-export const TopCard: FC<ITopCardProps> = ({
-  username,
-  position,
-  score,
-  color,
-  podiumIconSize,
-  podiumNumberFontSize,
-  podiumPadding,
-  podiumTextFontSize,
-  podiumBorderLeftSize,
-  borderRadius,
-}) => {
+const positionSizes: Record<number, any> = {
+  1: {
+    height: "100%",
+    positionFontSize: "6.6cqw",
+  },
+  2: {
+    height: "80%",
+    positionFontSize: "4.4cqw",
+  },
+  3: {
+    height: "60%",
+    positionFontSize: "3.3cqw",
+  },
+};
+
+export const TopCard: FC<ITopCardProps> = ({ rank }) => {
   const { t } = useTranslation();
-  const podiumHeight = 2 * podiumTextFontSize * 1.2;
+  const { username, color = "transparent", currentScore, currentPosition } = rank;
+  const { height, positionFontSize } = positionSizes[rank.currentPosition];
+
   return (
-    <TopCardWrapper
-      position={position}
-      elevation={5}
-      color={color}
-      podiumPadding={podiumPadding}
-      borderLeftSize={podiumBorderLeftSize}
-      borderRadius={borderRadius}>
-      {position === 1 && <CrownIcon width={podiumIconSize} height={podiumIconSize} />}
-      <Box display="flex" flexDirection="column" justifyContent="center" height={podiumHeight} width="95%">
-        <Typography fontSize={podiumTextFontSize} sx={topCardUsernameStyle}>
-          {username}
-        </Typography>
-      </Box>
-      <Typography fontSize={podiumNumberFontSize * (-0.5 * position + 2.5)} lineHeight={1}>
-        {position}
+    <Card
+      component="li"
+      elevation={2}
+      sx={{
+        display: "flex",
+        flex: 1,
+        flexDirection: "column",
+        alignItems: "center",
+        height,
+        paddingY: "0.8cqw",
+        borderLeft: `0.4cqw solid ${color}`,
+      }}>
+      {currentPosition === 1 ? <CrownIcon width="auto" height="2cqw" /> : null}
+      <Typography fontSize="1.5cqw" sx={topCardUsernameStyle}>
+        {username}
       </Typography>
-      <Typography fontSize={podiumTextFontSize} variant="body2" color="text.secondary">
-        {t("flashquizz.slide.presentation.classement.score", { score: score })}
+      <Typography fontSize={positionFontSize} lineHeight={1}>
+        {currentPosition}
       </Typography>
-    </TopCardWrapper>
+      <Typography variant="body2" fontSize="1.5cqw" color="text.secondary">
+        {t("flashquizz.slide.presentation.classement.score", { score: currentScore })}
+      </Typography>
+    </Card>
   );
 };

@@ -25,7 +25,6 @@ import {
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 import { useModalProvider } from "@/providers/ModalProvider";
 import { ModalEnum } from "@/providers/ModalProvider/enums";
-import { SlideSizeProvider } from "@/providers/SlideSizeProvider";
 import { useSlidesProvider } from "@/providers/SlidesProvider";
 import { useUpdateQuestionsOrderMutation } from "@/services/api/questions";
 import { IQuestion } from "@/types/model/IQuestion.model";
@@ -198,9 +197,7 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle, ha
               setCurrentQuestion(null);
               handleSidebarClose?.();
             }}>
-            <SlideSizeProvider id="first-slide-preview" isPreview>
-              <FirstSlide title={quizzTitle} isPreview />
-            </SlideSizeProvider>
+            <FirstSlide title={quizzTitle} isPreview />
           </SlidePreviewItem>
         </Box>
         <DndContext

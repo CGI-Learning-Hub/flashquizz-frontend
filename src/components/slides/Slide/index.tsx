@@ -1,4 +1,4 @@
-import { Box, Button, Typography, useTheme } from "@cgi-learning-hub/ui";
+import { Box, Button, Stack, Typography, useTheme } from "@cgi-learning-hub/ui";
 import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import { FC } from "react";
 import { ColorFormat } from "react-countdown-circle-timer";
@@ -10,24 +10,15 @@ import { QuestionIcon } from "@/components/QuestionIcon";
 import { BackgroundSlide } from "@/components/SVG/BackgroundSlide";
 import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
 import { QuestionType } from "@/core/enum/questionType";
-import { useSlideSize } from "@/providers/SlideSizeProvider";
+import { useSlideContainer } from "@/providers/SlideContainerProvider";
 
-import {
-  HeaderWrapper,
-  QuestionIconContainer,
-  ScaledButtonContainer,
-  fileStyle,
-  slideContentBoxStyle,
-  slideHeaderTitleStyle,
-  slideQuestionBoxStyle,
-} from "./style";
+import { StyledButton, slideHeaderTitleStyle } from "./style";
 import { SlideProps } from "./types";
 import { formatPunctuation } from "./utils";
 
 export const Slide: FC<SlideProps> = ({
   code,
   question,
-  currentQuestionInputs,
   showTimer = false,
   isPreview = false,
   showResults = () => {},
@@ -39,144 +30,109 @@ export const Slide: FC<SlideProps> = ({
 }) => {
   const { t } = useTranslation();
   const theme = useTheme();
-
-  const {
-    slideMaxPadding,
-    titleFontSize,
-    questionFontSize,
-    questionIconSize,
-    textFontSize,
-    slideMinPadding,
-    questionTextFontSize,
-    scale,
-    timerSlideSize,
-    timerSlideStrokeWidth,
-    timerSlideFontSize,
-    imageHeight,
-  } = useSlideSize();
+  const { cqwToPx } = useSlideContainer();
 
   if (!question) {
     return null;
   }
 
-  const isCurrentQuestion = currentQuestionInputs?.id === question.id;
   const isPresentationQuestion = question.type === QuestionType.PRESENTATION;
-
-  const title = isCurrentQuestion ? currentQuestionInputs.title : question.title;
-  const rawQuestionText = isCurrentQuestion ? currentQuestionInputs.questionText : question.questionText;
-  const questionText = formatPunctuation(rawQuestionText);
+  const questionText = formatPunctuation(question.questionText);
 
   return (
-    <>
-      <HeaderWrapper gap={slideMinPadding}>
-        <QuestionIconContainer iconSize={questionIconSize}>
-          <QuestionIcon width="100%" height="100%" questionType={question.type} color="secondary" />
-        </QuestionIconContainer>
-        <Typography variant="h1" fontSize={titleFontSize} color="secondary" sx={slideHeaderTitleStyle} noWrap>
-          {title}
+    <Stack sx={{ height: "100%" }}>
+      <Stack direction="row" alignItems="center" spacing="1.4cqw">
+        <QuestionIcon questionType={question.type} color="secondary" sx={{ fontSize: "2.2cqw" }} />
+        <Typography variant="h1" fontSize="1.7cqw" color="secondary" sx={slideHeaderTitleStyle} noWrap>
+          {question.title}
         </Typography>
-      </HeaderWrapper>
-      <Box sx={slideContentBoxStyle}>
-        {!isPreview && !isPresentationQuestion && (
-          <Typography
-            fontSize={textFontSize * 0.8}
-            position="absolute"
-            top={-3 * slideMinPadding}
-            left={slideMinPadding}
-            textAlign="center"
-            color="text.secondary">
-            {t("flashquizz.game.questions.count", {
-              questionsCount: currentQuestionNumber,
-              maxQuestions: maxQuestionSize,
+      </Stack>
+      {!isPreview && !isPresentationQuestion ? (
+        <Typography fontSize="1.4cqw" color="text.secondary" sx={{ marginTop: "1.5cqw" }}>
+          {t("flashquizz.game.questions.count", {
+            questionsCount: currentQuestionNumber,
+            maxQuestions: maxQuestionSize,
+          })}
+        </Typography>
+      ) : null}
+      <Stack
+        flex={1}
+        justifyContent="center"
+        alignItems="center"
+        alignSelf="center"
+        spacing="2.5cqw"
+        sx={{ width: isPresentationQuestion ? "100%" : "70%" }}>
+        {questionText ? (
+          <Typography fontSize={isPresentationQuestion ? "1.1cqw" : "2.3cqw"} whiteSpace="pre-line">
+            {questionText}
+          </Typography>
+        ) : null}
+        {question.mediaFile ? (
+          <Stack
+            justifyContent="center"
+            alignItems="center"
+            sx={{ width: "100%", maxHeight: "22cqw", objectFit: "contain", overflow: "hidden" }}>
+            <FilePreview question={question} isIntoSlidePreview={isPreview} />
+          </Stack>
+        ) : null}
+        {!isPreview && !isPresentationQuestion ? (
+          <Typography fontSize="1.7cqw" color="primary.main">
+            {t("flashquizz.slide.presentation.responses", {
+              nbResponses: allAnswersSize,
+              nbMaxResponses: allPlayersSize,
             })}
           </Typography>
-        )}
-        <Box sx={slideQuestionBoxStyle} width={isPresentationQuestion ? "100%" : "70%"} alignItems="center">
-          {questionText && (
-            <Typography
-              fontSize={isPresentationQuestion ? questionTextFontSize : questionFontSize}
-              whiteSpace="pre-line">
-              {questionText}
-            </Typography>
-          )}
-          {question.mediaFile && (
-            <Box sx={{ ...fileStyle, height: imageHeight }}>
-              <FilePreview question={question} isIntoSlidePreview={isPreview} />
-            </Box>
-          )}
-          {!isPreview && !isPresentationQuestion && (
-            <Typography fontSize={questionFontSize * 0.7} color="primary.main">
-              {t("flashquizz.slide.presentation.responses", {
-                nbResponses: allAnswersSize,
-                nbMaxResponses: allPlayersSize,
-              })}
-            </Typography>
-          )}
-        </Box>
-      </Box>
+        ) : null}
+      </Stack>
       {!isPresentationQuestion ? (
-        <>
-          <Box
-            position="absolute"
-            top={slideMaxPadding * 0.8}
-            right={slideMinPadding * 2}
-            width="8%"
-            height="8%"
-            zIndex={10}>
-            <FlashQuizzLogo color="#FFFFFF" />
-          </Box>
-          {!isPreview && (
-            <Box
-              position="absolute"
-              bottom={slideMaxPadding * 0.5}
-              right={slideMaxPadding}
-              display="flex"
-              flexDirection="column"
-              alignItems="center"
-              maxWidth="150px"
-              justifyContent="center"
-              gap={slideMaxPadding * 0.03}
-              zIndex={10}
-              sx={{ transform: `scale(${Math.min(scale, 1.2)})` }}>
-              {showTimer ? (
-                question.time !== -1 ? (
-                  <CircleTimer
-                    questionId={question.id}
-                    size={timerSlideSize}
-                    strokeWidth={timerSlideStrokeWidth}
-                    fontSize={timerSlideFontSize}
-                    defaultDuration={question.time}
-                    color={theme.palette.common.white as ColorFormat}
-                    backgroundColor={"rgba(238, 240, 243, 0.31)" as ColorFormat}
-                  />
-                ) : (
-                  <Button
-                    onClick={showResults}
-                    variant="contained"
-                    color="primary"
-                    startIcon={<KeyboardArrowRightIcon />}
-                    sx={{
-                      backgroundColor: "common.white",
-                      color: "primary.main",
-                    }}>
-                    {t("flashquizz.slide.presentation.next")}
-                  </Button>
-                )
-              ) : null}
-              <Typography component="span" color="common.white" whiteSpace="nowrap">
-                {t("flashquizz.slide.presentation.code", { code: code ?? "123456" })}
-              </Typography>
+        <Box sx={{ position: "absolute", right: 0, top: 0, bottom: 0, width: "22cqw" }}>
+          <BackgroundSlide width="100%" />
+          <Stack
+            justifyContent="space-between"
+            alignItems="flex-end"
+            sx={{ position: "relative", height: "100%", padding: "2.3cqw 2.7cqw" }}>
+            <Box sx={{ flexShrink: 0 }}>
+              <FlashQuizzLogo width="4.3cqw" color="#FFFFFF" />
             </Box>
-          )}
-          <BackgroundSlide width="20%" />
-        </>
+            {!isPreview ? (
+              <Stack alignItems="center" spacing="1.3cqw">
+                {showTimer ? (
+                  question.time !== -1 ? (
+                    <CircleTimer
+                      questionId={question.id}
+                      size={cqwToPx(6)}
+                      strokeWidth={cqwToPx(0.3)}
+                      fontSize="1.9cqw"
+                      defaultDuration={question.time}
+                      color={theme.palette.common.white as ColorFormat}
+                      backgroundColor={"rgba(238, 240, 243, 0.31)" as ColorFormat}
+                    />
+                  ) : (
+                    <Button
+                      variant="contained"
+                      color="primary"
+                      startIcon={<KeyboardArrowRightIcon />}
+                      onClick={showResults}
+                      sx={{
+                        backgroundColor: "common.white",
+                        color: "primary.main",
+                      }}>
+                      {t("flashquizz.slide.presentation.next")}
+                    </Button>
+                  )
+                ) : null}
+                <Typography component="span" fontSize="1.7cqw" color="common.white" whiteSpace="nowrap">
+                  {t("flashquizz.slide.presentation.code", { code: code ?? "123456" })}
+                </Typography>
+              </Stack>
+            ) : null}
+          </Stack>
+        </Box>
       ) : (
-        <ScaledButtonContainer padding={slideMaxPadding} scale={scale}>
-          <Button variant="contained" color="primary" onClick={showNextQuestion}>
-            {t("flashquizz.game.next")}
-          </Button>
-        </ScaledButtonContainer>
+        <StyledButton variant="contained" color="primary" onClick={showNextQuestion}>
+          {t("flashquizz.game.next")}
+        </StyledButton>
       )}
-    </>
+    </Stack>
   );
 };

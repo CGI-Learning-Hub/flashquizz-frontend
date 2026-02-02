@@ -22,6 +22,8 @@ export const BackgroundSlide: FC<BackgroundSlideProps> = ({ width }) => {
         position: "absolute",
         top: 0,
         right: 0,
+        borderTopRightRadius: "4px",
+        borderBottomRightRadius: "4px",
       }}>
       <mask
         id="mask0_1579_2235"

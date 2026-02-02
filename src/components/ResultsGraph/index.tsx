@@ -1,4 +1,4 @@
-import { Box, Typography } from "@cgi-learning-hub/ui";
+import { Stack, Typography } from "@cgi-learning-hub/ui";
 import CheckCircleIcon from "@mui/icons-material/CheckCircleOutline";
 import { motion } from "framer-motion";
 import { FC, useMemo } from "react";
@@ -8,7 +8,6 @@ import { BAR_COLORS } from "@/core/consts/const";
 import {
   ColorBlocksSection,
   CustomDivider,
-  IconCheckWrapper,
   LabelsSection,
   ResultBar,
   ResultsGraphItem,
@@ -18,19 +17,7 @@ import {
 } from "./style";
 import { IResultsGraphProps } from "./types";
 
-export const ResultsGraph: FC<IResultsGraphProps> = ({
-  results,
-  maxHeight = 300,
-  showCheckIcon = true,
-  showValues = true,
-  graphGap = 6,
-  labelFontSize = "0.875rem",
-  valuesFontSize = "1rem",
-  paddingBottom = 4.6,
-  iconSize = 24,
-  dividerWidth = 2,
-  dividerMargin = 1.5,
-}) => {
+export const ResultsGraph: FC<IResultsGraphProps> = ({ results, showCheckIcon = true, showValues = true }) => {
   const { normalizedResults } = useMemo(() => {
     if (!results.length) return { normalizedResults: [], maxBarHeightPercent: 100, maxCount: 0 };
 
@@ -66,8 +53,8 @@ export const ResultsGraph: FC<IResultsGraphProps> = ({
   }, [normalizedResults]);
 
   return (
-    <Box height={maxHeight} sx={resultsGraphStyle}>
-      <ColorBlocksSection fewResponses={fewResponses} graphGap={graphGap}>
+    <Stack alignItems="center" sx={resultsGraphStyle}>
+      <ColorBlocksSection fewResponses={fewResponses}>
         {barItems.map(({ result, isCorrect, barColor, actualHeight }) => (
           <ResultsGraphItem key={result.choice.id} fewResponses={fewResponses}>
             <motion.div
@@ -80,13 +67,11 @@ export const ResultsGraph: FC<IResultsGraphProps> = ({
                 alignItems: "center",
               }}>
               {isCorrect && showCheckIcon && (
-                <IconCheckWrapper iconSize={iconSize}>
-                  <CheckCircleIcon sx={{ width: iconSize, height: iconSize }} />
-                </IconCheckWrapper>
+                <CheckCircleIcon color="success" sx={{ fontSize: "2.7cqw", marginBottom: "0.1cqw" }} />
               )}
 
               {showValues && (
-                <Typography variant="subtitle1" fontWeight="bold" mb={0.5} fontSize={valuesFontSize}>
+                <Typography variant="subtitle1" fontSize="1.7cqw" fontWeight={500} mb={0.5}>
                   {result.count}
                 </Typography>
               )}
@@ -103,20 +88,15 @@ export const ResultsGraph: FC<IResultsGraphProps> = ({
         ))}
       </ColorBlocksSection>
 
-      <CustomDivider
-        borderWidth={dividerWidth}
-        dividerMargin={dividerMargin}
-        normalizedResultsCount={normalizedResults.length}
-        graphGap={graphGap}
-      />
+      <CustomDivider normalizedResultsCount={normalizedResults.length} />
 
-      <LabelsSection fewResponses={fewResponses} paddingBottom={paddingBottom} graphGap={graphGap}>
+      <LabelsSection fewResponses={fewResponses}>
         {normalizedResults.map(result => (
           <TextLabelWrapper key={`label-${result.choice.id}`} fewResponses={fewResponses}>
             <Typography
               variant="body2"
               textAlign="center"
-              fontSize={labelFontSize}
+              fontSize="1.1cqw"
               sx={textLabelStyle}
               title={result.choice.title}>
               {result.choice.title}
@@ -124,6 +104,6 @@ export const ResultsGraph: FC<IResultsGraphProps> = ({
           </TextLabelWrapper>
         ))}
       </LabelsSection>
-    </Box>
+    </Stack>
   );
 };

@@ -6,7 +6,6 @@ import { useTranslation } from "react-i18next";
 
 import { Slide } from "@/components/slides/Slide";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
-import { SlideSizeProvider } from "@/providers/SlideSizeProvider";
 
 import { PaperStyled } from "../slides/Slide/style";
 import { SlidePreviewItem } from "./style";
@@ -55,15 +54,9 @@ export const SortableQuestionItem: FC<ISortableQuestionItemProps> = ({
           setCurrentQuestion(question);
           handleSidebarClose?.();
         }}>
-        <SlideSizeProvider id="slide-preview" isPreview>
-          <PaperStyled elevation={4} padding={6}>
-            <Slide
-              question={question.id === currentQuestion?.id ? currentQuestion : question}
-              currentQuestionInputs={currentQuestionInputs}
-              isPreview
-            />
-          </PaperStyled>
-        </SlideSizeProvider>
+        <PaperStyled elevation={4} padding={6}>
+          <Slide question={isSelected ? currentQuestionInputs : question} isPreview />
+        </PaperStyled>
       </SlidePreviewItem>
     </Box>
   );

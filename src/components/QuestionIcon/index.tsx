@@ -8,9 +8,7 @@ import { QuestionType } from "@/core/enum/questionType";
 
 import { QuestionIconProps } from "./types";
 
-export const QuestionIcon: FC<QuestionIconProps> = (props: QuestionIconProps) => {
-  const { questionType, ...otherProps } = props;
-
+export const QuestionIcon: FC<QuestionIconProps> = ({ questionType, ...otherProps }: QuestionIconProps) => {
   switch (questionType) {
     case QuestionType.MULTIPLE:
       return <CheckBoxIcon {...otherProps} />;

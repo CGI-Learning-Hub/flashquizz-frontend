@@ -5,7 +5,7 @@ export type ICircleTimerProps = {
   defaultDuration: number;
   size: number;
   strokeWidth: number;
-  fontSize: number;
+  fontSize: number | string;
   backgroundColor?: ColorFormat;
   showContent?: boolean;
   color?: ColorFormat;

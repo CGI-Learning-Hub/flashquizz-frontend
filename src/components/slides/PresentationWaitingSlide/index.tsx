@@ -1,11 +1,11 @@
-import { Box, Typography, useTheme } from "@cgi-learning-hub/ui";
+import { Stack, Typography, useTheme } from "@cgi-learning-hub/ui";
 import { FC, useEffect, useState } from "react";
 import { ColorFormat } from "react-countdown-circle-timer";
 import { useTranslation } from "react-i18next";
 
 import { CircleTimer } from "@/components/CircleTimer";
 import { IPresentationWaitingSlideProps } from "@/components/slides/PresentationWaitingSlide/types";
-import { useSlideSize } from "@/providers/SlideSizeProvider";
+import { useSlideContainer } from "@/providers/SlideContainerProvider";
 
 export const PresentationWaitingSlide: FC<IPresentationWaitingSlideProps> = ({
   maxQuestionSize,
@@ -15,7 +15,7 @@ export const PresentationWaitingSlide: FC<IPresentationWaitingSlideProps> = ({
 }) => {
   const theme = useTheme();
   const { t } = useTranslation();
-  const { textFontSize, timerSize, slideMinPadding, timerStrokeWidth } = useSlideSize();
+  const { cqwToPx } = useSlideContainer();
   const [key, setKey] = useState<number>(0);
   const [remaining, setRemaining] = useState(timerDuration);
 
@@ -35,30 +35,23 @@ export const PresentationWaitingSlide: FC<IPresentationWaitingSlideProps> = ({
   }, [remaining]);
 
   return (
-    <>
-      <Typography
-        fontSize={textFontSize * 0.8}
-        position="absolute"
-        top={slideMinPadding}
-        left="0"
-        textAlign="center"
-        color="text.secondary">
+    <Stack sx={{ width: "100%", height: "100%" }}>
+      <Typography fontSize="1.4cqw" color="text.secondary">
         {t("flashquizz.game.questions.count", { questionsCount: currentQuestionNumber, maxQuestions: maxQuestionSize })}
       </Typography>
-      <Box display="flex" flexDirection="column" justifyContent="center" alignItems="center" height="100%">
-        <Typography fontSize={textFontSize} marginBottom={slideMinPadding * 0.5}>
-          {title}
-        </Typography>
+      <Stack flex={1} justifyContent="center" alignItems="center" spacing="3cqw">
+        <Typography fontSize="2.3cqw">{title}</Typography>
         <CircleTimer
           key={key}
           defaultDuration={timerDuration}
-          size={timerSize}
-          strokeWidth={timerStrokeWidth}
+          size={cqwToPx(7)}
+          strokeWidth={cqwToPx(0.3)}
+          showContent={false}
           fontSize={0}
           color={theme.palette.primary.main as ColorFormat}
           remainingTime={remaining}
         />
-      </Box>
-    </>
+      </Stack>
+    </Stack>
   );
 };

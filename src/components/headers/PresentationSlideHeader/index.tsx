@@ -1,42 +1,34 @@
-import { Box, EllipsisWithTooltip, Typography } from "@cgi-learning-hub/ui";
+import { EllipsisWithTooltip, Stack, Typography } from "@cgi-learning-hub/ui";
 import { FC } from "react";
 import { useTranslation } from "react-i18next";
 
 import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
 import { IPresentationSlideHeaderProps } from "@/components/headers/PresentationSlideHeader/types";
-import { useSlideSize } from "@/providers/SlideSizeProvider";
 
-import { LeftContent, RightContent, headerWrapperStyle, middleContentStyle } from "./style";
+import { middleContentStyle } from "./style";
 
 export const PresentationSlideHeader: FC<IPresentationSlideHeaderProps> = ({
   middleText,
-  slidePadding,
   quizzTitle,
   gameMembersSize,
 }) => {
   const { t } = useTranslation();
-  const { headerTextFontSize, headerTitleFontSize, logoSize, middleTextFontSize } = useSlideSize();
+  const hasMiddleText = !!middleText;
 
   return (
-    <Box sx={headerWrapperStyle}>
-      <LeftContent hasMiddleText={!!middleText} gap={slidePadding}>
-        <Box width={logoSize} height={logoSize}>
-          <FlashQuizzLogo width={logoSize} height={logoSize} />
-        </Box>
-        <EllipsisWithTooltip slotProps={{ text: { fontSize: headerTitleFontSize } }}>{quizzTitle}</EllipsisWithTooltip>
-      </LeftContent>
-
-      {middleText && (
-        <Typography sx={middleContentStyle} fontSize={middleTextFontSize} color="primary">
+    <Stack direction="row" justifyContent="space-between" sx={{ width: "100%", marginBottom: "2.3cqw" }}>
+      <Stack direction="row" flex={hasMiddleText ? 2 : 4} alignItems="center" spacing="0.8cqw" sx={{ minWidth: 0 }}>
+        <FlashQuizzLogo width="3.4cqw" />
+        <EllipsisWithTooltip slotProps={{ text: { fontSize: "1.6cqw" } }}>{quizzTitle}</EllipsisWithTooltip>
+      </Stack>
+      {middleText ? (
+        <Typography sx={middleContentStyle} fontSize="2.5cqw" color="primary">
           {middleText}
         </Typography>
-      )}
-
-      <RightContent hasMiddleText={!!middleText}>
-        <Typography fontSize={headerTextFontSize} color="text.secondary" noWrap>
-          {`${t("flashquizz.game.players")} : ${gameMembersSize}`}
-        </Typography>
-      </RightContent>
-    </Box>
+      ) : null}
+      <Typography fontSize="1.4cqw" color="text.secondary" textAlign="end" noWrap sx={{ flex: 2 }}>
+        {t("flashquizz.game.playerCount", { count: gameMembersSize })}
+      </Typography>
+    </Stack>
   );
 };

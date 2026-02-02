@@ -30,7 +30,6 @@ export const PlayerAccess: FC<IPlayerAccessProps> = ({ handleValidate }) => {
   const [code, setCode] = useState<string>("");
   const { t } = useTranslation();
   const { data: session } = useSession();
-  console.log(session);
 
   const handleCodeValidation = () => {
     if (isValidCode(code)) {
