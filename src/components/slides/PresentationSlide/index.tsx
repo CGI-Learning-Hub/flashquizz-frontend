@@ -4,13 +4,7 @@ import { FC } from "react";
 import { PresentationSlideHeader } from "@/components/headers/PresentationSlideHeader";
 import { IPresentationSlideProps } from "@/components/slides/PresentationSlide/types";
 
-export const PresentationSlide: FC<IPresentationSlideProps> = ({
-  children,
-  header = true,
-  middleText,
-  quizzTitle,
-  gameMembersSize,
-}) => {
+export const PresentationSlide: FC<IPresentationSlideProps> = ({ component, header }) => {
   return (
     <Paper
       elevation={4}
@@ -22,10 +16,8 @@ export const PresentationSlide: FC<IPresentationSlideProps> = ({
         width: "100%",
         height: "100%",
       }}>
-      {header ? (
-        <PresentationSlideHeader middleText={middleText} quizzTitle={quizzTitle} gameMembersSize={gameMembersSize} />
-      ) : null}
-      <Box sx={{ flex: 1, minHeight: 0 }}>{children}</Box>
+      {header ? <PresentationSlideHeader {...header} /> : null}
+      <Box sx={{ flex: 1, minHeight: 0 }}>{component}</Box>
     </Paper>
   );
 };

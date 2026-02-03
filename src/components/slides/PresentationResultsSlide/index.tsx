@@ -3,72 +3,54 @@ import StarIcon from "@mui/icons-material/Star";
 import { FC } from "react";
 import { useTranslation } from "react-i18next";
 
-import { QuestionIcon } from "@/components/QuestionIcon";
 import { ResultsGraph } from "@/components/ResultsGraph";
 import { RANK } from "@/core/enum/rank";
+import { useGameProvider } from "@/providers/GameProvider";
+import { useWebSocket } from "@/providers/WebsocketProvider";
+import { showNextQuestionMessage } from "@/utils/websocketMessages/showNextQuestionMessage";
+import { showRankingMessage } from "@/utils/websocketMessages/showRankingMessage";
 
 import { StyledButton } from "../Slide/style";
-import { slideHeaderTitleStyle } from "./style";
-import { IPresentationResultsSlideProps } from "./types";
 
-export const PresentationResultsSlide: FC<IPresentationResultsSlideProps> = ({
-  quizz,
-  question,
-  allResults,
-  gameMembersSize = 0,
-  maxQuestionSize = 0,
-  currentQuestionNumber = 0,
-  allAnswersSize = 0,
-  showRanking,
-  showNextQuestion,
-}) => {
+export const PresentationResultsSlide: FC = () => {
   const { t } = useTranslation();
+  const { allAnswersSize, allResults, currentQuestion, game, maxQuestionSize } = useGameProvider();
+  const { sendMessage } = useWebSocket();
 
-  if (!question || !allResults) {
+  const handleClickLeaderboard = () => {
+    sendMessage(showRankingMessage);
+  };
+
+  const handleClickNext = () => {
+    sendMessage(showNextQuestionMessage);
+  };
+
+  if (!currentQuestion || !allResults) {
     return null;
   }
 
-  const canShowRanking = question.scoreable && !question.poll;
+  const canShowRanking = currentQuestion.scoreable && !currentQuestion.poll;
   const shouldShowRankingButton =
-    quizz?.displayRanking === RANK.EVERYTIME && currentQuestionNumber !== maxQuestionSize && canShowRanking;
+    game?.quizz.displayRanking === RANK.EVERYTIME && currentQuestion.orderNum !== maxQuestionSize && canShowRanking;
 
   return (
-    <Stack sx={{ height: "100%" }}>
-      <Stack direction="row" justifyContent="space-between" width="100%" height="auto" sx={{ overflow: "hidden" }}>
-        <Stack direction="row" alignItems="center" spacing="1.4cqw">
-          <QuestionIcon questionType={question.type} color="secondary" sx={{ fontSize: "2.2cqw" }} />
-          <Typography variant="h1" fontSize="1.7cqw" color="secondary" sx={slideHeaderTitleStyle} noWrap>
-            {question.title.slice(0, 55)}
-          </Typography>
-        </Stack>
-        <Typography fontSize="1.4cqw" color="text.secondary" noWrap>
-          {t("flashquizz.game.playerCount", { count: gameMembersSize })}
+    <Stack justifyContent="space-between" sx={{ height: "100%" }}>
+      <Stack flex={1} justifyContent="center" alignItems="center">
+        <ResultsGraph results={allResults} showCheckIcon={!currentQuestion.poll} />
+        <Typography fontSize="1.4cqw" color="text.secondary">
+          {t("flashquizz.game.answerCount", { count: allAnswersSize })}
         </Typography>
       </Stack>
-      <Stack flex={1} justifyContent="space-between" sx={{ marginTop: "1.5cqw" }}>
-        <Typography fontSize="1.7cqw" color="text.secondary">
-          {t("flashquizz.game.questions.count", {
-            questionsCount: currentQuestionNumber,
-            maxQuestions: maxQuestionSize,
-          })}
-        </Typography>
-        <Stack alignItems="center">
-          <ResultsGraph results={allResults} showCheckIcon={!question.poll} />
-          <Typography fontSize="1.4cqw" color="text.secondary">
-            {t("flashquizz.game.nb.responses", { nbResponses: allAnswersSize })}
-          </Typography>
-        </Stack>
-        <Stack alignItems="flex-end">
-          {shouldShowRankingButton ? (
-            <StyledButton variant="contained" color="primary" startIcon={<StarIcon />} onClick={showRanking}>
-              {t("flashquizz.game.classement")}
-            </StyledButton>
-          ) : (
-            <StyledButton variant="contained" color="primary" onClick={showNextQuestion}>
-              {t("flashquizz.game.next")}
-            </StyledButton>
-          )}
-        </Stack>
+      <Stack alignItems="flex-end">
+        {shouldShowRankingButton ? (
+          <StyledButton variant="contained" color="primary" startIcon={<StarIcon />} onClick={handleClickLeaderboard}>
+            {t("flashquizz.game.classement")}
+          </StyledButton>
+        ) : (
+          <StyledButton variant="contained" color="primary" onClick={handleClickNext}>
+            {t("flashquizz.game.next")}
+          </StyledButton>
+        )}
       </Stack>
     </Stack>
   );

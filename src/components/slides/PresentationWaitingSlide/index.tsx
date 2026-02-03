@@ -4,25 +4,25 @@ import { ColorFormat } from "react-countdown-circle-timer";
 import { useTranslation } from "react-i18next";
 
 import { CircleTimer } from "@/components/CircleTimer";
-import { IPresentationWaitingSlideProps } from "@/components/slides/PresentationWaitingSlide/types";
+import { useEnvironment } from "@/providers/EnvironmentProvider";
+import { useGameProvider } from "@/providers/GameProvider";
 import { useSlideContainer } from "@/providers/SlideContainerProvider";
 
-export const PresentationWaitingSlide: FC<IPresentationWaitingSlideProps> = ({
-  maxQuestionSize,
-  currentQuestionNumber,
-  title,
-  timerDuration = 5,
-}) => {
-  const theme = useTheme();
+export const PresentationWaitingSlide: FC = () => {
   const { t } = useTranslation();
+  const theme = useTheme();
+  const { currentQuestion } = useGameProvider();
+  const environment = useEnvironment();
   const { cqwToPx } = useSlideContainer();
+
+  const timerDuration = parseInt(environment.transitionTime);
   const [key, setKey] = useState<number>(0);
   const [remaining, setRemaining] = useState(timerDuration);
 
   useEffect(() => {
     setRemaining(timerDuration);
     setKey(k => k + 1);
-  }, [title, timerDuration]);
+  }, [timerDuration]);
 
   useEffect(() => {
     if (remaining <= 0) return;
@@ -36,11 +36,12 @@ export const PresentationWaitingSlide: FC<IPresentationWaitingSlideProps> = ({
 
   return (
     <Stack sx={{ width: "100%", height: "100%" }}>
-      <Typography fontSize="1.4cqw" color="text.secondary">
-        {t("flashquizz.game.questions.count", { questionsCount: currentQuestionNumber, maxQuestions: maxQuestionSize })}
-      </Typography>
       <Stack flex={1} justifyContent="center" alignItems="center" spacing="3cqw">
-        <Typography fontSize="2.3cqw">{title}</Typography>
+        <Typography fontSize="2.3cqw">
+          {currentQuestion?.orderNum === 1
+            ? t("flashquizz.game.presentation.quizz.start")
+            : t("flashquizz.game.players.second.message.to.wait.next.question")}
+        </Typography>
         <CircleTimer
           key={key}
           defaultDuration={timerDuration}

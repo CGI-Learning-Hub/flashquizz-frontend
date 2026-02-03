@@ -1,5 +1,6 @@
 export interface IPresentationSlideHeaderProps {
-  middleText?: string;
-  quizzTitle?: string;
-  gameMembersSize?: number;
+  leftLabel: "quizTitle" | "questionTitle";
+  showPlayerCount: boolean;
+  showQuestionProgress: boolean;
+  titleI18nKey?: string;
 }

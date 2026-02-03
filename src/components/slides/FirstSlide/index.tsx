@@ -8,20 +8,20 @@ import { BackgroundSlide } from "@/components/SVG/BackgroundSlide";
 import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
 import { METATITLE } from "@/core/consts/const";
 import { FlashquizzColor } from "@/core/style/colors";
-import { generateCodeRandom } from "@/utils/generateCodeRandom";
+import { useGameProvider } from "@/providers/GameProvider";
+import { useWebSocket } from "@/providers/WebsocketProvider";
+import { startQuizzMessage } from "@/utils/websocketMessages/startQuizzMessage";
 
 import { StyledButton } from "../Slide/style";
-import { IFirstSlideProps } from "./types";
 
-export const FirstSlide: FC<IFirstSlideProps> = ({
-  title,
-  code = generateCodeRandom(),
-  isPreview = false,
-  isPresentation = false,
-  gameMembersSize = 0,
-  handleClick = () => {},
-}) => {
+export const FirstSlide: FC = () => {
   const { t } = useTranslation();
+  const { game, gameMembersSize } = useGameProvider();
+  const { sendMessage } = useWebSocket();
+
+  const handleClickStart = () => {
+    sendMessage(startQuizzMessage);
+  };
 
   return (
     <Stack sx={{ width: "55%", height: "100%" }}>
@@ -50,27 +50,21 @@ export const FirstSlide: FC<IFirstSlideProps> = ({
               arrow: true,
             },
           }}>
-          {title}
+          {game?.quizz.title}
         </EllipsisWithTooltip>
-        <CodeCard isPreview={isPreview} isPresentation={isPresentation} code={code} />
-        {isPresentation ? (
-          <Stack direction="row" alignItems="center" spacing="1.7cqw">
-            <StyledButton
-              variant="contained"
-              color="primary"
-              startIcon={<PlayCircleOutlineIcon />}
-              onClick={handleClick}>
-              {t("flashquizz.game.start.quizz")}
-            </StyledButton>
-            <Typography fontSize="1.4cqw" noWrap>
-              {t("flashquizz.game.playerCount", { count: gameMembersSize })}
-            </Typography>
-          </Stack>
-        ) : (
-          <Typography fontStyle="italic" fontSize="1.4cqw">
-            {t("flashquizz.first.slide.text")}
+        <CodeCard isPreview={false} isPresentation code={game?.code} />
+        <Stack direction="row" alignItems="center" spacing="1.7cqw">
+          <StyledButton
+            variant="contained"
+            color="primary"
+            startIcon={<PlayCircleOutlineIcon />}
+            onClick={handleClickStart}>
+            {t("flashquizz.game.start.quizz")}
+          </StyledButton>
+          <Typography fontSize="1.4cqw" noWrap>
+            {t("flashquizz.game.playerCount", { count: gameMembersSize })}
           </Typography>
-        )}
+        </Stack>
       </Stack>
       <BackgroundSlide />
     </Stack>

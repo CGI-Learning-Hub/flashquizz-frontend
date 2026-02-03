@@ -3,14 +3,15 @@ import { FC } from "react";
 import { useTranslation } from "react-i18next";
 
 import { QuestionIcon } from "@/components/QuestionIcon";
+import { useGameProvider } from "@/providers/GameProvider";
 
 import { slideTypoStyle } from "./style";
-import { IPresentationStartSlideProps } from "./types";
 
-export const PresentationStartSlide: FC<IPresentationStartSlideProps> = ({ question, maxQuestionSize }) => {
+export const PresentationStartSlide: FC = () => {
   const { t } = useTranslation();
+  const { currentQuestion, maxQuestionSize } = useGameProvider();
 
-  if (!question) {
+  if (!currentQuestion) {
     return null;
   }
 
@@ -20,13 +21,13 @@ export const PresentationStartSlide: FC<IPresentationStartSlideProps> = ({ quest
         {t("flashquizz.game.lets.go")}
       </Typography>
       <Stack direction="row" alignItems="center" spacing="1.5cqw">
-        <QuestionIcon questionType={question.type} color="secondary" sx={{ fontSize: "2.2cqw" }} />
+        <QuestionIcon questionType={currentQuestion.type} color="secondary" sx={{ fontSize: "2.2cqw" }} />
         <Typography fontSize="2.3cqw" color="secondary.main" sx={slideTypoStyle}>
-          {question.title}
+          {currentQuestion.title}
         </Typography>
       </Stack>
       <Typography fontSize="1.7cqw" color="text.secondary" sx={{ marginTop: "1.2cqw" }}>
-        {t("flashquizz.game.questions.count", { questionsCount: question.orderNum, maxQuestions: maxQuestionSize })}
+        {t("flashquizz.game.questionProgress", { current: currentQuestion.orderNum, total: maxQuestionSize })}
       </Typography>
       <Box />
       <Stack flex={1} />

@@ -4,10 +4,10 @@ import { CSS } from "@dnd-kit/utilities";
 import { FC, KeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
 
-import { Slide } from "@/components/slides/Slide";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 
 import { PaperStyled } from "../slides/Slide/style";
+import { SlidePreview } from "../slides/SlidePreview";
 import { SlidePreviewItem } from "./style";
 import { ISortableQuestionItemProps } from "./types";
 
@@ -55,7 +55,7 @@ export const SortableQuestionItem: FC<ISortableQuestionItemProps> = ({
           handleSidebarClose?.();
         }}>
         <PaperStyled elevation={4} padding={6}>
-          <Slide question={isSelected ? currentQuestionInputs : question} isPreview />
+          <SlidePreview question={isSelected ? currentQuestionInputs : question} />
         </PaperStyled>
       </SlidePreviewItem>
     </Box>

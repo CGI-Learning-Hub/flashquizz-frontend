@@ -10,7 +10,7 @@ import { toast } from "react-toastify";
 
 import { SortableQuestionItem } from "@/components/SortableQuestionItem";
 import { SlidePreviewItem } from "@/components/SortableQuestionItem/style";
-import { FirstSlide } from "@/components/slides/FirstSlide";
+import { FirstSlidePreview } from "@/components/slides/FirstSlidePreview";
 import { ONE } from "@/core/consts/const";
 import {
   isArrowDownPressed,
@@ -197,7 +197,7 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle, ha
               setCurrentQuestion(null);
               handleSidebarClose?.();
             }}>
-            <FirstSlide title={quizzTitle} isPreview />
+            <FirstSlidePreview title={quizzTitle} />
           </SlidePreviewItem>
         </Box>
         <DndContext

@@ -1,9 +1,8 @@
 import { ReactNode } from "react";
 
+import { IPresentationSlideHeaderProps } from "@/components/headers/PresentationSlideHeader/types";
+
 export interface IPresentationSlideProps {
-  children: ReactNode;
-  header?: boolean;
-  middleText?: string;
-  quizzTitle?: string;
-  gameMembersSize?: number;
+  component: ReactNode;
+  header?: IPresentationSlideHeaderProps;
 }

@@ -3,7 +3,7 @@ import { FC } from "react";
 
 import { EditSlidePresentation } from "@/components/slides/EditSlidePresentation";
 import { EditSlideQuestion } from "@/components/slides/EditSlideQuestion";
-import { FirstSlide } from "@/components/slides/FirstSlide";
+import { FirstSlidePreview } from "@/components/slides/FirstSlidePreview";
 import { QuestionType } from "@/core/enum/questionType";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 import { SlideContainerProvider } from "@/providers/SlideContainerProvider";
@@ -26,7 +26,7 @@ export const SlideContainer: FC<ISlideContainerProps> = ({ title }) => {
             width: "100%",
             height: "100%",
           }}>
-          <FirstSlide title={title} />
+          <FirstSlidePreview title={title} />
         </Paper>
       </SlideContainerProvider>
     );
