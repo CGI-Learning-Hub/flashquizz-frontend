@@ -4,7 +4,6 @@ import { ChangeEvent, Dispatch, SetStateAction, useEffect, useState } from "reac
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 
-import { ACCEPTED_MIME_TYPES } from "@/components/modals/CreateQuizzModal/utils";
 import {
   CHOICES,
   DELETE_MEDIA,
@@ -33,6 +32,8 @@ import { IChoice } from "@/types/model/IChoice.model";
 import { IQuestion } from "@/types/model/IQuestion.model";
 
 import { IQuestionInputs } from "../types";
+
+const ACCEPTED_MIME_TYPES = ["image/png", "image/jpeg", "image/gif", "image/webp", "audio/mpeg", "video/mp4"];
 
 export const useInputsQuestion = (currentQuestion: IQuestion | null, quizzId: string) => {
   const { t } = useTranslation();
