@@ -5,7 +5,21 @@ declare module '@mui/material/styles' {
   interface Palette {
     red: Palette['primary'];
   }
+
   interface PaletteOptions {
     red?: PaletteOptions['primary'];
+  }
+
+  interface BreakpointOverrides {
+    // We keep default breakpoints for components such as Dialog
+    xs: true;
+    sm: true;
+    md: true;
+    lg: true;
+    xl: true;
+    mobile: true;
+    tablet: true;
+    laptop: true;
+    desktop: true;
   }
 }

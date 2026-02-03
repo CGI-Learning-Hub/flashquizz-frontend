@@ -14,7 +14,7 @@ import { createPlayerSlideMap } from "@/utils/playerSlideMap";
 import { leaveGameMessage } from "@/utils/websocketMessages/leaveGameMessage";
 
 export const GamePlayerView: FC = () => {
-  const isMobile = useMediaQuery("(max-width: 500px)");
+  const isMobile = useMediaQuery(theme => theme.breakpoints.down("tablet"));
   const { currentQuestion, currentStep, maxQuestionSize } = useGameProvider();
   const { sendMessage } = useWebSocket();
   const [isModalOpen, setIsModalOpen] = useState(false);

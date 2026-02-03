@@ -25,7 +25,7 @@ export const logoWrapperStyle: SxProps<Theme> = {
 
 export const titleStyle: SxProps<Theme> = {
   fontFamily: "Comfortaa",
-  fontSize: { xs: 25, sm: 50, md: 75 },
+  fontSize: { mobile: 25, tablet: 50, laptop: 75 },
   color: FlashquizzColor.DEFAULT,
 };
 

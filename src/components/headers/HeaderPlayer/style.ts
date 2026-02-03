@@ -1,4 +1,4 @@
-import { SxProps, TypographyProps } from "@cgi-learning-hub/ui";
+import { SxProps, Theme, TypographyProps } from "@cgi-learning-hub/ui";
 
 export const firstBoxTitleAndLogout: SxProps = {
   display: "flex",
@@ -19,12 +19,14 @@ export const titleQuizHeaderStyle: TypographyProps = {
   fontSize: "clamp(1rem, 2vw, 3rem)",
   color: "text.secondary",
 };
-export const boxTitleOrCountStyle: SxProps = {
+export const boxTitleOrCountStyle: SxProps<Theme> = theme => ({
   width: "60%",
   display: "flex",
   justifyContent: "center",
-  "@media (max-width: 768px )": { maxWidth: "30%" },
-};
+  [theme.breakpoints.down("tablet")]: {
+    maxWidth: "30%",
+  },
+});
 
 export const buttonStyle: SxProps = {
   fontSize: "clamp(.6rem, 2vw, 1rem);",

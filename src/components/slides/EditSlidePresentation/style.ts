@@ -1,4 +1,4 @@
-import { SxProps } from "@cgi-learning-hub/ui";
+import { SxProps, Theme } from "@cgi-learning-hub/ui";
 
 export const addZoneStyle: SxProps = {
   display: "flex",
@@ -29,7 +29,7 @@ export const iconButtonStyle: SxProps = {
   zIndex: 1,
 };
 
-export const paperStyle: SxProps = {
+export const paperStyle: SxProps<Theme> = theme => ({
   display: "flex",
   flexDirection: "column",
   padding: "1rem 2rem 2rem 2rem",
@@ -39,11 +39,11 @@ export const paperStyle: SxProps = {
   height: "auto",
   justifyContent: "space-between",
   gap: "1rem",
-  "@media (max-width: 950px)": {
+  [theme.breakpoints.down("laptop")]: {
     aspectRatio: "auto",
     height: "100%",
   },
-};
+});
 
 export const textFieldStyleWrapperStyle: SxProps = {
   height: "100%",

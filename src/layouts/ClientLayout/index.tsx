@@ -71,7 +71,23 @@ export const ClientLayout: FC<IClientLayoutProps> = ({ session, children }) => {
   return (
     <I18nextProvider i18n={getI18nProvider()} defaultNS="flashquizz">
       <Provider store={store}>
-        <ThemeProvider themeId={environment.theme}>
+        <ThemeProvider
+          themeId={environment.theme}
+          options={{
+            breakpoints: {
+              values: {
+                xs: 0,
+                sm: 600,
+                md: 900,
+                lg: 1200,
+                xl: 1536,
+                mobile: 0,
+                tablet: 640,
+                laptop: 1024,
+                desktop: 1200,
+              },
+            },
+          }}>
           <TabsProvider>
             <QuizzProvider>
               <QuizzSelectedProvider>

@@ -1,11 +1,9 @@
 import { Box, Paper } from "@cgi-learning-hub/ui";
 import { SxProps, styled } from "@mui/material";
 
-import { Breakpoints } from "@/core/enum/breakpoints";
-
 export const ModalWrapper = styled(Paper)(() => ({
   backgroundColor: "#FFFFFF",
-  maxWidth: Breakpoints.MD,
+  maxWidth: 992,
 }));
 
 export const IconButtonStyle: SxProps = {
@@ -30,14 +28,14 @@ export const ContentInput = styled(Box)(({ theme }) => ({
   display: "flex",
   flexDirection: "column",
   gap: "1rem",
-  [theme.breakpoints.up("sm")]: {
+  [theme.breakpoints.up("tablet")]: {
     marginLeft: "1.75rem",
   },
 }));
 
 export const InputContainer = styled(Box)(({ theme }) => ({
   display: "flex",
-  [theme.breakpoints.down("sm")]: {
+  [theme.breakpoints.down("tablet")]: {
     flexDirection: "column",
   },
 }));

@@ -1,11 +1,11 @@
-import { SxProps } from "@cgi-learning-hub/ui";
+import { SxProps, Theme } from "@cgi-learning-hub/ui";
 
-export const answerStyle: SxProps = {
+export const answerStyle: SxProps<Theme> = theme => ({
   marginBottom: "1rem",
-  "@media (min-width: 1800px)": {
+  [theme.breakpoints.up("laptop")]: {
     fontSize: "1.5rem",
   },
-};
+});
 
 export const iconStyle: SxProps = {
   marginTop: "3rem",

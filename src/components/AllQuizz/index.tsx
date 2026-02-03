@@ -2,7 +2,6 @@ import { Box, Loader, ResourceCard, Typography } from "@cgi-learning-hub/ui";
 import CalendarIcon from "@mui/icons-material/CalendarToday";
 import QuestionIcon from "@mui/icons-material/LiveHelp";
 import PublicIcon from "@mui/icons-material/Public";
-import { useMediaQuery } from "@mui/material";
 import { Grid } from "@mui/material";
 import { useRouter } from "next/navigation";
 import { FC, useCallback, useEffect, useRef } from "react";
@@ -28,9 +27,6 @@ export const AllQuizz: FC<IAllQuizzProps> = ({
 }) => {
   const { t } = useTranslation();
   const { toggleQuizzSelection, isQuizzSelected } = useQuizzSelectedProvider();
-  const isBetween1200And1300 = useMediaQuery("(min-width: 1200px) and (max-width: 1300px)");
-  const isBetween600And710 = useMediaQuery("(min-width: 600px) and (max-width: 710px)");
-  const isSmallestScreen = useMediaQuery("(max-width: 350px)");
   const router = useRouter();
 
   const targetRef = useRef<HTMLDivElement | null>(null);
@@ -77,20 +73,13 @@ export const AllQuizz: FC<IAllQuizzProps> = ({
       <Box sx={GridStyle}>
         <Grid
           container
-          spacing={{ xs: 2, md: 3 }}
-          columns={{ xs: 4, sm: 8, md: 8, lg: 12 }}
+          spacing={3}
+          columns={{ mobile: 4, tablet: 8, laptop: 12 }}
           sx={{
             alignItems: "center",
           }}>
           {quizzes?.map(quizz => (
-            <Grid
-              size={4}
-              key={crypto.randomUUID()}
-              sx={{
-                "& > *": {
-                  margin: "0 auto",
-                },
-              }}>
+            <Grid size={4} key={crypto.randomUUID()}>
               <ResourceCard
                 defaultImage={`/images/logo.svg`}
                 image={fileUrl(quizz.image)}
@@ -133,7 +122,7 @@ export const AllQuizz: FC<IAllQuizzProps> = ({
                       ]
                     : []
                 }
-                width={isBetween1200And1300 || isBetween600And710 || isSmallestScreen ? "100%" : undefined}
+                width="100%"
               />
             </Grid>
           ))}

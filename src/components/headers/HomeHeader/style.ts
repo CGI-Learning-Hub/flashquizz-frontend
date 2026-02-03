@@ -1,4 +1,4 @@
-import { Box } from "@cgi-learning-hub/ui";
+import { Box, Theme } from "@cgi-learning-hub/ui";
 import { SxProps, styled } from "@mui/material";
 import Link from "next/link";
 
@@ -39,16 +39,16 @@ export const buttonStyle: SxProps = {
   whiteSpace: "nowrap",
 };
 
-export const MenuButtonStyle: SxProps = {
+export const MenuButtonStyle: SxProps<Theme> = theme => ({
   display: "flex",
   alignItems: "center",
-  "@media (min-width: 950px)": {
+  [theme.breakpoints.up("laptop")]: {
     display: "none",
   },
-};
+});
 
 export const Title = styled(Box)(({ theme }) => ({
-  [theme.breakpoints.down("sm")]: {
+  [theme.breakpoints.down("tablet")]: {
     display: "none",
   },
 }));

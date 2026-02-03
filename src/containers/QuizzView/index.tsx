@@ -33,7 +33,7 @@ export const QuizzView: FC = () => {
     refetchOnMountOrArgChange: true,
   });
   const [createGame] = useCreateGameMutation();
-  const isSmallestScreen = useMediaQuery("(max-width: 950px)");
+  const isSmallScreen = useMediaQuery(theme => theme.breakpoints.down("laptop"));
 
   const handleMenuClick = () => {
     setSidebarOpen(true);
@@ -103,7 +103,7 @@ export const QuizzView: FC = () => {
         <AllSlidesContainer handleSidebarClose={handleSidebarClose} />
       </Sidebar>
       <Box sx={quizzViewContainerStyle}>
-        {!isSmallestScreen && <AllSlidesContainer quizzTitle={quizz.title} />}
+        {!isSmallScreen && <AllSlidesContainer quizzTitle={quizz.title} />}
         <Box sx={containerWrapperStyle}>
           {!!currentQuestion && <QuestionTypeContainer question={currentQuestion} />}
           <SlideContainer title={quizz.title} />

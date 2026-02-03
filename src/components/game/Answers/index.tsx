@@ -49,13 +49,13 @@ export const AnswerSelector: FC<IAnswerSelectorProps> = ({
               : t("flashquizz.game.players.answer.select.boolean.type")}
         </Typography>
       </Box>
-      <Grid container columns={{ xs: 1, sm: 2 }} spacing={2} pb={8}>
+      <Grid container columns={{ mobile: 1, tablet: 2 }} spacing={2} pb={8}>
         {choices.map((choice, index) => {
           const letter = getChoiceLetter(questionType, index);
           const color = getChoiceColor(questionType, letter, index);
           const isSelected = isChoiceSelected(selectedChoices, choice.id);
           return (
-            <Grid size={{ xs: 1, md: 1 }} pb={1} key={choice.id}>
+            <Grid size={1} pb={1} key={choice.id}>
               <ChoicePaper
                 key={choice.id}
                 elevation={4}

@@ -115,7 +115,7 @@ export const Slide: FC<SlideProps> = ({ showTimer = false }) => {
           </Stack>
         </Box>
       ) : (
-        <StyledButton variant="contained" color="primary" onClick={handleClickNext}>
+        <StyledButton variant="contained" color="primary" onClick={handleClickNext} sx={{ alignSelf: "flex-end" }}>
           {t("flashquizz.game.next")}
         </StyledButton>
       )}

@@ -42,7 +42,7 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle, ha
   const quizzId = params.quizzId as string;
   const slideItemsRef = useRef<(HTMLElement | null)[]>([]);
   const { openModal } = useModalProvider();
-  const isSmallestScreen = useMediaQuery("(max-width: 950px)");
+  const isSmallScreen = useMediaQuery(theme => theme.breakpoints.down("laptop"));
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -182,7 +182,7 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle, ha
   };
 
   return (
-    <AllSlidesPaper isSmallestScreen={isSmallestScreen} elevation={isSmallestScreen ? 0 : 4} ref={containerRef}>
+    <AllSlidesPaper isSmallestScreen={isSmallScreen} elevation={isSmallScreen ? 0 : 4} ref={containerRef}>
       <Box component="ul" sx={listStyle}>
         <Box sx={boxNumberAndSlide} component="li" tabIndex={-1}>
           <Box sx={numberStyle}>{ONE}</Box>

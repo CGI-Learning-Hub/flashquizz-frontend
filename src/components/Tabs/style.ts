@@ -9,7 +9,7 @@ export const TabsWrapper = styled(Box)(({ theme }) => ({
   padding: "1rem",
   gap: ".5rem",
   borderRight: `1px solid ${theme.palette.divider}`,
-  "@media (max-width: 950px)": {
+  [theme.breakpoints.down("laptop")]: {
     display: "none",
   },
 }));

@@ -20,7 +20,7 @@ export const HomeHeader: FC<IHomeHeaderProps> = ({
   padding,
 }) => {
   const { t } = useTranslation();
-  const isSmallestScreen = useMediaQuery("(max-width: 950px)");
+  const isSmallScreen = useMediaQuery(theme => theme.breakpoints.down("laptop"));
 
   return (
     <HomeHeaderWrapper padding={padding}>
@@ -31,7 +31,7 @@ export const HomeHeader: FC<IHomeHeaderProps> = ({
       </Box>
       <Stack display="flex" flexDirection="row" alignItems="center" gap=".5rem">
         <FlashQuizzLogo width="3rem" height="3rem" onClick={onHandleClick} />
-        {!isSmallestScreen && <>{separatorIcon}</>}
+        {!isSmallScreen && <>{separatorIcon}</>}
         <Title sx={{ flex: 1 }}>
           <NavLink href="/quiz" onClick={onHandleClick}>
             {title}

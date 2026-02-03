@@ -1,11 +1,10 @@
 import { styled } from "@mui/material";
 
-import { Breakpoints } from "@/core/enum/breakpoints";
 import { columnBoxStyle } from "@/core/style/boxStyles";
 
 export const mainViewWrapperStyle = {
   ...columnBoxStyle,
-  maxWidth: `${Breakpoints.XXL}px`,
+  maxWidth: 1400,
   backgroundColor: "#FFFFFF",
   minHeight: "calc(100vh - 3.5rem)",
 };
@@ -17,11 +16,11 @@ export const HomeContainer = styled("div")(({ theme }) => ({
   borderTop: `1px solid ${theme.palette.divider}`,
 }));
 
-export const QuizzContainer = styled("div")(() => ({
+export const QuizzContainer = styled("div")(({ theme }) => ({
   display: "flex",
   flexDirection: "column",
   width: "calc(100% - 15rem)",
-  "@media (max-width: 950px)": {
+  [theme.breakpoints.down("laptop")]: {
     width: "100%",
   },
 }));

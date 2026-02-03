@@ -1,4 +1,4 @@
-import { SxProps } from "@mui/material";
+import { SxProps, Theme } from "@cgi-learning-hub/ui";
 
 export const formControlSx: SxProps = {
   width: "16rem",
@@ -17,11 +17,11 @@ export const paperStyle: SxProps = {
   maxHeight: "calc(100vh - 10rem)",
 };
 
-export const imageAndResponsesContainerStyle: SxProps = {
+export const imageAndResponsesContainerStyle: SxProps<Theme> = theme => ({
   display: "flex",
   gap: "2rem  ",
   flexDirection: "row",
-  "@media (max-width: 950px)": {
+  [theme.breakpoints.down("laptop")]: {
     flexDirection: "column",
   },
-};
+});

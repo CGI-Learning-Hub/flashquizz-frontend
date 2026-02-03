@@ -1,4 +1,4 @@
-import { SxProps } from "@cgi-learning-hub/ui";
+import { SxProps, Theme } from "@cgi-learning-hub/ui";
 
 export const containerAnswerDisplayStyle: SxProps = {
   display: "flex",
@@ -7,9 +7,11 @@ export const containerAnswerDisplayStyle: SxProps = {
   gap: "1.5rem",
 };
 
-export const titleQuestionAnswerStyle: SxProps = {
+export const titleQuestionAnswerStyle: SxProps<Theme> = theme => ({
   fontSize: "clamp(1rem, 2vw, 3rem)",
   fontWeight: "400",
   wordBreak: "keep-all",
-  "@media(max-width: 576px)": { fontWeight: "600" },
-};
+  [theme.breakpoints.down("tablet")]: {
+    fontWeight: "600",
+  },
+});

@@ -32,7 +32,7 @@ export const CreateQuizzModal: FC<ICreateQuizzModalProps> = ({ open, onClose }) 
     skip: !selectedQuizzes.length || selectedQuizzes.length > 1,
     refetchOnMountOrArgChange: true,
   });
-  const isSmallScreen = useMediaQuery("(max-width:599px)");
+  const isSmallScreen = useMediaQuery(theme => theme.breakpoints.down("tablet"));
   const [title, setTitle] = useState<string>("");
   const [isPublic, setIsPublic] = useState<boolean>(false);
   const [rank, setRank] = useState<RANK>(RANK.EVERYTIME);
@@ -194,7 +194,7 @@ export const CreateQuizzModal: FC<ICreateQuizzModalProps> = ({ open, onClose }) 
           </Box>
           <ContentInput
             sx={{
-              marginTop: { xs: "1.5rem", sm: "0" },
+              marginTop: { mobile: "1.5rem", tablet: "0" },
             }}>
             <TextField
               id="input-title"

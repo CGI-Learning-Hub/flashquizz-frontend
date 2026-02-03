@@ -12,7 +12,7 @@ export const SlideWrapper = styled(Paper, {
   overflowY: "auto",
   ...(isSlidePresentation && {
     maxHeight: "530px",
-    "@media (max-width: 1200px)": {
+    [theme.breakpoints.down("laptop")]: {
       maxHeight: "400px",
     },
   }),
@@ -20,7 +20,7 @@ export const SlideWrapper = styled(Paper, {
     height: "fit-content",
     maxHeight: "calc(100% - 2rem)",
   }),
-  "@media (max-width: 950px)": {
+  [theme.breakpoints.down("laptop")]: {
     marginInline: "1rem",
   },
 }));

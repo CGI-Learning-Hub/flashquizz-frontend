@@ -26,7 +26,7 @@ import { IPlayerAccessProps } from "./types";
 
 export const PlayerAccess: FC<IPlayerAccessProps> = ({ handleValidate }) => {
   const environment = useEnvironment();
-  const isMobile = useMediaQuery("(max-width: 500px)");
+  const isMobile = useMediaQuery(theme => theme.breakpoints.down("tablet"));
   const [code, setCode] = useState<string>("");
   const { t } = useTranslation();
   const { data: session } = useSession();

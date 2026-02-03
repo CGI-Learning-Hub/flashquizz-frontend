@@ -1,4 +1,4 @@
-import { SxProps } from "@cgi-learning-hub/ui";
+import { SxProps, Theme } from "@cgi-learning-hub/ui";
 
 import { centerBoxStyle } from "@/core/style/boxStyles";
 
@@ -20,7 +20,7 @@ export const questionTextStyle: SxProps = {
   wordBreak: "keep-all",
 };
 
-export const filePreviewWrapperStyle: SxProps = {
+export const filePreviewWrapperStyle: SxProps<Theme> = theme => ({
   width: "100%",
   mx: "auto",
   mt: 2,
@@ -29,11 +29,11 @@ export const filePreviewWrapperStyle: SxProps = {
   overflow: "hidden",
   maxWidth: 800,
   maxHeight: 400,
-  "@media (max-width: 1200px)": {
+  [theme.breakpoints.down("laptop")]: {
     maxWidth: 550,
     maxHeight: 300,
   },
-  "@media (max-width: 600px)": {
+  [theme.breakpoints.down("tablet")]: {
     maxWidth: "100%",
     maxHeight: 200,
   },
@@ -42,4 +42,4 @@ export const filePreviewWrapperStyle: SxProps = {
     height: "100%",
     objectFit: "contain",
   },
-};
+});

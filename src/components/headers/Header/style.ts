@@ -1,7 +1,5 @@
 import { Box, SxProps, styled } from "@cgi-learning-hub/ui";
 
-import { Breakpoints } from "@/core/enum/breakpoints";
-
 import { HeaderWrapperProps } from "./types";
 
 export const HeaderWrapper = styled(Box, {
@@ -18,7 +16,7 @@ export const HeaderWrapper = styled(Box, {
 }));
 
 export const HeaderImgContainer: SxProps = {
-  maxWidth: Breakpoints.LARGE,
+  maxWidth: 1800,
   width: "100%",
   height: "100%",
   padding: "0 1rem",

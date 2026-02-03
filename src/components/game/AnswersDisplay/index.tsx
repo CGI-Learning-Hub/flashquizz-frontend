@@ -23,7 +23,7 @@ export const AnswersDisplay: FC<IAnswersDisplayProps> = ({ question, logout }) =
   const { validatedAnswers, timeLeft, currentStep, choicesResults, currentQuestion } = useGameProvider();
   const { sendMessage } = useWebSocket();
   const [selectedChoices, setSelectedChoices] = useState<IChoice[]>([]);
-  const isMobile = useMediaQuery("(max-width: 576px)");
+  const isMobile = useMediaQuery(theme => theme.breakpoints.down("tablet"));
   const [choices, setChoices] = useState<IChoice[]>(question?.choices ?? []);
 
   const questionType = question?.type ?? QuestionType.MULTIPLE;
