@@ -4,12 +4,12 @@ import ArrowDropUpIcon from "@mui/icons-material/ArrowDropUp";
 import { FC } from "react";
 import { useTranslation } from "react-i18next";
 
-import { usernameTypographyStyle } from "@/components/Classement/style";
-import { IResultItemProps } from "@/components/Classement/types";
+import { usernameTypographyStyle } from "@/components/Leaderboard/style";
+import { LeaderboardCardProps } from "@/components/Leaderboard/types";
 
-export const RankItem: FC<IResultItemProps> = ({ rank, showPositionChange }) => {
+export const LeaderboardCard: FC<LeaderboardCardProps> = ({ ranking, showPositionChange }) => {
   const { t } = useTranslation();
-  const positionChange = rank.prevPosition - rank.currentPosition;
+  const positionChange = ranking.prevPosition - ranking.currentPosition;
   const PositionIcon = positionChange > 0 ? ArrowDropUpIcon : ArrowDropDownIcon;
   const changeColor = positionChange > 0 ? "success" : "error";
 
@@ -23,14 +23,14 @@ export const RankItem: FC<IResultItemProps> = ({ rank, showPositionChange }) => 
         flexShrink: 0,
         alignItems: "center",
         padding: "0.8cqw",
-        borderLeft: `0.4cqw solid ${rank.color ?? "transparent"}`,
+        borderLeft: `0.4cqw solid ${ranking.color ?? "transparent"}`,
       }}>
       <Typography variant="body2" fontSize="1.5cqw" flex={1}>
-        {`${rank.currentPosition}.`}
+        {`${ranking.currentPosition}.`}
       </Typography>
       {showPositionChange ? (
         <Stack direction="row" flex={1} alignItems="center">
-          {rank.currentScore > 0 && positionChange !== 0 ? (
+          {ranking.currentScore > 0 && positionChange !== 0 ? (
             <>
               <PositionIcon color={changeColor} sx={{ fontSize: "2cqw" }} />
               <Typography fontSize="1.3cqw" color={changeColor}>
@@ -41,10 +41,10 @@ export const RankItem: FC<IResultItemProps> = ({ rank, showPositionChange }) => 
         </Stack>
       ) : null}
       <Typography variant="body1" fontSize="1.5cqw" flex={10} sx={usernameTypographyStyle}>
-        {rank.username}
+        {ranking.username}
       </Typography>
       <Typography variant="body2" fontSize="1.5cqw" color="text.secondary" textAlign="end" flex={2}>
-        {t("flashquizz.slide.presentation.classement.score", { score: rank.currentScore })}
+        {t("flashquizz.slide.presentation.leaderboard.score", { score: ranking.currentScore })}
       </Typography>
     </Card>
   );

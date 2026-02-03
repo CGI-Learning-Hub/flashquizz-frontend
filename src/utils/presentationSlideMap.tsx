@@ -1,6 +1,6 @@
 import { FirstSlide } from "@/components/slides/FirstSlide";
-import { PresentationClassementSlide } from "@/components/slides/PresentationClassementSlide";
 import { PresentationEndSlide } from "@/components/slides/PresentationEndSlide";
+import { PresentationLeaderboardSlide } from "@/components/slides/PresentationLeaderboardSlide";
 import { PresentationResultsSlide } from "@/components/slides/PresentationResultsSlide";
 import { IPresentationSlideProps } from "@/components/slides/PresentationSlide/types";
 import { PresentationStartSlide } from "@/components/slides/PresentationStartSlide";
@@ -56,12 +56,12 @@ export const presentationSlideMap: Record<IQuizGameState, IPresentationSlideProp
     },
   },
   [IQuizGameState.DISPLAY_RANKING]: {
-    component: <PresentationClassementSlide />,
+    component: <PresentationLeaderboardSlide />,
     header: {
       leftLabel: "quizTitle",
       showPlayerCount: true,
       showQuestionProgress: true,
-      titleI18nKey: "flashquizz.slide.presentation.classement.title",
+      titleI18nKey: "flashquizz.slide.presentation.leaderboard.title",
     },
   },
   [IQuizGameState.QUIZ_ENDED]: {

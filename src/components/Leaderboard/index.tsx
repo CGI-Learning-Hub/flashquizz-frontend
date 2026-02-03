@@ -1,18 +1,18 @@
 import { Stack } from "@cgi-learning-hub/ui";
 import { FC } from "react";
 
-import { RankItem } from "@/components/Classement/RankItem";
-import { TopCard } from "@/components/Classement/TopCard";
+import { LeaderboardCard } from "@/components/Leaderboard/LeaderboardCard";
+import { PodiumCard } from "@/components/Leaderboard/PodiumCard";
 import { useGameProvider } from "@/providers/GameProvider";
 
-import { IClassementProps } from "./types";
+import { LeaderboardProps } from "./types";
 
-export const Classement: FC<IClassementProps> = ({ rankingList }) => {
+export const Leaderboard: FC<LeaderboardProps> = ({ rankings }) => {
   const { countableQuestionIndex } = useGameProvider();
 
-  const [gold, silver, bronze] = rankingList.slice(0, 3);
+  const [gold, silver, bronze] = rankings.slice(0, 3);
   const podium = [silver, gold, bronze].filter(Boolean);
-  const others = rankingList.slice(3);
+  const others = rankings.slice(3);
 
   return (
     <Stack spacing="1.2cqw" sx={{ height: "100%", minHeight: 0 }}>
@@ -25,7 +25,7 @@ export const Classement: FC<IClassementProps> = ({ rankingList }) => {
         spacing="1.7cqw"
         sx={{ height: "16cqw", paddingX: "0.4cqw" }}>
         {podium.map(item => (
-          <TopCard key={item.id} rank={item} />
+          <PodiumCard key={item.id} ranking={item} />
         ))}
       </Stack>
       <Stack
@@ -35,9 +35,9 @@ export const Classement: FC<IClassementProps> = ({ rankingList }) => {
         spacing="0.6cqw"
         sx={{ minHeight: 0, overflowY: "auto", padding: "0.4cqw" }}>
         {others.map(item => (
-          <RankItem
+          <LeaderboardCard
             key={item.id}
-            rank={item}
+            ranking={item}
             showPositionChange={!!countableQuestionIndex && countableQuestionIndex > 0}
           />
         ))}

@@ -3,7 +3,7 @@ import PlayCircleFilledIcon from "@mui/icons-material/PlayCircleFilledOutlined";
 import { FC } from "react";
 import { useTranslation } from "react-i18next";
 
-import { Classement } from "@/components/Classement";
+import { Leaderboard } from "@/components/Leaderboard";
 import { RANK } from "@/core/enum/rank";
 import { useGameProvider } from "@/providers/GameProvider";
 import { useWebSocket } from "@/providers/WebsocketProvider";
@@ -11,7 +11,7 @@ import { showNextQuestionMessage } from "@/utils/websocketMessages/showNextQuest
 
 import { StyledButton } from "../Slide/style";
 
-export const PresentationClassementSlide: FC = () => {
+export const PresentationLeaderboardSlide: FC = () => {
   const { t } = useTranslation();
   const { currentQuestion, game, maxQuestionSize, rankingList } = useGameProvider();
   const { sendMessage } = useWebSocket();
@@ -27,7 +27,7 @@ export const PresentationClassementSlide: FC = () => {
   return (
     <Stack sx={{ height: "100%" }}>
       <Stack flex={1} alignSelf="center" sx={{ width: "50%", minHeight: 0 }}>
-        <Classement rankingList={rankingList} />
+        <Leaderboard rankings={rankingList} />
       </Stack>
       {game?.quizz.displayRanking === RANK.EVERYTIME && currentQuestion?.orderNum !== maxQuestionSize && (
         <Stack alignItems="flex-end">

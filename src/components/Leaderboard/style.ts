@@ -6,7 +6,7 @@ export const usernameTypographyStyle: SxProps = {
   whiteSpace: "nowrap",
 };
 
-export const topCardUsernameStyle: SxProps = {
+export const podiumCardUsernameStyle: SxProps = {
   flex: 1,
   alignContent: "center",
   display: "-webkit-box",

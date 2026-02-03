@@ -44,7 +44,7 @@ export const PresentationResultsSlide: FC = () => {
       <Stack alignItems="flex-end">
         {shouldShowRankingButton ? (
           <StyledButton variant="contained" color="primary" startIcon={<StarIcon />} onClick={handleClickLeaderboard}>
-            {t("flashquizz.game.classement")}
+            {t("flashquizz.game.leaderboard")}
           </StyledButton>
         ) : (
           <StyledButton variant="contained" color="primary" onClick={handleClickNext}>
