@@ -17,12 +17,6 @@ export const HomeHeaderWrapper = styled(Box, {
   padding: padding,
 }));
 
-export const ImgStyle: SxProps = {
-  height: "3rem",
-  width: "3rem",
-  cursor: "pointer",
-};
-
 export const boxButtonStyle: SxProps = {
   ...centerBoxStyle,
   width: "auto",

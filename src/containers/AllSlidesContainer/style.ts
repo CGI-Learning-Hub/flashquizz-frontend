@@ -1,4 +1,4 @@
-import { Box, Paper, SxProps, styled } from "@cgi-learning-hub/ui";
+import { Paper, SxProps, styled } from "@cgi-learning-hub/ui";
 
 export const AllSlidesPaper = styled(Paper, {
   shouldForwardProp: prop => prop !== "isSmallestScreen",
@@ -27,16 +27,6 @@ export const listStyle: SxProps = {
   margin: "0",
   padding: "0",
 };
-
-export const SlideIconWrapper = styled(Box)(({ theme }) => ({
-  color: theme.palette.secondary.main,
-  position: "absolute",
-  top: "0.5rem",
-  left: "0.5rem",
-  ".MuiSvgIcon-root": {
-    fontSize: "1.5rem",
-  },
-}));
 
 export const boxNumberAndSlide: SxProps = {
   display: "flex",

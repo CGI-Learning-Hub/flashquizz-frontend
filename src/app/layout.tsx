@@ -10,7 +10,7 @@ import { ClientLayout } from "@/layouts/ClientLayout";
 import { SessionLayout } from "@/layouts/SessionLayout";
 import { EnvironmentWrapper } from "@/providers/EnvironmentProvider/EnvironmentWrapper";
 import { IEnvironment } from "@/providers/EnvironmentProvider/types";
-import { Session } from "@/types";
+import { Session } from "@/types/session";
 import { getPlatformInfos } from "@/utils/getPlatformInfos";
 
 const inter = Inter({ subsets: ["latin"] });

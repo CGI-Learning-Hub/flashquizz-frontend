@@ -12,8 +12,3 @@ export type ICircleTimerProps = {
   finishedText?: string;
   remainingTime?: number;
 };
-
-export type RenderTimeProps = {
-  remainingTime: number;
-  fontSize: number;
-};

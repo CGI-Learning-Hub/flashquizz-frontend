@@ -7,12 +7,6 @@ export const addZoneStyle: SxProps = {
   width: "100%",
 };
 
-export const previewContainerStyle: SxProps = {
-  flexGrow: 1,
-  minHeight: 0,
-  overflow: "hidden",
-};
-
 export const mediaStyle: SxProps = {
   display: "flex",
   width: "100%",

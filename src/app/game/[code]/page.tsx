@@ -4,14 +4,17 @@ import { GameView } from "@/containers/GameView";
 import { METATITLE } from "@/core/consts/const";
 import { GameProvider } from "@/providers/GameProvider";
 import { WebSocketProvider } from "@/providers/WebsocketProvider";
-import { IPageProps } from "@/types";
 
 export const metadata: Metadata = {
   title: METATITLE,
 };
 
-export default function Game({ params }: IPageProps) {
-  const { code } = params;
+type PageProps = {
+  params: Promise<{ code: string }>;
+};
+
+export default async function Game({ params }: PageProps) {
+  const { code } = await params;
 
   return (
     <GameProvider>

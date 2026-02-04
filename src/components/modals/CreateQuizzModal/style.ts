@@ -1,27 +1,5 @@
-import { Box, Paper } from "@cgi-learning-hub/ui";
-import { SxProps, styled } from "@mui/material";
-
-export const ModalWrapper = styled(Paper)(() => ({
-  backgroundColor: "#FFFFFF",
-  maxWidth: 992,
-}));
-
-export const IconButtonStyle: SxProps = {
-  position: "absolute",
-  top: "1.5rem",
-  right: "1.75rem",
-};
-
-export const TextfieldStyle: SxProps = {
-  "& .MuiInputBase-root": {
-    borderRadius: "0.8rem",
-    "& input": {
-      padding: "0.8rem 1.2rem",
-      fontSize: "1rem",
-    },
-  },
-  marginBottom: "0.5rem",
-};
+import { Box } from "@cgi-learning-hub/ui";
+import { styled } from "@mui/material";
 
 export const ContentInput = styled(Box)(({ theme }) => ({
   width: "100%",
