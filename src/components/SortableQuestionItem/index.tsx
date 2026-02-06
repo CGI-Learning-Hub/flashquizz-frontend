@@ -6,7 +6,6 @@ import { useTranslation } from "react-i18next";
 
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 
-import { PaperStyled } from "../slides/Slide/style";
 import { SlidePreview } from "../slides/SlidePreview";
 import { SlidePreviewItem } from "./style";
 import { ISortableQuestionItemProps } from "./types";
@@ -20,7 +19,7 @@ export const SortableQuestionItem: FC<ISortableQuestionItemProps> = ({
 }) => {
   const { t } = useTranslation();
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: question.id });
-  const { currentQuestion, setCurrentQuestion } = useCurrentSlideProvider();
+  const { currentQuestion, currentQuestionInputs, setCurrentQuestion } = useCurrentSlideProvider();
 
   const style = {
     transform: CSS.Transform.toString(transform),
@@ -37,8 +36,6 @@ export const SortableQuestionItem: FC<ISortableQuestionItemProps> = ({
     }
   };
 
-  const { currentQuestionInputs } = useCurrentSlideProvider();
-
   return (
     <Box ref={setNodeRef} style={style} {...attributes} {...listeners} tabIndex={-1}>
       <SlidePreviewItem
@@ -54,9 +51,17 @@ export const SortableQuestionItem: FC<ISortableQuestionItemProps> = ({
           setCurrentQuestion(question);
           handleSidebarClose?.();
         }}>
-        <PaperStyled elevation={4} padding={6}>
-          <SlidePreview question={isSelected ? currentQuestionInputs : question} />
-        </PaperStyled>
+        <SlidePreview
+          question={
+            isSelected
+              ? {
+                  ...currentQuestion,
+                  title: currentQuestionInputs?.title ?? currentQuestion.title,
+                  questionText: currentQuestionInputs?.questionText ?? currentQuestion.questionText,
+                }
+              : question
+          }
+        />
       </SlidePreviewItem>
     </Box>
   );

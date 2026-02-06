@@ -47,7 +47,7 @@ export const FirstSlidePreview: FC<IFirstSlidePreviewProps> = ({ title }) => {
           {t("flashquizz.first.slide.text")}
         </Typography>
       </Stack>
-      <BackgroundSlide />
+      <BackgroundSlide style={{ borderRadius: "0 4px 4px 0" }} />
     </Stack>
   );
 };

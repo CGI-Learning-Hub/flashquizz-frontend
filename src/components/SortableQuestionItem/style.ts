@@ -6,9 +6,10 @@ export const SlidePreviewItem = styled(Paper, {
   shouldForwardProp: prop => prop !== "isActive",
 })<ISlidePreviewItemProps>(({ theme, isActive }) => ({
   marginTop: "1rem",
-  width: "13.6rem",
-  height: "7.65rem",
+  width: "13.5rem",
+  height: "7.6rem",
   containerType: "inline-size",
+  padding: "0.5rem",
   cursor: "pointer",
   position: "relative",
   "&::after": {

@@ -1,21 +1,4 @@
-import { Button, Paper, styled } from "@cgi-learning-hub/ui";
-
-import { IPaperStyledProps } from "./types";
-
-export const PaperStyled = styled(Paper, {
-  shouldForwardProp: prop => prop !== "padding",
-})<IPaperStyledProps>(({ theme, padding }) => ({
-  display: "flex",
-  flexDirection: "column",
-  padding: padding,
-  width: "100%",
-  height: "100%",
-  aspectRatio: "16 / 9",
-  position: "relative",
-  backgroundColor: theme.palette.background.paper,
-  overflow: "hidden",
-  justifyContent: "space-between",
-}));
+import { Button, styled } from "@cgi-learning-hub/ui";
 
 export const StyledButton = styled(Button)({
   minWidth: "4.4cqw",

@@ -14,7 +14,7 @@
   --toastify-color-warning: var(--theme-palette-warning-main);
   --toastify-color-error: var(--theme-palette-error-main);
 
-  --toastify-font-family: helvetica;
+  --toastify-font-family: Roboto;
 
   --toastify-text-color-light: var(--theme-palette-text-primary);
   --toastify-text-color-dark: var(--theme-palette-common-white);

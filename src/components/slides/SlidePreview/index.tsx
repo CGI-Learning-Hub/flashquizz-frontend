@@ -1,6 +1,5 @@
 import { Box, Stack, Typography } from "@cgi-learning-hub/ui";
 import { FC } from "react";
-import { useTranslation } from "react-i18next";
 
 import { FilePreview } from "@/components/FilePreview";
 import { QuestionIcon } from "@/components/QuestionIcon";
@@ -9,12 +8,10 @@ import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
 import { QuestionType } from "@/core/enum/questionType";
 
 import { formatPunctuation } from "../Slide/utils";
-import { StyledButton, slideHeaderTitleStyle } from "./style";
+import { slideHeaderTitleStyle } from "./style";
 import { SlidePreviewProps } from "./types";
 
 export const SlidePreview: FC<SlidePreviewProps> = ({ question }) => {
-  const { t } = useTranslation();
-
   if (!question) {
     return null;
   }
@@ -53,7 +50,7 @@ export const SlidePreview: FC<SlidePreviewProps> = ({ question }) => {
       </Stack>
       {!isPresentationQuestion ? (
         <Box sx={{ position: "absolute", right: 0, top: 0, bottom: 0, width: "22cqw" }}>
-          <BackgroundSlide width="100%" />
+          <BackgroundSlide width="100%" style={{ borderRadius: "0 4px 4px 0" }} />
           <Stack
             justifyContent="space-between"
             alignItems="flex-end"
@@ -63,11 +60,7 @@ export const SlidePreview: FC<SlidePreviewProps> = ({ question }) => {
             </Box>
           </Stack>
         </Box>
-      ) : (
-        <StyledButton variant="contained" color="primary">
-          {t("flashquizz.game.next")}
-        </StyledButton>
-      )}
+      ) : null}
     </Stack>
   );
 };
