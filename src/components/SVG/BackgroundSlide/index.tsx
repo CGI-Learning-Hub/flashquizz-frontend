@@ -5,14 +5,13 @@ import { useEnvironment } from "@/providers/EnvironmentProvider";
 import { BACKGROUND_COLORS } from "./const";
 import { BackgroundSlideProps } from "./types";
 
-export const BackgroundSlide: FC<BackgroundSlideProps> = ({ width }) => {
+export const BackgroundSlide: FC<BackgroundSlideProps> = ({ style, width = "50%" }) => {
   const { theme } = useEnvironment();
-
   const { light, main, dark } = BACKGROUND_COLORS[theme];
 
   return (
     <svg
-      width={width ?? "50%"}
+      width={width}
       height="100%"
       viewBox="618 0 585 585"
       fill="none"
@@ -22,8 +21,7 @@ export const BackgroundSlide: FC<BackgroundSlideProps> = ({ width }) => {
         position: "absolute",
         top: 0,
         right: 0,
-        borderTopRightRadius: "4px",
-        borderBottomRightRadius: "4px",
+        ...style,
       }}>
       <mask
         id="mask0_1579_2235"

@@ -66,7 +66,7 @@ export const FirstSlide: FC = () => {
           </Typography>
         </Stack>
       </Stack>
-      <BackgroundSlide />
+      <BackgroundSlide style={{ borderRadius: "0 4px 4px 0" }} />
     </Stack>
   );
 };

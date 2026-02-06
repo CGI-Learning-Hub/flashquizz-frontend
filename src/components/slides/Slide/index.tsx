@@ -74,7 +74,7 @@ export const Slide: FC<SlideProps> = ({ showTimer = false }) => {
       </Stack>
       {!isPresentationQuestion ? (
         <Box sx={{ position: "absolute", right: 0, top: 0, bottom: 0, width: "22cqw" }}>
-          <BackgroundSlide width="100%" />
+          <BackgroundSlide width="100%" style={{ borderRadius: "0 4px 4px 0" }} />
           <Stack
             justifyContent="space-between"
             alignItems="flex-end"

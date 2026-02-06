@@ -1,7 +1,18 @@
-import { Box, Button, ColorPicker, HexaColor, Stack, TextField, Typography } from "@cgi-learning-hub/ui";
+import {
+  Button,
+  ColorPicker,
+  EllipsisWithTooltip,
+  HexaColor,
+  Stack,
+  TextField,
+  Typography,
+  useMediaQuery,
+} from "@cgi-learning-hub/ui";
 import LogoutIcon from "@mui/icons-material/Logout";
 import PlayCircleIcon from "@mui/icons-material/PlayCircle";
-import { FC, useMemo, useState } from "react";
+import { useSession } from "next-auth/react";
+import { useParams } from "next/navigation";
+import { ChangeEvent, FC, FormEvent, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { BackgroundSlide } from "@/components/SVG/BackgroundSlide";
@@ -9,105 +20,111 @@ import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
 import { METATITLE } from "@/core/consts/const";
 import { FlashquizzColor } from "@/core/style/colors";
 import { useGameProvider } from "@/providers/GameProvider";
+import { useWebSocket } from "@/providers/WebsocketProvider";
+import { IWebsocketResponseType } from "@/types/websocket/IWebsocketResponseType";
+import { IWebsocketJoinOnlyPayload, IWebsocketJoinPayload } from "@/types/websocket/responses/IWebsocketResponse";
 
-import { firstColor } from "./const";
-import {
-  PlayerPseudoContainer,
-  bottomStyle,
-  buttonLogoutStyle,
-  buttonStyle,
-  colorPickerStyle,
-  headerStyle,
-  metaTitlePseudoStyle,
-  titleQuizStyle,
-} from "./style";
+import { DEFAULT_COLOR } from "./const";
 import { IPlayerPseudoProps } from "./types";
 
-export const PlayerPseudo: FC<IPlayerPseudoProps> = ({ logout, isMobile, handleAccess }) => {
-  const [pseudo, setPseudo] = useState<string>("");
-  const [color, setColor] = useState<HexaColor>(firstColor);
-  const { game } = useGameProvider();
-
+export const PlayerPseudo: FC<IPlayerPseudoProps> = ({ onLogout }) => {
   const { t } = useTranslation();
+  const { data: session } = useSession();
+  const params = useParams();
+  const { game } = useGameProvider();
+  const { sendMessage } = useWebSocket();
+  const isMobile = useMediaQuery(theme => theme.breakpoints.down("tablet"));
 
-  const flashquizzLogoSize = useMemo(() => {
-    if (isMobile) return "40px";
-    return "60px";
-  }, [isMobile]);
+  const [nickname, setNickname] = useState<string>("");
+  const [color, setColor] = useState<HexaColor>(DEFAULT_COLOR);
 
-  const handlePseudoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.value.length <= 25) {
-      setPseudo(e.target.value);
-    }
+  const handleNicknameChange = (e: ChangeEvent<HTMLInputElement>) => {
+    setNickname(e.target.value);
   };
 
-  const isPseudoValid = pseudo.trim().length > 0;
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    const user = localStorage.getItem(`user:${params.code}`);
+    const parsedUser = user ? (JSON.parse(user) as IWebsocketJoinOnlyPayload) : null;
+
+    const joinMessage: IWebsocketJoinPayload = {
+      type: IWebsocketResponseType.JOIN,
+      payload: {
+        username: nickname,
+        color,
+        id: parsedUser?.id ?? undefined,
+        externalId: session ? session.user.id : undefined,
+      },
+    };
+
+    event.preventDefault();
+    sendMessage(JSON.stringify(joinMessage));
+  };
+
+  const isNicknameValid = nickname.trim().length > 0;
 
   return (
-    <PlayerPseudoContainer isMobile={isMobile}>
-      <Box sx={headerStyle}>
-        <Box display="flex" alignItems="center" gap={2} minWidth={0}>
-          <Stack height="100%" flexShrink={0}>
-            <FlashQuizzLogo width={flashquizzLogoSize} height={flashquizzLogoSize} />
-          </Stack>
-          <Typography fontFamily="Comfortaa" component="h1" sx={metaTitlePseudoStyle} color={FlashquizzColor.DEFAULT}>
+    <Stack
+      sx={{
+        width: isMobile ? "100%" : "70%",
+        height: "100%",
+        padding: { mobile: "3rem 1.75rem", tablet: "3rem", laptop: "3.25rem 8.75rem" },
+      }}>
+      {!isMobile && <BackgroundSlide />}
+      <Stack direction="row" justifyContent="space-between" alignItems="center" spacing={2}>
+        <Stack direction="row" alignItems="center" spacing={2}>
+          <FlashQuizzLogo width="3.5rem" />
+          <Typography
+            component="h1"
+            fontFamily="Comfortaa"
+            fontSize={{ mobile: "1.25rem", tablet: "1.75rem", laptop: "2.5rem" }}
+            color={FlashquizzColor.DEFAULT}>
             {METATITLE}
           </Typography>
-        </Box>
-        <Button
-          color="primary"
-          onClick={logout}
-          sx={buttonLogoutStyle}
-          variant="text"
-          startIcon={!isMobile && <LogoutIcon />}>
+        </Stack>
+        <Button variant="text" color="primary" startIcon={!isMobile && <LogoutIcon />} onClick={onLogout}>
           {t("flashquizz.game.players.log.out")}
         </Button>
-      </Box>
-      <Box sx={bottomStyle}>
-        {game?.quizz.title && (
-          <Typography component="h1" sx={titleQuizStyle}>
-            {game.quizz.title}
-          </Typography>
-        )}
-        <Box display="flex" flexDirection="column" gap="2rem" alignItems="inherit" width="100%">
-          <Box display="flex" alignItems="center">
+      </Stack>
+      <Stack flex={1} justifyContent="center" alignItems={isMobile ? "center" : undefined} zIndex={100}>
+        <EllipsisWithTooltip
+          slotProps={{
+            text: {
+              whiteSpace: "wrap",
+              component: "h1",
+              fontSize: { mobile: "1.5rem", tablet: "2.25rem", laptop: "3rem" },
+            },
+          }}>
+          {game?.quizz.title}
+        </EllipsisWithTooltip>
+        <Stack component="form" onSubmit={handleSubmit} spacing={2.5} sx={{ marginTop: "5rem" }}>
+          <Stack direction="row" alignItems="center">
             <TextField
-              sx={{ width: "100%", maxWidth: "16rem" }}
-              color="primary"
-              label={t("flashquizz.game.players.pseudo.asterisk")}
+              required
               variant="outlined"
+              color="primary"
+              label={t("flashquizz.game.players.pseudo")}
+              value={nickname}
+              onChange={handleNicknameChange}
+              helperText={`${nickname.length}/25`}
               slotProps={{
-                input: {
-                  placeholder: t("flashquizz.game.players.pseudo"),
-                },
-                inputLabel: {
-                  shrink: true,
-                },
                 htmlInput: {
                   maxLength: 25,
                 },
               }}
-              value={pseudo}
-              onChange={handlePseudoChange}
-              helperText={`${pseudo.length}/25`}
             />
-            <ColorPicker slotProps={colorPickerStyle} value={color} onChange={setColor} />
-          </Box>
+            <ColorPicker value={color} onChange={setColor} />
+          </Stack>
           <Button
-            sx={buttonStyle}
-            color="primary"
-            onClick={() => {
-              handleAccess(pseudo, color);
-            }}
+            type="submit"
             variant="contained"
-            disabled={!isPseudoValid}
-            startIcon={<PlayCircleIcon sx={{ mr: 1 }} />}>
+            color="primary"
+            startIcon={<PlayCircleIcon />}
+            disabled={!isNicknameValid}
+            sx={{ alignSelf: "flex-start" }}>
             {t("flashquizz.game.players.pseudo.access")}
           </Button>
-        </Box>
-      </Box>
-      <Box />
-      {!isMobile && <BackgroundSlide width="40%" />}
-    </PlayerPseudoContainer>
+        </Stack>
+      </Stack>
+    </Stack>
   );
 };

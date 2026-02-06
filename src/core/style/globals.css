@@ -29,7 +29,6 @@
 @import "@fontsource/arimo/600.css";
 @import "@fontsource/arimo/700.css";
 
-
 @font-face {
   font-family: "Comfortaa";
   src: url("/fonts/Comfortaa-Medium.ttf") format("opentype");
@@ -66,7 +65,7 @@ body {
 }
 
 .MuiFormLabel-asterisk {
-  color: red;
+  color: var(--theme-palette-error-main);
 }
 
 @layer utilities {

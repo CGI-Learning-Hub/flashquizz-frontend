@@ -1,3 +1,3 @@
 import { HexaColor } from "@cgi-learning-hub/ui";
 
-export const firstColor: HexaColor = "#F44336";
+export const DEFAULT_COLOR: HexaColor = "#F44336";

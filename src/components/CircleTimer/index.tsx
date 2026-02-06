@@ -42,13 +42,13 @@ export const CircleTimer: FC<ICircleTimerProps> = ({
       colors={color ?? (theme.palette.primary.main as ColorFormat)}
       size={size}
       strokeWidth={strokeWidth}
-      trailColor={backgroundColor ?? "#d9d9d9"}>
+      trailColor={backgroundColor}>
       {({ remainingTime }) =>
         showContent ? (
           <Box position="relative" fontSize={fontSize}>
             <Time>
               <Typography
-                fontSize={remainingTime === 0 && finishedText ? "12px" : fontSize}
+                fontSize={remainingTime === 0 && finishedText ? "1rem" : fontSize}
                 color={color ?? "primary.main"}
                 sx={{ whiteSpace: "nowrap" }}>
                 {remainingTime === 0 && finishedText ? finishedText : remainingTime}

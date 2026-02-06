@@ -1,39 +1,41 @@
-import { Box, Typography } from "@cgi-learning-hub/ui";
+import { Box, Stack, Typography } from "@cgi-learning-hub/ui";
 import { FC } from "react";
 import { useTranslation } from "react-i18next";
 
 import { FilePreview } from "@/components/FilePreview";
-import { HeaderPlayer } from "@/components/headers/HeaderPlayer";
 import { useGameProvider } from "@/providers/GameProvider";
 
-import { answerQuestionStyle, boxContainerStyle, filePreviewWrapperStyle, questionTextStyle } from "./style";
-import { ISingleQuestionDisplayProps } from "./types";
+import { filePreviewWrapperStyle } from "./style";
 
-export const SingleQuestionDisplay: FC<ISingleQuestionDisplayProps> = ({ handleLogout, isMobile }) => {
+export const SingleQuestionDisplay: FC = () => {
   const { t } = useTranslation();
   const { currentQuestion } = useGameProvider();
 
   if (!currentQuestion) return null;
 
   return (
-    <HeaderPlayer handleLogout={handleLogout as () => Promise<void>} isMobile={isMobile}>
-      <Box sx={boxContainerStyle}>
-        <Typography component="h3" color="text.secondary" sx={answerQuestionStyle}>
-          {t("flashquizz.game.players.answer.question")}
+    <Stack flex={1} justifyContent="center" alignItems="center" spacing={4}>
+      <Typography
+        component="h3"
+        fontSize={{ mobile: "1rem", tablet: "1.25rem", laptop: "1.5rem" }}
+        fontStyle="italic"
+        color="text.secondary">
+        {t("flashquizz.game.players.answer.question")}
+      </Typography>
+      {currentQuestion.questionText ? (
+        <Typography
+          component="h1"
+          fontSize={{ mobile: "1.5rem", tablet: "2.5rem", laptop: "3.75rem" }}
+          textAlign="center"
+          sx={{ wordBreak: "keep-all" }}>
+          {currentQuestion.questionText}
         </Typography>
-
-        {currentQuestion.questionText && (
-          <Typography component="h1" sx={questionTextStyle}>
-            {currentQuestion.questionText}
-          </Typography>
-        )}
-
-        {currentQuestion.mediaFile && (
-          <Box sx={filePreviewWrapperStyle}>
-            <FilePreview question={currentQuestion} isIntoSlidePreview={false} />
-          </Box>
-        )}
-      </Box>
-    </HeaderPlayer>
+      ) : null}
+      {currentQuestion.mediaFile ? (
+        <Box sx={filePreviewWrapperStyle}>
+          <FilePreview question={currentQuestion} isIntoSlidePreview={false} />
+        </Box>
+      ) : null}
+    </Stack>
   );
 };

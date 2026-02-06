@@ -1,3 +1,5 @@
+import { CSSProperties } from "react";
+
 export type BackgroundColor = {
   light: string;
   main: string;
@@ -5,5 +7,6 @@ export type BackgroundColor = {
 };
 
 export type BackgroundSlideProps = {
+  style?: CSSProperties;
   width?: string;
 };

@@ -1,6 +1,5 @@
 "use client";
 
-import { Box } from "@cgi-learning-hub/ui";
 import { signIn, useSession } from "next-auth/react";
 import { useParams } from "next/navigation";
 import { FC, useEffect, useRef } from "react";
@@ -92,9 +91,5 @@ export const GameView: FC = () => {
     return <GamePresentationView />;
   }
 
-  return (
-    <Box width="100vw" height="100vh">
-      <GamePlayerView />
-    </Box>
-  );
+  return <GamePlayerView />;
 };

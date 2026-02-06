@@ -1,44 +1,36 @@
-import { Box, Button, IconButton, TextField, Tooltip, Typography, useMediaQuery } from "@cgi-learning-hub/ui";
+import { Button, IconButton, Stack, TextField, Tooltip, Typography, useMediaQuery } from "@cgi-learning-hub/ui";
 import PowerSettingsNewRoundedIcon from "@mui/icons-material/PowerSettingsNewRounded";
 import { signOut, useSession } from "next-auth/react";
-import { FC, useState } from "react";
+import { ChangeEvent, FC, FormEvent, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { BackgroundSlide } from "@/components/SVG/BackgroundSlide";
 import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
 import { METATITLE } from "@/core/consts/const";
-import { isEnterPressed, isValidCode } from "@/core/utils";
+import { FlashquizzColor } from "@/core/style/colors";
+import { isValidCode } from "@/core/utils";
 import { useEnvironment } from "@/providers/EnvironmentProvider";
 import { triggerLogout } from "@/utils/logoutState";
 
-import {
-  Container,
-  FormWrapper,
-  buttonStyle,
-  logoWrapperStyle,
-  logoutButtonStyle,
-  textFieldStyle,
-  titleStyle,
-  userInfoStyle,
-  userNameStyle,
-} from "./style";
+import { logoutButtonStyle, userInfoStyle } from "./style";
 import { IPlayerAccessProps } from "./types";
 
 export const PlayerAccess: FC<IPlayerAccessProps> = ({ handleValidate }) => {
-  const environment = useEnvironment();
-  const isMobile = useMediaQuery(theme => theme.breakpoints.down("tablet"));
-  const [code, setCode] = useState<string>("");
   const { t } = useTranslation();
   const { data: session } = useSession();
+  const environment = useEnvironment();
+  const isMobile = useMediaQuery(theme => theme.breakpoints.down("tablet"));
 
-  const handleCodeValidation = () => {
-    if (isValidCode(code)) {
-      handleValidate(code);
-    }
+  const [code, setCode] = useState<string>("");
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    handleValidate(code);
   };
 
-  const handleCodeChange = (value: string) => {
-    const numericValue = value.replace(/\D/g, "").slice(0, 6);
+  const handleCodeChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const numericValue = event.target.value.replace(/\D/g, "");
+
     setCode(numericValue);
   };
 
@@ -67,60 +59,69 @@ export const PlayerAccess: FC<IPlayerAccessProps> = ({ handleValidate }) => {
     }
   };
 
-  const isCodeValid = isValidCode(code);
-
   return (
-    <Container isMobile={isMobile}>
-      {session?.user && (
-        <Box sx={userInfoStyle}>
+    <Stack
+      justifyContent="center"
+      alignItems="center"
+      spacing={isMobile ? 5 : 10}
+      sx={{ width: isMobile ? "100%" : "60%", height: "100%" }}>
+      {session?.user ? (
+        <Stack direction="row" alignItems="center" spacing={1} sx={userInfoStyle}>
           <Tooltip title={t("flashquizz.logout")}>
-            <IconButton onClick={() => void handleLogout()} sx={logoutButtonStyle}>
+            <IconButton color="primary" onClick={handleLogout} sx={logoutButtonStyle}>
               <PowerSettingsNewRoundedIcon />
             </IconButton>
           </Tooltip>
-          <Typography sx={userNameStyle}>{session.user.name}</Typography>
-        </Box>
-      )}
-      <Box sx={logoWrapperStyle}>
-        <FlashQuizzLogo width="40%" height="40%" />
-        <Typography component="h1" sx={titleStyle}>
+          <Typography fontSize="1rem" color="text.secondary">
+            {session.user.name}
+          </Typography>
+        </Stack>
+      ) : null}
+      <Stack justifyContent="center" alignItems="center" spacing={5}>
+        <FlashQuizzLogo width="6.75rem" height="auto" />
+        <Typography
+          component="h1"
+          fontFamily="Comfortaa"
+          fontSize={{ mobile: "2.5rem", tablet: "3.25rem" }}
+          color={FlashquizzColor.DEFAULT}>
           {METATITLE}
         </Typography>
-      </Box>
-      <FormWrapper isMobile={isMobile}>
+      </Stack>
+      <Stack
+        component="form"
+        direction={isMobile ? "column" : "row"}
+        justifyContent="center"
+        alignItems="center"
+        spacing={4}
+        onSubmit={handleSubmit}>
         <TextField
-          sx={textFieldStyle}
-          color="primary"
           variant="outlined"
+          color="primary"
+          inputMode="numeric"
           label={t("flashquizz.game.players.access.code")}
+          placeholder={t("flashquizz.game.players.code.example")}
+          value={code}
+          onChange={handleCodeChange}
           slotProps={{
-            input: {
-              placeholder: t("flashquizz.game.players.code.example"),
+            htmlInput: {
+              pattern: "[0-9]*",
+              maxLength: 6,
             },
             inputLabel: {
               shrink: true,
             },
           }}
-          value={code}
-          onKeyDown={e => {
-            if (isEnterPressed(e) && isCodeValid) {
-              handleCodeValidation();
-            }
-          }}
-          onChange={e => {
-            handleCodeChange(e.target.value);
-          }}
         />
         <Button
-          sx={buttonStyle}
-          color="primary"
-          onClick={handleCodeValidation}
+          type="submit"
           variant="contained"
-          disabled={!isCodeValid}>
+          color="primary"
+          disabled={!isValidCode(code)}
+          sx={{ minWidth: "120px" }}>
           {t("flashquizz.game.players.access")}
         </Button>
         {!isMobile && <BackgroundSlide width="40%" />}
-      </FormWrapper>
-    </Container>
+      </Stack>
+    </Stack>
   );
 };
