@@ -1,6 +1,5 @@
 "use client";
 
-import { Box } from "@cgi-learning-hub/ui";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 
@@ -17,9 +16,5 @@ export default function HomeContainer() {
     }
   };
 
-  return (
-    <Box width="100vw" height="100vh" padding="2rem">
-      <PlayerAccess handleValidate={handleValidate} />
-    </Box>
-  );
+  return <PlayerAccess handleValidate={handleValidate} />;
 }

@@ -1,6 +1,6 @@
 import { Stack, Typography } from "@cgi-learning-hub/ui";
 import CheckCircleIcon from "@mui/icons-material/CheckCircleOutline";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { FC, useMemo } from "react";
 
 import { BAR_COLORS } from "@/core/consts/const";

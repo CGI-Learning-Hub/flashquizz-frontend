@@ -1,5 +1,5 @@
 import { Box, Divider, SxProps, styled } from "@cgi-learning-hub/ui";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 
 import { IStyledGraphItemProps, IStyledGraphProps } from "./types";
 
@@ -35,7 +35,6 @@ export const LabelsSection = styled(Box, {
   justifyContent: fewResponses ? "center" : "space-between",
   width: "100%",
   gap: fewResponses ? "1.4cqw" : "0.7cqw",
-  height: "95cq",
   marginInline: fewResponses ? "auto" : 0,
   maxWidth: fewResponses ? "80%" : "100%",
 }));
@@ -47,8 +46,8 @@ export const ResultsGraphItem = styled(Box, {
   flexDirection: "column",
   alignItems: "center",
   flex: 1,
-  minWidth: fewResponses ? "80px" : 0,
-  maxWidth: fewResponses ? "160px" : "100%",
+  minWidth: fewResponses ? "5.5cqw" : 0,
+  maxWidth: fewResponses ? "11cqw" : "100%",
   justifyContent: "flex-end",
   height: "100%",
   position: "relative",
@@ -73,8 +72,8 @@ export const TextLabelWrapper = styled(Box, {
   shouldForwardProp: prop => !["fewResponses"].includes(prop as string),
 })<{ fewResponses?: boolean }>(({ fewResponses }) => ({
   flex: 1,
-  minWidth: fewResponses ? "80px" : 0,
-  maxWidth: fewResponses ? "160px" : "100%",
+  minWidth: fewResponses ? "5.5cqw" : 0,
+  maxWidth: fewResponses ? "11cqw" : "100%",
   display: "flex",
   justifyContent: "center",
   position: "relative",
@@ -83,7 +82,6 @@ export const TextLabelWrapper = styled(Box, {
 export const textLabelStyle: SxProps = {
   overflow: "hidden",
   width: "100%",
-  height: "3.6em",
   display: "-webkit-box",
   WebkitLineClamp: 3,
   WebkitBoxOrient: "vertical",

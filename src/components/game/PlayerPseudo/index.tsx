@@ -1,13 +1,4 @@
-import {
-  Button,
-  ColorPicker,
-  EllipsisWithTooltip,
-  HexaColor,
-  Stack,
-  TextField,
-  Typography,
-  useMediaQuery,
-} from "@cgi-learning-hub/ui";
+import { Button, ColorPicker, HexaColor, Stack, TextField, Typography, useMediaQuery } from "@cgi-learning-hub/ui";
 import LogoutIcon from "@mui/icons-material/Logout";
 import PlayCircleIcon from "@mui/icons-material/PlayCircle";
 import { useSession } from "next-auth/react";
@@ -86,16 +77,19 @@ export const PlayerPseudo: FC<IPlayerPseudoProps> = ({ onLogout }) => {
         </Button>
       </Stack>
       <Stack flex={1} justifyContent="center" alignItems={isMobile ? "center" : undefined} zIndex={100}>
-        <EllipsisWithTooltip
-          slotProps={{
-            text: {
-              whiteSpace: "wrap",
-              component: "h1",
-              fontSize: { mobile: "1.5rem", tablet: "2.25rem", laptop: "3rem" },
-            },
+        <Typography
+          component="h1"
+          fontSize={{ mobile: "1.5rem", tablet: "2.25rem", laptop: "3rem" }}
+          sx={{
+            display: "-webkit-box",
+            WebkitLineClamp: 3,
+            WebkitBoxOrient: "vertical",
+            overflow: "hidden",
+            textOverflow: "ellipsis",
+            lineHeight: 1.3,
           }}>
           {game?.quizz.title}
-        </EllipsisWithTooltip>
+        </Typography>
         <Stack component="form" onSubmit={handleSubmit} spacing={2.5} sx={{ marginTop: "5rem" }}>
           <Stack direction="row" alignItems="center">
             <TextField

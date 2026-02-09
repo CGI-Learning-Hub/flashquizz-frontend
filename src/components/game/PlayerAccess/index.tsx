@@ -64,7 +64,7 @@ export const PlayerAccess: FC<IPlayerAccessProps> = ({ handleValidate }) => {
       justifyContent="center"
       alignItems="center"
       spacing={isMobile ? 5 : 10}
-      sx={{ width: isMobile ? "100%" : "60%", height: "100%" }}>
+      sx={{ width: isMobile ? "100%" : "60%", height: "100%", padding: 4 }}>
       {session?.user ? (
         <Stack direction="row" alignItems="center" spacing={1} sx={userInfoStyle}>
           <Tooltip title={t("flashquizz.logout")}>

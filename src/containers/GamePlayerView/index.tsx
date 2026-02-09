@@ -1,5 +1,5 @@
 import { Stack } from "@cgi-learning-hub/ui";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion } from "motion/react";
 import { useParams } from "next/navigation";
 import { FC, ReactNode, useEffect, useState } from "react";
 

@@ -1,4 +1,4 @@
-import { EllipsisWithTooltip, Stack, Typography } from "@cgi-learning-hub/ui";
+import { Stack, Typography } from "@cgi-learning-hub/ui";
 import PlayCircleOutlineIcon from "@mui/icons-material/PlayCircleOutline";
 import { FC } from "react";
 import { useTranslation } from "react-i18next";
@@ -32,26 +32,18 @@ export const FirstSlide: FC = () => {
         </Typography>
       </Stack>
       <Stack flex={1} justifyContent="space-evenly" sx={{ margin: "0 3.4cqw" }}>
-        <EllipsisWithTooltip
-          slotProps={{
-            text: {
-              whiteSpace: "wrap",
-              lineHeight: "1.1",
-              fontSize: "2.8cqw",
-              display: "-webkit-box",
-              sx: {
-                display: "-webkit-box",
-                WebkitLineClamp: 3,
-                WebkitBoxOrient: "vertical",
-              },
-            },
-            tooltip: {
-              placement: "bottom",
-              arrow: true,
-            },
+        <Typography
+          fontSize="2.8cqw"
+          sx={{
+            display: "-webkit-box",
+            WebkitLineClamp: 3,
+            WebkitBoxOrient: "vertical",
+            overflow: "hidden",
+            textOverflow: "ellipsis",
+            lineHeight: 1.3,
           }}>
           {game?.quizz.title}
-        </EllipsisWithTooltip>
+        </Typography>
         <CodeCard isPreview={false} isPresentation code={game?.code} />
         <Stack direction="row" alignItems="center" spacing="1.7cqw">
           <StyledButton

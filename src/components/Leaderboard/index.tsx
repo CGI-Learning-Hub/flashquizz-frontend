@@ -1,9 +1,10 @@
-import { Stack } from "@cgi-learning-hub/ui";
+import { Box, Stack } from "@cgi-learning-hub/ui";
 import { FC } from "react";
 
 import { LeaderboardCard } from "@/components/Leaderboard/LeaderboardCard";
 import { PodiumCard } from "@/components/Leaderboard/PodiumCard";
 import { useGameProvider } from "@/providers/GameProvider";
+import { IRank } from "@/types/model/IRank.model";
 
 import { LeaderboardProps } from "./types";
 
@@ -11,7 +12,7 @@ export const Leaderboard: FC<LeaderboardProps> = ({ rankings }) => {
   const { countableQuestionIndex } = useGameProvider();
 
   const [gold, silver, bronze] = rankings.slice(0, 3);
-  const podium = [silver, gold, bronze].filter(Boolean);
+  const podium: (IRank | undefined)[] = [silver, gold, bronze];
   const others = rankings.slice(3);
 
   return (
@@ -24,9 +25,9 @@ export const Leaderboard: FC<LeaderboardProps> = ({ rankings }) => {
         alignItems="flex-end"
         spacing="1.7cqw"
         sx={{ height: "16cqw", paddingX: "0.4cqw" }}>
-        {podium.map(item => (
-          <PodiumCard key={item.id} ranking={item} />
-        ))}
+        {podium.map((item, index) =>
+          item ? <PodiumCard key={item.id} ranking={item} /> : <Box key={index} flex={1} />,
+        )}
       </Stack>
       <Stack
         component="ol"

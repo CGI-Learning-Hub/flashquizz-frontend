@@ -1,5 +1,5 @@
 import { Stack } from "@cgi-learning-hub/ui";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion } from "motion/react";
 import { FC, useEffect, useState } from "react";
 
 import { GamePresentationHeader } from "@/components/headers/GamePresentationHeader";
@@ -17,7 +17,7 @@ import { handleBeforeUnload } from "./utils";
 export const GamePresentationView: FC = () => {
   const { currentStep } = useGameProvider();
   const { sendMessage } = useWebSocket();
-  const [openStopPresentationModal, setOpenStopPresentationModal] = useState(false);
+  const [isStopModalOpen, setIsStopModalOpen] = useState(false);
 
   const handleLeaveGame = () => {
     sendMessage(stopGameMessage);
@@ -39,6 +39,14 @@ export const GamePresentationView: FC = () => {
     };
   }, [sendMessage, currentStep]);
 
+  const openStopModal = () => {
+    setIsStopModalOpen(true);
+  };
+
+  const closeStopModal = () => {
+    setIsStopModalOpen(false);
+  };
+
   return (
     <Stack
       alignItems="center"
@@ -53,7 +61,7 @@ export const GamePresentationView: FC = () => {
       }}>
       <SlideContainerProvider
         aspectRatio={16 / 9}
-        HeaderComponent={<GamePresentationHeader onClickStop={() => setOpenStopPresentationModal(true)} />}>
+        HeaderComponent={<GamePresentationHeader onClickStop={openStopModal} />}>
         <AnimatePresence mode="wait">
           <motion.div
             key={currentStep}
@@ -66,11 +74,7 @@ export const GamePresentationView: FC = () => {
           </motion.div>
         </AnimatePresence>
       </SlideContainerProvider>
-      <StopPresentationModal
-        open={openStopPresentationModal}
-        onClose={() => setOpenStopPresentationModal(false)}
-        handleStop={handleLeaveGame}
-      />
+      <StopPresentationModal open={isStopModalOpen} onClose={closeStopModal} handleStop={handleLeaveGame} />
     </Stack>
   );
 };

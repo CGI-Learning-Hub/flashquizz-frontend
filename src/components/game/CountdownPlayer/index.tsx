@@ -1,5 +1,5 @@
 import { Stack, Typography } from "@cgi-learning-hub/ui";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion } from "motion/react";
 import { FC, useEffect, useRef, useState } from "react";
 
 import { ICountdownPlayerProps } from "./types";
