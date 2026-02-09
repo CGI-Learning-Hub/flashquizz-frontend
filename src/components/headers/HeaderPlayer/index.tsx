@@ -7,33 +7,42 @@ import { CircleTimer } from "@/components/CircleTimer";
 import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
 import { METATITLE } from "@/core/consts/const";
 import { IQuizGameState } from "@/core/enum/gameState";
+import { QuestionType } from "@/core/enum/questionType";
 import { FlashquizzColor } from "@/core/style/colors";
 import { useGameProvider } from "@/providers/GameProvider";
 
 import { IHeaderPlayerProps } from "./types";
 
-export const HeaderPlayer: FC<IHeaderPlayerProps> = ({ timerOverride, onLogout }) => {
+const TIMER_SIZE = 52;
+
+export const HeaderPlayer: FC<IHeaderPlayerProps> = ({ onLogout }) => {
   const { t } = useTranslation();
   const { currentQuestion, currentStep, myUser, game } = useGameProvider();
   const isLargeScreen = useMediaQuery(theme => theme.breakpoints.up("tablet"));
   const isCountdown = currentStep === IQuizGameState.COUNTDOWN;
+  const showTimer =
+    !isLargeScreen &&
+    currentQuestion?.time &&
+    [IQuizGameState.ANSWER_SELECTION, IQuizGameState.DISPLAY_RESULTS].includes(currentStep) &&
+    currentQuestion.type !== QuestionType.PRESENTATION;
 
   return (
     <Stack>
       <Stack direction="row" justifyContent="space-between" alignItems="center" spacing={2} sx={{ width: "100%" }}>
         <Stack flex={1} direction="row" alignItems="center" spacing={1}>
           <FlashQuizzLogo width="2.5rem" color={isCountdown ? "white" : undefined} />
-          {isLargeScreen && !isCountdown ? (
+          {isLargeScreen ? (
             <Typography
               component="h1"
               fontFamily="Comfortaa"
               fontSize={{ tablet: "1.5rem", laptop: "1.875rem" }}
-              color={FlashquizzColor.DEFAULT}>
+              color={FlashquizzColor.DEFAULT}
+              sx={{ display: isCountdown ? "none" : "block" }}>
               {METATITLE}
             </Typography>
           ) : null}
         </Stack>
-        <Stack flex={3} alignItems="center" sx={{ minWidth: 0, maxWidth: "50%" }}>
+        <Stack flex={3} alignItems="center" sx={{ minWidth: 0, maxWidth: "50%", minHeight: TIMER_SIZE }}>
           {isLargeScreen ? (
             <EllipsisWithTooltip
               slotProps={{
@@ -49,25 +58,25 @@ export const HeaderPlayer: FC<IHeaderPlayerProps> = ({ timerOverride, onLogout }
               {game?.quizz.title}
             </EllipsisWithTooltip>
           ) : null}
-          {!isLargeScreen && currentQuestion?.time ? (
+          {showTimer ? (
             <CircleTimer
               questionId={currentQuestion.id}
-              size={52}
+              size={TIMER_SIZE}
               strokeWidth={5}
               fontSize="1rem"
               defaultDuration={currentQuestion.time}
               finishedText={t("flashquizz.game.players.answer.countdown.finished")}
-              remainingTime={timerOverride}
+              remainingTime={currentStep === IQuizGameState.DISPLAY_RESULTS ? 0 : undefined}
             />
           ) : null}
         </Stack>
-        <Stack flex={1} direction="row" justifyContent="flex-end">
+        <Stack flex={1} direction="row" justifyContent="flex-end" sx={{ display: isCountdown ? "none" : "flex" }}>
           <Button variant="text" color="primary" startIcon={<LogoutIcon />} onClick={onLogout}>
             {t("flashquizz.game.players.log.out")}
           </Button>
         </Stack>
       </Stack>
-      <Stack direction="row" justifyContent="flex-end">
+      <Stack direction="row" justifyContent="flex-end" sx={{ display: isCountdown ? "none" : "flex" }}>
         <Typography
           component="h3"
           fontSize={{ mobile: "0.875rem", tablet: "1rem", laptop: "1.375rem" }}

@@ -1,5 +1,5 @@
 import { Stack, Typography, useMediaQuery } from "@cgi-learning-hub/ui";
-import { FC, useEffect, useMemo, useState } from "react";
+import { FC, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { CircleTimer } from "@/components/CircleTimer";
@@ -14,7 +14,7 @@ import { DisplaySelectedChoices } from "../DisplaySelectedChoices";
 
 export const AnswersDisplay: FC = () => {
   const { t } = useTranslation();
-  const { validatedAnswers, timeLeft, currentStep, choicesResults, currentQuestion: question } = useGameProvider();
+  const { validatedAnswers, currentStep, currentQuestion: question } = useGameProvider();
   const { sendMessage } = useWebSocket();
   const isMobile = useMediaQuery(theme => theme.breakpoints.down("tablet"));
 
@@ -24,12 +24,6 @@ export const AnswersDisplay: FC = () => {
   useEffect(() => {
     setSelectedChoiceIds([]);
   }, [question?.id]);
-
-  const timerOverride = useMemo<number | undefined>(() => {
-    if (currentStep === IQuizGameState.DISPLAY_RESULTS) return 0;
-    if (timeLeft !== null && timeLeft >= 0) return timeLeft;
-    return undefined;
-  }, [currentStep, timeLeft]);
 
   const validateSelection = (ids: number[]) => {
     sendMessage(JSON.stringify(submitChoiceMessage(ids)));
@@ -72,7 +66,7 @@ export const AnswersDisplay: FC = () => {
               fontSize="1.5rem"
               defaultDuration={question.time}
               finishedText={t("flashquizz.game.players.answer.countdown.finished")}
-              remainingTime={timerOverride}
+              remainingTime={currentStep === IQuizGameState.DISPLAY_RESULTS ? 0 : undefined}
             />
           </Stack>
         ) : null}

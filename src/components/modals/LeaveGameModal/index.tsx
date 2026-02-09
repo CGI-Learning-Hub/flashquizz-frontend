@@ -11,12 +11,13 @@ import {
   modalHeaderStyle,
   titleStyle,
 } from "../style";
-import { IGameLogoutModalProps } from "./types";
+import { LeaveGameModalProps } from "./types";
 
-export const GameLogoutModal: FC<IGameLogoutModalProps> = ({ open, onClose, handleLogout }) => {
+export const LeaveGameModal: FC<LeaveGameModalProps> = ({ open, onClose, onLeave }) => {
   const { t } = useTranslation();
+
   return (
-    <Dialog open={open} onClose={onClose} aria-labelledby="modal-game-logout" fullWidth maxWidth="md">
+    <Dialog open={open} onClose={onClose} aria-labelledby="modal-game-leave" fullWidth maxWidth="md">
       <Box sx={modalHeaderStyle}>
         <Typography variant="h6" component="h2" sx={titleStyle}>
           {t("flashquizz.game.players.log.out.quiz")}
@@ -28,7 +29,7 @@ export const GameLogoutModal: FC<IGameLogoutModalProps> = ({ open, onClose, hand
           <Button onClick={onClose} sx={cancelBtnStyle} variant="text" color="inherit">
             {t("flashquizz.modal.cancel")}
           </Button>
-          <Button variant="contained" color="primary" sx={actionBtnStyle} onClick={() => void handleLogout()}>
+          <Button variant="contained" color="primary" sx={actionBtnStyle} onClick={onLeave}>
             {t("flashquizz.game.players.log.out.quiz")}
           </Button>
         </Box>
