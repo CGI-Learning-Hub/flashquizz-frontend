@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 
-import { IQuizGameState } from "@/core/enum/gameState";
+import { GameStep } from "@/core/enum/gameStep";
 import { IChoice } from "@/types/model/IChoice.model";
 import { IChoiceCount } from "@/types/model/IChoiceCount";
 import { IGame } from "@/types/model/IGame.model";
@@ -15,7 +15,7 @@ export interface GameProviderProps {
 
 export interface GameState {
   currentQuestion: IQuestion | null;
-  currentStep: IQuizGameState;
+  currentStep: GameStep;
   gameMembersSize: number;
   myUser: IUserGame | null;
   timeLeft: number | null;
@@ -39,7 +39,7 @@ export type GameAction =
       };
     }
   | { type: "SET_MEMBERS_SIZE"; payload: number }
-  | { type: "SET_CURRENT_STEP"; payload: IQuizGameState }
+  | { type: "SET_CURRENT_STEP"; payload: GameStep }
   | { type: "SET_CURRENT_QUESTION"; payload: IQuestion }
   | { type: "SET_TIME_LEFT"; payload: number }
   | { type: "SET_VALIDATED_ANSWERS"; payload: number[] }
@@ -95,7 +95,7 @@ export interface MembersSizePayload {
 }
 
 export interface StatusPayload {
-  status: IQuizGameState;
+  status: GameStep;
 }
 
 export interface CurrentQuestionPayload {

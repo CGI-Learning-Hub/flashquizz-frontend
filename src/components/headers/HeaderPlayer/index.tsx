@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 import { CircleTimer } from "@/components/CircleTimer";
 import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
 import { METATITLE } from "@/core/consts/const";
-import { IQuizGameState } from "@/core/enum/gameState";
+import { GameStep } from "@/core/enum/gameStep";
 import { QuestionType } from "@/core/enum/questionType";
 import { FlashquizzColor } from "@/core/style/colors";
 import { useGame } from "@/providers/GameProvider";
@@ -19,11 +19,11 @@ export const HeaderPlayer: FC<IHeaderPlayerProps> = ({ onLogout }) => {
   const { t } = useTranslation();
   const { currentQuestion, currentStep, myUser, game } = useGame();
   const isLargeScreen = useMediaQuery(theme => theme.breakpoints.up("tablet"));
-  const isCountdown = currentStep === IQuizGameState.COUNTDOWN;
+  const isCountdown = currentStep === GameStep.COUNTDOWN;
   const showTimer =
     !isLargeScreen &&
     currentQuestion?.time &&
-    [IQuizGameState.ANSWER_SELECTION, IQuizGameState.DISPLAY_RESULTS].includes(currentStep) &&
+    [GameStep.ANSWER_SELECTION, GameStep.DISPLAY_RESULTS].includes(currentStep) &&
     currentQuestion.type !== QuestionType.PRESENTATION;
 
   return (
@@ -66,7 +66,7 @@ export const HeaderPlayer: FC<IHeaderPlayerProps> = ({ onLogout }) => {
               fontSize="1rem"
               defaultDuration={currentQuestion.time}
               finishedText={t("flashquizz.game.players.answer.countdown.finished")}
-              remainingTime={currentStep === IQuizGameState.DISPLAY_RESULTS ? 0 : undefined}
+              remainingTime={currentStep === GameStep.DISPLAY_RESULTS ? 0 : undefined}
             />
           ) : null}
         </Stack>

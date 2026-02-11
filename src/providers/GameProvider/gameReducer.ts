@@ -1,4 +1,4 @@
-import { IQuizGameState } from "@/core/enum/gameState";
+import { GameStep } from "@/core/enum/gameStep";
 
 import { GameAction, GameState } from "./types";
 
@@ -6,7 +6,7 @@ export const initialGameState: GameState = {
   myUser: null,
   gameMembersSize: 0,
   currentQuestion: null,
-  currentStep: IQuizGameState.PLAYER_ACCESS,
+  currentStep: GameStep.PLAYER_ACCESS,
   timeLeft: null,
   validatedAnswers: [],
   choicesResults: null,
@@ -23,14 +23,14 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       return {
         ...state,
         myUser: action.payload,
-        currentStep: IQuizGameState.WAITING,
+        currentStep: GameStep.WAITING,
       };
 
     case "SET_MEMBERS_SIZE":
       return { ...state, gameMembersSize: action.payload };
 
     case "SET_CURRENT_STEP":
-      if (action.payload === IQuizGameState.BEFORE_QUESTION) {
+      if (action.payload === GameStep.BEFORE_QUESTION) {
         return { ...state, currentStep: action.payload, validatedAnswers: [] };
       }
       return { ...state, currentStep: action.payload };

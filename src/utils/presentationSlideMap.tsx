@@ -6,16 +6,16 @@ import { IPresentationSlideProps } from "@/components/slides/PresentationSlide/t
 import { PresentationStartSlide } from "@/components/slides/PresentationStartSlide";
 import { PresentationWaitingSlide } from "@/components/slides/PresentationWaitingSlide";
 import { Slide } from "@/components/slides/Slide";
-import { IQuizGameState } from "@/core/enum/gameState";
+import { GameStep } from "@/core/enum/gameStep";
 
-export const presentationSlideMap: Record<IQuizGameState, IPresentationSlideProps> = {
-  [IQuizGameState.PLAYER_ACCESS]: {
+export const presentationSlideMap: Record<GameStep, IPresentationSlideProps> = {
+  [GameStep.PLAYER_ACCESS]: {
     component: <FirstSlide />,
   },
-  [IQuizGameState.WAITING]: {
+  [GameStep.WAITING]: {
     component: <FirstSlide />,
   },
-  [IQuizGameState.BEFORE_QUESTION]: {
+  [GameStep.BEFORE_QUESTION]: {
     component: <PresentationWaitingSlide />,
     header: {
       leftLabel: "quizTitle",
@@ -23,7 +23,7 @@ export const presentationSlideMap: Record<IQuizGameState, IPresentationSlideProp
       showQuestionProgress: true,
     },
   },
-  [IQuizGameState.COUNTDOWN]: {
+  [GameStep.COUNTDOWN]: {
     component: <PresentationStartSlide />,
     header: {
       leftLabel: "quizTitle",
@@ -31,7 +31,7 @@ export const presentationSlideMap: Record<IQuizGameState, IPresentationSlideProp
       showQuestionProgress: false,
     },
   },
-  [IQuizGameState.QUESTION_DISPLAY]: {
+  [GameStep.QUESTION_DISPLAY]: {
     component: <Slide />,
     header: {
       leftLabel: "questionTitle",
@@ -39,7 +39,7 @@ export const presentationSlideMap: Record<IQuizGameState, IPresentationSlideProp
       showQuestionProgress: true,
     },
   },
-  [IQuizGameState.ANSWER_SELECTION]: {
+  [GameStep.ANSWER_SELECTION]: {
     component: <Slide showTimer />,
     header: {
       leftLabel: "questionTitle",
@@ -47,7 +47,7 @@ export const presentationSlideMap: Record<IQuizGameState, IPresentationSlideProp
       showQuestionProgress: true,
     },
   },
-  [IQuizGameState.DISPLAY_RESULTS]: {
+  [GameStep.DISPLAY_RESULTS]: {
     component: <PresentationResultsSlide />,
     header: {
       leftLabel: "questionTitle",
@@ -55,7 +55,7 @@ export const presentationSlideMap: Record<IQuizGameState, IPresentationSlideProp
       showQuestionProgress: true,
     },
   },
-  [IQuizGameState.DISPLAY_RANKING]: {
+  [GameStep.DISPLAY_RANKING]: {
     component: <PresentationLeaderboardSlide />,
     header: {
       leftLabel: "quizTitle",
@@ -64,7 +64,7 @@ export const presentationSlideMap: Record<IQuizGameState, IPresentationSlideProp
       titleI18nKey: "flashquizz.slide.presentation.leaderboard.title",
     },
   },
-  [IQuizGameState.QUIZ_ENDED]: {
+  [GameStep.QUIZ_ENDED]: {
     component: <PresentationEndSlide />,
     header: {
       leftLabel: "quizTitle",
@@ -72,7 +72,7 @@ export const presentationSlideMap: Record<IQuizGameState, IPresentationSlideProp
       showQuestionProgress: false,
     },
   },
-  [IQuizGameState.STOPPED]: {
+  [GameStep.STOPPED]: {
     component: null,
   },
 };

@@ -11,7 +11,7 @@ import { SingleQuestionDisplay } from "@/components/game/SingleQuestionDisplay";
 import { WaitingMessage } from "@/components/game/WaitingMessage";
 import { HeaderPlayer } from "@/components/headers/HeaderPlayer";
 import { LeaveGameModal } from "@/components/modals/LeaveGameModal";
-import { IQuizGameState } from "@/core/enum/gameState";
+import { GameStep } from "@/core/enum/gameStep";
 import { QuestionType } from "@/core/enum/questionType";
 import { useGame } from "@/providers/GameProvider";
 
@@ -24,8 +24,8 @@ export const GamePlayerView: FC = () => {
   const isPresentationQuestion = currentQuestion?.type === QuestionType.PRESENTATION;
   const isLastQuestion = currentQuestion?.orderNum === maxQuestionSize;
   const isQuizOver =
-    (currentStep === IQuizGameState.DISPLAY_RANKING && isLastQuestion) ||
-    [IQuizGameState.QUIZ_ENDED, IQuizGameState.STOPPED].includes(currentStep);
+    (currentStep === GameStep.DISPLAY_RANKING && isLastQuestion) ||
+    [GameStep.QUIZ_ENDED, GameStep.STOPPED].includes(currentStep);
 
   useEffect(() => {
     window.addEventListener("unload", leave);
@@ -36,7 +36,7 @@ export const GamePlayerView: FC = () => {
   }, [leave]);
 
   useEffect(() => {
-    if (currentStep === IQuizGameState.STOPPED) {
+    if (currentStep === GameStep.STOPPED) {
       router.replace("/");
     }
   }, [currentStep]);
@@ -59,16 +59,13 @@ export const GamePlayerView: FC = () => {
   };
 
   const renderCurrentStep = (): ReactNode => {
-    if (currentStep === IQuizGameState.COUNTDOWN) {
+    if (currentStep === GameStep.COUNTDOWN) {
       return <CountdownPlayer />;
     }
-    if (currentStep === IQuizGameState.QUESTION_DISPLAY && !isPresentationQuestion) {
+    if (currentStep === GameStep.QUESTION_DISPLAY && !isPresentationQuestion) {
       return <SingleQuestionDisplay />;
     }
-    if (
-      [IQuizGameState.ANSWER_SELECTION, IQuizGameState.DISPLAY_RESULTS].includes(currentStep) &&
-      !isPresentationQuestion
-    ) {
+    if ([GameStep.ANSWER_SELECTION, GameStep.DISPLAY_RESULTS].includes(currentStep) && !isPresentationQuestion) {
       return <AnswersDisplay />;
     }
     if (isQuizOver) {
@@ -79,7 +76,7 @@ export const GamePlayerView: FC = () => {
 
   return (
     <>
-      {currentStep === IQuizGameState.PLAYER_ACCESS ? (
+      {currentStep === GameStep.PLAYER_ACCESS ? (
         <PlayerPseudo onLogout={openLeaveModal} />
       ) : (
         <Stack
@@ -87,7 +84,7 @@ export const GamePlayerView: FC = () => {
             width: "100%",
             height: "100%",
             padding: { mobile: "1rem 1.75rem", tablet: "2rem 3.3rem", laptop: "3rem 5rem" },
-            bgcolor: currentStep === IQuizGameState.COUNTDOWN ? "primary.main" : undefined,
+            bgcolor: currentStep === GameStep.COUNTDOWN ? "primary.main" : undefined,
             transition: "background-color 0.3s ease",
           }}>
           <HeaderPlayer onLogout={isQuizOver ? leaveGame : openLeaveModal} />

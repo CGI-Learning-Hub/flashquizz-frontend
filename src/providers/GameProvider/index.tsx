@@ -5,7 +5,7 @@ import { FC, createContext, useCallback, useContext, useEffect, useMemo, useRedu
 import useWebSocket, { ReadyState } from "react-use-websocket";
 
 import { ANONYMOUS } from "@/core/consts/const";
-import { IQuizGameState } from "@/core/enum/gameState";
+import { GameStep } from "@/core/enum/gameStep";
 import { useGetGameByCodeQuery } from "@/services/api/game";
 
 import { useEnvironment } from "../EnvironmentProvider";
@@ -37,7 +37,7 @@ export const GameProvider: FC<GameProviderProps> = ({ children, code }) => {
 
   const [gameState, dispatch] = useReducer(gameReducer, initialGameState, initial => ({
     ...initial,
-    currentStep: session ? IQuizGameState.WAITING : IQuizGameState.PLAYER_ACCESS,
+    currentStep: session ? GameStep.WAITING : GameStep.PLAYER_ACCESS,
   }));
 
   const hasJoinedRef = useRef(false);

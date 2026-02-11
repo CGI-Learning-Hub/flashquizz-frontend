@@ -3,7 +3,7 @@ import { FC, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { CircleTimer } from "@/components/CircleTimer";
-import { IQuizGameState } from "@/core/enum/gameState";
+import { GameStep } from "@/core/enum/gameStep";
 import { QuestionType } from "@/core/enum/questionType";
 import { useGame } from "@/providers/GameProvider";
 import { WebSocketMessageType } from "@/providers/GameProvider/types";
@@ -69,12 +69,12 @@ export const AnswersDisplay: FC = () => {
               fontSize="1.5rem"
               defaultDuration={question.time}
               finishedText={t("flashquizz.game.players.answer.countdown.finished")}
-              remainingTime={currentStep === IQuizGameState.DISPLAY_RESULTS ? 0 : undefined}
+              remainingTime={currentStep === GameStep.DISPLAY_RESULTS ? 0 : undefined}
             />
           </Stack>
         ) : null}
       </Stack>
-      {validatedAnswers.length === 0 && currentStep === IQuizGameState.ANSWER_SELECTION ? (
+      {validatedAnswers.length === 0 && currentStep === GameStep.ANSWER_SELECTION ? (
         <AnswerSelector
           choices={choices}
           questionType={question.type}

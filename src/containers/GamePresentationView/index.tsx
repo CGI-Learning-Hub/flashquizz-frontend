@@ -6,7 +6,7 @@ import { FC, useEffect, useState } from "react";
 import { GamePresentationHeader } from "@/components/headers/GamePresentationHeader";
 import { StopPresentationModal } from "@/components/modals/StopPresentationModal";
 import { PresentationSlide } from "@/components/slides/PresentationSlide";
-import { IQuizGameState } from "@/core/enum/gameState";
+import { GameStep } from "@/core/enum/gameStep";
 import { useGame } from "@/providers/GameProvider";
 import { SlideContainerProvider } from "@/providers/SlideContainerProvider";
 import { presentationSlideMap } from "@/utils/presentationSlideMap";
@@ -19,7 +19,7 @@ export const GamePresentationView: FC = () => {
   const [isStopModalOpen, setIsStopModalOpen] = useState(false);
 
   useEffect(() => {
-    if (currentStep !== IQuizGameState.QUIZ_ENDED) return;
+    if (currentStep !== GameStep.QUIZ_ENDED) return;
 
     window.addEventListener("beforeunload", handleBeforeUnload);
     window.addEventListener("unload", stop);

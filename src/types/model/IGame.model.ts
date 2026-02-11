@@ -1,4 +1,4 @@
-import { IQuizGameState } from "@/core/enum/gameState";
+import { GameStep } from "@/core/enum/gameStep";
 
 import { IGameQuestion } from "./IGameQuestion";
 import { IQuizz } from "./IQuizz.model";
@@ -8,7 +8,7 @@ export interface IGame {
   startedDate: Date | null;
   finishedDate: Date | null;
   quizz: IQuizz;
-  status: IQuizGameState;
+  status: GameStep;
   orderNum: number;
   createdDate: Date;
   gameQuestions: IGameQuestion[];

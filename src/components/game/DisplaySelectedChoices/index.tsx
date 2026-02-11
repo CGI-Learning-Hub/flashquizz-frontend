@@ -4,7 +4,7 @@ import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
 import { FC } from "react";
 import { useTranslation } from "react-i18next";
 
-import { IQuizGameState } from "@/core/enum/gameState";
+import { GameStep } from "@/core/enum/gameStep";
 import { QuestionType } from "@/core/enum/questionType";
 import { useGame } from "@/providers/GameProvider";
 import { IChoice } from "@/types/model/IChoice.model";
@@ -17,8 +17,8 @@ export const DisplaySelectedChoices: FC<IDisplaySelectedChoices> = ({ currentQue
   const { choicesResults, currentStep, validatedAnswers } = useGame();
 
   const questionType = currentQuestion?.type;
-  const showResults = currentStep === IQuizGameState.DISPLAY_RESULTS && !currentQuestion?.poll;
-  const choices = currentStep === IQuizGameState.DISPLAY_RESULTS ? choicesResults : currentQuestion?.choices;
+  const showResults = currentStep === GameStep.DISPLAY_RESULTS && !currentQuestion?.poll;
+  const choices = currentStep === GameStep.DISPLAY_RESULTS ? choicesResults : currentQuestion?.choices;
   const hasAnswered = !!validatedAnswers.length;
   const selectedChoices = choices?.filter(c => validatedAnswers.includes(c.id)) ?? [];
 

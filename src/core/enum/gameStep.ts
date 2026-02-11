@@ -1,4 +1,4 @@
-export enum IQuizGameState {
+export enum GameStep {
   PLAYER_ACCESS = "PLAYER_ACCESS",
   WAITING = "WAITING",
   BEFORE_QUESTION = "BEFORE_QUESTION",
