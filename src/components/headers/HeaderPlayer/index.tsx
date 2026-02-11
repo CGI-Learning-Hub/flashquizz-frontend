@@ -70,8 +70,13 @@ export const HeaderPlayer: FC<IHeaderPlayerProps> = ({ onLogout }) => {
             />
           ) : null}
         </Stack>
-        <Stack flex={1} direction="row" justifyContent="flex-end" sx={{ display: isCountdown ? "none" : "flex" }}>
-          <Button variant="text" color="primary" startIcon={<LogoutIcon />} onClick={onLogout}>
+        <Stack flex={1} direction="row" justifyContent="flex-end">
+          <Button
+            variant="text"
+            color="primary"
+            startIcon={<LogoutIcon />}
+            onClick={onLogout}
+            sx={{ display: isCountdown ? "none" : "flex" }}>
             {t("flashquizz.game.players.log.out")}
           </Button>
         </Stack>

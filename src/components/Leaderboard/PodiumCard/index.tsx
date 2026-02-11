@@ -6,17 +6,17 @@ import { podiumCardUsernameStyle } from "@/components/Leaderboard/style";
 import { PodiumCardProps } from "@/components/Leaderboard/types";
 import { CrownIcon } from "@/components/SVG/CrownIcon";
 
-const positionSizes: Record<number, any> = {
+const positionSizes: Record<number, { minHeight: string; positionFontSize: string }> = {
   1: {
-    height: "100%",
+    minHeight: "100%",
     positionFontSize: "6.6cqw",
   },
   2: {
-    height: "80%",
+    minHeight: "80%",
     positionFontSize: "4.4cqw",
   },
   3: {
-    height: "60%",
+    minHeight: "60%",
     positionFontSize: "3.3cqw",
   },
 };
@@ -24,7 +24,7 @@ const positionSizes: Record<number, any> = {
 export const PodiumCard: FC<PodiumCardProps> = ({ ranking }) => {
   const { t } = useTranslation();
   const { username, color = "transparent", currentScore, currentPosition } = ranking;
-  const { height, positionFontSize } = positionSizes[ranking.currentPosition];
+  const { minHeight, positionFontSize } = positionSizes[ranking.currentPosition];
 
   return (
     <Card
@@ -35,8 +35,8 @@ export const PodiumCard: FC<PodiumCardProps> = ({ ranking }) => {
         flex: 1,
         flexDirection: "column",
         alignItems: "center",
-        height,
-        paddingY: "0.8cqw",
+        minHeight,
+        padding: "0.8cqw 0.4cqw",
         borderLeft: `0.4cqw solid ${color}`,
       }}>
       {currentPosition === 1 ? <CrownIcon width="auto" height="2cqw" /> : null}

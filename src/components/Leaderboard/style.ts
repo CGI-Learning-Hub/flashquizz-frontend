@@ -16,4 +16,5 @@ export const podiumCardUsernameStyle: SxProps = {
   textOverflow: "ellipsis",
   lineHeight: 1.2,
   textAlign: "center",
+  wordBreak: "break-word",
 };

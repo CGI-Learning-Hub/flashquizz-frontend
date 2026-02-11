@@ -53,7 +53,7 @@ export const ResultsGraph: FC<IResultsGraphProps> = ({ results, showCheckIcon = 
   }, [normalizedResults]);
 
   return (
-    <Stack alignItems="center" sx={resultsGraphStyle}>
+    <Stack flex={1} alignItems="center" sx={resultsGraphStyle}>
       <ColorBlocksSection fewResponses={fewResponses}>
         {barItems.map(({ result, isCorrect, barColor, actualHeight }) => (
           <ResultsGraphItem key={result.choice.id} fewResponses={fewResponses}>
