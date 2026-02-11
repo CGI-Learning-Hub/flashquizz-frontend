@@ -6,7 +6,7 @@ import { QuestionIcon } from "@/components/QuestionIcon";
 import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
 import { IPresentationSlideHeaderProps } from "@/components/headers/PresentationSlideHeader/types";
 import { QuestionType } from "@/core/enum/questionType";
-import { useGameProvider } from "@/providers/GameProvider";
+import { useGame } from "@/providers/GameProvider";
 
 import { middleContentStyle } from "./style";
 
@@ -17,7 +17,7 @@ export const PresentationSlideHeader: FC<IPresentationSlideHeaderProps> = ({
   titleI18nKey,
 }) => {
   const { t } = useTranslation();
-  const { game, gameMembersSize, currentQuestion, maxQuestionSize } = useGameProvider();
+  const { game, gameMembersSize, currentQuestion, maxQuestionSize } = useGame();
 
   return (
     <Stack direction="row" justifyContent="space-between" sx={{ width: "100%", marginBottom: "2.3cqw" }}>

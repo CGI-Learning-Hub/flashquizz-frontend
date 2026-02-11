@@ -9,7 +9,7 @@ import { METATITLE } from "@/core/consts/const";
 import { IQuizGameState } from "@/core/enum/gameState";
 import { QuestionType } from "@/core/enum/questionType";
 import { FlashquizzColor } from "@/core/style/colors";
-import { useGameProvider } from "@/providers/GameProvider";
+import { useGame } from "@/providers/GameProvider";
 
 import { IHeaderPlayerProps } from "./types";
 
@@ -17,7 +17,7 @@ const TIMER_SIZE = 52;
 
 export const HeaderPlayer: FC<IHeaderPlayerProps> = ({ onLogout }) => {
   const { t } = useTranslation();
-  const { currentQuestion, currentStep, myUser, game } = useGameProvider();
+  const { currentQuestion, currentStep, myUser, game } = useGame();
   const isLargeScreen = useMediaQuery(theme => theme.breakpoints.up("tablet"));
   const isCountdown = currentStep === IQuizGameState.COUNTDOWN;
   const showTimer =

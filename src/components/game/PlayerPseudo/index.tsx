@@ -10,10 +10,8 @@ import { BackgroundSlide } from "@/components/SVG/BackgroundSlide";
 import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
 import { METATITLE } from "@/core/consts/const";
 import { FlashquizzColor } from "@/core/style/colors";
-import { useGameProvider } from "@/providers/GameProvider";
-import { useWebSocket } from "@/providers/WebsocketProvider";
-import { IWebsocketResponseType } from "@/types/websocket/IWebsocketResponseType";
-import { IWebsocketJoinOnlyPayload, IWebsocketJoinPayload } from "@/types/websocket/responses/IWebsocketResponse";
+import { useGame } from "@/providers/GameProvider";
+import { JoinMessagePayload, WebSocketMessageType } from "@/providers/GameProvider/types";
 
 import { DEFAULT_COLOR } from "./const";
 import { IPlayerPseudoProps } from "./types";
@@ -22,8 +20,7 @@ export const PlayerPseudo: FC<IPlayerPseudoProps> = ({ onLogout }) => {
   const { t } = useTranslation();
   const { data: session } = useSession();
   const params = useParams();
-  const { game } = useGameProvider();
-  const { sendMessage } = useWebSocket();
+  const { game, sendWsMessage } = useGame();
   const isMobile = useMediaQuery(theme => theme.breakpoints.down("tablet"));
 
   const [nickname, setNickname] = useState<string>("");
@@ -35,20 +32,18 @@ export const PlayerPseudo: FC<IPlayerPseudoProps> = ({ onLogout }) => {
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     const user = localStorage.getItem(`user:${params.code}`);
-    const parsedUser = user ? (JSON.parse(user) as IWebsocketJoinOnlyPayload) : null;
+    const parsedUser = user ? (JSON.parse(user) as JoinMessagePayload) : null;
 
-    const joinMessage: IWebsocketJoinPayload = {
-      type: IWebsocketResponseType.JOIN,
+    event.preventDefault();
+    sendWsMessage({
+      type: WebSocketMessageType.JOIN,
       payload: {
         username: nickname,
         color,
         id: parsedUser?.id ?? undefined,
         externalId: session ? session.user.id : undefined,
       },
-    };
-
-    event.preventDefault();
-    sendMessage(JSON.stringify(joinMessage));
+    });
   };
 
   const isNicknameValid = nickname.trim().length > 0;

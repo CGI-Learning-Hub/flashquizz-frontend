@@ -2,7 +2,7 @@ import { Box, Typography, useTheme } from "@cgi-learning-hub/ui";
 import { FC } from "react";
 import { ColorFormat, CountdownCircleTimer } from "react-countdown-circle-timer";
 
-import { useGameProvider } from "@/providers/GameProvider";
+import { useGame } from "@/providers/GameProvider";
 
 import { Time } from "./style";
 import { ICircleTimerProps } from "./types";
@@ -20,7 +20,7 @@ export const CircleTimer: FC<ICircleTimerProps> = ({
   remainingTime: overrideRemaining,
 }) => {
   const theme = useTheme();
-  const { timeLeft } = useGameProvider();
+  const { timeLeft } = useGame();
 
   const shouldUseOverride = typeof overrideRemaining === "number";
   const shouldUseProvider = typeof timeLeft === "number" && timeLeft > 0;

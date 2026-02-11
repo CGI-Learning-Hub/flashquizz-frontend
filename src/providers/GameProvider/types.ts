@@ -8,40 +8,153 @@ import { IQuestion } from "@/types/model/IQuestion.model";
 import { IRank } from "@/types/model/IRank.model";
 import { IUserGame } from "@/types/model/IUserGame.model";
 
-export interface IGameProviderProps {
+export interface GameProviderProps {
   children: ReactNode;
+  code: string;
 }
 
-export interface IGameProviderContext {
-  isAuthor: boolean;
-  setIsAuthor: (isAuthor: boolean) => void;
-  isStarted: boolean;
-  setIsStarted: (isStarted: boolean) => void;
+export interface GameState {
   currentQuestion: IQuestion | null;
-  setCurrentQuestion: (currentQuestion: IQuestion) => void;
   currentStep: IQuizGameState;
-  setCurrentStep: (currentStep: IQuizGameState) => void;
-  game: IGame | null;
-  setGame: (game: IGame | null) => void;
-  myUser: IUserGame | null;
-  setMyUser: (myUser: IUserGame | null) => void;
   gameMembersSize: number;
-  setGameMembersSize: (gameMembersSize: number) => void;
+  myUser: IUserGame | null;
   timeLeft: number | null;
-  setTimeLeft: (time: number | null) => void;
   validatedAnswers: number[];
-  setValidatedAnswers: (choices: number[]) => void;
   choicesResults: IChoice[] | null;
-  setChoicesResults: (choices: IChoice[] | null) => void;
   allAnswersSize: number;
-  setAllAnswersSize: (size: number) => void;
   allPlayersSize: number;
   allResults: IChoiceCount[] | null;
-  setAllResults: (choicesCount: IChoiceCount[] | null) => void;
-  setAllPlayersSize: (size: number) => void;
   maxQuestionSize: number;
-  setMaxQuestionSize: (size: number) => void;
   rankingList: IRank[] | null;
-  setRankingList: (list: IRank[] | null) => void;
   countableQuestionIndex?: number;
 }
+
+export type GameAction =
+  | {
+      type: "JOIN";
+      payload: {
+        id: number;
+        username: string;
+        color?: string;
+      };
+    }
+  | { type: "SET_MEMBERS_SIZE"; payload: number }
+  | { type: "SET_CURRENT_STEP"; payload: IQuizGameState }
+  | { type: "SET_CURRENT_QUESTION"; payload: IQuestion }
+  | { type: "SET_TIME_LEFT"; payload: number }
+  | { type: "SET_VALIDATED_ANSWERS"; payload: number[] }
+  | { type: "SET_CHOICES_RESULTS"; payload: IChoice[] }
+  | { type: "SET_ALL_ANSWERS_SIZE"; payload: number }
+  | { type: "SET_ALL_PLAYERS_SIZE"; payload: number }
+  | { type: "SET_MAX_QUESTION_SIZE"; payload: number }
+  | { type: "SET_ALL_RESULTS"; payload: IChoiceCount[] }
+  | { type: "SET_RANKING_LIST"; payload: IRank[] }
+  | { type: "RESET_USER" };
+
+export type GameContextValue = {
+  game: IGame | undefined;
+  isAuthor: boolean;
+  isGameError: boolean;
+  leave: () => void;
+  sendWsMessage: (message: WebSocketClientMessage) => void;
+  stop: () => void;
+} & GameState;
+
+export enum WebSocketMessageType {
+  JOIN = "JOIN",
+  LEAVE = "LEAVE",
+  START_QUIZ = "START_QUIZ",
+  MEMBERS_SIZE = "MEMBERS_SIZE",
+  CURRENT_QUESTION = "CURRENT_QUESTION",
+  STATUS = "STATUS",
+  ERROR = "ERROR",
+  TIME_LEFT = "TIME_LEFT",
+  END_QUESTION_TIME = "END_QUESTION_TIME",
+  ANSWER = "ANSWER",
+  CHOICES_RESULTS = "CHOICES_RESULTS",
+  ALL_ANSWERS = "ALL_ANSWERS",
+  ALL_PLAYERS = "ALL_PLAYERS",
+  ALL_RESULTS = "ALL_RESULTS",
+  ALL_RANKS = "ALL_RANKS",
+  MAX_QUESTION = "MAX_QUESTION",
+  START_RESULTS = "START_RESULTS",
+  START_RANKING = "START_RANKING",
+  NEXT_QUESTION = "NEXT_QUESTION",
+  STOP = "STOP",
+}
+
+export interface JoinResponsePayload {
+  id: number;
+  username: string;
+  color?: string;
+  externalId?: string;
+}
+
+export interface MembersSizePayload {
+  members: number;
+}
+
+export interface StatusPayload {
+  status: IQuizGameState;
+}
+
+export interface CurrentQuestionPayload {
+  question: IQuestion;
+}
+
+export interface TimeLeftPayload {
+  time: number;
+}
+
+export interface AnswerPayload {
+  choiceId: number[];
+}
+
+export interface ChoicesResultsPayload {
+  choices: IChoice[];
+}
+
+export interface AllAnswersPayload {
+  allAnswersSize: number;
+}
+
+export interface AllPlayersPayload {
+  allPlayersSize: number;
+}
+
+export interface MaxQuestionPayload {
+  maxQuestion: number;
+}
+
+export type WebSocketResponse =
+  | { type: WebSocketMessageType.JOIN; payload: JoinResponsePayload }
+  | { type: WebSocketMessageType.LEAVE }
+  | { type: WebSocketMessageType.MEMBERS_SIZE; payload: MembersSizePayload }
+  | { type: WebSocketMessageType.STATUS; payload: StatusPayload }
+  | { type: WebSocketMessageType.CURRENT_QUESTION; payload: CurrentQuestionPayload }
+  | { type: WebSocketMessageType.TIME_LEFT; payload: TimeLeftPayload }
+  | { type: WebSocketMessageType.ANSWER; payload: AnswerPayload }
+  | { type: WebSocketMessageType.CHOICES_RESULTS; payload: ChoicesResultsPayload }
+  | { type: WebSocketMessageType.ALL_ANSWERS; payload: AllAnswersPayload }
+  | { type: WebSocketMessageType.ALL_PLAYERS; payload: AllPlayersPayload }
+  | { type: WebSocketMessageType.MAX_QUESTION; payload: MaxQuestionPayload }
+  | { type: WebSocketMessageType.ALL_RESULTS; payload: IChoiceCount[] }
+  | { type: WebSocketMessageType.ALL_RANKS; payload: IRank[] }
+  | { type: WebSocketMessageType.ERROR; payload: { message: string } };
+
+export interface JoinMessagePayload {
+  username: string;
+  color?: string;
+  externalId?: string;
+  id?: string;
+}
+
+export type WebSocketClientMessage =
+  | { type: WebSocketMessageType.JOIN; payload: JoinMessagePayload }
+  | { type: WebSocketMessageType.LEAVE }
+  | { type: WebSocketMessageType.START_QUIZ }
+  | { type: WebSocketMessageType.NEXT_QUESTION }
+  | { type: WebSocketMessageType.STOP }
+  | { type: WebSocketMessageType.START_RESULTS }
+  | { type: WebSocketMessageType.START_RANKING }
+  | { type: WebSocketMessageType.ANSWER; payload: { choiceId: number[] } };

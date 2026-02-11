@@ -3,13 +3,13 @@ import { FC } from "react";
 import { useTranslation } from "react-i18next";
 
 import { FilePreview } from "@/components/FilePreview";
-import { useGameProvider } from "@/providers/GameProvider";
+import { useGame } from "@/providers/GameProvider";
 
 import { filePreviewWrapperStyle } from "./style";
 
 export const SingleQuestionDisplay: FC = () => {
   const { t } = useTranslation();
-  const { currentQuestion } = useGameProvider();
+  const { currentQuestion } = useGame();
 
   if (!currentQuestion) return null;
 

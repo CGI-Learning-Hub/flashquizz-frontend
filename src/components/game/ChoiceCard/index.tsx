@@ -2,7 +2,7 @@ import { Checkbox, Stack, Typography, useMediaQuery, useTheme } from "@cgi-learn
 import { FC, MouseEvent } from "react";
 
 import { QuestionType } from "@/core/enum/questionType";
-import { useGameProvider } from "@/providers/GameProvider";
+import { useGame } from "@/providers/GameProvider";
 
 import { getChoiceColor, getChoiceLetter } from "../utils";
 import { StyledCard, titleStyle } from "./style";
@@ -10,7 +10,7 @@ import { ChoiceCardProps } from "./types";
 
 export const ChoiceCard: FC<ChoiceCardProps> = ({ choice, index, questionType, selected, onClick }) => {
   const theme = useTheme();
-  const { validatedAnswers } = useGameProvider();
+  const { validatedAnswers } = useGame();
   const isLargeScreen = useMediaQuery(theme.breakpoints.up("laptop"));
 
   const hasValidated = !!validatedAnswers.length;

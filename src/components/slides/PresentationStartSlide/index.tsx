@@ -3,13 +3,13 @@ import { FC } from "react";
 import { useTranslation } from "react-i18next";
 
 import { QuestionIcon } from "@/components/QuestionIcon";
-import { useGameProvider } from "@/providers/GameProvider";
+import { useGame } from "@/providers/GameProvider";
 
 import { slideTypoStyle } from "./style";
 
 export const PresentationStartSlide: FC = () => {
   const { t } = useTranslation();
-  const { currentQuestion, maxQuestionSize } = useGameProvider();
+  const { currentQuestion, maxQuestionSize } = useGame();
 
   if (!currentQuestion) {
     return null;

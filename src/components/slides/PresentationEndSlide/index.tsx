@@ -4,19 +4,19 @@ import { FC } from "react";
 import { useTranslation } from "react-i18next";
 
 import { RANK } from "@/core/enum/rank";
-import { useGameProvider } from "@/providers/GameProvider";
-import { useWebSocket } from "@/providers/WebsocketProvider";
-import { showRankingMessage } from "@/utils/websocketMessages/showRankingMessage";
+import { useGame } from "@/providers/GameProvider";
+import { WebSocketMessageType } from "@/providers/GameProvider/types";
 
 import { StyledButton } from "../Slide/style";
 
 export const PresentationEndSlide: FC = () => {
   const { t } = useTranslation();
-  const { game, rankingList } = useGameProvider();
-  const { sendMessage } = useWebSocket();
+  const { game, rankingList, sendWsMessage } = useGame();
 
   const handleClickLeaderboard = () => {
-    sendMessage(showRankingMessage);
+    sendWsMessage({
+      type: WebSocketMessageType.START_RANKING,
+    });
   };
 
   const hasScorableQuestions = rankingList?.some(rank => rank.currentScore > 0) ?? false;

@@ -9,11 +9,9 @@ import { FilePreview } from "@/components/FilePreview";
 import { BackgroundSlide } from "@/components/SVG/BackgroundSlide";
 import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
 import { QuestionType } from "@/core/enum/questionType";
-import { useGameProvider } from "@/providers/GameProvider";
+import { useGame } from "@/providers/GameProvider";
+import { WebSocketMessageType } from "@/providers/GameProvider/types";
 import { useSlideContainer } from "@/providers/SlideContainerProvider";
-import { useWebSocket } from "@/providers/WebsocketProvider";
-import { showNextQuestionMessage } from "@/utils/websocketMessages/showNextQuestionMessage";
-import { showRankingMessage } from "@/utils/websocketMessages/showRankingMessage";
 
 import { StyledButton } from "./style";
 import { SlideProps } from "./types";
@@ -21,17 +19,20 @@ import { formatPunctuation } from "./utils";
 
 export const Slide: FC<SlideProps> = ({ showTimer = false }) => {
   const { t } = useTranslation();
-  const { allAnswersSize, allPlayersSize, currentQuestion, game } = useGameProvider();
-  const { sendMessage } = useWebSocket();
+  const { allAnswersSize, allPlayersSize, currentQuestion, game, sendWsMessage } = useGame();
   const theme = useTheme();
   const { cqwToPx } = useSlideContainer();
 
   const handleClickLeaderboard = () => {
-    sendMessage(showRankingMessage);
+    sendWsMessage({
+      type: WebSocketMessageType.START_RANKING,
+    });
   };
 
   const handleClickNext = () => {
-    sendMessage(showNextQuestionMessage);
+    sendWsMessage({
+      type: WebSocketMessageType.NEXT_QUESTION,
+    });
   };
 
   if (!currentQuestion) {

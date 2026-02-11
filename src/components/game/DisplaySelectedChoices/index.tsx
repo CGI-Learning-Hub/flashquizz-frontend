@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 
 import { IQuizGameState } from "@/core/enum/gameState";
 import { QuestionType } from "@/core/enum/questionType";
-import { useGameProvider } from "@/providers/GameProvider";
+import { useGame } from "@/providers/GameProvider";
 import { IChoice } from "@/types/model/IChoice.model";
 
 import { getChoiceLetter } from "../utils";
@@ -14,7 +14,7 @@ import { IDisplaySelectedChoices } from "./types";
 
 export const DisplaySelectedChoices: FC<IDisplaySelectedChoices> = ({ currentQuestion }) => {
   const { t } = useTranslation();
-  const { choicesResults, currentStep, validatedAnswers } = useGameProvider();
+  const { choicesResults, currentStep, validatedAnswers } = useGame();
 
   const questionType = currentQuestion?.type;
   const showResults = currentStep === IQuizGameState.DISPLAY_RESULTS && !currentQuestion?.poll;

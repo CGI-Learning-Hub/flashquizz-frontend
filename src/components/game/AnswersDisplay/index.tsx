@@ -5,17 +5,15 @@ import { useTranslation } from "react-i18next";
 import { CircleTimer } from "@/components/CircleTimer";
 import { IQuizGameState } from "@/core/enum/gameState";
 import { QuestionType } from "@/core/enum/questionType";
-import { useGameProvider } from "@/providers/GameProvider";
-import { useWebSocket } from "@/providers/WebsocketProvider";
-import { submitChoiceMessage } from "@/utils/websocketMessages/submitChoiceMessage";
+import { useGame } from "@/providers/GameProvider";
+import { WebSocketMessageType } from "@/providers/GameProvider/types";
 
 import { AnswerSelector } from "../Answers";
 import { DisplaySelectedChoices } from "../DisplaySelectedChoices";
 
 export const AnswersDisplay: FC = () => {
   const { t } = useTranslation();
-  const { validatedAnswers, currentStep, currentQuestion: question } = useGameProvider();
-  const { sendMessage } = useWebSocket();
+  const { validatedAnswers, currentStep, currentQuestion: question, sendWsMessage } = useGame();
   const isMobile = useMediaQuery(theme => theme.breakpoints.down("tablet"));
 
   const choices = question?.choices ?? [];
@@ -26,7 +24,12 @@ export const AnswersDisplay: FC = () => {
   }, [question?.id]);
 
   const validateSelection = (ids: number[]) => {
-    sendMessage(JSON.stringify(submitChoiceMessage(ids)));
+    sendWsMessage({
+      type: WebSocketMessageType.ANSWER,
+      payload: {
+        choiceId: ids,
+      },
+    });
   };
 
   const handleChoiceClick = (choiceId: number) => {

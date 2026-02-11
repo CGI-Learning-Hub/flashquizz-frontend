@@ -3,11 +3,11 @@ import { FC } from "react";
 import { useTranslation } from "react-i18next";
 
 import { IQuizGameState } from "@/core/enum/gameState";
-import { useGameProvider } from "@/providers/GameProvider";
+import { useGame } from "@/providers/GameProvider";
 
 export const WaitingMessage: FC = () => {
   const { t } = useTranslation();
-  const { currentStep } = useGameProvider();
+  const { currentStep } = useGame();
 
   return (
     <Stack flex={1} justifyContent="center" alignItems="center">

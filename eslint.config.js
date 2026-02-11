@@ -71,12 +71,6 @@ export default tseslint.config(
           format: ["PascalCase", "camelCase"],
           leadingUnderscore: "allow",
         },
-        // Interfaces en PascalCase avec préfixe I
-        {
-          selector: "interface",
-          format: ["PascalCase"],
-          prefix: ["I"],
-        },
         // Types en PascalCase
         {
           selector: "typeAlias",
@@ -138,17 +132,6 @@ export default tseslint.config(
             match: true,
           },
           format: ["camelCase"],
-        },
-        // Arrays avec suffixe List/Array/s
-        {
-          selector: ["variable", "parameter", "property"],
-          types: ["array"],
-          format: ["camelCase", "UPPER_CASE"],
-          suffix: ["List", "s", "LIST", "S"],
-          filter: {
-            regex: "^(?!(acc|response|data|body|_|children)$).*",
-            match: true,
-          },
         },
         // Règle pour toutes les propriétés qui ne sont pas des sélecteurs CSS
         {

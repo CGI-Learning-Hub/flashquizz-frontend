@@ -1,7 +1,7 @@
 import { Stack } from "@cgi-learning-hub/ui";
 import { AnimatePresence, motion } from "motion/react";
-import { useParams } from "next/navigation";
-import { FC, ReactNode, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { FC, ReactNode, useEffect, useLayoutEffect, useState } from "react";
 
 import { AnswersDisplay } from "@/components/game/AnswersDisplay";
 import { CountdownPlayer } from "@/components/game/CountdownPlayer";
@@ -13,14 +13,11 @@ import { HeaderPlayer } from "@/components/headers/HeaderPlayer";
 import { LeaveGameModal } from "@/components/modals/LeaveGameModal";
 import { IQuizGameState } from "@/core/enum/gameState";
 import { QuestionType } from "@/core/enum/questionType";
-import { useGameProvider } from "@/providers/GameProvider";
-import { useWebSocket } from "@/providers/WebsocketProvider";
-import { leaveGameMessage } from "@/utils/websocketMessages/leaveGameMessage";
+import { useGame } from "@/providers/GameProvider";
 
 export const GamePlayerView: FC = () => {
-  const { currentStep, currentQuestion, maxQuestionSize } = useGameProvider();
-  const { sendMessage } = useWebSocket();
-  const params = useParams();
+  const { currentStep, currentQuestion, maxQuestionSize, leave } = useGame();
+  const router = useRouter();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -31,6 +28,20 @@ export const GamePlayerView: FC = () => {
     [IQuizGameState.QUIZ_ENDED, IQuizGameState.STOPPED].includes(currentStep);
 
   useEffect(() => {
+    window.addEventListener("unload", leave);
+
+    return () => {
+      window.removeEventListener("unload", leave);
+    };
+  }, [leave]);
+
+  useEffect(() => {
+    if (currentStep === IQuizGameState.STOPPED) {
+      router.replace("/");
+    }
+  }, [currentStep]);
+
+  useLayoutEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [currentStep]);
 
@@ -43,8 +54,8 @@ export const GamePlayerView: FC = () => {
   };
 
   const leaveGame = () => {
-    sendMessage(leaveGameMessage);
-    localStorage.removeItem(`user:${params.code}`);
+    leave();
+    router.replace("/");
   };
 
   const renderCurrentStep = (): ReactNode => {

@@ -5,19 +5,19 @@ import { useTranslation } from "react-i18next";
 
 import { Leaderboard } from "@/components/Leaderboard";
 import { RANK } from "@/core/enum/rank";
-import { useGameProvider } from "@/providers/GameProvider";
-import { useWebSocket } from "@/providers/WebsocketProvider";
-import { showNextQuestionMessage } from "@/utils/websocketMessages/showNextQuestionMessage";
+import { useGame } from "@/providers/GameProvider";
+import { WebSocketMessageType } from "@/providers/GameProvider/types";
 
 import { StyledButton } from "../Slide/style";
 
 export const PresentationLeaderboardSlide: FC = () => {
   const { t } = useTranslation();
-  const { currentQuestion, game, maxQuestionSize, rankingList } = useGameProvider();
-  const { sendMessage } = useWebSocket();
+  const { currentQuestion, game, maxQuestionSize, rankingList, sendWsMessage } = useGame();
 
   const handleClickNext = () => {
-    sendMessage(showNextQuestionMessage);
+    sendWsMessage({
+      type: WebSocketMessageType.NEXT_QUESTION,
+    });
   };
 
   if (!rankingList) {

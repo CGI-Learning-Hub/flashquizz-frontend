@@ -1,110 +1,155 @@
 "use client";
 
 import { useSession } from "next-auth/react";
-import { FC, createContext, useContext, useEffect, useMemo, useState } from "react";
+import { FC, createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef } from "react";
+import useWebSocket, { ReadyState } from "react-use-websocket";
 
+import { ANONYMOUS } from "@/core/consts/const";
 import { IQuizGameState } from "@/core/enum/gameState";
-import { IChoice } from "@/types/model/IChoice.model";
-import { IChoiceCount } from "@/types/model/IChoiceCount";
-import { IGame } from "@/types/model/IGame.model";
-import { IQuestion } from "@/types/model/IQuestion.model";
-import { IRank } from "@/types/model/IRank.model";
-import { IUserGame } from "@/types/model/IUserGame.model";
+import { useGetGameByCodeQuery } from "@/services/api/game";
 
-import { IGameProviderContext, IGameProviderProps } from "./types";
+import { useEnvironment } from "../EnvironmentProvider";
+import { gameReducer, initialGameState } from "./gameReducer";
+import {
+  GameContextValue,
+  GameProviderProps,
+  JoinMessagePayload,
+  WebSocketClientMessage,
+  WebSocketMessageType,
+} from "./types";
+import { mapWebSocketToAction, parseWebSocketMessage } from "./websocketMapper";
 
-const GameProviderContext = createContext<IGameProviderContext | null>(null);
+const GameContext = createContext<GameContextValue | null>(null);
 
-export const useGameProvider = () => {
-  const context = useContext(GameProviderContext);
+export const useGame = () => {
+  const context = useContext(GameContext);
   if (!context) {
-    throw new Error("useGameProvider must be used within a GameProvider");
+    throw new Error("useGame must be used within a GameProvider");
   }
   return context;
 };
 
-export const GameProvider: FC<IGameProviderProps> = ({ children }) => {
+export const GameProvider: FC<GameProviderProps> = ({ children, code }) => {
+  const environment = useEnvironment();
   const { data: session } = useSession();
+  const { currentData: game, isError } = useGetGameByCodeQuery(code);
+  const isAuthor = !!game && game.quizz.authorId === session?.user.id;
 
-  const [game, setGame] = useState<IGame | null>(null);
-  const [myUser, setMyUser] = useState<IUserGame | null>(null);
-  const [gameMembersSize, setGameMembersSize] = useState<number>(0);
-  const [isStarted, setIsStarted] = useState<boolean>(false);
-  const [isAuthor, setIsAuthor] = useState<boolean>(false);
-  const [currentQuestion, setCurrentQuestion] = useState<IQuestion | null>(null);
-  const [currentStep, setCurrentStep] = useState<IQuizGameState>(
-    session ? IQuizGameState.WAITING : IQuizGameState.PLAYER_ACCESS,
+  const [gameState, dispatch] = useReducer(gameReducer, initialGameState, initial => ({
+    ...initial,
+    currentStep: session ? IQuizGameState.WAITING : IQuizGameState.PLAYER_ACCESS,
+  }));
+
+  const hasJoinedRef = useRef(false);
+
+  const handleMessage = (msgEvent: MessageEvent<string>) => {
+    const message = parseWebSocketMessage(msgEvent.data);
+    if (!message) return;
+
+    if (message.type === WebSocketMessageType.JOIN) {
+      localStorage.setItem(`user:${code}`, JSON.stringify(message.payload));
+    }
+
+    const action = mapWebSocketToAction(message);
+    if (action) dispatch(action);
+  };
+
+  const { sendMessage, readyState } = useWebSocket(
+    `${environment.apiServerWs}/code/${code}${session?.user.id ? `?externalId=${session.user.id}` : ""}`,
+    {
+      onOpen: () => {
+        console.log("WebSocket connected");
+      },
+      onClose: () => {
+        console.log("WebSocket disconnected");
+        hasJoinedRef.current = false;
+      },
+      onMessage: handleMessage,
+      onError: (error: Event) => {
+        console.error("WebSocket error:", error);
+      },
+      reconnectInterval: 1000,
+      reconnectAttempts: 10,
+      share: true,
+      shouldReconnect: () => true,
+    },
   );
-  const [timeLeft, setTimeLeft] = useState<number | null>(null);
-  const [validatedAnswers, setValidatedAnswers] = useState<number[]>([]);
-  const [choicesResults, setChoicesResults] = useState<IChoice[] | null>(null);
-  const [allAnswersSize, setAllAnswersSize] = useState<number>(0);
-  const [allPlayersSize, setAllPlayersSize] = useState<number>(0);
-  const [maxQuestionSize, setMaxQuestionSize] = useState<number>(0);
-  const [allResults, setAllResults] = useState<IChoiceCount[] | null>(null);
-  const [rankingList, setRankingList] = useState<IRank[] | null>(null);
-  const [countableQuestionIds, setCountableQuestionIds] = useState<Set<number>>(new Set());
-  const countableQuestionIndex = countableQuestionIds.size - 1;
+
+  const sendWsMessage = useCallback(
+    (message: WebSocketClientMessage) => {
+      sendMessage(JSON.stringify(message));
+    },
+    [sendMessage],
+  );
+
+  const joinGameAsAuthor = () => {
+    sendWsMessage({
+      type: WebSocketMessageType.JOIN,
+      payload: {
+        username: session?.user.name ?? "Author",
+        externalId: session?.user.id,
+      },
+    });
+    hasJoinedRef.current = true;
+  };
+
+  const joinGameAsPlayer = () => {
+    const storedUser = localStorage.getItem(`user:${code}`);
+
+    if (storedUser || session) {
+      try {
+        sendWsMessage({
+          type: WebSocketMessageType.JOIN,
+          payload: storedUser
+            ? (JSON.parse(storedUser) as JoinMessagePayload)
+            : {
+                username: session?.user.name ?? ANONYMOUS,
+                id: undefined,
+                externalId: session?.user.id,
+              },
+        });
+        hasJoinedRef.current = true;
+      } catch (error) {
+        console.error("Failed to parse stored user data:", error);
+      }
+    }
+  };
 
   useEffect(() => {
-    if (currentQuestion?.scoreable && !countableQuestionIds.has(currentQuestion.id)) {
-      setCountableQuestionIds(prev => new Set(prev).add(currentQuestion.id));
+    if (readyState === ReadyState.OPEN && !hasJoinedRef.current) {
+      if (isAuthor) {
+        joinGameAsAuthor();
+      } else {
+        joinGameAsPlayer();
+      }
     }
-  }, [currentQuestion]);
+  }, [readyState, hasJoinedRef]);
 
-  const value = useMemo<IGameProviderContext>(
+  const stop = () => {
+    sendWsMessage({
+      type: WebSocketMessageType.STOP,
+    });
+  };
+
+  const leave = () => {
+    sendWsMessage({
+      type: WebSocketMessageType.LEAVE,
+    });
+    localStorage.removeItem(`user:${code}`);
+  };
+
+  const value = useMemo<GameContextValue>(
     () => ({
-      isStarted,
-      setIsStarted,
-      isAuthor,
-      setIsAuthor,
-      currentQuestion,
-      setCurrentQuestion,
-      currentStep,
-      setCurrentStep,
       game,
-      setGame,
-      myUser,
-      setMyUser,
-      gameMembersSize,
-      setGameMembersSize,
-      timeLeft,
-      setTimeLeft,
-      validatedAnswers,
-      setValidatedAnswers,
-      choicesResults,
-      setChoicesResults,
-      allAnswersSize,
-      setAllAnswersSize,
-      allPlayersSize,
-      setAllPlayersSize,
-      allResults,
-      setAllResults,
-      maxQuestionSize,
-      setMaxQuestionSize,
-      rankingList,
-      setRankingList,
-      countableQuestionIndex,
+      isAuthor,
+      isGameError: isError,
+      ...gameState,
+      leave,
+      sendWsMessage,
+      stop,
     }),
-    [
-      isStarted,
-      isAuthor,
-      currentQuestion,
-      currentStep,
-      game,
-      myUser,
-      gameMembersSize,
-      timeLeft,
-      validatedAnswers,
-      choicesResults,
-      allAnswersSize,
-      allPlayersSize,
-      allResults,
-      maxQuestionSize,
-      rankingList,
-      countableQuestionIndex,
-    ],
+    [game, gameState, isAuthor, isError, session, leave, sendWsMessage, stop],
   );
 
-  return <GameProviderContext.Provider value={value}>{children}</GameProviderContext.Provider>;
+  return <GameContext.Provider value={value}>{children}</GameContext.Provider>;
 };

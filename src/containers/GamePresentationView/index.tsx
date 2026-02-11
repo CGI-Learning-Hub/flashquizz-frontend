@@ -1,43 +1,34 @@
 import { Stack } from "@cgi-learning-hub/ui";
 import { AnimatePresence, motion } from "motion/react";
+import { useRouter } from "next/navigation";
 import { FC, useEffect, useState } from "react";
 
 import { GamePresentationHeader } from "@/components/headers/GamePresentationHeader";
 import { StopPresentationModal } from "@/components/modals/StopPresentationModal";
 import { PresentationSlide } from "@/components/slides/PresentationSlide";
 import { IQuizGameState } from "@/core/enum/gameState";
-import { useGameProvider } from "@/providers/GameProvider";
+import { useGame } from "@/providers/GameProvider";
 import { SlideContainerProvider } from "@/providers/SlideContainerProvider";
-import { useWebSocket } from "@/providers/WebsocketProvider";
 import { presentationSlideMap } from "@/utils/presentationSlideMap";
-import { stopGameMessage } from "@/utils/websocketMessages/stopGameMessage";
 
 import { handleBeforeUnload } from "./utils";
 
 export const GamePresentationView: FC = () => {
-  const { currentStep } = useGameProvider();
-  const { sendMessage } = useWebSocket();
+  const { currentStep, stop } = useGame();
+  const router = useRouter();
   const [isStopModalOpen, setIsStopModalOpen] = useState(false);
-
-  const handleLeaveGame = () => {
-    sendMessage(stopGameMessage);
-  };
-
-  const handleUnload = () => {
-    sendMessage(stopGameMessage);
-  };
 
   useEffect(() => {
     if (currentStep !== IQuizGameState.QUIZ_ENDED) return;
 
     window.addEventListener("beforeunload", handleBeforeUnload);
-    window.addEventListener("unload", handleUnload);
+    window.addEventListener("unload", stop);
 
     return () => {
       window.removeEventListener("beforeunload", handleBeforeUnload);
-      window.removeEventListener("unload", handleUnload);
+      window.removeEventListener("unload", stop);
     };
-  }, [sendMessage, currentStep]);
+  }, [currentStep, stop]);
 
   const openStopModal = () => {
     setIsStopModalOpen(true);
@@ -45,6 +36,11 @@ export const GamePresentationView: FC = () => {
 
   const closeStopModal = () => {
     setIsStopModalOpen(false);
+  };
+
+  const stopGame = () => {
+    stop();
+    router.replace("/quiz");
   };
 
   return (
@@ -74,7 +70,7 @@ export const GamePresentationView: FC = () => {
           </motion.div>
         </AnimatePresence>
       </SlideContainerProvider>
-      <StopPresentationModal open={isStopModalOpen} onClose={closeStopModal} handleStop={handleLeaveGame} />
+      <StopPresentationModal open={isStopModalOpen} onClose={closeStopModal} handleStop={stopGame} />
     </Stack>
   );
 };

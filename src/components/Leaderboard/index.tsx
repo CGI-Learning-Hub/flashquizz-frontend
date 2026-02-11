@@ -3,13 +3,13 @@ import { FC } from "react";
 
 import { LeaderboardCard } from "@/components/Leaderboard/LeaderboardCard";
 import { PodiumCard } from "@/components/Leaderboard/PodiumCard";
-import { useGameProvider } from "@/providers/GameProvider";
+import { useGame } from "@/providers/GameProvider";
 import { IRank } from "@/types/model/IRank.model";
 
 import { LeaderboardProps } from "./types";
 
 export const Leaderboard: FC<LeaderboardProps> = ({ rankings }) => {
-  const { countableQuestionIndex } = useGameProvider();
+  const { countableQuestionIndex } = useGame();
 
   const [gold, silver, bronze] = rankings.slice(0, 3);
   const podium: (IRank | undefined)[] = [silver, gold, bronze];

@@ -8,19 +8,19 @@ import { BackgroundSlide } from "@/components/SVG/BackgroundSlide";
 import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
 import { METATITLE } from "@/core/consts/const";
 import { FlashquizzColor } from "@/core/style/colors";
-import { useGameProvider } from "@/providers/GameProvider";
-import { useWebSocket } from "@/providers/WebsocketProvider";
-import { startQuizzMessage } from "@/utils/websocketMessages/startQuizzMessage";
+import { useGame } from "@/providers/GameProvider";
+import { WebSocketMessageType } from "@/providers/GameProvider/types";
 
 import { StyledButton } from "../Slide/style";
 
 export const FirstSlide: FC = () => {
   const { t } = useTranslation();
-  const { game, gameMembersSize } = useGameProvider();
-  const { sendMessage } = useWebSocket();
+  const { game, gameMembersSize, sendWsMessage } = useGame();
 
   const handleClickStart = () => {
-    sendMessage(startQuizzMessage);
+    sendWsMessage({
+      type: WebSocketMessageType.START_QUIZ,
+    });
   };
 
   return (

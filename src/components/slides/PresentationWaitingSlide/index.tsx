@@ -5,13 +5,13 @@ import { useTranslation } from "react-i18next";
 
 import { CircleTimer } from "@/components/CircleTimer";
 import { useEnvironment } from "@/providers/EnvironmentProvider";
-import { useGameProvider } from "@/providers/GameProvider";
+import { useGame } from "@/providers/GameProvider";
 import { useSlideContainer } from "@/providers/SlideContainerProvider";
 
 export const PresentationWaitingSlide: FC = () => {
   const { t } = useTranslation();
   const theme = useTheme();
-  const { currentQuestion } = useGameProvider();
+  const { currentQuestion } = useGame();
   const environment = useEnvironment();
   const { cqwToPx } = useSlideContainer();
 
