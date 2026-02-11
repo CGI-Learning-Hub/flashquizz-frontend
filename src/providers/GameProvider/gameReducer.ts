@@ -15,6 +15,7 @@ export const initialGameState: GameState = {
   maxQuestionSize: 0,
   allResults: null,
   rankingList: null,
+  countableQuestionIndex: -1,
 };
 
 export function gameReducer(state: GameState, action: GameAction): GameState {
@@ -36,7 +37,13 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       return { ...state, currentStep: action.payload };
 
     case "SET_CURRENT_QUESTION":
-      return { ...state, currentQuestion: action.payload };
+      return {
+        ...state,
+        currentQuestion: action.payload,
+        countableQuestionIndex: action.payload.scoreable
+          ? state.countableQuestionIndex + 1
+          : state.countableQuestionIndex,
+      };
 
     case "SET_TIME_LEFT":
       return { ...state, timeLeft: action.payload };

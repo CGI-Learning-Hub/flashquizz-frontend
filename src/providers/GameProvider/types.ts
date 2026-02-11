@@ -26,7 +26,7 @@ export interface GameState {
   allResults: IChoiceCount[] | null;
   maxQuestionSize: number;
   rankingList: IRank[] | null;
-  countableQuestionIndex?: number;
+  countableQuestionIndex: number;
 }
 
 export type GameAction =
@@ -84,46 +84,46 @@ export enum WebSocketMessageType {
   STOP = "STOP",
 }
 
-export interface JoinResponsePayload {
+interface JoinResponsePayload {
   id: number;
   username: string;
   color?: string;
   externalId?: string;
 }
 
-export interface MembersSizePayload {
+interface MembersSizePayload {
   members: number;
 }
 
-export interface StatusPayload {
+interface StatusPayload {
   status: GameStep;
 }
 
-export interface CurrentQuestionPayload {
+interface CurrentQuestionPayload {
   question: IQuestion;
 }
 
-export interface TimeLeftPayload {
+interface TimeLeftPayload {
   time: number;
 }
 
-export interface AnswerPayload {
+interface AnswerPayload {
   choiceId: number[];
 }
 
-export interface ChoicesResultsPayload {
+interface ChoicesResultsPayload {
   choices: IChoice[];
 }
 
-export interface AllAnswersPayload {
+interface AllAnswersPayload {
   allAnswersSize: number;
 }
 
-export interface AllPlayersPayload {
+interface AllPlayersPayload {
   allPlayersSize: number;
 }
 
-export interface MaxQuestionPayload {
+interface MaxQuestionPayload {
   maxQuestion: number;
 }
 

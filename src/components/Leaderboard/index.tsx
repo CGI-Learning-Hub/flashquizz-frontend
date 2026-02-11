@@ -36,11 +36,7 @@ export const Leaderboard: FC<LeaderboardProps> = ({ rankings }) => {
         spacing="0.6cqw"
         sx={{ minHeight: 0, overflowY: "auto", padding: "0.4cqw" }}>
         {others.map(item => (
-          <LeaderboardCard
-            key={item.id}
-            ranking={item}
-            showPositionChange={!!countableQuestionIndex && countableQuestionIndex > 0}
-          />
+          <LeaderboardCard key={item.id} ranking={item} showPositionChange={countableQuestionIndex > 0} />
         ))}
       </Stack>
     </Stack>
