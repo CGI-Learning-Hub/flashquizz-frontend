@@ -14,9 +14,10 @@ import { LeaveGameModal } from "@/components/modals/LeaveGameModal";
 import { GameStep } from "@/core/enum/gameStep";
 import { QuestionType } from "@/core/enum/questionType";
 import { useGame } from "@/providers/GameProvider";
+import { handleBeforeUnload } from "@/utils/beforeUnload";
 
 export const GamePlayerView: FC = () => {
-  const { currentStep, currentQuestion, maxQuestionSize, leave } = useGame();
+  const { currentStep, currentQuestion, code, maxQuestionSize, leave } = useGame();
   const router = useRouter();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -28,9 +29,11 @@ export const GamePlayerView: FC = () => {
     [GameStep.QUIZ_ENDED, GameStep.STOPPED].includes(currentStep);
 
   useEffect(() => {
+    window.addEventListener("beforeunload", handleBeforeUnload);
     window.addEventListener("unload", leave);
 
     return () => {
+      window.removeEventListener("beforeunload", handleBeforeUnload);
       window.removeEventListener("unload", leave);
     };
   }, [leave]);
@@ -55,6 +58,7 @@ export const GamePlayerView: FC = () => {
 
   const leaveGame = () => {
     leave();
+    localStorage.removeItem(`user:${code}`);
     router.replace("/");
   };
 

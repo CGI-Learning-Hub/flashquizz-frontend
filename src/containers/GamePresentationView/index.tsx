@@ -9,9 +9,8 @@ import { PresentationSlide } from "@/components/slides/PresentationSlide";
 import { GameStep } from "@/core/enum/gameStep";
 import { useGame } from "@/providers/GameProvider";
 import { SlideContainerProvider } from "@/providers/SlideContainerProvider";
+import { handleBeforeUnload } from "@/utils/beforeUnload";
 import { presentationSlideMap } from "@/utils/presentationSlideMap";
-
-import { handleBeforeUnload } from "./utils";
 
 export const GamePresentationView: FC = () => {
   const { currentStep, stop } = useGame();

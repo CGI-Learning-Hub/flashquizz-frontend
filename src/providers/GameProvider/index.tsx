@@ -82,7 +82,7 @@ export const GameProvider: FC<GameProviderProps> = ({ children, code }) => {
     [sendMessage],
   );
 
-  const joinGameAsAuthor = () => {
+  const joinAsAuthor = () => {
     sendWsMessage({
       type: WebSocketMessageType.JOIN,
       payload: {
@@ -93,7 +93,7 @@ export const GameProvider: FC<GameProviderProps> = ({ children, code }) => {
     hasJoinedRef.current = true;
   };
 
-  const joinGameAsPlayer = () => {
+  const joinAsPlayer = () => {
     const storedUser = localStorage.getItem(`user:${code}`);
 
     if (storedUser || session) {
@@ -118,9 +118,9 @@ export const GameProvider: FC<GameProviderProps> = ({ children, code }) => {
   useEffect(() => {
     if (readyState === ReadyState.OPEN && !hasJoinedRef.current) {
       if (isAuthor) {
-        joinGameAsAuthor();
+        joinAsAuthor();
       } else {
-        joinGameAsPlayer();
+        joinAsPlayer();
       }
     }
   }, [readyState, hasJoinedRef]);
@@ -135,11 +135,11 @@ export const GameProvider: FC<GameProviderProps> = ({ children, code }) => {
     sendWsMessage({
       type: WebSocketMessageType.LEAVE,
     });
-    localStorage.removeItem(`user:${code}`);
   };
 
   const value = useMemo<GameContextValue>(
     () => ({
+      code,
       game,
       isAuthor,
       isGameError: isError,
@@ -148,7 +148,7 @@ export const GameProvider: FC<GameProviderProps> = ({ children, code }) => {
       sendWsMessage,
       stop,
     }),
-    [game, gameState, isAuthor, isError, session, leave, sendWsMessage, stop],
+    [code, game, gameState, isAuthor, isError, session, leave, sendWsMessage, stop],
   );
 
   return <GameContext.Provider value={value}>{children}</GameContext.Provider>;

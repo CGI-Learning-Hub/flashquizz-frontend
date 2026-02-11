@@ -52,6 +52,7 @@ export type GameAction =
   | { type: "RESET_USER" };
 
 export type GameContextValue = {
+  code: string;
   game: IGame | undefined;
   isAuthor: boolean;
   isGameError: boolean;
