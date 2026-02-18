@@ -1,4 +1,4 @@
-import { SxProps, Theme } from "@mui/material";
+import { SxProps, Theme } from "@cgi-learning-hub/ui";
 
 export const contentStyle: SxProps = {
   padding: "0 2.5rem",

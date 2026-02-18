@@ -1,7 +1,6 @@
-import { Loader } from "@cgi-learning-hub/ui";
+import { Box, Loader, useMediaQuery } from "@cgi-learning-hub/ui";
 import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import PlayCircleIcon from "@mui/icons-material/PlayCircle";
-import { Box, useMediaQuery } from "@mui/material";
 import { useParams, useRouter } from "next/navigation";
 import { FC, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";

@@ -1,6 +1,5 @@
-import { Box, Button, Stack } from "@cgi-learning-hub/ui";
+import { Box, Button, IconButton, Stack, useMediaQuery } from "@cgi-learning-hub/ui";
 import MenuIcon from "@mui/icons-material/Menu";
-import { IconButton, useMediaQuery } from "@mui/material";
 import { FC } from "react";
 import { useTranslation } from "react-i18next";
 

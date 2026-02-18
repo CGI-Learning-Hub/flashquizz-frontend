@@ -1,6 +1,5 @@
-import { Box, IconButton, TextField, Typography } from "@cgi-learning-hub/ui";
+import { Box, IconButton, Radio, RadioGroup, TextField, Typography } from "@cgi-learning-hub/ui";
 import ClearIcon from "@mui/icons-material/Clear";
-import { Radio, RadioGroup } from "@mui/material";
 import { FC } from "react";
 import { useTranslation } from "react-i18next";
 

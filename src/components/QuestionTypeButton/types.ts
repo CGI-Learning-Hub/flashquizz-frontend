@@ -1,4 +1,4 @@
-import { SvgIconTypeMap } from "@mui/material";
+import { SvgIconTypeMap } from "@cgi-learning-hub/ui";
 import { OverridableComponent } from "@mui/material/OverridableComponent";
 
 export interface IQuestionTypeButtonProps {

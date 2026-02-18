@@ -1,4 +1,4 @@
-import { SvgIconProps } from "@mui/material";
+import { SvgIconProps } from "@cgi-learning-hub/ui";
 
 import { QuestionType } from "@/core/enum/questionType";
 

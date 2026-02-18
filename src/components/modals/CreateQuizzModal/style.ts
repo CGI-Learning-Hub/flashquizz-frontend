@@ -1,5 +1,4 @@
-import { Box } from "@cgi-learning-hub/ui";
-import { styled } from "@mui/material";
+import { Box, styled } from "@cgi-learning-hub/ui";
 
 export const ContentInput = styled(Box)(({ theme }) => ({
   width: "100%",

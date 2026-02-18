@@ -1,8 +1,7 @@
-import { Box, Loader, ResourceCard, Typography } from "@cgi-learning-hub/ui";
+import { Box, Grid, Loader, ResourceCard, Typography } from "@cgi-learning-hub/ui";
 import CalendarIcon from "@mui/icons-material/CalendarToday";
 import QuestionIcon from "@mui/icons-material/LiveHelp";
 import PublicIcon from "@mui/icons-material/Public";
-import { Grid } from "@mui/material";
 import { useRouter } from "next/navigation";
 import { FC, useCallback, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";

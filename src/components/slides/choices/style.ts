@@ -1,5 +1,4 @@
-import { SxProps, styled } from "@cgi-learning-hub/ui";
-import { FormGroup } from "@mui/material";
+import { FormGroup, SxProps, styled } from "@cgi-learning-hub/ui";
 
 export const choicesTitleWrapperSx: SxProps = {
   display: "flex",

@@ -1,4 +1,4 @@
-import { SvgIconTypeMap } from "@mui/material";
+import { SvgIconTypeMap } from "@cgi-learning-hub/ui";
 import { OverridableComponent } from "@mui/material/OverridableComponent";
 
 import { QuestionType } from "@/core/enum/questionType";

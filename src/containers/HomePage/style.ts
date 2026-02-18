@@ -1,4 +1,4 @@
-import { SxProps, styled } from "@mui/material";
+import { SxProps, styled } from "@cgi-learning-hub/ui";
 
 export const MainWrapper = styled("div")(() => ({
   boxSizing: "border-box",

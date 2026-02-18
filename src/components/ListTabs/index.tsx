@@ -1,4 +1,4 @@
-import { Box } from "@mui/material";
+import { Box } from "@cgi-learning-hub/ui";
 import { FC } from "react";
 import { useTranslation } from "react-i18next";
 

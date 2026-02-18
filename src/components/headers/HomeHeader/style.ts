@@ -1,5 +1,4 @@
-import { Box, Theme } from "@cgi-learning-hub/ui";
-import { SxProps, styled } from "@mui/material";
+import { Box, SxProps, Theme, styled } from "@cgi-learning-hub/ui";
 import Link from "next/link";
 
 import { centerBoxStyle } from "@/core/style/boxStyles";

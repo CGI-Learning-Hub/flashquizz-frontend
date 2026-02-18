@@ -1,4 +1,4 @@
-import { styled } from "@mui/material";
+import { styled } from "@cgi-learning-hub/ui";
 
 export const LoaderWrapper = styled("div")(() => ({
   width: "100%",
