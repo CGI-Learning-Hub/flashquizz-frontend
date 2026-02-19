@@ -1,6 +1,6 @@
 "use client";
 
-import { Box } from "@cgi-learning-hub/ui";
+import { Stack } from "@cgi-learning-hub/ui";
 import { FC } from "react";
 
 import { Header } from "@/components/headers/Header";
@@ -8,16 +8,15 @@ import { CurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 import { SlidesProvider } from "@/providers/SlidesProvider";
 
 import { QuizzView } from "../QuizzView";
-import { quizzPageStyle } from "./style";
 
 export const QuizzPage: FC = () => {
   return (
     <SlidesProvider>
       <CurrentSlideProvider>
-        <Box sx={quizzPageStyle}>
+        <Stack alignItems="center" sx={{ height: "100vh" }}>
           <Header />
           <QuizzView />
-        </Box>
+        </Stack>
       </CurrentSlideProvider>
     </SlidesProvider>
   );

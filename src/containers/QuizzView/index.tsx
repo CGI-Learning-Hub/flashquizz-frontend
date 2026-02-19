@@ -1,4 +1,4 @@
-import { Box, Button, Loader, useMediaQuery } from "@cgi-learning-hub/ui";
+import { Button, Loader, Stack, useMediaQuery } from "@cgi-learning-hub/ui";
 import PlayCircleIcon from "@mui/icons-material/PlayCircle";
 import { useParams, useRouter } from "next/navigation";
 import { FC, useEffect, useState } from "react";
@@ -16,7 +16,6 @@ import { useTabsProvider } from "@/providers/TabsProvider";
 import { useCreateGameMutation } from "@/services/api/game";
 import { useGetOneQuizzQuery } from "@/services/api/quizz.service";
 
-import { containerWrapperStyle, quizzViewContainerStyle, quizzViewWrapperStyle } from "./style";
 import { CreateGameResponse } from "./types";
 
 export const QuizzView: FC = () => {
@@ -31,7 +30,7 @@ export const QuizzView: FC = () => {
     refetchOnMountOrArgChange: true,
   });
   const [createGame] = useCreateGameMutation();
-  const isSmallScreen = useMediaQuery(theme => theme.breakpoints.down("laptop"));
+  const isLargeScreen = useMediaQuery(theme => theme.breakpoints.up("laptop"));
 
   const handleMenuClick = () => {
     setSidebarOpen(true);
@@ -83,7 +82,7 @@ export const QuizzView: FC = () => {
   }
 
   return (
-    <Box sx={quizzViewWrapperStyle}>
+    <Stack sx={{ width: "100%", maxWidth: 1800, minHeight: 0 }}>
       <HomeHeader
         quizTitle={quizz.title}
         padding="0.5rem 1.5rem"
@@ -96,13 +95,13 @@ export const QuizzView: FC = () => {
       <Sidebar open={sidebarOpen} onClose={handleSidebarClose}>
         <AllSlidesContainer handleSidebarClose={handleSidebarClose} />
       </Sidebar>
-      <Box sx={quizzViewContainerStyle}>
-        {!isSmallScreen && <AllSlidesContainer quizzTitle={quizz.title} />}
-        <Box sx={containerWrapperStyle}>
-          {!!currentQuestion && <QuestionTypeContainer question={currentQuestion} />}
+      <Stack flex={1} direction="row" spacing={2} sx={{ overflowY: isLargeScreen ? "hidden" : "auto", padding: 3 }}>
+        {isLargeScreen ? <AllSlidesContainer quizzTitle={quizz.title} /> : null}
+        <Stack flex={1} direction={isLargeScreen ? "row" : "column"} spacing={2} sx={{ minWidth: 0 }}>
+          {currentQuestion ? <QuestionTypeContainer question={currentQuestion} /> : null}
           <SlideContainer title={quizz.title} />
-        </Box>
-      </Box>
-    </Box>
+        </Stack>
+      </Stack>
+    </Stack>
   );
 };
