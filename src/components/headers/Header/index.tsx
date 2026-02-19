@@ -27,7 +27,7 @@ export const Header: FC = () => {
       const logOutUrl = new URL(`${environment.keycloakIssuer}/protocol/openid-connect/logout`);
 
       if (environment.keycloakPostLogoutRedirectUri) {
-        logOutUrl.searchParams.set("post_logout_redirect_uri", environment.keycloakPostLogoutRedirectUri);
+        logOutUrl.searchParams.set("post_logout_redirect_uri", environment.keycloakPostLogoutRedirectUri + "/quiz");
       }
 
       if (environment.keycloakClientId) {
