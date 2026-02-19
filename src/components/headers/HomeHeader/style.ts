@@ -1,47 +1,15 @@
-import { Box, SxProps, Theme, styled } from "@cgi-learning-hub/ui";
-import Link from "next/link";
-
-import { centerBoxStyle } from "@/core/style/boxStyles";
 import { FlashquizzColor } from "@/core/style/colors";
 
-import { IHomeHeaderWrapperProps } from "./types";
-
-export const HomeHeaderWrapper = styled(Box, {
-  shouldForwardProp: prop => prop !== "padding",
-})<IHomeHeaderWrapperProps>(({ padding }) => ({
-  display: "flex",
-  flexDirection: "row",
-  justifyContent: "space-between",
-  width: "100%",
-  padding: padding,
-}));
-
-export const boxButtonStyle: SxProps = {
-  ...centerBoxStyle,
-  width: "auto",
-  marginLeft: "1rem",
-};
-
-export const NavLink = styled(Link)(() => ({
+export const headingStyle = {
+  fontFamily: "Comfortaa",
   fontSize: "1.5rem",
   color: FlashquizzColor.DEFAULT,
-}));
-
-export const buttonStyle: SxProps = {
-  width: "fit-content",
-  whiteSpace: "nowrap",
 };
 
-export const MenuButtonStyle: SxProps<Theme> = theme => ({
+export const rowStyle = {
   display: "flex",
+  flexDirection: "row",
   alignItems: "center",
-  [theme.breakpoints.up("laptop")]: {
-    display: "none",
-  },
-});
-
-export const Title = styled(Box)(({ theme }) => ({
-  [theme.breakpoints.down("tablet")]: {
-    display: "none",
-  },
-}));
+  columnGap: 1,
+  minHeight: "38px",
+};

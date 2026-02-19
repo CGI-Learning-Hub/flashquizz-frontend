@@ -1,5 +1,4 @@
-import { Box, Loader, useMediaQuery } from "@cgi-learning-hub/ui";
-import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
+import { Box, Button, Loader, useMediaQuery } from "@cgi-learning-hub/ui";
 import PlayCircleIcon from "@mui/icons-material/PlayCircle";
 import { useParams, useRouter } from "next/navigation";
 import { FC, useEffect, useState } from "react";
@@ -86,18 +85,14 @@ export const QuizzView: FC = () => {
   return (
     <Box sx={quizzViewWrapperStyle}>
       <HomeHeader
-        title={quizz.title}
-        onMenuClick={handleMenuClick}
-        onHandleClick={handleClick}
-        isVisibleButton={true}
-        onActionClick={() => {
-          void handlePresentationClick();
-        }}
-        buttonText={"flashquizz.presentation"}
-        separatorIcon={<KeyboardArrowRightIcon sx={{ fontSize: " 2rem", color: theme => theme.palette.grey.main }} />}
-        buttonIcon={<PlayCircleIcon sx={{ mr: 1 }} />}
+        quizTitle={quizz.title}
         padding="0.5rem 1.5rem"
-      />
+        onClickHeading={handleClick}
+        onClickMenu={handleMenuClick}>
+        <Button variant="contained" color="primary" startIcon={<PlayCircleIcon />} onClick={handlePresentationClick}>
+          {t("flashquizz.presentation")}
+        </Button>
+      </HomeHeader>
       <Sidebar open={sidebarOpen} onClose={handleSidebarClose}>
         <AllSlidesContainer handleSidebarClose={handleSidebarClose} />
       </Sidebar>

@@ -2,7 +2,7 @@ import { FC } from "react";
 
 import { FlashQuizzLogoProps } from "./types";
 
-export const FlashQuizzLogo: FC<FlashQuizzLogoProps> = ({ width, height, onClick, color }) => {
+export const FlashQuizzLogo: FC<FlashQuizzLogoProps> = ({ width, height, color, onClick }) => {
   const gradientId = crypto.randomUUID();
   const gradient1Id = crypto.randomUUID();
   const gradient2Id = crypto.randomUUID();
@@ -17,8 +17,7 @@ export const FlashQuizzLogo: FC<FlashQuizzLogoProps> = ({ width, height, onClick
       id="svg1"
       onClick={onClick}
       xmlns="http://www.w3.org/2000/svg"
-      xmlnsXlink="http://www.w3.org/1999/xlink"
-      style={{ cursor: onClick ? "pointer" : "default" }}>
+      xmlnsXlink="http://www.w3.org/1999/xlink">
       <defs>
         <linearGradient
           gradientTransform="translate(-72.7671,-38.803351)"

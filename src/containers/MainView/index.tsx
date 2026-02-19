@@ -1,11 +1,11 @@
-import { Box, SearchInput } from "@cgi-learning-hub/ui";
+import { Box, Button, SearchInput } from "@cgi-learning-hub/ui";
 import { FC, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 import { ListTabs } from "@/components/ListTabs";
 import { Tabs } from "@/components/Tabs";
 import { HomeHeader } from "@/components/headers/HomeHeader";
 import { Sidebar } from "@/containers/Sidebar";
-import { METATITLE } from "@/core/consts/const";
 import { useModalProvider } from "@/providers/ModalProvider";
 import { ModalEnum } from "@/providers/ModalProvider/enums";
 import { useQuizzProvider } from "@/providers/QuizzProvider";
@@ -17,6 +17,7 @@ import { AllQuizzContainer } from "../AllQuizzContainer";
 import { HomeContainer, QuizzContainer, SearchContainer, mainViewWrapperStyle } from "./style";
 
 export const MainView: FC = () => {
+  const { t } = useTranslation();
   const [sidebarOpen, setSidebarOpen] = useState<boolean>(false);
   const { handleSearch } = useQuizzProvider();
   const { tabs, handleTab, selectedTab } = useTabsProvider();
@@ -42,15 +43,13 @@ export const MainView: FC = () => {
 
   return (
     <Box sx={mainViewWrapperStyle}>
-      <HomeHeader
-        title={METATITLE}
-        onMenuClick={handleMenuClick}
-        onHandleClick={handleClick}
-        isVisibleButton={selectedTab.name === "flashquizz.home.tabs.myquizz"}
-        onActionClick={handleCreateQuizz}
-        buttonText={"flashquizz.home.create.quizz"}
-        padding="1.5rem 1.5rem"
-      />
+      <HomeHeader onClickHeading={handleClick} onClickMenu={handleMenuClick}>
+        {selectedTab.name === "flashquizz.home.tabs.myquizz" ? (
+          <Button variant="contained" color="primary" onClick={handleCreateQuizz}>
+            {t("flashquizz.home.create.quizz")}
+          </Button>
+        ) : null}
+      </HomeHeader>
       <Sidebar open={sidebarOpen} onClose={handleSidebarClose}>
         <ListTabs onClose={handleSidebarClose} />
       </Sidebar>
