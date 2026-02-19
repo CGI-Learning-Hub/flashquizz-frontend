@@ -9,7 +9,6 @@ import { useTranslation } from "react-i18next";
 import { BackgroundSlide } from "@/components/SVG/BackgroundSlide";
 import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
 import { METATITLE } from "@/core/consts/const";
-import { FlashquizzColor } from "@/core/style/colors";
 import { useGame } from "@/providers/GameProvider";
 import { JoinMessagePayload, WebSocketMessageType } from "@/providers/GameProvider/types";
 
@@ -63,7 +62,7 @@ export const PlayerPseudo: FC<IPlayerPseudoProps> = ({ onLogout }) => {
             component="h1"
             fontFamily="Comfortaa"
             fontSize={{ mobile: "1.25rem", tablet: "1.75rem", laptop: "2.5rem" }}
-            color={FlashquizzColor.DEFAULT}>
+            color="brand.main">
             {METATITLE}
           </Typography>
         </Stack>

@@ -74,6 +74,11 @@ export const ClientLayout: FC<IClientLayoutProps> = ({ session, children }) => {
         <ThemeProvider
           themeId={environment.theme}
           options={{
+            palette: {
+              brand: {
+                main: "#5236AB",
+              },
+            },
             breakpoints: {
               values: {
                 xs: 0,

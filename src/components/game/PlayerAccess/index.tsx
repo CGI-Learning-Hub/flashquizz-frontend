@@ -7,7 +7,6 @@ import { useTranslation } from "react-i18next";
 import { BackgroundSlide } from "@/components/SVG/BackgroundSlide";
 import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
 import { METATITLE } from "@/core/consts/const";
-import { FlashquizzColor } from "@/core/style/colors";
 import { isValidCode } from "@/core/utils";
 import { useEnvironment } from "@/providers/EnvironmentProvider";
 import { triggerLogout } from "@/utils/logoutState";
@@ -83,7 +82,7 @@ export const PlayerAccess: FC<IPlayerAccessProps> = ({ handleValidate }) => {
           component="h1"
           fontFamily="Comfortaa"
           fontSize={{ mobile: "2.5rem", tablet: "3.25rem" }}
-          color={FlashquizzColor.DEFAULT}>
+          color="brand.main">
           {METATITLE}
         </Typography>
       </Stack>

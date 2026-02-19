@@ -7,7 +7,6 @@ import { CodeCard } from "@/components/CodeCard";
 import { BackgroundSlide } from "@/components/SVG/BackgroundSlide";
 import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
 import { METATITLE } from "@/core/consts/const";
-import { FlashquizzColor } from "@/core/style/colors";
 import { useGame } from "@/providers/GameProvider";
 import { WebSocketMessageType } from "@/providers/GameProvider/types";
 
@@ -27,7 +26,7 @@ export const FirstSlide: FC = () => {
     <Stack sx={{ width: "55%", height: "100%" }}>
       <Stack direction="row" alignItems="flex-end" spacing="1.2cqw">
         <FlashQuizzLogo width="7cqw" />
-        <Typography component="h2" fontSize="2.4cqw" color={FlashquizzColor.DEFAULT}>
+        <Typography component="h2" fontSize="2.4cqw" color="brand.main">
           {METATITLE}
         </Typography>
       </Stack>

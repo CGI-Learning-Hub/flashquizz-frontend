@@ -3,11 +3,11 @@ import { Theme, ThemeOptions } from '@mui/material/styles';
 
 declare module '@mui/material/styles' {
   interface Palette {
-    red: Palette['primary'];
+    brand: Palette['primary'];
   }
 
   interface PaletteOptions {
-    red?: PaletteOptions['primary'];
+    brand?: PaletteOptions['primary'];
   }
 
   interface BreakpointOverrides {

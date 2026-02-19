@@ -8,7 +8,6 @@ import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
 import { METATITLE } from "@/core/consts/const";
 import { GameStep } from "@/core/enum/gameStep";
 import { QuestionType } from "@/core/enum/questionType";
-import { FlashquizzColor } from "@/core/style/colors";
 import { useGame } from "@/providers/GameProvider";
 
 import { IHeaderPlayerProps } from "./types";
@@ -36,7 +35,7 @@ export const HeaderPlayer: FC<IHeaderPlayerProps> = ({ onLogout }) => {
               component="h1"
               fontFamily="Comfortaa"
               fontSize={{ tablet: "1.5rem", laptop: "1.875rem" }}
-              color={FlashquizzColor.DEFAULT}
+              color="brand.main"
               sx={{ display: isCountdown ? "none" : "block" }}>
               {METATITLE}
             </Typography>

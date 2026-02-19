@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 import { FC, useCallback, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 
-import { FlashquizzColor } from "@/core/style/colors";
 import { fileUrl } from "@/core/utils";
 import { useQuizzSelectedProvider } from "@/providers/QuizzSelectedProvider";
 import { IAllQuizzResponse } from "@/types/response/AllQuizzResponse";
@@ -92,7 +91,7 @@ export const AllQuizz: FC<IAllQuizzProps> = ({
                 }}
                 propertyItems={[
                   {
-                    icon: <QuestionIcon sx={{ color: FlashquizzColor.DEFAULT }} />,
+                    icon: <QuestionIcon sx={{ color: "brand.main" }} />,
                     text: (
                       <Box sx={{ display: "flex" }}>
                         <Typography color={"text.secondary"} sx={{ fontWeight: "bold" }}>
