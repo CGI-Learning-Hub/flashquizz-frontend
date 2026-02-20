@@ -2,11 +2,11 @@
 
 import { ReactNode } from "react";
 
-import { ROLE } from "@/core/enum/role";
-import { RestrictedAccessLayout } from "@/layouts/RestrictedAccessLayout";
-import { ModalProvider } from "@/providers/ModalProvider";
-import { QuizzProvider } from "@/providers/QuizzProvider";
-import { QuizzSelectedProvider } from "@/providers/QuizzSelectedProvider";
+import { ModalProvider } from "@/features/quiz/providers/ModalProvider";
+import { QuizzProvider } from "@/features/quiz/providers/QuizzProvider";
+import { QuizzSelectedProvider } from "@/features/quiz/providers/QuizzSelectedProvider";
+import { ROLE } from "@/shared/enums/role";
+import { RestrictedAccessLayout } from "@/shared/layouts/RestrictedAccessLayout";
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (

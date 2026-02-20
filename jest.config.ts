@@ -15,7 +15,7 @@ const config: Config = {
   coverageReporters: ['cobertura', 'lcov'],
   moduleNameMapper: {
     "^@/(.*)$": "<rootDir>/src/$1",
-    '@cgi-learning-hub/ui': '<rootDir>/src/test/mocks/@cgi-learning-hub/ui.ts',
+    '@cgi-learning-hub/ui': '<rootDir>/src/testing/mocks/@cgi-learning-hub/ui.ts',
   },
   setupFiles: ['./jest/jest.polyfills.ts', './jest/jest.setup.tsx'],
   testEnvironmentOptions: {

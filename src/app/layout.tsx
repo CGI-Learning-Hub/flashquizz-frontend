@@ -4,14 +4,14 @@ import { ReactNode } from "react";
 import "react-toastify/dist/ReactToastify.css";
 
 import { authOptions } from "@/auth.config";
-import "@/core/style/globals.css";
-import { Theme } from "@/core/types";
-import ClientLayoutDynamic from "@/layouts/ClientLayoutDynamic";
-import { SessionLayout } from "@/layouts/SessionLayout";
-import { EnvironmentWrapper } from "@/providers/EnvironmentProvider/EnvironmentWrapper";
-import { IEnvironment } from "@/providers/EnvironmentProvider/types";
-import { Session } from "@/types/session";
-import { getPlatformInfos } from "@/utils/getPlatformInfos";
+import ClientLayoutDynamic from "@/shared/layouts/ClientLayoutDynamic";
+import { SessionLayout } from "@/shared/layouts/SessionLayout";
+import { EnvironmentWrapper } from "@/shared/providers/EnvironmentProvider/EnvironmentWrapper";
+import { IEnvironment } from "@/shared/providers/EnvironmentProvider/types";
+import "@/shared/styles/globals.css";
+import { Session } from "@/shared/types/session";
+import { Theme } from "@/shared/types/theme";
+import { getPlatformInfos } from "@/shared/utils/getPlatformInfos";
 
 export const viewport: Viewport = {
   width: "device-width",

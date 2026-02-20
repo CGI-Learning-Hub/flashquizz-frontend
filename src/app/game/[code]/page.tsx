@@ -1,8 +1,8 @@
 import { Metadata } from "next";
 
-import { GameView } from "@/containers/GameView";
-import { METATITLE } from "@/core/consts/const";
-import { GameProvider } from "@/providers/GameProvider";
+import { GameView } from "@/features/lobby/components/GameView";
+import { METATITLE } from "@/shared/consts";
+import { GameProvider } from "@/shared/providers/GameProvider";
 
 export const metadata: Metadata = {
   title: METATITLE,

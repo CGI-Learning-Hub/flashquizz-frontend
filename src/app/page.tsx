@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 
-import HomeContainer from "@/containers/HomeContainer";
+import HomeContainer from "@/features/lobby/components/HomeContainer";
 
 export const metadata: Metadata = {
   title: "FlashQuizz",

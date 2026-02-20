@@ -1,0 +1,36 @@
+import {
+  BaseQueryFn,
+  FetchArgs,
+  FetchBaseQueryError,
+  FetchBaseQueryMeta,
+  QueryActionCreatorResult,
+  QueryDefinition,
+} from "@reduxjs/toolkit/query";
+import { ReactNode } from "react";
+
+import { IGetIQuizzPayload } from "@/shared/types/payload/GetQuizzPayload";
+import { IAllQuizzResponse } from "@/shared/types/response/AllQuizzResponse";
+
+export interface IQuizzProviderProps {
+  children: ReactNode;
+}
+
+export interface IQuizzProviderContext {
+  quizzes?: IAllQuizzResponse[];
+  search: string | null;
+  hasMoreQuizzes: boolean;
+  isLoading: boolean;
+  loadMoreQuizzes: () => void;
+  handleSearch: (newSearch: string) => void;
+  resetSearch: () => void;
+  resetPage: () => void;
+  refetch: () => QueryActionCreatorResult<
+    QueryDefinition<
+      IGetIQuizzPayload,
+      BaseQueryFn<string | FetchArgs, unknown, FetchBaseQueryError, object, FetchBaseQueryMeta>,
+      string,
+      IAllQuizzResponse[],
+      "api"
+    >
+  >;
+}

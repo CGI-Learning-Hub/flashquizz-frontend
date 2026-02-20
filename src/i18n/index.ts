@@ -1,6 +1,6 @@
 import i18next, { i18n } from "i18next";
 
-import { dictionaries } from "@/dictionaries";
+import locales from "@/i18n/locales";
 
 export const getI18nProvider = (): i18n => {
   loadResourceBundles(i18next);
@@ -8,13 +8,13 @@ export const getI18nProvider = (): i18n => {
 };
 
 export const loadResourceBundles = (provider: i18n) => {
-  Object.keys(dictionaries).forEach(k => {
+  Object.keys(locales).forEach(k => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-member-access
-    provider.addResourceBundle(k, "flashquizz", (dictionaries as any)[k]);
+    provider.addResourceBundle(k, "flashquizz", (locales as any)[k]);
   });
 };
 
-export const getSupportedLanguages = () => Object.keys(dictionaries);
+export const getSupportedLanguages = () => Object.keys(locales);
 
 const i18nProvider = {
   getI18nProvider,

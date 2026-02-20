@@ -1,0 +1,15 @@
+import { GameStep } from "@/shared/enums/gameStep";
+
+import { IGameQuestion } from "./IGameQuestion";
+import { IQuizz } from "./IQuizz.model";
+
+export interface IGame {
+  code: string;
+  startedDate: Date | null;
+  finishedDate: Date | null;
+  quizz: IQuizz;
+  status: GameStep;
+  orderNum: number;
+  createdDate: Date;
+  gameQuestions: IGameQuestion[];
+}

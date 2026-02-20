@@ -5,7 +5,7 @@ import { JWT } from "next-auth/jwt";
 import KeycloakProvider from "next-auth/providers/keycloak";
 
 import { getProviders } from "./middleware";
-import { setToken, store } from "./stores/store";
+import { setToken, store } from "./store";
 
 declare module "next-auth/jwt" {
   interface JWT {

@@ -1,6 +1,6 @@
 "use client";
 
-import { CustomError } from "@/components/CustomError";
+import { CustomError } from "@/shared/components/CustomError";
 
 export default function NotFound() {
   return (

@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 
-import { QuizzPage } from "@/containers/QuizzPage";
-import { METATITLE } from "@/core/consts/const";
+import { QuizzPage } from "@/features/quiz/components/QuizzPage";
+import { METATITLE } from "@/shared/consts";
 
 export const metadata: Metadata = {
   title: METATITLE,
