@@ -56,6 +56,7 @@ export type GameContextValue = {
   game: IGame | undefined;
   isAuthor: boolean;
   isGameError: boolean;
+  join: (payload: JoinMessagePayload) => void;
   leave: () => void;
   sendWsMessage: (message: WebSocketClientMessage) => void;
   stop: () => void;

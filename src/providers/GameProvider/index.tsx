@@ -4,7 +4,6 @@ import { useSession } from "next-auth/react";
 import { FC, createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef } from "react";
 import useWebSocket, { ReadyState } from "react-use-websocket";
 
-import { ANONYMOUS } from "@/core/consts/const";
 import { GameStep } from "@/core/enum/gameStep";
 import { useGetGameByCodeQuery } from "@/services/api/game";
 
@@ -82,13 +81,10 @@ export const GameProvider: FC<GameProviderProps> = ({ children, code }) => {
     [sendMessage],
   );
 
-  const joinAsAuthor = () => {
+  const join = (payload: JoinMessagePayload) => {
     sendWsMessage({
       type: WebSocketMessageType.JOIN,
-      payload: {
-        username: session?.user.name ?? "Author",
-        externalId: session?.user.id,
-      },
+      payload,
     });
     hasJoinedRef.current = true;
   };
@@ -96,34 +92,33 @@ export const GameProvider: FC<GameProviderProps> = ({ children, code }) => {
   const joinAsPlayer = () => {
     const storedUser = localStorage.getItem(`user:${code}`);
 
-    if (storedUser || session) {
+    if (!game?.quizz.public && !storedUser) return; // private quizzes are first joined from PlayerPseudo component
+    if (storedUser) {
       try {
-        sendWsMessage({
-          type: WebSocketMessageType.JOIN,
-          payload: storedUser
-            ? (JSON.parse(storedUser) as JoinMessagePayload)
-            : {
-                username: session?.user.name ?? ANONYMOUS,
-                id: undefined,
-                externalId: session?.user.id,
-              },
-        });
-        hasJoinedRef.current = true;
+        join(JSON.parse(storedUser) as JoinMessagePayload);
       } catch (error) {
         console.error("Failed to parse stored user data:", error);
       }
+    } else if (session) {
+      join({
+        username: session.user.name,
+        externalId: session.user.id,
+      });
     }
   };
 
   useEffect(() => {
-    if (readyState === ReadyState.OPEN && !hasJoinedRef.current) {
+    if (game && readyState === ReadyState.OPEN && !hasJoinedRef.current) {
       if (isAuthor) {
-        joinAsAuthor();
+        join({
+          username: session.user.name,
+          externalId: session.user.id,
+        });
       } else {
         joinAsPlayer();
       }
     }
-  }, [readyState, hasJoinedRef]);
+  }, [game, readyState, hasJoinedRef]);
 
   const stop = () => {
     sendWsMessage({
@@ -144,11 +139,12 @@ export const GameProvider: FC<GameProviderProps> = ({ children, code }) => {
       isAuthor,
       isGameError: isError,
       ...gameState,
+      join,
       leave,
       sendWsMessage,
       stop,
     }),
-    [code, game, gameState, isAuthor, isError, session, leave, sendWsMessage, stop],
+    [code, game, gameState, isAuthor, isError, session, join, leave, sendWsMessage, stop],
   );
 
   return <GameContext.Provider value={value}>{children}</GameContext.Provider>;

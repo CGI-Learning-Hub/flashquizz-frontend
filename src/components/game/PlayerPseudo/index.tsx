@@ -2,7 +2,6 @@ import { Button, ColorPicker, HexaColor, Stack, TextField, Typography, useMediaQ
 import LogoutIcon from "@mui/icons-material/Logout";
 import PlayCircleIcon from "@mui/icons-material/PlayCircle";
 import { useSession } from "next-auth/react";
-import { useParams } from "next/navigation";
 import { ChangeEvent, FC, FormEvent, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -10,7 +9,6 @@ import { BackgroundSlide } from "@/components/SVG/BackgroundSlide";
 import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
 import { METATITLE } from "@/core/consts/const";
 import { useGame } from "@/providers/GameProvider";
-import { JoinMessagePayload, WebSocketMessageType } from "@/providers/GameProvider/types";
 
 import { DEFAULT_COLOR } from "./const";
 import { IPlayerPseudoProps } from "./types";
@@ -18,8 +16,7 @@ import { IPlayerPseudoProps } from "./types";
 export const PlayerPseudo: FC<IPlayerPseudoProps> = ({ onLogout }) => {
   const { t } = useTranslation();
   const { data: session } = useSession();
-  const params = useParams();
-  const { game, sendWsMessage } = useGame();
+  const { game, join } = useGame();
   const isMobile = useMediaQuery(theme => theme.breakpoints.down("tablet"));
 
   const [nickname, setNickname] = useState<string>("");
@@ -30,18 +27,11 @@ export const PlayerPseudo: FC<IPlayerPseudoProps> = ({ onLogout }) => {
   };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    const user = localStorage.getItem(`user:${params.code}`);
-    const parsedUser = user ? (JSON.parse(user) as JoinMessagePayload) : null;
-
     event.preventDefault();
-    sendWsMessage({
-      type: WebSocketMessageType.JOIN,
-      payload: {
-        username: nickname,
-        color,
-        id: parsedUser?.id ?? undefined,
-        externalId: session ? session.user.id : undefined,
-      },
+    join({
+      username: nickname,
+      color,
+      externalId: session ? session.user.id : undefined,
     });
   };
 
