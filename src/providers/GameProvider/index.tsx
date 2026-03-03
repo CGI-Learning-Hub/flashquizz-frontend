@@ -40,6 +40,23 @@ export const GameProvider: FC<GameProviderProps> = ({ children, code }) => {
   }));
 
   const hasJoinedRef = useRef(false);
+  const wakeLockRef = useRef<WakeLockSentinel | null>(null);
+
+  const acquireWakeLock = async () => {
+    if (!("wakeLock" in navigator)) return;
+    try {
+      wakeLockRef.current = await navigator.wakeLock.request("screen");
+    } catch (err) {
+      console.warn("Wake lock failed:", err);
+    }
+  };
+
+  const releaseWakeLock = async () => {
+    if (wakeLockRef.current) {
+      await wakeLockRef.current.release();
+      wakeLockRef.current = null;
+    }
+  };
 
   const handleMessage = (msgEvent: MessageEvent<string>) => {
     const message = parseWebSocketMessage(msgEvent.data);
@@ -53,6 +70,13 @@ export const GameProvider: FC<GameProviderProps> = ({ children, code }) => {
       localStorage.setItem(`user:${code}`, JSON.stringify(message.payload));
     }
 
+    if (
+      message.type === WebSocketMessageType.STATUS &&
+      [GameStep.QUIZ_ENDED, GameStep.STOPPED].includes(message.payload.status)
+    ) {
+      void releaseWakeLock();
+    }
+
     const action = mapWebSocketToAction(message);
     if (action) dispatch(action);
   };
@@ -60,21 +84,22 @@ export const GameProvider: FC<GameProviderProps> = ({ children, code }) => {
   const { sendMessage, readyState } = useWebSocket(
     `${environment.apiServerWs}/code/${code}${session?.user.id ? `?externalId=${session.user.id}` : ""}`,
     {
+      share: true,
       onOpen: () => {
         console.log("WebSocket connected");
       },
       onClose: () => {
         console.log("WebSocket disconnected");
         hasJoinedRef.current = false;
+        void releaseWakeLock();
       },
       onMessage: handleMessage,
       onError: (error: Event) => {
         console.error("WebSocket error:", error);
       },
-      reconnectInterval: 1000,
-      reconnectAttempts: 10,
-      share: true,
       shouldReconnect: () => true,
+      reconnectAttempts: 10,
+      reconnectInterval: 1000,
     },
   );
 
@@ -91,6 +116,7 @@ export const GameProvider: FC<GameProviderProps> = ({ children, code }) => {
       payload,
     });
     hasJoinedRef.current = true;
+    void acquireWakeLock();
   };
 
   const joinAsPlayer = () => {
@@ -124,6 +150,18 @@ export const GameProvider: FC<GameProviderProps> = ({ children, code }) => {
     }
   }, [game, readyState, hasJoinedRef]);
 
+  useEffect(() => {
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible" && wakeLockRef.current === null) {
+        void acquireWakeLock();
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
+  }, []);
+
   const stop = () => {
     sendWsMessage({
       type: WebSocketMessageType.STOP,
@@ -131,6 +169,7 @@ export const GameProvider: FC<GameProviderProps> = ({ children, code }) => {
   };
 
   const leave = () => {
+    void releaseWakeLock();
     sendWsMessage({
       type: WebSocketMessageType.LEAVE,
     });

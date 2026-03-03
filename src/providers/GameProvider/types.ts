@@ -69,9 +69,7 @@ export enum WebSocketMessageType {
   MEMBERS_SIZE = "MEMBERS_SIZE",
   CURRENT_QUESTION = "CURRENT_QUESTION",
   STATUS = "STATUS",
-  ERROR = "ERROR",
   TIME_LEFT = "TIME_LEFT",
-  END_QUESTION_TIME = "END_QUESTION_TIME",
   ANSWER = "ANSWER",
   CHOICES_RESULTS = "CHOICES_RESULTS",
   ALL_ANSWERS = "ALL_ANSWERS",
@@ -79,7 +77,6 @@ export enum WebSocketMessageType {
   ALL_RESULTS = "ALL_RESULTS",
   ALL_RANKS = "ALL_RANKS",
   MAX_QUESTION = "MAX_QUESTION",
-  START_RESULTS = "START_RESULTS",
   START_RANKING = "START_RANKING",
   NEXT_QUESTION = "NEXT_QUESTION",
   STOP = "STOP",
@@ -141,8 +138,7 @@ export type WebSocketResponse =
   | { type: WebSocketMessageType.ALL_PLAYERS; payload: AllPlayersPayload }
   | { type: WebSocketMessageType.MAX_QUESTION; payload: MaxQuestionPayload }
   | { type: WebSocketMessageType.ALL_RESULTS; payload: IChoiceCount[] }
-  | { type: WebSocketMessageType.ALL_RANKS; payload: IRank[] }
-  | { type: WebSocketMessageType.ERROR; payload: { message: string } };
+  | { type: WebSocketMessageType.ALL_RANKS; payload: IRank[] };
 
 export interface JoinMessagePayload {
   username: string;
@@ -157,6 +153,5 @@ export type WebSocketClientMessage =
   | { type: WebSocketMessageType.START_QUIZ }
   | { type: WebSocketMessageType.NEXT_QUESTION }
   | { type: WebSocketMessageType.STOP }
-  | { type: WebSocketMessageType.START_RESULTS }
   | { type: WebSocketMessageType.START_RANKING }
   | { type: WebSocketMessageType.ANSWER; payload: { choiceId: number[] } };
