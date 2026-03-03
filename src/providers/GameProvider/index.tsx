@@ -45,6 +45,10 @@ export const GameProvider: FC<GameProviderProps> = ({ children, code }) => {
     const message = parseWebSocketMessage(msgEvent.data);
     if (!message) return;
 
+    if (!isAuthor && gameState.currentStep === GameStep.PLAYER_ACCESS && message.type !== WebSocketMessageType.JOIN) {
+      return;
+    }
+
     if (message.type === WebSocketMessageType.JOIN) {
       localStorage.setItem(`user:${code}`, JSON.stringify(message.payload));
     }

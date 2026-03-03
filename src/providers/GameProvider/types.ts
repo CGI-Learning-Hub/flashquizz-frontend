@@ -148,7 +148,7 @@ export interface JoinMessagePayload {
   username: string;
   color?: string;
   externalId?: string;
-  id?: string;
+  id?: number;
 }
 
 export type WebSocketClientMessage =
