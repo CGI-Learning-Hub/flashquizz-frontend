@@ -1,4 +1,4 @@
-import { Box, Button, Stack, Typography, useTheme } from "@cgi-learning-hub/ui";
+import { Box, Stack, Typography, useTheme } from "@cgi-learning-hub/ui";
 import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import { FC } from "react";
 import { ColorFormat } from "react-countdown-circle-timer";
@@ -23,15 +23,11 @@ export const Slide: FC<SlideProps> = ({ showTimer = false }) => {
   const theme = useTheme();
   const { cqwToPx } = useSlideContainer();
 
-  const handleClickLeaderboard = () => {
-    sendWsMessage({
-      type: WebSocketMessageType.START_RANKING,
-    });
-  };
+  const isPresentationQuestion = currentQuestion?.type === QuestionType.PRESENTATION;
 
   const handleClickNext = () => {
     sendWsMessage({
-      type: WebSocketMessageType.NEXT_QUESTION,
+      type: isPresentationQuestion ? WebSocketMessageType.NEXT_QUESTION : WebSocketMessageType.START_RESULTS,
     });
   };
 
@@ -39,7 +35,6 @@ export const Slide: FC<SlideProps> = ({ showTimer = false }) => {
     return null;
   }
 
-  const isPresentationQuestion = currentQuestion.type === QuestionType.PRESENTATION;
   const questionText = formatPunctuation(currentQuestion.questionText);
 
   return (
@@ -96,17 +91,17 @@ export const Slide: FC<SlideProps> = ({ showTimer = false }) => {
                     backgroundColor={"rgba(238, 240, 243, 0.31)" as ColorFormat}
                   />
                 ) : (
-                  <Button
+                  <StyledButton
                     variant="contained"
                     color="primary"
                     startIcon={<KeyboardArrowRightIcon />}
-                    onClick={handleClickLeaderboard}
+                    onClick={handleClickNext}
                     sx={{
                       backgroundColor: "common.white",
                       color: "primary.main",
                     }}>
                     {t("flashquizz.slide.presentation.next")}
-                  </Button>
+                  </StyledButton>
                 )
               ) : null}
               <Typography component="span" fontSize="1.7cqw" color="common.white" whiteSpace="nowrap">

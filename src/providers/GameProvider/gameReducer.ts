@@ -40,7 +40,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       return {
         ...state,
         currentQuestion: action.payload,
-        countableQuestionIndex: action.payload.scoreable
+        countableQuestionIndex: action.payload?.scoreable
           ? state.countableQuestionIndex + 1
           : state.countableQuestionIndex,
       };

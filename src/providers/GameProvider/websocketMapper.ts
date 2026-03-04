@@ -25,7 +25,7 @@ export const mapWebSocketToAction = (message: WebSocketResponse): GameAction | n
     case WebSocketMessageType.STATUS:
       return { type: "SET_CURRENT_STEP", payload: message.payload.status };
     case WebSocketMessageType.CURRENT_QUESTION:
-      return { type: "SET_CURRENT_QUESTION", payload: message.payload.question };
+      return { type: "SET_CURRENT_QUESTION", payload: message.payload.question ?? null };
     case WebSocketMessageType.TIME_LEFT:
       return { type: "SET_TIME_LEFT", payload: message.payload.time };
     case WebSocketMessageType.ANSWER:

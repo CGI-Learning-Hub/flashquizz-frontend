@@ -42,7 +42,7 @@ export type GameAction =
     }
   | { type: "SET_MEMBERS_SIZE"; payload: number }
   | { type: "SET_CURRENT_STEP"; payload: GameStep }
-  | { type: "SET_CURRENT_QUESTION"; payload: IQuestion }
+  | { type: "SET_CURRENT_QUESTION"; payload: IQuestion | null }
   | { type: "SET_TIME_LEFT"; payload: number }
   | { type: "SET_VALIDATED_ANSWERS"; payload: number[] }
   | { type: "SET_CHOICES_RESULTS"; payload: IChoice[] }
@@ -80,6 +80,7 @@ export enum WebSocketMessageType {
   ALL_RESULTS = "ALL_RESULTS",
   ALL_RANKS = "ALL_RANKS",
   MAX_QUESTION = "MAX_QUESTION",
+  START_RESULTS = "START_RESULTS",
   START_RANKING = "START_RANKING",
   NEXT_QUESTION = "NEXT_QUESTION",
   STOP = "STOP",
@@ -101,7 +102,7 @@ interface StatusPayload {
 }
 
 interface CurrentQuestionPayload {
-  question: IQuestion;
+  question?: IQuestion;
 }
 
 interface TimeLeftPayload {
@@ -156,5 +157,6 @@ export type WebSocketClientMessage =
   | { type: WebSocketMessageType.START_QUIZ }
   | { type: WebSocketMessageType.NEXT_QUESTION }
   | { type: WebSocketMessageType.STOP }
+  | { type: WebSocketMessageType.START_RESULTS }
   | { type: WebSocketMessageType.START_RANKING }
   | { type: WebSocketMessageType.ANSWER; payload: { choiceId: number[] } };
