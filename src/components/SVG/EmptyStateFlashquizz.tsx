@@ -2,7 +2,7 @@ import { FC } from "react";
 
 import { CustomSVGProps } from "./types";
 
-export const EmptyStateFlashquizz: FC<CustomSVGProps> = ({ fill = "currentColor" }) => (
+export const EmptyStateFlashquizz: FC<CustomSVGProps> = () => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     id="svg58"
@@ -38,7 +38,7 @@ export const EmptyStateFlashquizz: FC<CustomSVGProps> = ({ fill = "currentColor"
     <path
       style={{ fillOpacity: 1 }}
       id="path10"
-      fill={fill}
+      fill="var(--theme-palette-primary-main)"
       transform="translate(-324.64481 -166.00708)"
       d="M464.42409,316.12137s-18.32929-8.89112-20.86418,7.88369-12.96145,60.43336-12.96145,60.43336l31.63926-2.23768Z"
     />
@@ -126,7 +126,7 @@ export const EmptyStateFlashquizz: FC<CustomSVGProps> = ({ fill = "currentColor"
     <path
       style={{ fillOpacity: 1 }}
       id="path40"
-      fill={fill}
+      fill="var(--theme-palette-primary-main)"
       transform="translate(-324.64481 -166.00708)"
       d="M499.72323,296.81336l12.16793,13.51992,14.61521,27.54745-7.17925,33.96819,3.13895,15.93971,4.635,17.52209c-17.8595,9.87926-39.074-3.76443-58.5635-9.82419l-19.176,8.4722,1.014-23.32186.52-58.76042a16.46939,16.46939,0,0,1,17.73187-16.27514h0l12.84392-9.464Z"
     />
@@ -140,7 +140,7 @@ export const EmptyStateFlashquizz: FC<CustomSVGProps> = ({ fill = "currentColor"
     <path
       style={{ fillOpacity: 1 }}
       id="path46"
-      fill={fill}
+      fill="var(--theme-palette-primary-main)"
       d="m 181.63405,325.41769 -22.68458,-23.56723 a 1.4081724,1.4629642 0 0 1 -3e-5,-2.06659 l 15.85995,-16.47705 a 1.4081536,1.4629446 0 0 1 1.98921,0 l 22.68458,23.56723 a 1.4081724,1.4629642 0 0 1 -3e-5,2.06659 l -15.85994,16.47705 a 1.4081874,1.4629798 0 0 1 -1.98916,0 z"
     />
     <path
@@ -170,7 +170,7 @@ export const EmptyStateFlashquizz: FC<CustomSVGProps> = ({ fill = "currentColor"
     <path
       style={{ fillOpacity: 1 }}
       id="path56"
-      fill={fill}
+      fill="var(--theme-palette-primary-main)"
       transform="translate(-324.64481 -166.00708)"
       d="M493.24918,311.12137s18.3293-8.89112,20.86419,7.88369,12.96145,60.43336,12.96145,60.43336l-31.63926-2.23768Z"
     />

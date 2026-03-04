@@ -1,8 +1,9 @@
+import { EmptyState } from "@cgi-learning-hub/ui";
 import { FC, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 
 import { AllQuizz } from "@/components/AllQuizz";
-import { EmptyState } from "@/components/EmptyState";
+import { EmptyStateFlashquizz } from "@/components/SVG/EmptyStateFlashquizz";
 import { useQuizzProvider } from "@/providers/QuizzProvider";
 import { useTabsProvider } from "@/providers/TabsProvider";
 
@@ -13,12 +14,13 @@ export const AllQuizzContainer: FC = () => {
 
   const emptyState = (
     <EmptyState
+      image={<EmptyStateFlashquizz />}
       title={
-        selectedTab.name === "flashquizz.home.tabs.bin"
-          ? "flashquizz.bin.empty.state"
+        selectedTab.name === t("flashquizz.home.tabs.bin")
+          ? t("flashquizz.bin.empty.state")
           : search
-            ? "flashquizz.quizz.empty.state.search"
-            : "flashquizz.quizz.empty.state"
+            ? t("flashquizz.quizz.empty.state.search")
+            : t("flashquizz.quizz.empty.state")
       }
     />
   );

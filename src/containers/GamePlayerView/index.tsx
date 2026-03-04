@@ -37,7 +37,7 @@ export const GamePlayerView: FC = () => {
     return () => {
       window.removeEventListener("beforeunload", handleBeforeUnload);
     };
-  }, [leave]);
+  }, []);
 
   useEffect(() => {
     if (currentStep === GameStep.STOPPED) {

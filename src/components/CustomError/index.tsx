@@ -22,7 +22,6 @@ export const CustomError: FC<ICustomErrorProps> = ({ titleI18nKey, descriptionI1
           <EmptyState
             image={<EmptyState404 />}
             title={t(titleI18nKey)}
-            color="primary.main"
             description={descriptionI18nKey && t(descriptionI18nKey)}
           />
         </Box>
