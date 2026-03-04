@@ -58,6 +58,7 @@
   "flashquizz.property": "Propriétés",
   "flashquizz.delete": "Supprimer",
   "flashquizz.restore": "Restaurer",
+  "flashquizz.retry": "Réessayer",
   "flashquizz.presentation": "Présenter",
   "flashquizz.title": "Titre",
   "flashquizz.validate": "Valider",
@@ -147,6 +148,7 @@
   "flashquizz.error.createGame": "Une erreur est survenue lors de la création de la session de quiz",
   "flashquizz.error.invalidGameCode": "Le code d'accès au quiz est invalide",
   "flashquizz.error.codeRequired": "Veuillez saisir un code d'accès",
+  "flashquizz.error.connectionClosed": "La connexion n'a pas pu être rétablie.",
 
   "flashquizz.game.leaderboard": "Classement",
   "flashquizz.game.stop.presentation": "Arrêter la présentation",
@@ -184,6 +186,7 @@
   "flashquizz.game.stop.presentation.text": "Si vous arrêtez le mode présentation, cette session de quiz sera clôturée.Vous ne pourrez plus retourner dessus.\nVous devrez alors créer une nouvelle session (une nouvelle session est créée automatiquement au lancement du mode présentation).\n\nVoulez-vous vraiment clôturer la session ?",
   "flashquizz.game.close.presentation": "Fermer la session",
   "flashquizz.game.next": "Suivant",
+  "flashquizz.game.reconnecting": "Reconnexion... ({{current}}/{{total}})",
 
   "flashquizz.logout": "Se déconnecter"
 }

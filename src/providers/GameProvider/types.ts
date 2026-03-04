@@ -13,6 +13,8 @@ export interface GameProviderProps {
   code: string;
 }
 
+export type ConnectionStatus = "connected" | `reconnecting_${number}` | "failed";
+
 export interface GameState {
   currentQuestion: IQuestion | null;
   currentStep: GameStep;
@@ -53,6 +55,7 @@ export type GameAction =
 
 export type GameContextValue = {
   code: string;
+  connectionStatus: ConnectionStatus;
   game: IGame | undefined;
   isAuthor: boolean;
   isGameError: boolean;

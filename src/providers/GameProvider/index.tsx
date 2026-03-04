@@ -1,7 +1,7 @@
 "use client";
 
 import { useSession } from "next-auth/react";
-import { FC, createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef } from "react";
+import { FC, createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, useState } from "react";
 import useWebSocket, { ReadyState } from "react-use-websocket";
 
 import { GameStep } from "@/core/enum/gameStep";
@@ -10,13 +10,17 @@ import { useGetGameByCodeQuery } from "@/services/api/game";
 import { useEnvironment } from "../EnvironmentProvider";
 import { gameReducer, initialGameState } from "./gameReducer";
 import {
+  ConnectionStatus,
   GameContextValue,
   GameProviderProps,
   JoinMessagePayload,
   WebSocketClientMessage,
   WebSocketMessageType,
 } from "./types";
+import { useReconnectToast } from "./useReconnectToast";
 import { mapWebSocketToAction, parseWebSocketMessage } from "./websocketMapper";
+
+export const MAX_RECONNECT_ATTEMPTS = 10;
 
 const GameContext = createContext<GameContextValue | null>(null);
 
@@ -34,6 +38,7 @@ export const GameProvider: FC<GameProviderProps> = ({ children, code }) => {
   const { currentData: game, isError } = useGetGameByCodeQuery(code);
   const isAuthor = !!game && game.quizz.authorId === session?.user.id;
 
+  const [connectionStatus, setConnectionStatus] = useState<ConnectionStatus>("connected");
   const [gameState, dispatch] = useReducer(gameReducer, initialGameState, initial => ({
     ...initial,
     currentStep: session ? GameStep.WAITING : GameStep.PLAYER_ACCESS,
@@ -86,20 +91,26 @@ export const GameProvider: FC<GameProviderProps> = ({ children, code }) => {
     {
       share: true,
       onOpen: () => {
-        console.log("WebSocket connected");
+        setConnectionStatus("connected");
       },
       onClose: () => {
-        console.log("WebSocket disconnected");
         hasJoinedRef.current = false;
         void releaseWakeLock();
+        setConnectionStatus("reconnecting_1");
       },
       onMessage: handleMessage,
       onError: (error: Event) => {
         console.error("WebSocket error:", error);
       },
       shouldReconnect: () => true,
-      reconnectAttempts: 10,
-      reconnectInterval: 1000,
+      onReconnectStop: () => {
+        setConnectionStatus("failed");
+      },
+      reconnectAttempts: MAX_RECONNECT_ATTEMPTS,
+      reconnectInterval: attemptNumber => {
+        setConnectionStatus(`reconnecting_${attemptNumber + 1}`);
+        return Math.min(Math.pow(2, attemptNumber) * 1000, 5000);
+      },
     },
   );
 
@@ -178,6 +189,7 @@ export const GameProvider: FC<GameProviderProps> = ({ children, code }) => {
   const value = useMemo<GameContextValue>(
     () => ({
       code,
+      connectionStatus,
       game,
       isAuthor,
       isGameError: isError,
@@ -189,6 +201,8 @@ export const GameProvider: FC<GameProviderProps> = ({ children, code }) => {
     }),
     [code, game, gameState, isAuthor, isError, session, join, leave, sendWsMessage, stop],
   );
+
+  useReconnectToast(connectionStatus);
 
   return <GameContext.Provider value={value}>{children}</GameContext.Provider>;
 };

@@ -58,6 +58,7 @@
   "flashquizz.property": "Properties",
   "flashquizz.delete": "Delete",
   "flashquizz.restore": "Restore",
+  "flashquizz.retry": "Retry",
   "flashquizz.presentation": "Present",
   "flashquizz.title": "Title",
   "flashquizz.validate": "Validate",
@@ -146,6 +147,7 @@
   "flashquizz.error.createGame": "An error occurred while creating the game",
   "flashquizz.error.invalidGameCode": "Invalid game code",
   "flashquizz.error.codeRequired": "Access code is required",
+  "flashquizz.error.connectionClosed": "The connection could not be restored.",
 
   "flashquizz.game.leaderboard": "Leaderboard",
   "flashquizz.game.stop.presentation": "Stop presentation",
@@ -182,6 +184,7 @@
   "flashquizz.game.next.question": "Next question",
   "flashquizz.game.stop.presentation.text": "If you exit presentation mode, this quiz session will be closed. You will no longer be able to return to it.\nYou will then need to create a new session (a new session is automatically created when presentation mode is launched).\n\nDo you really want to close the session?",
   "flashquizz.game.close.presentation": "Close session",
+  "flashquizz.game.reconnecting": "Reconnecting... ({{current}}/{{total}})",
 
   "flashquizz.logout": "Logout"
 }

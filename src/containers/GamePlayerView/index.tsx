@@ -1,8 +1,10 @@
-import { Stack } from "@cgi-learning-hub/ui";
+import { Button, EmptyState, Stack } from "@cgi-learning-hub/ui";
 import { AnimatePresence, motion } from "motion/react";
 import { useRouter } from "next/navigation";
 import { FC, ReactNode, useEffect, useLayoutEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 
+import { EmptyStateFlashquizz } from "@/components/SVG/EmptyStateFlashquizz";
 import { AnswersDisplay } from "@/components/game/AnswersDisplay";
 import { CountdownPlayer } from "@/components/game/CountdownPlayer";
 import { FinishedMessage } from "@/components/game/FinishedMessage";
@@ -17,7 +19,8 @@ import { useGame } from "@/providers/GameProvider";
 import { handleBeforeUnload } from "@/utils/beforeUnload";
 
 export const GamePlayerView: FC = () => {
-  const { currentStep, currentQuestion, code, maxQuestionSize, leave } = useGame();
+  const { t } = useTranslation();
+  const { connectionStatus, currentStep, currentQuestion, code, maxQuestionSize, leave } = useGame();
   const router = useRouter();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -30,11 +33,9 @@ export const GamePlayerView: FC = () => {
 
   useEffect(() => {
     window.addEventListener("beforeunload", handleBeforeUnload);
-    window.addEventListener("unload", leave);
 
     return () => {
       window.removeEventListener("beforeunload", handleBeforeUnload);
-      window.removeEventListener("unload", leave);
     };
   }, [leave]);
 
@@ -62,6 +63,10 @@ export const GamePlayerView: FC = () => {
     router.replace("/");
   };
 
+  const handleClickRetry = () => {
+    router.refresh();
+  };
+
   const renderCurrentStep = (): ReactNode => {
     if (currentStep === GameStep.COUNTDOWN) {
       return <CountdownPlayer />;
@@ -77,6 +82,20 @@ export const GamePlayerView: FC = () => {
     }
     return <WaitingMessage />;
   };
+
+  if (connectionStatus === "failed") {
+    return (
+      <EmptyState
+        image={<EmptyStateFlashquizz />}
+        title={t("flashquizz.error.connectionClosed")}
+        footer={
+          <Button variant="contained" color="primary" onClick={handleClickRetry}>
+            {t("flashquizz.retry")}
+          </Button>
+        }
+      />
+    );
+  }
 
   return (
     <>
