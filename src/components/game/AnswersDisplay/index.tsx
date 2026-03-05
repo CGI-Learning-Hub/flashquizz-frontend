@@ -2,7 +2,7 @@ import { Stack, Typography, useMediaQuery } from "@cgi-learning-hub/ui";
 import { FC, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { CircleTimer } from "@/components/CircleTimer";
+import { QuestionTimer } from "@/components/QuestionTimer";
 import { GameStep } from "@/core/enum/gameStep";
 import { QuestionType } from "@/core/enum/questionType";
 import { useGame } from "@/providers/GameProvider";
@@ -57,20 +57,12 @@ export const AnswersDisplay: FC = () => {
         <Typography fontSize={{ mobile: "1.25rem", tablet: "2rem", laptop: "2.5rem" }} sx={{ wordBreak: "keep-all" }}>
           {question.questionText}
         </Typography>
-        {!isMobile && question.time !== -1 ? (
+        {!isMobile && question.time > 0 ? (
           <Stack direction="row" alignItems="center" spacing={2}>
             <Typography fontSize={{ tablet: "1.25rem", laptop: "1.5rem" }} color="text.secondary" noWrap>
               {t("flashquizz.game.players.answer.timer")}
             </Typography>
-            <CircleTimer
-              questionId={question.id}
-              size={84}
-              strokeWidth={5}
-              fontSize="1.5rem"
-              defaultDuration={question.time}
-              finishedText={t("flashquizz.game.players.answer.countdown.finished")}
-              remainingTime={currentStep === GameStep.DISPLAY_RESULTS ? 0 : undefined}
-            />
+            <QuestionTimer question={question} size={84} strokeWidth={5} fontSize="1.5rem" />
           </Stack>
         ) : null}
       </Stack>

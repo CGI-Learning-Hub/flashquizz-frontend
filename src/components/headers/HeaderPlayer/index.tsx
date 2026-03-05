@@ -3,7 +3,7 @@ import LogoutIcon from "@mui/icons-material/Logout";
 import { FC } from "react";
 import { useTranslation } from "react-i18next";
 
-import { CircleTimer } from "@/components/CircleTimer";
+import { QuestionTimer } from "@/components/QuestionTimer";
 import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
 import { METATITLE } from "@/core/consts/const";
 import { GameStep } from "@/core/enum/gameStep";
@@ -21,8 +21,9 @@ export const HeaderPlayer: FC<IHeaderPlayerProps> = ({ onLogout }) => {
   const isCountdown = currentStep === GameStep.COUNTDOWN;
   const showTimer =
     !isLargeScreen &&
-    currentQuestion?.time &&
     [GameStep.ANSWER_SELECTION, GameStep.DISPLAY_RESULTS].includes(currentStep) &&
+    currentQuestion &&
+    currentQuestion.time > 0 &&
     currentQuestion.type !== QuestionType.PRESENTATION;
 
   return (
@@ -58,15 +59,7 @@ export const HeaderPlayer: FC<IHeaderPlayerProps> = ({ onLogout }) => {
             </EllipsisWithTooltip>
           ) : null}
           {showTimer ? (
-            <CircleTimer
-              questionId={currentQuestion.id}
-              size={TIMER_SIZE}
-              strokeWidth={5}
-              fontSize="1rem"
-              defaultDuration={currentQuestion.time}
-              finishedText={t("flashquizz.game.players.answer.countdown.finished")}
-              remainingTime={currentStep === GameStep.DISPLAY_RESULTS ? 0 : undefined}
-            />
+            <QuestionTimer question={currentQuestion} size={TIMER_SIZE} strokeWidth={5} fontSize="1rem" />
           ) : null}
         </Stack>
         <Stack flex={1} direction="row" justifyContent="flex-end">

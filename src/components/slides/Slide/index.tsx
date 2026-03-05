@@ -1,11 +1,10 @@
 import { Box, Stack, Typography, useTheme } from "@cgi-learning-hub/ui";
 import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import { FC } from "react";
-import { ColorFormat } from "react-countdown-circle-timer";
 import { useTranslation } from "react-i18next";
 
-import { CircleTimer } from "@/components/CircleTimer";
 import { FilePreview } from "@/components/FilePreview";
+import { QuestionTimer } from "@/components/QuestionTimer";
 import { BackgroundSlide } from "@/components/SVG/BackgroundSlide";
 import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
 import { QuestionType } from "@/core/enum/questionType";
@@ -80,15 +79,14 @@ export const Slide: FC<SlideProps> = ({ showTimer = false }) => {
             </Box>
             <Stack alignItems="center" spacing="1.3cqw">
               {showTimer ? (
-                currentQuestion.time !== -1 ? (
-                  <CircleTimer
-                    questionId={currentQuestion.id}
+                currentQuestion.time > 0 ? (
+                  <QuestionTimer
+                    question={currentQuestion}
                     size={cqwToPx(6)}
                     strokeWidth={cqwToPx(0.3)}
                     fontSize="1.9cqw"
-                    defaultDuration={currentQuestion.time}
-                    color={theme.palette.common.white as ColorFormat}
-                    backgroundColor={"rgba(238, 240, 243, 0.31)" as ColorFormat}
+                    color={theme.palette.common.white}
+                    trailColor="rgba(238, 240, 243, 0.31)"
                   />
                 ) : (
                   <StyledButton
