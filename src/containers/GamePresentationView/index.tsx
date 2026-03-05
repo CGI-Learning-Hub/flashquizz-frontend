@@ -29,6 +29,14 @@ export const GamePresentationView: FC = () => {
     };
   }, [currentStep, stop]);
 
+  useEffect(() => {
+    if (document.fullscreenEnabled && !document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch((error: unknown) => {
+        console.error(error);
+      });
+    }
+  }, []);
+
   const openStopModal = () => {
     setIsStopModalOpen(true);
   };
@@ -38,7 +46,17 @@ export const GamePresentationView: FC = () => {
   };
 
   const stopGame = () => {
+    void handleStopGame();
+  };
+
+  const handleStopGame = async () => {
+    closeStopModal();
     stop();
+    if (document.fullscreenElement) {
+      await document.exitFullscreen().catch((error: unknown) => {
+        console.error(error);
+      });
+    }
     router.replace("/quiz");
   };
 

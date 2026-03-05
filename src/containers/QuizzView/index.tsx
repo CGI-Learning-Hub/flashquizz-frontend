@@ -62,12 +62,6 @@ export const QuizzView: FC = () => {
       return;
     }
 
-    if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen().catch((error: unknown) => {
-        console.error("Erreur plein écran:", error);
-      });
-    }
-
     router.push(`/game/${gameCode}`);
   };
 
