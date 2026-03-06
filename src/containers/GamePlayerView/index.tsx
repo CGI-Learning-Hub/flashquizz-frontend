@@ -60,7 +60,6 @@ export const GamePlayerView: FC = () => {
   const leaveGame = () => {
     closeLeaveModal();
     leave();
-    localStorage.removeItem(`user:${code}`);
     router.replace("/");
   };
 

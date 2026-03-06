@@ -9,6 +9,7 @@ import { useGetGameByCodeQuery } from "@/services/api/game";
 
 import { useEnvironment } from "../EnvironmentProvider";
 import { gameReducer, initialGameState } from "./gameReducer";
+import { clearAllGames, loadUser, saveUser } from "./storage";
 import {
   ConnectionStatus,
   GameContextValue,
@@ -72,7 +73,7 @@ export const GameProvider: FC<GameProviderProps> = ({ children, code }) => {
     }
 
     if (message.type === WebSocketMessageType.JOIN) {
-      localStorage.setItem(`user:${code}`, JSON.stringify(message.payload));
+      saveUser(code, message.payload);
     }
 
     if (
@@ -131,12 +132,12 @@ export const GameProvider: FC<GameProviderProps> = ({ children, code }) => {
   };
 
   const joinAsPlayer = () => {
-    const storedUser = localStorage.getItem(`user:${code}`);
+    const storedUser = loadUser(code);
 
     if (game?.quizz.public && !storedUser) return; // public quizzes are first joined from PlayerPseudo component
     if (storedUser) {
       try {
-        join(JSON.parse(storedUser) as JoinMessagePayload);
+        join(storedUser);
       } catch (error) {
         console.error("Failed to parse stored user data:", error);
       }
@@ -177,6 +178,7 @@ export const GameProvider: FC<GameProviderProps> = ({ children, code }) => {
     sendWsMessage({
       type: WebSocketMessageType.STOP,
     });
+    clearAllGames();
   };
 
   const leave = () => {
@@ -184,6 +186,7 @@ export const GameProvider: FC<GameProviderProps> = ({ children, code }) => {
     sendWsMessage({
       type: WebSocketMessageType.LEAVE,
     });
+    clearAllGames();
   };
 
   const value = useMemo<GameContextValue>(

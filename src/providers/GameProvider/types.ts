@@ -86,7 +86,7 @@ export enum WebSocketMessageType {
   STOP = "STOP",
 }
 
-interface JoinResponsePayload {
+export interface JoinResponsePayload {
   id: number;
   username: string;
   color?: string;
