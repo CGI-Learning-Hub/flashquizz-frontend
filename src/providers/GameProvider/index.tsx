@@ -133,7 +133,7 @@ export const GameProvider: FC<GameProviderProps> = ({ children, code }) => {
   const joinAsPlayer = () => {
     const storedUser = localStorage.getItem(`user:${code}`);
 
-    if (!game?.quizz.public && !storedUser) return; // private quizzes are first joined from PlayerPseudo component
+    if (game?.quizz.public && !storedUser) return; // public quizzes are first joined from PlayerPseudo component
     if (storedUser) {
       try {
         join(JSON.parse(storedUser) as JoinMessagePayload);
