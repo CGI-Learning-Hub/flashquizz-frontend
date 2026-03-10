@@ -28,63 +28,46 @@ clear () {
   sudo rm -rf .pnpm-store;
   sudo rm -rf .next;
   sudo rm -rf coverage;
-  docker rmi flashquizz-console:1.0.0;
 }
 
 install () {
-  docker-compose -p flashquizz-console run --rm -u "$USER_UID:$GROUP_GID" app pnpm install
-}
-
-installWithNpm() {
-  docker-compose -p flashquizz-console run --rm -u "$USER_UID:$GROUP_GID" app npm install
+  docker-compose run --rm -u "$USER_UID:$GROUP_GID" app npm install
 }
 
 runDev () {
-  docker-compose -p flashquizz-console run -u "$USER_UID:$GROUP_GID" app pnpm run dev
+  docker-compose up --build
 }
 
 build() {
-  docker-compose -p flashquizz-console run --rm -u "$USER_UID:$GROUP_GID" app pnpm run build
-}
-
-buildWithNpm() {
-  docker-compose -p flashquizz-console run --rm -u "$USER_UID:$GROUP_GID" app npm run build
+  docker-compose run --rm -u "$USER_UID:$GROUP_GID" app npm run build
 }
 
 start() {
-  docker-compose run --rm -u "$USER_UID:$GROUP_GID" app pnpm run start
+  docker-compose run --rm -u "$USER_UID:$GROUP_GID" app npm run start
 }
 
 test() {
-  docker-compose run --rm -u "$USER_UID:$GROUP_GID" app pnpm run test
-}
-
-testWithNpm() {
   docker-compose run --rm -u "$USER_UID:$GROUP_GID" app npm run test
 }
 
 testWatch() {
-  docker-compose run --rm -u "$USER_UID:$GROUP_GID" app pnpm run test:watch
-}
-
-testWithNpmWatch() {
   docker-compose run --rm -u "$USER_UID:$GROUP_GID" app npm run test:watch
 }
 
 lint() {
-  docker-compose run --rm -u "$USER_UID:$GROUP_GID" app pnpm run lint
+  docker-compose run --rm -u "$USER_UID:$GROUP_GID" app npm run lint
 }
 
 checkTypes() {
-  docker-compose run --rm -u "$USER_UID:$GROUP_GID" app pnpm run check-types
+  docker-compose run --rm -u "$USER_UID:$GROUP_GID" app npm run check-types
 }
 
 fixLint() {
-  docker-compose run --rm -u "$USER_UID:$GROUP_GID" app pnpm run fix
+  docker-compose run --rm -u "$USER_UID:$GROUP_GID" app npm run fix
 }
 
 format() {
-  docker-compose run --rm -u "$USER_UID:$GROUP_GID" app pnpm run format:write
+  docker-compose run --rm -u "$USER_UID:$GROUP_GID" app npm run format:write
 }
 
 for param in "$@"
@@ -96,29 +79,17 @@ do
     install)
       install
       ;;
-    installWithNpm)
-      installWithNpm
-      ;;
     runDev)
       runDev
       ;;
     build)
       build
       ;;
-    buildWithNpm)
-      buildWithNpm
-      ;;
     start)
       start
       ;;
     test)
       test
-      ;;
-    testWithNpm)
-      testWithNpm
-      ;;
-    testWithNpmWatch)
-      testWithNpmWatch
       ;;
     testWatch)
       testWatch

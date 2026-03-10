@@ -1,13 +1,9 @@
 services:
   app:
-    image: "flashquizz-console:1.0.0"
-    build:
-      context: .
-      dockerfile: ./docker/Dockerfile.dev
-    container_name: flashquizz-console
-    network_mode: host
+    image: "nexus-pic2.support-ent.fr/hub/node-builder:latest"
+    working_dir: /app
+    ports: 
+      - 3000:3000
     volumes:
-      - ./:/app
-      - ~/.pnpm:/.pnpm
-      - ~/.npm:/.npm
-      - ~/.cache:/.cache
+      - .:/app
+    command: npm run dev
