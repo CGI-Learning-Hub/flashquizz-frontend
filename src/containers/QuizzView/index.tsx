@@ -76,10 +76,10 @@ export const QuizzView: FC = () => {
   }
 
   return (
-    <Stack sx={{ width: "100%", maxWidth: 1800, minHeight: 0 }}>
+    <Stack flex={1} sx={{ width: "100%", maxWidth: 1800, minHeight: 0 }}>
       <HomeHeader
         quizTitle={quizz.title}
-        padding="0.5rem 1.5rem"
+        padding="1rem 1.5rem 0 1.5rem"
         onClickHeading={handleClick}
         onClickMenu={handleMenuClick}>
         <Button variant="contained" color="primary" startIcon={<PlayCircleIcon />} onClick={handlePresentationClick}>
@@ -89,9 +89,18 @@ export const QuizzView: FC = () => {
       <Sidebar open={sidebarOpen} onClose={handleSidebarClose}>
         <AllSlidesContainer handleSidebarClose={handleSidebarClose} />
       </Sidebar>
-      <Stack flex={1} direction="row" spacing={2} sx={{ overflowY: isLargeScreen ? "hidden" : "auto", padding: 3 }}>
+      <Stack flex={1} direction="row" sx={{ minHeight: 0, paddingTop: 2 }}>
         {isLargeScreen ? <AllSlidesContainer quizzTitle={quizz.title} /> : null}
-        <Stack flex={1} direction={isLargeScreen ? "row" : "column"} spacing={2} sx={{ minWidth: 0 }}>
+        <Stack
+          flex={1}
+          direction={isLargeScreen ? "row" : "column"}
+          spacing={2}
+          sx={{
+            minWidth: 0,
+            overflowY: isLargeScreen ? "visible" : "auto",
+            paddingRight: 3,
+            paddingLeft: isLargeScreen ? 2 : 3,
+          }}>
           {currentQuestion ? <QuestionTypeContainer question={currentQuestion} /> : null}
           <SlideContainer title={quizz.title} />
         </Stack>
