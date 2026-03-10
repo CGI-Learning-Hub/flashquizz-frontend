@@ -40,10 +40,7 @@ export const GameProvider: FC<GameProviderProps> = ({ children, code }) => {
   const isAuthor = !!game && game.quizz.authorId === session?.user.id;
 
   const [connectionStatus, setConnectionStatus] = useState<ConnectionStatus>("connected");
-  const [gameState, dispatch] = useReducer(gameReducer, initialGameState, initial => ({
-    ...initial,
-    currentStep: session ? GameStep.WAITING : GameStep.PLAYER_ACCESS,
-  }));
+  const [gameState, dispatch] = useReducer(gameReducer, initialGameState);
 
   const hasJoinedRef = useRef(false);
   const wakeLockRef = useRef<WakeLockSentinel | null>(null);

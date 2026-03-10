@@ -20,7 +20,7 @@ import { handleBeforeUnload } from "@/utils/beforeUnload";
 
 export const GamePlayerView: FC = () => {
   const { t } = useTranslation();
-  const { connectionStatus, currentStep, currentQuestion, code, maxQuestionSize, leave } = useGame();
+  const { connectionStatus, currentStep, currentQuestion, game, maxQuestionSize, leave } = useGame();
   const router = useRouter();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -99,7 +99,7 @@ export const GamePlayerView: FC = () => {
 
   return (
     <>
-      {currentStep === GameStep.PLAYER_ACCESS ? (
+      {currentStep === GameStep.PLAYER_ACCESS && game?.quizz.public ? (
         <PlayerPseudo onLogout={openLeaveModal} />
       ) : (
         <Stack
