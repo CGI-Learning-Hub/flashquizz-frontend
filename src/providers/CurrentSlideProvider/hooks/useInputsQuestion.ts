@@ -29,13 +29,16 @@ import { useDefaultChoices } from "@/core/hooks/useDefaultChoices";
 import { useUpdateAllChoicesMutation } from "@/services/api/choices";
 import { useUpdateQuestionMutation } from "@/services/api/questions";
 import { IChoice } from "@/types/model/IChoice.model";
-import { IQuestion } from "@/types/model/IQuestion.model";
 
-import { IQuestionInputs } from "../types";
+import { ICurrent, IQuestionInputs } from "../types";
 
 const ACCEPTED_MIME_TYPES = ["image/png", "image/jpeg", "image/gif", "image/webp", "audio/mpeg", "video/mp4"];
 
-export const useInputsQuestion = (currentQuestion: IQuestion | null, quizzId: string) => {
+export const useInputsQuestion = (
+  current: ICurrent,
+  quizzId: string,
+  setCurrentQuestionInputs: (inputs: IQuestionInputs | null) => void,
+) => {
   const { t } = useTranslation();
   const [updateQuestion] = useUpdateQuestionMutation();
   const [updateAllChoices] = useUpdateAllChoicesMutation();
@@ -46,7 +49,7 @@ export const useInputsQuestion = (currentQuestion: IQuestion | null, quizzId: st
     void updateQuestion({
       body,
       quizzId,
-      questionId: currentQuestion?.id.toString() ?? "",
+      questionId: current.question?.id.toString() ?? "",
     })
       .unwrap()
       .catch((error: unknown) => {
@@ -56,7 +59,7 @@ export const useInputsQuestion = (currentQuestion: IQuestion | null, quizzId: st
   };
 
   const updateChoices = (choices: IChoice[]) => {
-    if (!currentQuestion) return;
+    if (!current.question) return;
 
     const body = choices.map(choice => ({
       title: choice.title,
@@ -65,7 +68,7 @@ export const useInputsQuestion = (currentQuestion: IQuestion | null, quizzId: st
 
     void updateAllChoices({
       quizzId,
-      questionId: currentQuestion.id,
+      questionId: current.question.id,
       body,
     })
       .unwrap()
@@ -75,7 +78,6 @@ export const useInputsQuestion = (currentQuestion: IQuestion | null, quizzId: st
       });
   };
 
-  const [currentQuestionInputs, setCurrentQuestionInputs] = useState<IQuestionInputs | null>(null);
   const [booleanQuestionInputs, setBooleanQuestionInputs] = useState<IQuestionInputs | null>(null);
   const [uniqueQuestionInputs, setUniqueQuestionInputs] = useState<IQuestionInputs | null>(null);
   const [multipleQuestionInputs, setMultipleQuestionInputs] = useState<IQuestionInputs | null>(null);
@@ -138,7 +140,7 @@ export const useInputsQuestion = (currentQuestion: IQuestion | null, quizzId: st
   };
 
   const handleQuestionTypeChange = (questionType: QuestionType) => {
-    if (!currentQuestion) return;
+    if (!current.question) return;
     const formData = new FormData();
     formData.append(TYPE, questionType);
     const newQuestionInputs = getQuestionInputs(questionType);
@@ -156,7 +158,7 @@ export const useInputsQuestion = (currentQuestion: IQuestion | null, quizzId: st
   };
 
   const handleTitleChange = (value: string) => {
-    if (!currentQuestion) return;
+    if (!current.question) return;
     setBooleanQuestionInputsField(TITLE, value);
     setUniqueQuestionInputsField(TITLE, value);
     setMultipleQuestionInputsField(TITLE, value);
@@ -164,15 +166,15 @@ export const useInputsQuestion = (currentQuestion: IQuestion | null, quizzId: st
   };
 
   const handleTitleBlur = () => {
-    if (!currentQuestionInputs) return;
+    if (!current.inputs) return;
     const formData = new FormData();
-    formData.append(TITLE, currentQuestionInputs.title);
+    formData.append(TITLE, current.inputs.title);
     updateQuestionField(formData);
   };
 
   const handleQuestionTextChange = (value: string) => {
-    if (!currentQuestion) return;
-    if (currentQuestion.type === QuestionType.PRESENTATION) {
+    if (!current.question) return;
+    if (current.question.type === QuestionType.PRESENTATION) {
       setPresentationQuestionInputsField(QUESTION_TEXT, value);
       return;
     }
@@ -183,7 +185,7 @@ export const useInputsQuestion = (currentQuestion: IQuestion | null, quizzId: st
   };
 
   const handleDeleteQuestionText = () => {
-    if (!currentQuestion) return;
+    if (!current.question) return;
     setPresentationQuestionInputsField(QUESTION_TEXT, "");
     const formData = new FormData();
     formData.append(QUESTION_TEXT, "");
@@ -191,15 +193,15 @@ export const useInputsQuestion = (currentQuestion: IQuestion | null, quizzId: st
   };
 
   const handleQuestionTextBlur = () => {
-    if (!currentQuestionInputs) return;
+    if (!current.inputs) return;
     const formData = new FormData();
-    formData.append(QUESTION_TEXT, currentQuestionInputs.questionText);
+    formData.append(QUESTION_TEXT, current.inputs.questionText);
     updateQuestionField(formData);
   };
 
   const handleTimeChange = (e: SelectChangeEvent<number>) => {
     const { value } = e.target;
-    if (!currentQuestion) return;
+    if (!current.question) return;
     setBooleanQuestionInputsField(TIME, Number(value));
     setUniqueQuestionInputsField(TIME, Number(value));
     setMultipleQuestionInputsField(TIME, Number(value));
@@ -211,7 +213,7 @@ export const useInputsQuestion = (currentQuestion: IQuestion | null, quizzId: st
 
   const handlePointsChange = (e: ChangeEvent<HTMLInputElement>) => {
     const { checked } = e.target;
-    if (!currentQuestion) return;
+    if (!current.question) return;
     setBooleanQuestionInputsField(SCOREABLE, checked);
     setUniqueQuestionInputsField(SCOREABLE, checked);
     setMultipleQuestionInputsField(SCOREABLE, checked);
@@ -223,7 +225,7 @@ export const useInputsQuestion = (currentQuestion: IQuestion | null, quizzId: st
 
   const handlePollChange = (e: ChangeEvent<HTMLInputElement>) => {
     const { checked } = e.target;
-    if (!currentQuestion) return;
+    if (!current.question) return;
 
     setBooleanQuestionInputsField(POLL, checked);
     setUniqueQuestionInputsField(POLL, checked);
@@ -236,8 +238,8 @@ export const useInputsQuestion = (currentQuestion: IQuestion | null, quizzId: st
   };
 
   const handleFileChange = (file: File | null) => {
-    if (!currentQuestion) return;
-    if (currentQuestion.type === QuestionType.PRESENTATION) {
+    if (!current.question) return;
+    if (current.question.type === QuestionType.PRESENTATION) {
       setPresentationQuestionInputsField(FILE, file);
     } else {
       setBooleanQuestionInputsField(FILE, file);
@@ -267,10 +269,10 @@ export const useInputsQuestion = (currentQuestion: IQuestion | null, quizzId: st
   };
 
   const handleCreateChoice = () => {
-    if (!currentQuestion || !currentNewChoiceTitle) return;
+    if (!current.question || !currentNewChoiceTitle) return;
 
     const newChoices = [
-      ...currentQuestion.choices,
+      ...current.question.choices,
       {
         id: Date.now(),
         title: currentNewChoiceTitle,
@@ -283,16 +285,16 @@ export const useInputsQuestion = (currentQuestion: IQuestion | null, quizzId: st
   };
 
   const handleDeleteChoice = (choiceId: number) => {
-    if (!currentQuestion) return;
+    if (!current.question) return;
 
-    const newChoices = currentQuestion.choices.filter(choice => choice.id !== choiceId);
+    const newChoices = current.question.choices.filter(choice => choice.id !== choiceId);
     updateChoices(newChoices);
   };
 
   const handleUpdateChoice = (choiceId: number, title: string, isCorrect: boolean) => {
-    if (!currentQuestion) return;
+    if (!current.question) return;
 
-    const newChoices = currentQuestion.choices.map(choice =>
+    const newChoices = current.question.choices.map(choice =>
       choice.id === choiceId ? { ...choice, title, isCorrect } : choice,
     );
 
@@ -300,49 +302,49 @@ export const useInputsQuestion = (currentQuestion: IQuestion | null, quizzId: st
   };
 
   useEffect(() => {
-    if (!currentQuestion) return;
-    switch (currentQuestion.type) {
+    if (!current.question) return;
+    switch (current.question.type) {
       case QuestionType.BOOLEAN:
-        setBooleanQuestionInputsField(CHOICES, currentQuestion.choices);
-        setBooleanQuestionInputsField(MEDIA_FILE, currentQuestion.mediaFile);
+        setBooleanQuestionInputsField(CHOICES, current.question.choices);
+        setBooleanQuestionInputsField(MEDIA_FILE, current.question.mediaFile);
         return;
       case QuestionType.UNIQUE:
-        setUniqueQuestionInputsField(CHOICES, currentQuestion.choices);
-        setMultipleQuestionInputsField(CHOICES, currentQuestion.choices);
-        setUniqueQuestionInputsField(MEDIA_FILE, currentQuestion.mediaFile);
+        setUniqueQuestionInputsField(CHOICES, current.question.choices);
+        setMultipleQuestionInputsField(CHOICES, current.question.choices);
+        setUniqueQuestionInputsField(MEDIA_FILE, current.question.mediaFile);
         return;
       case QuestionType.MULTIPLE: {
-        setMultipleQuestionInputsField(CHOICES, currentQuestion.choices);
-        const newChoices = currentQuestion.choices.map((choice, index) => {
+        setMultipleQuestionInputsField(CHOICES, current.question.choices);
+        const newChoices = current.question.choices.map((choice, index) => {
           if (index === 0) return { ...choice, isCorrect: true };
           return { ...choice, isCorrect: false };
         });
         setUniqueQuestionInputsField(CHOICES, newChoices);
-        setMultipleQuestionInputsField(MEDIA_FILE, currentQuestion.mediaFile);
+        setMultipleQuestionInputsField(MEDIA_FILE, current.question.mediaFile);
         return;
       }
       case QuestionType.PRESENTATION:
-        setPresentationQuestionInputsField(CHOICES, currentQuestion.choices);
-        setPresentationQuestionInputsField(MEDIA_FILE, currentQuestion.mediaFile);
+        setPresentationQuestionInputsField(CHOICES, current.question.choices);
+        setPresentationQuestionInputsField(MEDIA_FILE, current.question.mediaFile);
         return;
       default:
         return;
     }
-  }, [currentQuestion]);
+  }, [current]);
 
   useEffect(() => {
-    if (!currentQuestion) return;
-    if (!multipleQuestionInputs || multipleQuestionInputs.id !== currentQuestion.id)
-      setMultipleQuestionInputs(initialMultipleQuestion(currentQuestion, defaultMultipleChoices));
-    if (!uniqueQuestionInputs || uniqueQuestionInputs.id !== currentQuestion.id)
-      setUniqueQuestionInputs(initialUniqueQuestion(currentQuestion, defaultUniqueChoices));
-    if (!booleanQuestionInputs || booleanQuestionInputs.id !== currentQuestion.id)
-      setBooleanQuestionInputs(initialBooleanQuestion(currentQuestion, defaultBooleanChoices));
-    if (!presentationQuestionInputs || presentationQuestionInputs.id !== currentQuestion.id)
-      setPresentationQuestionInputs(initialPresentationQuestion(currentQuestion, defaultPresentationChoices));
-    setCurrentQuestionInputs(getQuestionInputs(currentQuestion.type));
+    if (!current.question) return;
+    if (!multipleQuestionInputs || multipleQuestionInputs.id !== current.question.id)
+      setMultipleQuestionInputs(initialMultipleQuestion(current.question, defaultMultipleChoices));
+    if (!uniqueQuestionInputs || uniqueQuestionInputs.id !== current.question.id)
+      setUniqueQuestionInputs(initialUniqueQuestion(current.question, defaultUniqueChoices));
+    if (!booleanQuestionInputs || booleanQuestionInputs.id !== current.question.id)
+      setBooleanQuestionInputs(initialBooleanQuestion(current.question, defaultBooleanChoices));
+    if (!presentationQuestionInputs || presentationQuestionInputs.id !== current.question.id)
+      setPresentationQuestionInputs(initialPresentationQuestion(current.question, defaultPresentationChoices));
+    setCurrentQuestionInputs(getQuestionInputs(current.question.type));
   }, [
-    currentQuestion,
+    current.question,
     booleanQuestionInputs,
     uniqueQuestionInputs,
     multipleQuestionInputs,
@@ -350,7 +352,6 @@ export const useInputsQuestion = (currentQuestion: IQuestion | null, quizzId: st
   ]);
 
   return {
-    currentQuestionInputs,
     currentNewChoiceTitle,
     handleQuestionTypeChange,
     handleTitleChange,

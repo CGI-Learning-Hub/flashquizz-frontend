@@ -5,7 +5,6 @@ import { authOptions } from "@/auth.config";
 import { getHost } from "@/auth.mapper";
 
 interface IRouteHandlerContext {
-  // eslint-disable-next-line @typescript-eslint/naming-convention
   params: { nextauth: string[] };
 }
 

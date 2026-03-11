@@ -17,7 +17,9 @@ export const ChoiceCard: FC<ChoiceCardProps> = ({ choice, index, questionType, s
   const letter = [QuestionType.MULTIPLE, QuestionType.UNIQUE].includes(questionType) ? getChoiceLetter(index) : null;
   const color = getChoiceColor(questionType, index, theme);
 
-  const handleClick = () => onClick(choice.id);
+  const handleClick = () => {
+    onClick(choice.id);
+  };
 
   const handleCheckboxClick = (event: MouseEvent<HTMLButtonElement>) => {
     event.stopPropagation();

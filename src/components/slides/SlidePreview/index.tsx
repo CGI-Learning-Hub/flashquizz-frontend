@@ -43,7 +43,7 @@ export const SlidePreview: FC<SlidePreviewProps> = ({ question }) => {
           <Stack
             justifyContent="center"
             alignItems="center"
-            sx={{ width: "100%", maxHeight: "22cqw", objectFit: "contain", overflow: "hidden" }}>
+            sx={{ width: "100%", maxHeight: "35cqw", objectFit: "contain", overflow: "hidden" }}>
             <FilePreview question={question} isIntoSlidePreview={true} />
           </Stack>
         ) : null}

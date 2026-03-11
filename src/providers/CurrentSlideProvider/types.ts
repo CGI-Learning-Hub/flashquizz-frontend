@@ -1,5 +1,5 @@
 import { SelectChangeEvent } from "@cgi-learning-hub/ui";
-import { ChangeEvent, ReactNode, SetStateAction } from "react";
+import { ChangeEvent, Dispatch, ReactNode, SetStateAction } from "react";
 
 import { QuestionType } from "@/core/enum/questionType";
 import { IQuestion } from "@/types/model/IQuestion.model";
@@ -11,6 +11,7 @@ export interface ICurrentSlideProviderProps {
 export interface ICurrentSlideProviderContext {
   currentQuestion: IQuestion | null;
   currentQuestionInputs: IQuestionInputs | null;
+  setCurrent: Dispatch<SetStateAction<ICurrent>>;
   currentNewChoiceTitle: string;
   handleFileChange: (file: File | null) => void;
   handlePointsChange: (e: ChangeEvent<HTMLInputElement>) => void;
@@ -34,4 +35,9 @@ export interface ICurrentSlideProviderContext {
 
 export interface IQuestionInputs extends IQuestion {
   file: File | null;
+}
+
+export interface ICurrent {
+  question: IQuestion | null;
+  inputs: IQuestionInputs | null;
 }

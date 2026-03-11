@@ -8,7 +8,7 @@ import { IQuestion } from "@/types/model/IQuestion.model";
 
 import { useSlidesProvider } from "../SlidesProvider";
 import { useInputsQuestion } from "./hooks/useInputsQuestion";
-import { ICurrentSlideProviderContext, ICurrentSlideProviderProps } from "./types";
+import { ICurrent, ICurrentSlideProviderContext, ICurrentSlideProviderProps, IQuestionInputs } from "./types";
 
 const CurrentSlideProviderContext = createContext<ICurrentSlideProviderContext | null>(null);
 
@@ -23,14 +23,25 @@ export const useCurrentSlideProvider = () => {
 };
 
 export const CurrentSlideProvider: FC<ICurrentSlideProviderProps> = ({ children }) => {
-  const [currentQuestion, setCurrentQuestion] = useState<IQuestion | null>(null);
+  const [current, setCurrent] = useState<ICurrent>({ question: null, inputs: null });
   const { quizzId, questions, lastCreatedOrderNumRef, markQuestionForSelection, addSlideButtonRef } =
     useSlidesProvider();
   const [hasUploadFile, setHasUploadFile] = useState<boolean>(false);
   const [deleteQuestion] = useDeleteQuestionMutation();
 
+  const currentQuestion: IQuestion | null = current.question;
+
+  const currentQuestionInputs: IQuestionInputs | null = current.inputs;
+
+  const setCurrentQuestion: (question: IQuestion | null) => void = question => {
+    setCurrent(prev => ({ question: question, inputs: prev.inputs }));
+  };
+
+  const setCurrentQuestionInputs: (inputs: IQuestionInputs | null) => void = inputs => {
+    setCurrent(prev => ({ question: prev.question, inputs: inputs }));
+  };
+
   const {
-    currentQuestionInputs,
     currentNewChoiceTitle,
     handleFileChange,
     handlePointsChange,
@@ -46,7 +57,7 @@ export const CurrentSlideProvider: FC<ICurrentSlideProviderProps> = ({ children 
     handleCreateChoice,
     handleDeleteChoice,
     handleUpdateChoice,
-  } = useInputsQuestion(currentQuestion, quizzId);
+  } = useInputsQuestion(current, quizzId, setCurrentQuestionInputs);
 
   useEffect(() => {
     const lastCreatedOrderNum = lastCreatedOrderNumRef.current;
@@ -104,6 +115,7 @@ export const CurrentSlideProvider: FC<ICurrentSlideProviderProps> = ({ children 
     () => ({
       currentQuestion,
       currentQuestionInputs,
+      setCurrent,
       currentNewChoiceTitle,
       handleFileChange,
       handlePointsChange,

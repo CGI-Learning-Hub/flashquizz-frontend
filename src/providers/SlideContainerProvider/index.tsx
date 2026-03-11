@@ -50,7 +50,9 @@ export const SlideContainerProvider = ({
     });
 
     observer.observe(container);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+    };
   }, [aspectRatio]);
 
   const cqwToPx = useCallback(

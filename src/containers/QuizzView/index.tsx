@@ -82,7 +82,11 @@ export const QuizzView: FC = () => {
         padding="1rem 1.5rem 0 1.5rem"
         onClickHeading={handleClick}
         onClickMenu={handleMenuClick}>
-        <Button variant="contained" color="primary" startIcon={<PlayCircleIcon />} onClick={handlePresentationClick}>
+        <Button
+          variant="contained"
+          color="primary"
+          startIcon={<PlayCircleIcon />}
+          onClick={() => void handlePresentationClick()}>
           {t("flashquizz.presentation")}
         </Button>
       </HomeHeader>

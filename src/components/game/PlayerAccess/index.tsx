@@ -67,7 +67,7 @@ export const PlayerAccess: FC<IPlayerAccessProps> = ({ handleValidate }) => {
       {session?.user ? (
         <Stack direction="row" alignItems="center" spacing={1} sx={userInfoStyle}>
           <Tooltip title={t("flashquizz.logout")}>
-            <IconButton color="primary" onClick={handleLogout} sx={logoutButtonStyle}>
+            <IconButton color="primary" onClick={() => void handleLogout()} sx={logoutButtonStyle}>
               <PowerSettingsNewRoundedIcon />
             </IconButton>
           </Tooltip>

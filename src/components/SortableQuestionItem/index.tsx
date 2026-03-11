@@ -19,7 +19,7 @@ export const SortableQuestionItem: FC<ISortableQuestionItemProps> = ({
 }) => {
   const { t } = useTranslation();
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: question.id });
-  const { currentQuestion, currentQuestionInputs, setCurrentQuestion } = useCurrentSlideProvider();
+  const { currentQuestion, currentQuestionInputs, setCurrent } = useCurrentSlideProvider();
 
   const style = {
     transform: CSS.Transform.toString(transform),
@@ -48,7 +48,7 @@ export const SortableQuestionItem: FC<ISortableQuestionItemProps> = ({
         }}
         ref={sortableQuestionItemRef}
         onClick={() => {
-          setCurrentQuestion(question);
+          setCurrent({ question: question, inputs: null });
           handleSidebarClose?.();
         }}>
         <SlidePreview

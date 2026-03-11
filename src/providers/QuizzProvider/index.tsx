@@ -1,7 +1,9 @@
 import { useSearchParams } from "next/navigation";
 import { FC, createContext, useContext, useEffect, useMemo, useState } from "react";
+import { useSelector } from "react-redux";
 
 import { useGetQuizzQuery } from "@/services/api/quizz.service";
+import { RootState } from "@/stores/store";
 
 import { useTabsProvider } from "../TabsProvider";
 import { IQuizzProviderContext, IQuizzProviderProps } from "./types";
@@ -19,10 +21,13 @@ export const useQuizzProvider = () => {
 
 export const QuizzProvider: FC<IQuizzProviderProps> = ({ children }) => {
   const searchParams = useSearchParams();
+
   const [search, setSearch] = useState<string>(searchParams.get("search") ?? "");
   const [page, setPage] = useState<number>(0);
   const [previousLength, setPreviousLength] = useState(0);
   const { selectedTab } = useTabsProvider();
+
+  const token = useSelector((state: RootState) => state.auth.token);
 
   const queryArgs = {
     search,
@@ -39,6 +44,7 @@ export const QuizzProvider: FC<IQuizzProviderProps> = ({ children }) => {
     refetch,
   } = useGetQuizzQuery(queryArgs, {
     refetchOnMountOrArgChange: true,
+    skip: !token,
   });
 
   useEffect(() => {

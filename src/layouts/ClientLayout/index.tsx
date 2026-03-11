@@ -17,9 +17,6 @@ import "@/core/style/globals.css";
 import { getI18nProvider } from "@/i18n";
 import "@/i18n/client";
 import { useEnvironment } from "@/providers/EnvironmentProvider";
-import { ModalProvider } from "@/providers/ModalProvider";
-import { QuizzProvider } from "@/providers/QuizzProvider";
-import { QuizzSelectedProvider } from "@/providers/QuizzSelectedProvider";
 import { TabsProvider } from "@/providers/TabsProvider";
 import { setToken, store } from "@/stores/store";
 import { isPrivateRoute } from "@/utils/isPrivateRoute";
@@ -94,17 +91,11 @@ export const ClientLayout: FC<IClientLayoutProps> = ({ session, children }) => {
             },
           }}>
           <TabsProvider>
-            <QuizzProvider>
-              <QuizzSelectedProvider>
-                <ModalProvider>
-                  <CssBaseline />
-                  <ClientLayoutWrapper>
-                    {children}
-                    <ToastContainer />
-                  </ClientLayoutWrapper>
-                </ModalProvider>
-              </QuizzSelectedProvider>
-            </QuizzProvider>
+            <CssBaseline />
+            <ClientLayoutWrapper>
+              {children}
+              <ToastContainer />
+            </ClientLayoutWrapper>
           </TabsProvider>
         </ThemeProvider>
       </Provider>
