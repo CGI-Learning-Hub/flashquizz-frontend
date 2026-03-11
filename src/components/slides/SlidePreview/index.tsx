@@ -23,7 +23,7 @@ export const SlidePreview: FC<SlidePreviewProps> = ({ question }) => {
     <Stack sx={{ height: "100%" }}>
       <Stack direction="row" alignItems="center" spacing="1.4cqw">
         <QuestionIcon questionType={question.type} color="secondary" sx={{ fontSize: "2.2cqw" }} />
-        <Typography variant="h1" fontSize="1.7cqw" color="secondary" sx={slideHeaderTitleStyle} noWrap>
+        <Typography fontSize="1.7cqw" color="secondary" sx={slideHeaderTitleStyle} noWrap>
           {question.title}
         </Typography>
       </Stack>

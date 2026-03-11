@@ -18,7 +18,7 @@ export const StopPresentationModal: FC<IStopPresentationModalProps> = ({ open, o
   return (
     <Dialog open={open} onClose={onClose} aria-labelledby="modal-stop-presentation" fullWidth maxWidth="md">
       <Box sx={modalHeaderStyle}>
-        <Typography variant="h6" component="h2" sx={titleStyle}>
+        <Typography variant="h6" component="h1" sx={titleStyle}>
           {t("flashquizz.game.stop.presentation")}
         </Typography>
       </Box>

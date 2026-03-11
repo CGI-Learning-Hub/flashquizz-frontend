@@ -30,7 +30,7 @@ export const DeleteQuestionModal: FC<IDeleteQuestionModalProps> = ({ open, onClo
   return (
     <Dialog open={open} onClose={onClose} aria-labelledby="modal-quiz-creation" fullWidth maxWidth="md">
       <Box sx={modalHeaderStyle}>
-        <Typography variant="h6" component="h2" sx={titleStyle}>
+        <Typography variant="h6" component="h1" sx={titleStyle}>
           {t("flashquizz.modal.delete.question.title")}
         </Typography>
       </Box>

@@ -19,7 +19,7 @@ export const LeaveGameModal: FC<LeaveGameModalProps> = ({ open, onClose, onLeave
   return (
     <Dialog open={open} onClose={onClose} aria-labelledby="modal-game-leave" fullWidth maxWidth="md">
       <Box sx={modalHeaderStyle}>
-        <Typography variant="h6" component="h2" sx={titleStyle}>
+        <Typography variant="h6" component="h1" sx={titleStyle}>
           {t("flashquizz.game.players.log.out.quiz")}
         </Typography>
       </Box>

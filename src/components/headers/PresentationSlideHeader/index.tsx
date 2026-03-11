@@ -33,7 +33,7 @@ export const PresentationSlideHeader: FC<IPresentationSlideHeaderProps> = ({
           ) : currentQuestion ? (
             <>
               <QuestionIcon questionType={currentQuestion.type} color="secondary" sx={{ fontSize: "2.2cqw" }} />
-              <Typography variant="h1" fontSize="1.7cqw" color="secondary" noWrap>
+              <Typography fontSize="1.7cqw" color="secondary" noWrap>
                 {currentQuestion.title}
               </Typography>
             </>

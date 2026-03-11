@@ -16,7 +16,6 @@ export const SingleQuestionDisplay: FC = () => {
   return (
     <Stack flex={1} justifyContent="center" alignItems="center" spacing={4}>
       <Typography
-        component="h3"
         fontSize={{ mobile: "1rem", tablet: "1.25rem", laptop: "1.5rem" }}
         fontStyle="italic"
         color="text.secondary">

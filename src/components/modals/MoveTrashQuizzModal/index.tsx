@@ -55,7 +55,7 @@ export const MoveTrashQuizzModal: FC<IMoveTrashQuizzModalProps> = ({ open, onClo
   return (
     <Dialog open={open} onClose={onClose} aria-labelledby="modal-quiz-trash" fullWidth maxWidth="md">
       <Box sx={modalHeaderStyle}>
-        <Typography variant="h6" component="h2" sx={titleStyle}>
+        <Typography variant="h6" component="h1" sx={titleStyle}>
           {t("flashquizz.modal.trash.quizz.title")}
         </Typography>
         <Typography variant="subtitle2" gutterBottom fontSize="1.1rem">

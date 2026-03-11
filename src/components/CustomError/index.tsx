@@ -23,6 +23,12 @@ export const CustomError: FC<ICustomErrorProps> = ({ titleI18nKey, descriptionI1
             image={<EmptyState404 />}
             title={t(titleI18nKey)}
             description={descriptionI18nKey && t(descriptionI18nKey)}
+            slotProps={{
+              title: {
+                component: "h1",
+                fontWeight: 400,
+              },
+            }}
           />
         </Box>
       </Box>

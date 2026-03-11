@@ -11,7 +11,7 @@ export const WaitingMessage: FC = () => {
 
   return (
     <Stack flex={1} justifyContent="center" alignItems="center">
-      <Typography component="h3" fontSize={{ mobile: "1.5rem", tablet: "1.75rem", laptop: "2rem" }} align="center">
+      <Typography component="h1" fontSize={{ mobile: "1.5rem", tablet: "1.75rem", laptop: "2rem" }} align="center">
         {currentStep === GameStep.BEFORE_QUESTION
           ? t("flashquizz.game.players.second.message.to.wait.next.question")
           : t("flashquizz.game.players.first.message.to.wait.next.question")}

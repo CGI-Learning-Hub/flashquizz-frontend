@@ -22,6 +22,12 @@ export const AllQuizzContainer: FC = () => {
             ? t("flashquizz.quizz.empty.state.search")
             : t("flashquizz.quizz.empty.state")
       }
+      slotProps={{
+        title: {
+          component: "p",
+          fontWeight: 400,
+        },
+      }}
     />
   );
 

@@ -55,7 +55,7 @@ export const DeleteQuizzModal: FC<IDeleteQuizzModalProps> = ({ open, onClose }) 
   return (
     <Dialog open={open} onClose={onClose} aria-labelledby="modal-quiz-deleted" fullWidth maxWidth="md">
       <Box sx={modalHeaderStyle}>
-        <Typography variant="h6" component="h2" sx={titleStyle}>
+        <Typography variant="h6" component="h1" sx={titleStyle}>
           {t("flashquizz.modal.delete.quizz.title")}
         </Typography>
         <Typography variant="subtitle2" gutterBottom fontSize="1.1rem">

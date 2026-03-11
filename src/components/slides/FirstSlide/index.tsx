@@ -26,12 +26,13 @@ export const FirstSlide: FC = () => {
     <Stack sx={{ width: "55%", height: "100%" }}>
       <Stack direction="row" alignItems="flex-end" spacing="1.2cqw">
         <FlashQuizzLogo width="7cqw" />
-        <Typography component="h2" fontSize="2.4cqw" color="brand.main">
+        <Typography fontSize="2.4cqw" color="brand.main">
           {METATITLE}
         </Typography>
       </Stack>
       <Stack flex={1} justifyContent="space-evenly" sx={{ margin: "0 3.4cqw" }}>
         <Typography
+          component="h1"
           fontSize="2.8cqw"
           sx={{
             display: "-webkit-box",

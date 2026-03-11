@@ -49,7 +49,6 @@ export const PlayerPseudo: FC<IPlayerPseudoProps> = ({ onLogout }) => {
         <Stack direction="row" alignItems="center" spacing={2}>
           <FlashQuizzLogo width="3.5rem" />
           <Typography
-            component="h1"
             fontFamily="Comfortaa"
             fontSize={{ mobile: "1.25rem", tablet: "1.75rem", laptop: "2.5rem" }}
             color="brand.main">

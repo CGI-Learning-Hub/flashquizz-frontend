@@ -64,9 +64,9 @@ export const AllQuizz: FC<IAllQuizzProps> = ({
     <Box sx={{ padding: "2rem" }}>
       <Box sx={{ display: "flex", alignItems: "center" }}>
         {icon}
-        <Box component="h3" sx={{ marginLeft: "0.6rem", fontSize: "1.3rem" }}>
+        <Typography component="h1" fontSize="1.3rem" sx={{ marginLeft: "0.6rem" }}>
           {title}
-        </Box>
+        </Typography>
       </Box>
       <Box sx={GridStyle}>
         <Grid

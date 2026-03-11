@@ -41,7 +41,9 @@ export const HomeHeader: FC<IHomeHeaderProps> = ({
           {isLargeScreen ? (
             <>
               <ChevronRightRoundedIcon sx={{ fontSize: "2rem", color: "grey.main" }} />
-              <Typography sx={headingStyle}>{quizTitle}</Typography>
+              <Typography component="h1" sx={headingStyle}>
+                {quizTitle}
+              </Typography>
             </>
           ) : null}
         </Stack>

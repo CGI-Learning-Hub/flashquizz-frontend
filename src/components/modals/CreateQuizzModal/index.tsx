@@ -164,7 +164,7 @@ export const CreateQuizzModal: FC<ICreateQuizzModalProps> = ({ open, onClose }) 
       <Box sx={modalHeaderStyle}>
         <Typography
           variant="h6"
-          component="h2"
+          component="h1"
           sx={{
             color: theme => (theme as unknown as Theme).palette.grey.darker,
             fontSize: "1.75rem",
@@ -178,6 +178,7 @@ export const CreateQuizzModal: FC<ICreateQuizzModalProps> = ({ open, onClose }) 
 
         <Typography
           variant="subtitle2"
+          component="p"
           gutterBottom
           sx={{
             marginBottom: "1.5rem",

@@ -93,6 +93,12 @@ export const GamePlayerView: FC = () => {
             {t("flashquizz.retry")}
           </Button>
         }
+        slotProps={{
+          title: {
+            component: "h1",
+            fontWeight: 400,
+          },
+        }}
       />
     );
   }
