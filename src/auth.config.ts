@@ -5,6 +5,7 @@ import { JWT } from "next-auth/jwt";
 import KeycloakProvider from "next-auth/providers/keycloak";
 
 import { getProviders } from "./middleware";
+import { setToken, store } from "./stores/store";
 
 declare module "next-auth/jwt" {
   interface JWT {
@@ -75,6 +76,7 @@ export const refreshAccessToken = async (token: JWT): Promise<RefreshAccessToken
   const refreshToken = (await resp.json()) as RefreshToken;
   if (!resp.ok) throw refreshToken;
   const tokenData = jwtDecode(refreshToken.access_token);
+  store.dispatch(setToken(refreshToken.access_token));
   return {
     ...token,
     access_token: refreshToken.access_token,
