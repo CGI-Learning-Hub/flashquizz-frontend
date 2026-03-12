@@ -10,10 +10,8 @@ import { FC, useEffect, useState } from "react";
 import { I18nextProvider } from "react-i18next";
 import { Provider } from "react-redux";
 import { ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
 
 import { getHostResolver } from "@/auth.mapper";
-import "@/core/style/globals.css";
 import { getI18nProvider } from "@/i18n";
 import "@/i18n/client";
 import { useEnvironment } from "@/providers/EnvironmentProvider";

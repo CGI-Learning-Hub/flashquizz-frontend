@@ -1,10 +1,11 @@
 import type { Viewport } from "next";
 import { getServerSession } from "next-auth";
-import { Inter } from "next/font/google";
 import { headers } from "next/headers";
 import { ReactNode } from "react";
+import "react-toastify/dist/ReactToastify.css";
 
 import { authOptions } from "@/auth.config";
+import "@/core/style/globals.css";
 import { Theme } from "@/core/types";
 import { ClientLayout } from "@/layouts/ClientLayout";
 import { SessionLayout } from "@/layouts/SessionLayout";
@@ -12,8 +13,6 @@ import { EnvironmentWrapper } from "@/providers/EnvironmentProvider/EnvironmentW
 import { IEnvironment } from "@/providers/EnvironmentProvider/types";
 import { Session } from "@/types/session";
 import { getPlatformInfos } from "@/utils/getPlatformInfos";
-
-const inter = Inter({ subsets: ["latin"] });
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -46,7 +45,7 @@ export default async function RootLayout({
 
   return (
     <html lang={locale}>
-      <body className={inter.className}>
+      <body>
         <EnvironmentWrapper environment={environment}>
           <SessionLayout session={session}>
             <ClientLayout session={session}>{children}</ClientLayout>

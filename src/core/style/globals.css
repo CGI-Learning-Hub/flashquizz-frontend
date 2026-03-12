@@ -1,43 +1,8 @@
-:root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 255, 255, 255;
-  --background-end-rgb: 255, 255, 255;
-
-  --toastify-color-light: var(--theme-palette-common-white);
-  --toastify-color-dark: var(--theme-palette-common-black);
-  --toastify-color-info: var(--theme-palette-info-main);
-  --toastify-color-success: var(--theme-palette-success-main);
-  --toastify-color-warning: var(--theme-palette-warning-main);
-  --toastify-color-error: var(--theme-palette-error-main);
-
-  --toastify-font-family: Roboto;
-
-  --toastify-text-color-light: var(--theme-palette-text-primary);
-  --toastify-text-color-dark: var(--theme-palette-common-white);
-}
-
-@import "@fontsource/roboto/300.css";
-@import "@fontsource/roboto/400.css";
-@import "@fontsource/roboto/500.css";
-@import "@fontsource/roboto/700.css";
-@import "@fontsource/arimo/400.css";
-@import "@fontsource/arimo/500.css";
-@import "@fontsource/arimo/600.css";
-@import "@fontsource/arimo/700.css";
-
-@font-face {
-  font-family: "Comfortaa";
-  src: url("/fonts/Comfortaa-Medium.ttf") format("opentype");
-  font-style: normal;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
-}
+@import "@cgi-learning-hub/theme/index.css";
+@import "@cgi-learning-hub/ui/index.css";
+@import "@fontsource/comfortaa/400.css";
+@import "@fontsource/comfortaa/500.css";
+@import "@fontsource/comfortaa/700.css";
 
 a {
   color: inherit;
