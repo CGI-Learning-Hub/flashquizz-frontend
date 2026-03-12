@@ -2,8 +2,8 @@ import { headers } from "next/headers";
 
 import { getResolveProvider } from "@/auth.mapper";
 
-export function getPlatformInfos() {
-  const headersList = headers();
+export async function getPlatformInfos() {
+  const headersList = await headers();
   const host = headersList.get("host");
 
   if (!host) return { logo: null, headerColor: null };

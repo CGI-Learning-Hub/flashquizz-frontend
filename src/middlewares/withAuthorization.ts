@@ -4,7 +4,7 @@ import { getToken } from "next-auth/jwt";
 import type { NextAuthMiddlewareOptions, NextMiddlewareWithAuth, WithAuthArgs } from "next-auth/middleware";
 import type { BuiltInProviderType, RedirectableProviderType } from "next-auth/providers/index";
 import type { LiteralUnion } from "next-auth/react";
-import type { NextMiddleware, NextRequest } from "next/server";
+import type { NextProxy, NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 
 import { getHost, getResolveProvider } from "@/auth.mapper";
@@ -18,7 +18,7 @@ type CsrfInfo = {
   setCookies: string[];
 };
 
-export const getCsrfInfo = async (req: NextRequest): Promise<CsrfInfo | null> => {
+const getCsrfInfo = async (req: NextRequest): Promise<CsrfInfo | null> => {
   try {
     const response = await fetch(`${getHost(req)}/api/auth/csrf`, {
       method: "GET",
@@ -46,7 +46,7 @@ export const getCsrfInfo = async (req: NextRequest): Promise<CsrfInfo | null> =>
 const handleMiddleware = async (
   req: NextRequest,
   options: (IAuthMiddlewareOptions & { providers?: string[] }) | undefined = {},
-  onSuccess?: (token: JWT | null) => ReturnType<NextMiddleware>,
+  onSuccess?: (token: JWT | null) => ReturnType<NextProxy>,
 ) => {
   const { origin, basePath } = req.nextUrl;
 
@@ -116,7 +116,7 @@ const handleMiddleware = async (
   }
 };
 
-export declare type WithAuthProviderArgs = [
+declare type WithAuthProviderArgs = [
   ...(WithAuthArgs &
     [
       {
@@ -142,7 +142,7 @@ export const withAuth = (...args: WithAuthProviderArgs) => {
   }
 
   const options: IAuthMiddlewareOptions = args[0] as IAuthMiddlewareOptions;
-  return async (...args: Parameters<NextMiddleware>) => {
+  return async (...args: Parameters<NextProxy>) => {
     process.env.NEXTAUTH_URL = getHost(args[0]);
     return await handleMiddleware(args[0], options);
   };

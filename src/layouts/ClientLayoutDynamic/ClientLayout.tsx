@@ -1,7 +1,7 @@
 "use client";
 
 import { ThemeProvider } from "@cgi-learning-hub/theme";
-import { Loader } from "@cgi-learning-hub/ui";
+import { LoaderBackdrop } from "@cgi-learning-hub/ui";
 import { CssBaseline } from "@mui/material";
 import "dayjs/locale/fr";
 import { signIn } from "next-auth/react";
@@ -20,10 +20,10 @@ import { setToken, store } from "@/stores/store";
 import { isPrivateRoute } from "@/utils/isPrivateRoute";
 import { setLogoutCallback } from "@/utils/logoutState";
 
-import { ClientLayoutWrapper, LoaderWrapper } from "./style";
+import { ClientLayoutWrapper } from "./style";
 import { IClientLayoutProps } from "./types";
 
-export const ClientLayout: FC<IClientLayoutProps> = ({ session, children }) => {
+const ClientLayout: FC<IClientLayoutProps> = ({ session, children }) => {
   const [isTokenSet, setIsTokenSet] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
@@ -54,13 +54,7 @@ export const ClientLayout: FC<IClientLayoutProps> = ({ session, children }) => {
   }, [session, pathname]);
 
   if (!isTokenSet || isLoggingOut) {
-    return (
-      <ClientLayoutWrapper>
-        <LoaderWrapper>
-          <Loader />
-        </LoaderWrapper>
-      </ClientLayoutWrapper>
-    );
+    return <LoaderBackdrop />;
   }
 
   return (
@@ -100,3 +94,5 @@ export const ClientLayout: FC<IClientLayoutProps> = ({ session, children }) => {
     </I18nextProvider>
   );
 };
+
+export default ClientLayout;

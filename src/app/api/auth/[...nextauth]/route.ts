@@ -5,7 +5,7 @@ import { authOptions } from "@/auth.config";
 import { getHost } from "@/auth.mapper";
 
 interface IRouteHandlerContext {
-  params: { nextauth: string[] };
+  params: Promise<{ nextauth: string[] }>;
 }
 
 // NextAuth from next-auth only returns 'any' so we bypass it

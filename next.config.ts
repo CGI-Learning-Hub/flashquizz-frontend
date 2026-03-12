@@ -1,6 +1,6 @@
-/** @type {import('next').NextConfig} */
-// import nextI18NextConfig from "./next-i18next.config.js"
-const nextConfig = {
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
   transpilePackages: ['@cgi-learning-hub'],
   output: 'standalone',
   logging: {

@@ -1,13 +1,12 @@
 import type { Viewport } from "next";
 import { getServerSession } from "next-auth";
-import { headers } from "next/headers";
 import { ReactNode } from "react";
 import "react-toastify/dist/ReactToastify.css";
 
 import { authOptions } from "@/auth.config";
 import "@/core/style/globals.css";
 import { Theme } from "@/core/types";
-import { ClientLayout } from "@/layouts/ClientLayout";
+import ClientLayoutDynamic from "@/layouts/ClientLayoutDynamic";
 import { SessionLayout } from "@/layouts/SessionLayout";
 import { EnvironmentWrapper } from "@/providers/EnvironmentProvider/EnvironmentWrapper";
 import { IEnvironment } from "@/providers/EnvironmentProvider/types";
@@ -20,15 +19,23 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-export default async function RootLayout({
+export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+  return (
+    <html lang="fr">
+      <body>
+        <AsyncLayoutData>{children}</AsyncLayoutData>
+      </body>
+    </html>
+  );
+}
+
+async function AsyncLayoutData({
   children,
 }: Readonly<{
   children: ReactNode;
 }>) {
-  const headersList = headers();
-  const locale = headersList.get("x-default-locale") ?? "fr";
   const session: Session | null = await getServerSession(authOptions);
-  const { logo, headerColor, theme, logoutURL } = getPlatformInfos();
+  const { logo, headerColor, theme, logoutURL } = await getPlatformInfos();
 
   const environment: IEnvironment = {
     theme: theme as Theme,
@@ -44,14 +51,10 @@ export default async function RootLayout({
   };
 
   return (
-    <html lang={locale}>
-      <body>
-        <EnvironmentWrapper environment={environment}>
-          <SessionLayout session={session}>
-            <ClientLayout session={session}>{children}</ClientLayout>
-          </SessionLayout>
-        </EnvironmentWrapper>
-      </body>
-    </html>
+    <EnvironmentWrapper environment={environment}>
+      <SessionLayout session={session}>
+        <ClientLayoutDynamic session={session}>{children}</ClientLayoutDynamic>
+      </SessionLayout>
+    </EnvironmentWrapper>
   );
 }

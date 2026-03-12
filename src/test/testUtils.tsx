@@ -4,7 +4,7 @@ import { PropsWithChildren } from "react";
 import { I18nextProvider } from "react-i18next";
 
 import { getI18nProvider } from "@/i18n";
-import { ClientLayout } from "@/layouts/ClientLayout";
+import ClientLayout from "@/layouts/ClientLayoutDynamic/ClientLayout";
 
 const defaultTheme = createTheme();
 
