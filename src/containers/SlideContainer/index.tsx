@@ -15,13 +15,13 @@ export const SlideContainer: FC<ISlideContainerProps> = ({ title }) => {
 
   if (!currentQuestion) {
     return (
-      <SlideContainerProvider aspectRatio={16 / 9}>
+      <SlideContainerProvider aspectRatio={16 / 9} alignItems="flex-start">
         <Paper
           elevation={4}
           sx={{
             display: "flex",
             flexDirection: "column",
-            padding: "2.3cqw 2.7cqw",
+            padding: "2.7cqw",
             boxSizing: "border-box",
             width: "100%",
             height: "100%",

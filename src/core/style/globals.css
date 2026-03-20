@@ -1,8 +1,5 @@
 @import "@cgi-learning-hub/theme/index.css";
 @import "@cgi-learning-hub/ui/index.css";
-@import "@fontsource/comfortaa/400.css";
-@import "@fontsource/comfortaa/500.css";
-@import "@fontsource/comfortaa/700.css";
 
 a {
   color: inherit;

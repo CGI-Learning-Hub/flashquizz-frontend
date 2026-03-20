@@ -46,7 +46,7 @@ export const Slide: FC<SlideProps> = ({ showTimer = false }) => {
         spacing="2.5cqw"
         sx={{ width: isPresentationQuestion ? "100%" : "70%" }}>
         {questionText ? (
-          <Typography fontSize={isPresentationQuestion ? "1.1cqw" : "2.3cqw"} whiteSpace="pre-line">
+          <Typography fontSize={isPresentationQuestion ? "1.6cqw" : "2.3cqw"} whiteSpace="pre-line">
             {questionText}
           </Typography>
         ) : null}
@@ -75,7 +75,7 @@ export const Slide: FC<SlideProps> = ({ showTimer = false }) => {
             alignItems="flex-end"
             sx={{ position: "relative", height: "100%", padding: "2.3cqw 2.7cqw" }}>
             <Box sx={{ flexShrink: 0 }}>
-              <FlashQuizzLogo width="4.3cqw" color="#FFFFFF" />
+              <FlashQuizzLogo width="7cqw" color="#FFFFFF" />
             </Box>
             <Stack alignItems="center" spacing="1.3cqw">
               {showTimer ? (

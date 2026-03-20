@@ -78,11 +78,7 @@ export const PlayerAccess: FC<IPlayerAccessProps> = ({ handleValidate }) => {
       ) : null}
       <Stack justifyContent="center" alignItems="center" spacing={5}>
         <FlashQuizzLogo width="6.75rem" height="auto" />
-        <Typography
-          component="h1"
-          fontFamily="Comfortaa"
-          fontSize={{ mobile: "2.5rem", tablet: "3.25rem" }}
-          color="brand.main">
+        <Typography component="h1" fontSize={{ mobile: "2.5rem", tablet: "3.25rem" }} color="brand.main">
           {METATITLE}
         </Typography>
       </Stack>

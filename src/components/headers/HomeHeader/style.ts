@@ -1,5 +1,4 @@
 export const headingStyle = {
-  fontFamily: "Comfortaa",
   fontSize: "1.5rem",
   color: "brand.main",
 };

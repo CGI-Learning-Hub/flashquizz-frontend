@@ -26,21 +26,21 @@ export const PresentationSlideHeader: FC<IPresentationSlideHeaderProps> = ({
           {leftLabel === "quizTitle" ? (
             <>
               <FlashQuizzLogo width="3.4cqw" />
-              <EllipsisWithTooltip slotProps={{ text: { fontSize: "1.6cqw" } }}>
+              <EllipsisWithTooltip slotProps={{ text: { fontSize: "1.7cqw" } }}>
                 {game?.quizz.title}
               </EllipsisWithTooltip>
             </>
           ) : currentQuestion ? (
             <>
-              <QuestionIcon questionType={currentQuestion.type} color="secondary" sx={{ fontSize: "2.2cqw" }} />
-              <Typography fontSize="1.7cqw" color="secondary" noWrap>
+              <QuestionIcon questionType={currentQuestion.type} color="secondary" sx={{ fontSize: "2.7cqw" }} />
+              <Typography fontSize="2cqw" color="secondary" noWrap>
                 {currentQuestion.title}
               </Typography>
             </>
           ) : null}
         </Stack>
         {showQuestionProgress && currentQuestion?.type !== QuestionType.PRESENTATION ? (
-          <Typography fontSize="1.7cqw" color="text.secondary">
+          <Typography fontSize="1.5cqw" color="text.secondary">
             {t("flashquizz.game.questionProgress", {
               current: currentQuestion?.orderNum,
               total: maxQuestionSize,
@@ -54,7 +54,7 @@ export const PresentationSlideHeader: FC<IPresentationSlideHeaderProps> = ({
         </Typography>
       ) : null}
       {showPlayerCount ? (
-        <Typography fontSize="1.4cqw" color="text.secondary" textAlign="end" noWrap sx={{ flex: 2 }}>
+        <Typography fontSize="1.5cqw" color="text.secondary" textAlign="end" noWrap sx={{ flex: 2 }}>
           {t("flashquizz.game.playerCount", { count: gameMembersSize })}
         </Typography>
       ) : (

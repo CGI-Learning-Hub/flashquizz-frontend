@@ -43,7 +43,7 @@ export const presentationSlideMap: Record<GameStep, IPresentationSlideProps> = {
     component: <Slide showTimer />,
     header: {
       leftLabel: "questionTitle",
-      showPlayerCount: true,
+      showPlayerCount: false,
       showQuestionProgress: true,
     },
   },

@@ -25,8 +25,8 @@ export const FirstSlide: FC = () => {
   return (
     <Stack sx={{ width: "55%", height: "100%" }}>
       <Stack direction="row" alignItems="flex-end" spacing="1.2cqw">
-        <FlashQuizzLogo width="7cqw" />
-        <Typography fontSize="2.4cqw" color="brand.main">
+        <FlashQuizzLogo width="7.9cqw" />
+        <Typography fontSize="2.9cqw" color="brand.main">
           {METATITLE}
         </Typography>
       </Stack>

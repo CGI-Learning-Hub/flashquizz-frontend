@@ -29,7 +29,6 @@
     "@dnd-kit/modifiers": "^9",
     "@dnd-kit/sortable": "^10",
     "@dnd-kit/utilities": "^3",
-    "@fontsource/comfortaa": "^5",
     "@mui/icons-material": "^7",
     "@mui/material": "^7",
     "@reduxjs/toolkit": "^2",

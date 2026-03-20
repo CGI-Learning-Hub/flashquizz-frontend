@@ -13,7 +13,7 @@ export const CodeCard: FC<CodeCardProps> = ({ isPresentation, isPreview, code })
     <Card elevation={4} sx={{ width: "37cqw", padding: "2.6cqw 3.3cqw" }}>
       <Stack direction="row" alignItems="center" spacing="2.2cqw">
         <Typography
-          fontSize="3.4cqw"
+          fontSize="4.1cqw"
           color="secondary.main"
           sx={{
             whiteSpace: "nowrap",
@@ -34,10 +34,10 @@ export const CodeCard: FC<CodeCardProps> = ({ isPresentation, isPreview, code })
         alignItems="center"
         spacing="2.2cqw"
         sx={{ marginTop: "1.2cqw" }}>
-        <Typography fontSize="1.4cqw" color="secondary.main">
+        <Typography fontSize="1.5cqw" color="secondary.main">
           {window.location.hostname}
         </Typography>
-        {!isPreview && <QRCode value={qrCodeValue} style={{ width: "5.7cqw", height: "5.7cqw" }} />}
+        {!isPreview && <QRCode value={qrCodeValue} style={{ width: "6.7cqw", height: "6.7cqw" }} />}
       </Stack>
     </Card>
   );

@@ -11,4 +11,5 @@ export interface SlideContainerProviderProps {
   children: ReactNode;
   aspectRatio?: number;
   HeaderComponent?: ReactNode;
+  alignItems?: string;
 }

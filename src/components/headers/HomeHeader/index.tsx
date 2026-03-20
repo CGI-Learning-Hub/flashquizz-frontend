@@ -41,9 +41,13 @@ export const HomeHeader: FC<IHomeHeaderProps> = ({
           {isLargeScreen ? (
             <>
               <ChevronRightRoundedIcon sx={{ fontSize: "2rem", color: "grey.main" }} />
-              <Typography component="h1" sx={headingStyle}>
-                {quizTitle}
-              </Typography>
+              <Tooltip title={t("flashquizz.home.header.backto.myquizz")}>
+                <Link component={NextLink} href="/quiz" onClick={onClickHeading} underline="none">
+                  <Typography component="h1" sx={headingStyle}>
+                    {quizTitle}
+                  </Typography>
+                </Link>
+              </Tooltip>
             </>
           ) : null}
         </Stack>

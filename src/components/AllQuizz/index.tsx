@@ -78,50 +78,52 @@ export const AllQuizz: FC<IAllQuizzProps> = ({
           }}>
           {quizzes?.map(quizz => (
             <Grid size={4} key={crypto.randomUUID()}>
-              <ResourceCard
-                defaultImage={`/images/logo.svg`}
-                image={fileUrl(quizz.image)}
-                title={quizz.title}
-                isSelected={isQuizzSelected(quizz)}
-                onSelect={() => {
-                  toggleQuizzSelection(quizz);
-                }}
-                onClick={() => {
-                  openQuizz(quizz);
-                }}
-                propertyItems={[
-                  {
-                    icon: <QuestionIcon sx={{ color: "brand.main" }} />,
-                    text: (
-                      <Box sx={{ display: "flex" }}>
-                        <Typography color={"text.secondary"} sx={{ fontWeight: "bold" }}>
-                          {quizz.questions}
-                        </Typography>
-                        <Typography color="text.secondary" sx={{ marginLeft: "0.25rem" }}>
-                          {quizz.questions <= 1
-                            ? t("flashquizz.quizz.card.questions").slice(0, -1)
-                            : t("flashquizz.quizz.card.questions")}
-                        </Typography>
-                      </Box>
-                    ),
-                  },
-                  {
-                    icon: <CalendarIcon sx={{ color: "grey.darker" }} />,
-                    text: <Typography color="text.secondary">{formatDate(quizz.creationDate)}</Typography>,
-                  },
-                ]}
-                infoIcons={
-                  quizz.public
-                    ? [
-                        {
-                          text: t("flashquizz.quizz.public"),
-                          icon: <PublicIcon sx={{ color: theme => theme.palette.grey.darker }} />,
-                        },
-                      ]
-                    : []
-                }
-                width="100%"
-              />
+              <Box sx={{ "&:hover": { cursor: "pointer" } }}>
+                <ResourceCard
+                  defaultImage={`/images/logo.svg`}
+                  image={fileUrl(quizz.image)}
+                  title={quizz.title}
+                  isSelected={isQuizzSelected(quizz)}
+                  onSelect={() => {
+                    toggleQuizzSelection(quizz);
+                  }}
+                  onClick={() => {
+                    openQuizz(quizz);
+                  }}
+                  propertyItems={[
+                    {
+                      icon: <QuestionIcon sx={{ color: "brand.main" }} />,
+                      text: (
+                        <Box sx={{ display: "flex" }}>
+                          <Typography color={"text.secondary"} sx={{ fontWeight: "bold" }}>
+                            {quizz.questions}
+                          </Typography>
+                          <Typography color="text.secondary" sx={{ marginLeft: "0.25rem" }}>
+                            {quizz.questions <= 1
+                              ? t("flashquizz.quizz.card.questions").slice(0, -1)
+                              : t("flashquizz.quizz.card.questions")}
+                          </Typography>
+                        </Box>
+                      ),
+                    },
+                    {
+                      icon: <CalendarIcon sx={{ color: "grey.darker" }} />,
+                      text: <Typography color="text.secondary">{formatDate(quizz.creationDate)}</Typography>,
+                    },
+                  ]}
+                  infoIcons={
+                    quizz.public
+                      ? [
+                          {
+                            text: t("flashquizz.quizz.public"),
+                            icon: <PublicIcon sx={{ color: theme => theme.palette.grey.darker }} />,
+                          },
+                        ]
+                      : []
+                  }
+                  width="100%"
+                />
+              </Box>
             </Grid>
           ))}
           {!quizzes?.length && !isLoading && !hasMoreQuizzes && emptyState}

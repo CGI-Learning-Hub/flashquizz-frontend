@@ -22,7 +22,7 @@ export const QuizzView: FC = () => {
   const { t } = useTranslation();
   const [sidebarOpen, setSidebarOpen] = useState<boolean>(false);
   const { tabs, handleTab } = useTabsProvider();
-  const { currentQuestion } = useCurrentSlideProvider();
+  const { currentQuestion, setCurrent } = useCurrentSlideProvider();
   const router = useRouter();
   const params = useParams();
   const { refetch } = useQuizzProvider();
@@ -31,6 +31,7 @@ export const QuizzView: FC = () => {
   });
   const [createGame] = useCreateGameMutation();
   const isLargeScreen = useMediaQuery(theme => theme.breakpoints.up("laptop"));
+  const [isNavigating, setIsNavigating] = useState(false);
 
   const handleMenuClick = () => {
     setSidebarOpen(true);
@@ -41,6 +42,8 @@ export const QuizzView: FC = () => {
   };
 
   const handleClick = () => {
+    setIsNavigating(true);
+    setCurrent({ question: null, inputs: null });
     handleTab(tabs[0]);
     void refetch();
     router.push("/quiz");
@@ -93,7 +96,7 @@ export const QuizzView: FC = () => {
       <Sidebar open={sidebarOpen} onClose={handleSidebarClose}>
         <AllSlidesContainer handleSidebarClose={handleSidebarClose} />
       </Sidebar>
-      <Stack flex={1} direction="row" sx={{ minHeight: 0, paddingTop: 2 }}>
+      <Stack flex={1} direction="row" sx={{ minHeight: 0, padding: "2rem 1.5rem 1.5rem" }}>
         {isLargeScreen ? <AllSlidesContainer quizzTitle={quizz.title} /> : null}
         <Stack
           flex={1}
@@ -102,11 +105,10 @@ export const QuizzView: FC = () => {
           sx={{
             minWidth: 0,
             overflowY: isLargeScreen ? "visible" : "auto",
-            paddingRight: 3,
             paddingLeft: isLargeScreen ? 2 : 3,
           }}>
           {currentQuestion ? <QuestionTypeContainer question={currentQuestion} /> : null}
-          <SlideContainer title={quizz.title} />
+          {isNavigating ? <Loader /> : <SlideContainer title={quizz.title} />}
         </Stack>
       </Stack>
     </Stack>

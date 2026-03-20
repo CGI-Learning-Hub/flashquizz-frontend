@@ -16,6 +16,7 @@ export const SlideContainerProvider = ({
   children,
   aspectRatio = 16 / 9,
   HeaderComponent,
+  alignItems = "center",
 }: SlideContainerProviderProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [style, setStyle] = useState<{ width: string; height: string }>({
@@ -76,7 +77,7 @@ export const SlideContainerProvider = ({
   return (
     <SlideContainerContext.Provider value={contextValue}>
       {HeaderComponent}
-      <Stack ref={containerRef} alignItems="center" sx={{ width: "100%", flex: 1, minHeight: 0 }}>
+      <Stack ref={containerRef} alignItems={alignItems} sx={{ width: "100%", flex: 1, minHeight: 0 }}>
         <Box sx={{ ...style, aspectRatio: "16/9", containerType: "inline-size", position: "relative" }}>{children}</Box>
       </Stack>
     </SlideContainerContext.Provider>

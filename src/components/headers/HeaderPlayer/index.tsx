@@ -33,7 +33,6 @@ export const HeaderPlayer: FC<IHeaderPlayerProps> = ({ onLogout }) => {
           <FlashQuizzLogo width="2.5rem" color={isCountdown ? "white" : undefined} />
           {isLargeScreen ? (
             <Typography
-              fontFamily="Comfortaa"
               fontSize={{ tablet: "1.5rem", laptop: "1.875rem" }}
               color="brand.main"
               sx={{ display: isCountdown ? "none" : "block" }}>

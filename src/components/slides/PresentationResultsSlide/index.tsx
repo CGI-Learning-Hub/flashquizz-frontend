@@ -36,9 +36,9 @@ export const PresentationResultsSlide: FC = () => {
 
   return (
     <Stack justifyContent="space-between" sx={{ height: "100%" }}>
-      <Stack flex={1} justifyContent="center" alignItems="center" spacing="2.8cqw">
+      <Stack flex={1} justifyContent="center" alignItems="center" spacing="5cqw">
         <ResultsGraph results={allResults} showCheckIcon={!currentQuestion.poll} />
-        <Typography fontSize="1.4cqw" color="text.secondary">
+        <Typography fontSize="1.5cqw" color="text.secondary">
           {t("flashquizz.game.answerCount", { count: allAnswersSize })}
         </Typography>
       </Stack>
