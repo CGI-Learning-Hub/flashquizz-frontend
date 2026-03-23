@@ -3,6 +3,7 @@ import { IChoice } from "@/types/model/IChoice.model";
 import { IQuestion } from "@/types/model/IQuestion.model";
 
 import { QuestionType } from "../enum/questionType";
+import { ColorPalette } from "../enum/colorPalette";
 
 export const initialMultipleQuestion = (
   currentQuestion: IQuestion | null,
@@ -70,5 +71,17 @@ export const initialPresentationQuestion = (
     mediaFile: null,
     file: null,
     choices: defaultPresentationChoices,
+  };
+};
+
+export const initialWordCloudQuestion = (question: IQuestion): IQuestionInputs => {
+  return {
+    ...question,
+    file: null,
+    colorPalette: question.colorPalette ?? ColorPalette.PALETTE_1,
+    maxWords: question.maxWords ?? 1,
+    choices: [],
+    scoreable: false,
+    poll: false,
   };
 };

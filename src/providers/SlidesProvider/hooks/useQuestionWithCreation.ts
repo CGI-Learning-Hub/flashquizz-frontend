@@ -2,6 +2,7 @@ import { SerializedError } from "@reduxjs/toolkit";
 import { FetchBaseQueryError } from "@reduxjs/toolkit/query";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
+import { QuestionType } from "@/core/enum/questionType";
 import { useDefaultChoices } from "@/core/hooks/useDefaultChoices";
 import { useInitialQuestion } from "@/core/hooks/useInitialQuestion";
 import { useCreateQuestionMutation, useGetAllQuestionQuery } from "@/services/api/questions";
@@ -24,11 +25,11 @@ export const useQuestionsWithCreation = (
   const { defaultMultipleChoices } = useDefaultChoices();
   const [errorCode, setErrorCode] = useState<string | null>(null);
   const [createQuestion] = useCreateQuestionMutation();
-  // Fetch all questions for the quizz.
-  const { data: questions = [], isLoading: questionsLoading, error } = useGetAllQuestionQuery({ quizzId });
-  const { initialMultipleQuestion } = useInitialQuestion(defaultMultipleChoices);
 
-  // Sort the questions by orderNum.
+  const { data: questions = [], isLoading: questionsLoading, error } = useGetAllQuestionQuery({ quizzId });
+
+  const { getInitialQuestionByType } = useInitialQuestion(defaultMultipleChoices);
+
   const sortedQuestions = useMemo(() => {
     return [...questions].sort((a, b) => a.orderNum - b.orderNum);
   }, [questions]);
@@ -48,11 +49,14 @@ export const useQuestionsWithCreation = (
     }
   }, [error]);
 
-  // Create a new question using the current number of questions as orderNum.
-  const handleCreateQuestion = useCallback(async () => {
-    markQuestionForSelection(sortedQuestions.length);
-    await createQuestion({ body: initialMultipleQuestion, quizzId });
-  }, [sortedQuestions.length, quizzId, createQuestion, markQuestionForSelection]);
+  const handleCreateQuestion = useCallback(
+    async (type?: QuestionType) => {
+      markQuestionForSelection(sortedQuestions.length);
+      const initialQuestion = getInitialQuestionByType(type);
+      await createQuestion({ body: initialQuestion, quizzId });
+    },
+    [sortedQuestions.length, quizzId, createQuestion, markQuestionForSelection, getInitialQuestionByType],
+  );
 
   return { handleCreateQuestion, questionsLoading, errorCode };
 };

@@ -23,6 +23,7 @@ export const Slide: FC<SlideProps> = ({ showTimer = false }) => {
   const { cqwToPx } = useSlideContainer();
 
   const isPresentationQuestion = currentQuestion?.type === QuestionType.PRESENTATION;
+  const isWordCloudQuestion = currentQuestion?.type === QuestionType.WORD_CLOUD;
 
   const handleClickNext = () => {
     sendWsMessage({
@@ -58,7 +59,7 @@ export const Slide: FC<SlideProps> = ({ showTimer = false }) => {
             <FilePreview question={currentQuestion} isIntoSlidePreview={false} />
           </Stack>
         ) : null}
-        {!isPresentationQuestion ? (
+        {!isPresentationQuestion && !isWordCloudQuestion ? (
           <Typography fontSize="1.7cqw" color="primary.main">
             {t("flashquizz.slide.presentation.responses", {
               nbResponses: allAnswersSize,

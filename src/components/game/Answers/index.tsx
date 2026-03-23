@@ -1,4 +1,4 @@
-import { Button, Grid, Stack, Typography } from "@cgi-learning-hub/ui";
+import { Button, Grid, Stack, TextField, Typography } from "@cgi-learning-hub/ui";
 import { FC } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -14,6 +14,9 @@ export const AnswerSelector: FC<IAnswerSelectorProps> = ({
   onChoiceClick,
   handleValidate,
   isValidated,
+  wordCloudInputValue,
+  onWordCloudInputChange,
+  wordCloudRemainingWords,
 }) => {
   const { t } = useTranslation();
 
@@ -24,7 +27,9 @@ export const AnswerSelector: FC<IAnswerSelectorProps> = ({
           ? t("flashquizz.game.players.answer.select.multiple.type")
           : questionType === QuestionType.UNIQUE
             ? t("flashquizz.game.players.answer.select.unique.type")
-            : t("flashquizz.game.players.answer.select.boolean.type")}
+            : questionType === QuestionType.WORD_CLOUD
+              ? t("flashquizz.game.players.wordcloud.remaining", { count: wordCloudRemainingWords ?? undefined })
+              : t("flashquizz.game.players.answer.select.boolean.type")}
       </Typography>
       <Grid container columns={{ mobile: 1, tablet: 2 }} spacing={{ mobile: 2, tablet: 3 }}>
         {choices.map((choice, index) => (
@@ -39,7 +44,26 @@ export const AnswerSelector: FC<IAnswerSelectorProps> = ({
           </Grid>
         ))}
       </Grid>
-      {questionType === QuestionType.MULTIPLE ? (
+      {questionType === QuestionType.WORD_CLOUD ? (
+        <Stack spacing={1}>
+          <Stack direction="row" spacing={2} alignItems="center">
+            <TextField
+              fullWidth
+              variant="outlined"
+              value={wordCloudInputValue ?? ""}
+              onChange={e => onWordCloudInputChange?.(e.target.value)}
+              disabled={isValidated}
+            />
+            <Button
+              variant="contained"
+              color="primary"
+              onClick={handleValidate}
+              disabled={isValidated || !wordCloudInputValue?.trim()}>
+              {t("flashquizz.validate")}
+            </Button>
+          </Stack>
+        </Stack>
+      ) : questionType === QuestionType.MULTIPLE ? (
         <Stack direction="row" justifyContent="flex-end">
           <Button
             variant="contained"

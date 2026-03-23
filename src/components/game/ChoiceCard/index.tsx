@@ -10,10 +10,9 @@ import { ChoiceCardProps } from "./types";
 
 export const ChoiceCard: FC<ChoiceCardProps> = ({ choice, index, questionType, selected, onClick }) => {
   const theme = useTheme();
-  const { validatedAnswers } = useGame();
+  const { isAnswered: hasValidated } = useGame();
   const isLargeScreen = useMediaQuery(theme.breakpoints.up("laptop"));
 
-  const hasValidated = !!validatedAnswers.length;
   const letter = [QuestionType.MULTIPLE, QuestionType.UNIQUE].includes(questionType) ? getChoiceLetter(index) : null;
   const color = getChoiceColor(questionType, index, theme);
 

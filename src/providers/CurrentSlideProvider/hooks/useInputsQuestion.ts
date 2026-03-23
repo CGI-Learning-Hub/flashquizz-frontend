@@ -6,9 +6,11 @@ import { toast } from "react-toastify";
 
 import {
   CHOICES,
+  COLOR_PALETTE,
   DELETE_MEDIA,
   EXISTING_MEDIA,
   FILE,
+  MAX_WORDS,
   MEDIA_FILE,
   MEDIA_TYPE,
   POLL,
@@ -23,7 +25,9 @@ import {
   initialMultipleQuestion,
   initialPresentationQuestion,
   initialUniqueQuestion,
+  initialWordCloudQuestion,
 } from "@/core/consts/initialQuestions";
+import { ColorPalette } from "@/core/enum/colorPalette";
 import { QuestionType } from "@/core/enum/questionType";
 import { useDefaultChoices } from "@/core/hooks/useDefaultChoices";
 import { useUpdateAllChoicesMutation } from "@/services/api/choices";
@@ -82,6 +86,7 @@ export const useInputsQuestion = (
   const [uniqueQuestionInputs, setUniqueQuestionInputs] = useState<IQuestionInputs | null>(null);
   const [multipleQuestionInputs, setMultipleQuestionInputs] = useState<IQuestionInputs | null>(null);
   const [presentationQuestionInputs, setPresentationQuestionInputs] = useState<IQuestionInputs | null>(null);
+  const [wordCloudQuestionInputs, setWordCloudQuestionInputs] = useState<IQuestionInputs | null>(null);
 
   const [currentNewChoiceTitle, setCurrentNewChoiceTitle] = useState<string>("");
 
@@ -95,6 +100,8 @@ export const useInputsQuestion = (
         return multipleQuestionInputs;
       case QuestionType.PRESENTATION:
         return presentationQuestionInputs;
+      case QuestionType.WORD_CLOUD:
+        return wordCloudQuestionInputs;
       default:
         return null;
     }
@@ -138,6 +145,12 @@ export const useInputsQuestion = (
   ) => {
     handleChange(field, value, setPresentationQuestionInputs);
   };
+  const setWordCloudQuestionInputsField = (
+    field: keyof IQuestionInputs,
+    value: IQuestionInputs[keyof IQuestionInputs],
+  ) => {
+    handleChange(field, value, setWordCloudQuestionInputs);
+  };
 
   const handleQuestionTypeChange = (questionType: QuestionType) => {
     if (!current.question) return;
@@ -163,6 +176,7 @@ export const useInputsQuestion = (
     setUniqueQuestionInputsField(TITLE, value);
     setMultipleQuestionInputsField(TITLE, value);
     setPresentationQuestionInputsField(TITLE, value);
+    setWordCloudQuestionInputsField(TITLE, value);
   };
 
   const handleTitleBlur = () => {
@@ -178,6 +192,10 @@ export const useInputsQuestion = (
       setPresentationQuestionInputsField(QUESTION_TEXT, value);
       return;
     }
+    if (current.question.type === QuestionType.WORD_CLOUD) {
+      setWordCloudQuestionInputsField(QUESTION_TEXT, value);
+      return;
+    }
 
     setBooleanQuestionInputsField(QUESTION_TEXT, value);
     setUniqueQuestionInputsField(QUESTION_TEXT, value);
@@ -187,6 +205,7 @@ export const useInputsQuestion = (
   const handleDeleteQuestionText = () => {
     if (!current.question) return;
     setPresentationQuestionInputsField(QUESTION_TEXT, "");
+    setWordCloudQuestionInputsField(QUESTION_TEXT, "");
     const formData = new FormData();
     formData.append(QUESTION_TEXT, "");
     updateQuestionField(formData);
@@ -206,6 +225,7 @@ export const useInputsQuestion = (
     setUniqueQuestionInputsField(TIME, Number(value));
     setMultipleQuestionInputsField(TIME, Number(value));
     setPresentationQuestionInputsField(TIME, Number(value));
+    setWordCloudQuestionInputsField(TIME, Number(value));
     const formData = new FormData();
     formData.append(TIME, value.toString());
     updateQuestionField(formData);
@@ -218,6 +238,7 @@ export const useInputsQuestion = (
     setUniqueQuestionInputsField(SCOREABLE, checked);
     setMultipleQuestionInputsField(SCOREABLE, checked);
     setPresentationQuestionInputsField(SCOREABLE, checked);
+    // Word Cloud n'a pas de points, on ne le met pas à jour
     const formData = new FormData();
     formData.append(SCOREABLE, String(checked));
     updateQuestionField(formData);
@@ -231,6 +252,7 @@ export const useInputsQuestion = (
     setUniqueQuestionInputsField(POLL, checked);
     setMultipleQuestionInputsField(POLL, checked);
     setPresentationQuestionInputsField(POLL, checked);
+    // Word Cloud n'a pas de mode sondage
 
     const formData = new FormData();
     formData.append(POLL, String(checked));
@@ -241,6 +263,8 @@ export const useInputsQuestion = (
     if (!current.question) return;
     if (current.question.type === QuestionType.PRESENTATION) {
       setPresentationQuestionInputsField(FILE, file);
+    } else if (current.question.type === QuestionType.WORD_CLOUD) {
+      setWordCloudQuestionInputsField(FILE, file);
     } else {
       setBooleanQuestionInputsField(FILE, file);
       setUniqueQuestionInputsField(FILE, file);
@@ -260,6 +284,24 @@ export const useInputsQuestion = (
     } else {
       formData.append(DELETE_MEDIA, true.toString());
     }
+    updateQuestionField(formData);
+  };
+
+  // NOUVEAU: Handler pour le changement de palette de couleurs
+  const handleColorPaletteChange = (palette: ColorPalette) => {
+    if (!current.question) return;
+    setWordCloudQuestionInputsField(COLOR_PALETTE, palette);
+    const formData = new FormData();
+    formData.append(COLOR_PALETTE, palette);
+    updateQuestionField(formData);
+  };
+
+  // NOUVEAU: Handler pour le changement du nombre max de mots
+  const handleMaxWordsChange = (maxWords: number) => {
+    if (!current.question) return;
+    setWordCloudQuestionInputsField(MAX_WORDS, maxWords);
+    const formData = new FormData();
+    formData.append(MAX_WORDS, maxWords.toString());
     updateQuestionField(formData);
   };
 
@@ -327,10 +369,15 @@ export const useInputsQuestion = (
         setPresentationQuestionInputsField(CHOICES, current.question.choices);
         setPresentationQuestionInputsField(MEDIA_FILE, current.question.mediaFile);
         return;
+      case QuestionType.WORD_CLOUD:
+        setWordCloudQuestionInputsField(MEDIA_FILE, current.question.mediaFile);
+        setWordCloudQuestionInputsField(COLOR_PALETTE, current.question.colorPalette);
+        setWordCloudQuestionInputsField(MAX_WORDS, current.question.maxWords);
+        return;
       default:
         return;
     }
-  }, [current]);
+  }, [current.question]);
 
   useEffect(() => {
     if (!current.question) return;
@@ -342,6 +389,8 @@ export const useInputsQuestion = (
       setBooleanQuestionInputs(initialBooleanQuestion(current.question, defaultBooleanChoices));
     if (!presentationQuestionInputs || presentationQuestionInputs.id !== current.question.id)
       setPresentationQuestionInputs(initialPresentationQuestion(current.question, defaultPresentationChoices));
+    if (!wordCloudQuestionInputs || wordCloudQuestionInputs.id !== current.question.id)
+      setWordCloudQuestionInputs(initialWordCloudQuestion(current.question));
     setCurrentQuestionInputs(getQuestionInputs(current.question.type));
   }, [
     current.question,
@@ -349,6 +398,7 @@ export const useInputsQuestion = (
     uniqueQuestionInputs,
     multipleQuestionInputs,
     presentationQuestionInputs,
+    wordCloudQuestionInputs,
   ]);
 
   return {
@@ -367,5 +417,7 @@ export const useInputsQuestion = (
     handleCreateChoice,
     handleDeleteChoice,
     handleUpdateChoice,
+    handleColorPaletteChange,
+    handleMaxWordsChange,
   };
 };

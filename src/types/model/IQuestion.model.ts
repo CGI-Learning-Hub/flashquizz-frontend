@@ -1,3 +1,4 @@
+import { ColorPalette } from "@/core/enum/colorPalette";
 import { MediaType } from "@/core/enum/mediaType";
 import { QuestionType } from "@/core/enum/questionType";
 
@@ -17,4 +18,7 @@ export interface IQuestion {
   completeMediaType: string | null;
   choices: IChoice[];
   begin?: Date | null;
+
+  colorPalette?: ColorPalette;
+  maxWords?: number; // -1 = illimité
 }

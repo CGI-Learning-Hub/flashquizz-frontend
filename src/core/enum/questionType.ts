@@ -3,4 +3,5 @@ export enum QuestionType {
   UNIQUE = "UNIQUE",
   MULTIPLE = "MULTIPLE",
   PRESENTATION = "PRESENTATION",
+  WORD_CLOUD = "WORD_CLOUD",
 }

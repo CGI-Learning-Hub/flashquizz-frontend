@@ -1,6 +1,7 @@
 import { SelectChangeEvent } from "@cgi-learning-hub/ui";
 import { ChangeEvent, Dispatch, ReactNode, SetStateAction } from "react";
 
+import { ColorPalette } from "@/core/enum/colorPalette";
 import { QuestionType } from "@/core/enum/questionType";
 import { IQuestion } from "@/types/model/IQuestion.model";
 
@@ -31,6 +32,8 @@ export interface ICurrentSlideProviderContext {
   hasUploadFile: boolean;
   setHasUploadFile: (value: SetStateAction<boolean>) => void;
   handleDeleteCurrentQuestion: () => Promise<void>;
+  handleColorPaletteChange: (palette: ColorPalette) => void;
+  handleMaxWordsChange: (maxWords: number) => void;
 }
 
 export interface IQuestionInputs extends IQuestion {

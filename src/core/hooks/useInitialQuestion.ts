@@ -1,10 +1,12 @@
 import {
   CHOICES,
+  COLOR_PALETTE,
   DEFAULT_POLL,
   DEFAULT_QUESTION_TEXT,
   DEFAULT_SCOREABLE,
   DEFAULT_TIME,
   DEFAULT_TITLE,
+  MAX_WORDS,
   POLL,
   QUESTION_TEXT,
   SCOREABLE,
@@ -12,6 +14,7 @@ import {
   TITLE,
   TYPE,
 } from "@/core/consts/const";
+import { ColorPalette } from "@/core/enum/colorPalette";
 import { QuestionType } from "@/core/enum/questionType";
 import { IChoice } from "@/types/model/IChoice.model";
 
@@ -40,7 +43,31 @@ export const useInitialQuestion = (defaultMultipleChoices: IChoice[]) => {
     }),
   );
 
+  const initialWordCloudQuestion = copyFormData(basicQuestion);
+  initialWordCloudQuestion.set(SCOREABLE, "false");
+  initialWordCloudQuestion.append(TYPE, QuestionType.WORD_CLOUD);
+  initialWordCloudQuestion.append(COLOR_PALETTE, ColorPalette.PALETTE_1);
+  initialWordCloudQuestion.append(MAX_WORDS, "1");
+  initialWordCloudQuestion.append(
+    CHOICES,
+    JSON.stringify({
+      choices: [],
+    }),
+  );
+
+  const getInitialQuestionByType = (type: QuestionType = QuestionType.MULTIPLE): FormData => {
+    switch (type) {
+      case QuestionType.WORD_CLOUD:
+        return copyFormData(initialWordCloudQuestion);
+      case QuestionType.MULTIPLE:
+      default:
+        return copyFormData(initialMultipleQuestion);
+    }
+  };
+
   return {
     initialMultipleQuestion,
+    initialWordCloudQuestion,
+    getInitialQuestionByType,
   };
 };

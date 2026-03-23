@@ -8,4 +8,7 @@ export interface IAnswerSelectorProps {
   onChoiceClick: (id: number) => void;
   handleValidate: () => void;
   isValidated: boolean;
+  wordCloudInputValue?: string;
+  onWordCloudInputChange?: (value: string) => void;
+  wordCloudRemainingWords?: number | null;
 }

@@ -20,6 +20,8 @@ export const TYPE: keyof IQuestion = "type";
 export const ORDER_NUM: string = "orderNum";
 export const TIME: keyof IQuestion = "time";
 export const POLL: keyof IQuestion = "poll";
+export const COLOR_PALETTE: keyof IQuestion = "colorPalette";
+export const MAX_WORDS: keyof IQuestion = "maxWords";
 export const SCOREABLE: keyof IQuestion = "scoreable";
 export const QUESTION_TEXT: keyof IQuestion = "questionText";
 export const CHOICES: keyof IQuestion = "choices";
@@ -35,6 +37,8 @@ export const DEFAULT_TIME = 30;
 export const DEFAULT_POLL = false;
 export const DEFAULT_SCOREABLE = true;
 export const DEFAULT_QUESTION_TEXT = "";
+export const DEFAULT_COLOR_PALETTE = "PALETTE_1";
+export const DEFAULT_MAX_WORDS = 1;
 
 //Limit
 export const MAX_CHARACTERS_QUESTION_TEXT: number = 1700;
@@ -54,3 +58,10 @@ export const PRIVATE_ROUTES = ["/quiz"];
 
 export const MESSAGE = "message";
 export const ANONYMOUS = "Anonymous";
+
+export const rawWordCloudAnswersValue = [4, 2, 5, 3, 1, 5, 2, 3, 4, 1, 5, 2, 3, 10];
+
+export const flashquizzWordCloudAnswers = rawWordCloudAnswersValue.map((value, index) => ({
+  text: "Flashquizz" + "\u200B".repeat(index),
+  value,
+}));

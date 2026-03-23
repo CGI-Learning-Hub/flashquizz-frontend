@@ -14,13 +14,12 @@ import { IDisplaySelectedChoices } from "./types";
 
 export const DisplaySelectedChoices: FC<IDisplaySelectedChoices> = ({ currentQuestion }) => {
   const { t } = useTranslation();
-  const { choicesResults, currentStep, validatedAnswers } = useGame();
+  const { choicesResults, currentStep, validatedAnswers, isAnswered: hasAnswered } = useGame();
 
   const questionType = currentQuestion?.type;
   const showResults = currentStep === GameStep.DISPLAY_RESULTS && !currentQuestion?.poll;
   const choices = currentStep === GameStep.DISPLAY_RESULTS ? choicesResults : currentQuestion?.choices;
-  const hasAnswered = !!validatedAnswers.length;
-  const selectedChoices = choices?.filter(c => validatedAnswers.includes(c.id)) ?? [];
+  const selectedChoices = choices?.filter(c => validatedAnswers?.includes(c.id)) ?? [];
 
   const formatChoiceTitle = (choice: IChoice): string => {
     if (questionType === QuestionType.BOOLEAN) {
@@ -55,7 +54,7 @@ export const DisplaySelectedChoices: FC<IDisplaySelectedChoices> = ({ currentQue
       <Box fontSize={{ mobile: "1.25rem", laptop: "1.5rem" }} textAlign="center">
         <Typography fontSize="inherit">
           {hasAnswered
-            ? t("flashquizz.game.players.answer.yourAnswerCount", { count: validatedAnswers.length })
+            ? t("flashquizz.game.players.answer.yourAnswerCount", { count: validatedAnswers?.length ?? 0 })
             : t("flashquizz.game.players.answer.no.answer")}
         </Typography>
         {selectedChoices.map(choice => (

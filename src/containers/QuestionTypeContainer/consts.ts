@@ -1,4 +1,5 @@
 import CheckBoxIcon from "@mui/icons-material/CheckBox";
+import CloudIcon from "@mui/icons-material/Cloud";
 import RadioButtonCheckedIcon from "@mui/icons-material/RadioButtonChecked";
 import TextFieldsIcon from "@mui/icons-material/TextFields";
 import ToggleOffIcon from "@mui/icons-material/ToggleOff";
@@ -24,6 +25,10 @@ export const questionTypeValues: QuestionTypeValues = {
     i18nKey: "flashquizz.question.type.presentation",
     icon: TextFieldsIcon,
   },
+  [QuestionType.WORD_CLOUD]: {
+    i18nKey: "flashquizz.question.type.wordCloud",
+    icon: CloudIcon,
+  },
 };
 
 export const questionTypeButtons = [
@@ -31,4 +36,5 @@ export const questionTypeButtons = [
   QuestionType.UNIQUE,
   QuestionType.BOOLEAN,
   QuestionType.PRESENTATION,
+  QuestionType.WORD_CLOUD,
 ];

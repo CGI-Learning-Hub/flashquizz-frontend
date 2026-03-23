@@ -21,7 +21,7 @@ export interface GameState {
   gameMembersSize: number;
   myUser: IUserGame | null;
   timeLeft: number | null;
-  validatedAnswers: number[];
+  validatedAnswers: number[] | null;
   choicesResults: IChoice[] | null;
   allAnswersSize: number;
   allPlayersSize: number;
@@ -29,6 +29,8 @@ export interface GameState {
   maxQuestionSize: number;
   rankingList: IRank[] | null;
   countableQuestionIndex: number;
+  wordCloudAnswers: Record<string, number> | null;
+  wordCloudSubmitCount: number;
 }
 
 export type GameAction =
@@ -41,12 +43,12 @@ export type GameAction =
       };
     }
   | { type: "SET_MEMBERS_SIZE"; payload: number }
-  | { type: "SET_CURRENT_STEP"; payload: GameStep }
+  | { type: "SET_CURRENT_STEP"; payload: GameStep; wordCloudSubmitCount?: number }
   | { type: "SET_CURRENT_QUESTION"; payload: IQuestion | null }
   | { type: "SET_TIME_LEFT"; payload: number }
-  | { type: "SET_VALIDATED_ANSWERS"; payload: number[] }
+  | { type: "SET_VALIDATED_ANSWERS"; payload: number[]; wordCloudAnswer?: string | null }
   | { type: "SET_CHOICES_RESULTS"; payload: IChoice[] }
-  | { type: "SET_ALL_ANSWERS_SIZE"; payload: number }
+  | { type: "SET_ALL_ANSWERS_SIZE"; payload: number; wordCloudAnswers?: Record<string, number> | null }
   | { type: "SET_ALL_PLAYERS_SIZE"; payload: number }
   | { type: "SET_MAX_QUESTION_SIZE"; payload: number }
   | { type: "SET_ALL_RESULTS"; payload: IChoiceCount[] }
@@ -59,6 +61,7 @@ export type GameContextValue = {
   game: IGame | undefined;
   isAuthor: boolean;
   isGameError: boolean;
+  isAnswered: boolean;
   join: (payload: JoinMessagePayload) => void;
   leave: () => void;
   sendWsMessage: (message: WebSocketClientMessage) => void;
@@ -99,6 +102,7 @@ interface MembersSizePayload {
 
 interface StatusPayload {
   status: GameStep;
+  userWordCloudCount?: number;
 }
 
 interface CurrentQuestionPayload {
@@ -109,16 +113,13 @@ interface TimeLeftPayload {
   time: number;
 }
 
-interface AnswerPayload {
-  choiceId: number[];
-}
-
 interface ChoicesResultsPayload {
   choices: IChoice[];
 }
 
 interface AllAnswersPayload {
   allAnswersSize: number;
+  wordCloudAnswers?: Record<string, number>;
 }
 
 interface AllPlayersPayload {
@@ -136,7 +137,7 @@ export type WebSocketResponse =
   | { type: WebSocketMessageType.STATUS; payload: StatusPayload }
   | { type: WebSocketMessageType.CURRENT_QUESTION; payload: CurrentQuestionPayload }
   | { type: WebSocketMessageType.TIME_LEFT; payload: TimeLeftPayload }
-  | { type: WebSocketMessageType.ANSWER; payload: AnswerPayload }
+  | { type: WebSocketMessageType.ANSWER; payload: AnswerMessagePayload }
   | { type: WebSocketMessageType.CHOICES_RESULTS; payload: ChoicesResultsPayload }
   | { type: WebSocketMessageType.ALL_ANSWERS; payload: AllAnswersPayload }
   | { type: WebSocketMessageType.ALL_PLAYERS; payload: AllPlayersPayload }
@@ -151,6 +152,14 @@ export interface JoinMessagePayload {
   id?: number;
 }
 
+export type AnswerMessagePayload =
+  | {
+      choiceId: number[];
+    }
+  | {
+      wordCloudAnswer: string;
+    };
+
 export type WebSocketClientMessage =
   | { type: WebSocketMessageType.JOIN; payload: JoinMessagePayload }
   | { type: WebSocketMessageType.LEAVE }
@@ -159,4 +168,4 @@ export type WebSocketClientMessage =
   | { type: WebSocketMessageType.STOP }
   | { type: WebSocketMessageType.START_RESULTS }
   | { type: WebSocketMessageType.START_RANKING }
-  | { type: WebSocketMessageType.ANSWER; payload: { choiceId: number[] } };
+  | { type: WebSocketMessageType.ANSWER; payload: AnswerMessagePayload };

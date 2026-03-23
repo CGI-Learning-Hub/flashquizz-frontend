@@ -5,6 +5,7 @@ import { FC, createContext, useCallback, useContext, useEffect, useMemo, useRedu
 import useWebSocket, { ReadyState } from "react-use-websocket";
 
 import { GameStep } from "@/core/enum/gameStep";
+import { QuestionType } from "@/core/enum/questionType";
 import { useGetGameByCodeQuery } from "@/services/api/game";
 
 import { useEnvironment } from "../EnvironmentProvider";
@@ -60,6 +61,13 @@ export const GameProvider: FC<GameProviderProps> = ({ children, code }) => {
       wakeLockRef.current = null;
     }
   };
+
+  const maxWords = gameState.currentQuestion?.maxWords ?? 1;
+  const isAnswered =
+    (gameState.validatedAnswers?.length ?? 0) > 0 ||
+    (gameState.currentQuestion?.type === QuestionType.WORD_CLOUD &&
+      maxWords !== -1 &&
+      gameState.wordCloudSubmitCount >= maxWords);
 
   const handleMessage = (msgEvent: MessageEvent<string>) => {
     const message = parseWebSocketMessage(msgEvent.data);
@@ -193,13 +201,14 @@ export const GameProvider: FC<GameProviderProps> = ({ children, code }) => {
       game,
       isAuthor,
       isGameError: isError,
+      isAnswered,
       ...gameState,
       join,
       leave,
       sendWsMessage,
       stop,
     }),
-    [code, game, gameState, isAuthor, isError, session, join, leave, sendWsMessage, stop],
+    [code, game, gameState, isAuthor, isError, isAnswered, session, join, leave, sendWsMessage, stop],
   );
 
   useReconnectToast(connectionStatus);

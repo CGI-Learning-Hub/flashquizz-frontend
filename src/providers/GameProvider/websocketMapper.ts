@@ -23,17 +23,31 @@ export const mapWebSocketToAction = (message: WebSocketResponse): GameAction | n
     case WebSocketMessageType.MEMBERS_SIZE:
       return { type: "SET_MEMBERS_SIZE", payload: message.payload.members };
     case WebSocketMessageType.STATUS:
-      return { type: "SET_CURRENT_STEP", payload: message.payload.status };
+      return {
+        type: "SET_CURRENT_STEP",
+        payload: message.payload.status,
+        wordCloudSubmitCount: message.payload.userWordCloudCount,
+      };
     case WebSocketMessageType.CURRENT_QUESTION:
       return { type: "SET_CURRENT_QUESTION", payload: message.payload.question ?? null };
     case WebSocketMessageType.TIME_LEFT:
       return { type: "SET_TIME_LEFT", payload: message.payload.time };
-    case WebSocketMessageType.ANSWER:
-      return { type: "SET_VALIDATED_ANSWERS", payload: message.payload.choiceId };
+    case WebSocketMessageType.ANSWER: {
+      const payload = message.payload;
+      return {
+        type: "SET_VALIDATED_ANSWERS",
+        payload: "choiceId" in payload ? payload.choiceId : [],
+        wordCloudAnswer: "wordCloudAnswer" in payload ? payload.wordCloudAnswer : null,
+      };
+    }
     case WebSocketMessageType.CHOICES_RESULTS:
       return { type: "SET_CHOICES_RESULTS", payload: message.payload.choices };
     case WebSocketMessageType.ALL_ANSWERS:
-      return { type: "SET_ALL_ANSWERS_SIZE", payload: message.payload.allAnswersSize };
+      return {
+        type: "SET_ALL_ANSWERS_SIZE",
+        payload: message.payload.allAnswersSize,
+        wordCloudAnswers: message.payload.wordCloudAnswers ?? null,
+      };
     case WebSocketMessageType.ALL_PLAYERS:
       return { type: "SET_ALL_PLAYERS_SIZE", payload: message.payload.allPlayersSize };
     case WebSocketMessageType.MAX_QUESTION:

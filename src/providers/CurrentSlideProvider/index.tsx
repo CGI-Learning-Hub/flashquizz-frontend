@@ -57,6 +57,8 @@ export const CurrentSlideProvider: FC<ICurrentSlideProviderProps> = ({ children 
     handleCreateChoice,
     handleDeleteChoice,
     handleUpdateChoice,
+    handleColorPaletteChange,
+    handleMaxWordsChange,
   } = useInputsQuestion(current, quizzId, setCurrentQuestionInputs);
 
   useEffect(() => {
@@ -87,7 +89,7 @@ export const CurrentSlideProvider: FC<ICurrentSlideProviderProps> = ({ children 
     const updatedQuestion = questions.find(q => q.id === currentQuestion.id) ?? null;
 
     setCurrentQuestion(updatedQuestion);
-    if (updatedQuestion?.type === QuestionType.PRESENTATION) {
+    if (updatedQuestion?.type === QuestionType.PRESENTATION || updatedQuestion?.type === QuestionType.WORD_CLOUD) {
       setHasUploadFile(false);
     }
   }, [questions]);
@@ -135,6 +137,8 @@ export const CurrentSlideProvider: FC<ICurrentSlideProviderProps> = ({ children 
       hasUploadFile,
       setHasUploadFile,
       handleDeleteCurrentQuestion,
+      handleColorPaletteChange,
+      handleMaxWordsChange,
     }),
     [currentQuestion, currentQuestionInputs, currentNewChoiceTitle, hasUploadFile],
   );

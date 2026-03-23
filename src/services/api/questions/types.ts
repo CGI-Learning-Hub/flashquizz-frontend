@@ -1,3 +1,4 @@
+import { ColorPalette } from "@/core/enum/colorPalette";
 import { QuestionType } from "@/core/enum/questionType";
 import { IChoice } from "@/types/model/IChoice.model";
 
@@ -13,4 +14,6 @@ export type QuestionResponse = {
   mediaFile: string | null;
   mediaType: string | null;
   choices: IChoice[];
+  colorPalette?: ColorPalette;
+  maxWords?: number;
 };

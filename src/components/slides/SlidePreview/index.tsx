@@ -5,6 +5,9 @@ import { FilePreview } from "@/components/FilePreview";
 import { QuestionIcon } from "@/components/QuestionIcon";
 import { BackgroundSlide } from "@/components/SVG/BackgroundSlide";
 import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
+import { WordCloudDisplay } from "@/components/WordCloudDisplay";
+import { flashquizzWordCloudAnswers } from "@/core/consts/const";
+import { ColorPalette } from "@/core/enum/colorPalette";
 import { QuestionType } from "@/core/enum/questionType";
 
 import { formatPunctuation } from "../Slide/utils";
@@ -17,6 +20,7 @@ export const SlidePreview: FC<SlidePreviewProps> = ({ question }) => {
   }
 
   const isPresentationQuestion = question.type === QuestionType.PRESENTATION;
+  const isWordCloud = question.type === QuestionType.WORD_CLOUD;
   const questionText = formatPunctuation(question.questionText);
 
   return (
@@ -34,19 +38,31 @@ export const SlidePreview: FC<SlidePreviewProps> = ({ question }) => {
         alignSelf="center"
         spacing="2.5cqw"
         sx={{ width: isPresentationQuestion ? "100%" : "70%" }}>
-        {questionText ? (
-          <Typography fontSize={isPresentationQuestion ? "1.1cqw" : "2.3cqw"} whiteSpace="pre-line">
-            {questionText}
-          </Typography>
-        ) : null}
-        {question.mediaFile ? (
-          <Stack
-            justifyContent="center"
-            alignItems="center"
-            sx={{ width: "100%", maxHeight: "35cqw", objectFit: "contain", overflow: "hidden" }}>
-            <FilePreview question={question} isIntoSlidePreview={true} />
-          </Stack>
-        ) : null}
+        {isWordCloud ? (
+          <WordCloudDisplay
+            words={flashquizzWordCloudAnswers}
+            cloudHeight={795}
+            cloudWidth={1000}
+            random={() => 0.4}
+            palette={question.colorPalette ?? ColorPalette.PALETTE_1}
+          />
+        ) : (
+          <>
+            {questionText ? (
+              <Typography fontSize={isPresentationQuestion ? "1.1cqw" : "2.3cqw"} whiteSpace="pre-line">
+                {questionText}
+              </Typography>
+            ) : null}
+            {question.mediaFile ? (
+              <Stack
+                justifyContent="center"
+                alignItems="center"
+                sx={{ width: "100%", maxHeight: "35cqw", objectFit: "contain", overflow: "hidden" }}>
+                <FilePreview question={question} isIntoSlidePreview={true} />
+              </Stack>
+            ) : null}
+          </>
+        )}
       </Stack>
       {!isPresentationQuestion ? (
         <Box sx={{ position: "absolute", right: 0, top: 0, bottom: 0, width: "22cqw" }}>

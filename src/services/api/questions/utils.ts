@@ -20,6 +20,8 @@ export const transformQuestion = (question: QuestionResponse): IQuestion => {
     mediaType: typedMediaType,
     completeMediaType: question.mediaType,
     choices: question.choices.sort((a, b) => a.id - b.id), // trie car le back change l'ordre des choix
+    colorPalette: question.colorPalette,
+    maxWords: question.maxWords,
   };
 };
 

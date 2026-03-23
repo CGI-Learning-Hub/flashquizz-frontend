@@ -13,14 +13,25 @@ import { DisplaySelectedChoices } from "../DisplaySelectedChoices";
 
 export const AnswersDisplay: FC = () => {
   const { t } = useTranslation();
-  const { validatedAnswers, currentStep, currentQuestion: question, sendWsMessage } = useGame();
+  const {
+    wordCloudSubmitCount,
+    validatedAnswers,
+    currentStep,
+    currentQuestion: question,
+    sendWsMessage,
+    isAnswered,
+  } = useGame();
   const isMobile = useMediaQuery(theme => theme.breakpoints.down("tablet"));
 
   const choices = question?.choices ?? [];
   const [selectedChoiceIds, setSelectedChoiceIds] = useState<number[]>([]);
+  const [wordCloudInput, setWordCloudInput] = useState<string>("");
+  const maxWords = question?.maxWords ?? 1;
+  const remainingWords = maxWords === -1 ? null : maxWords - wordCloudSubmitCount;
 
   useEffect(() => {
     setSelectedChoiceIds([]);
+    setWordCloudInput("");
   }, [question?.id]);
 
   const validateSelection = (ids: number[]) => {
@@ -32,8 +43,16 @@ export const AnswersDisplay: FC = () => {
     });
   };
 
+  const handleValidateWordCloud = () => {
+    sendWsMessage({
+      type: WebSocketMessageType.ANSWER,
+      payload: { choiceId: [], wordCloudAnswer: wordCloudInput },
+    });
+    setWordCloudInput("");
+  };
+
   const handleChoiceClick = (choiceId: number) => {
-    if (validatedAnswers.length) return;
+    if (validatedAnswers?.length) return;
 
     if (question?.type === QuestionType.MULTIPLE) {
       setSelectedChoiceIds(prev =>
@@ -66,14 +85,17 @@ export const AnswersDisplay: FC = () => {
           </Stack>
         ) : null}
       </Stack>
-      {validatedAnswers.length === 0 && currentStep === GameStep.ANSWER_SELECTION ? (
+      {!isAnswered && currentStep === GameStep.ANSWER_SELECTION ? (
         <AnswerSelector
           choices={choices}
           questionType={question.type}
           selectedChoiceIds={selectedChoiceIds}
           onChoiceClick={handleChoiceClick}
-          handleValidate={handleValidate}
-          isValidated={!!validatedAnswers.length}
+          handleValidate={question.type === QuestionType.WORD_CLOUD ? handleValidateWordCloud : handleValidate}
+          wordCloudInputValue={wordCloudInput}
+          onWordCloudInputChange={setWordCloudInput}
+          isValidated={isAnswered}
+          wordCloudRemainingWords={remainingWords}
         />
       ) : (
         <DisplaySelectedChoices currentQuestion={question} />

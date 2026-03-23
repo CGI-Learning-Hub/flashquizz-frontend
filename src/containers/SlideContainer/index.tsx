@@ -3,6 +3,7 @@ import { FC } from "react";
 
 import { EditSlidePresentation } from "@/components/slides/EditSlidePresentation";
 import { EditSlideQuestion } from "@/components/slides/EditSlideQuestion";
+import { EditSlideWordCloud } from "@/components/slides/EditSlideWordCloud";
 import { FirstSlidePreview } from "@/components/slides/FirstSlidePreview";
 import { QuestionType } from "@/core/enum/questionType";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
@@ -34,6 +35,9 @@ export const SlideContainer: FC<ISlideContainerProps> = ({ title }) => {
 
   if (currentQuestion.type === QuestionType.PRESENTATION) {
     return <EditSlidePresentation question={currentQuestion} />;
+  }
+  if (currentQuestion.type === QuestionType.WORD_CLOUD) {
+    return <EditSlideWordCloud question={currentQuestion} />;
   }
   return <EditSlideQuestion question={currentQuestion} />;
 };
