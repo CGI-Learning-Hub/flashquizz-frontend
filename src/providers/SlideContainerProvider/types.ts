@@ -3,7 +3,7 @@ import { ReactNode } from "react";
 export interface SlideContainerContextValue {
   contentWidth: number | null;
   contentHeight: number | null;
-  style: { width: string; height: string };
+  style: { width: string; height: string } | null;
   cqwToPx: (cqw: number) => number;
 }
 

@@ -6,7 +6,7 @@ import { SlideContainerContextValue, SlideContainerProviderProps } from "./types
 const SlideContainerContext = createContext<SlideContainerContextValue>({
   contentWidth: null,
   contentHeight: null,
-  style: { width: "100%", height: "auto" },
+  style: null,
   cqwToPx: () => 0,
 });
 
@@ -19,10 +19,7 @@ export const SlideContainerProvider = ({
   alignItems = "center",
 }: SlideContainerProviderProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [style, setStyle] = useState<{ width: string; height: string }>({
-    width: "100%",
-    height: "auto",
-  });
+  const [style, setStyle] = useState<{ width: string; height: string } | null>(null);
   const [contentWidth, setContentWidth] = useState<number | null>(null);
   const [contentHeight, setContentHeight] = useState<number | null>(null);
 
