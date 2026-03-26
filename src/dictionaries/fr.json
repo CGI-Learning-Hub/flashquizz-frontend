@@ -86,6 +86,10 @@
   "flashquizz.notification.success.delete.question": "Votre question a bien été supprimée",
   "flashquizz.notification.drop.file.question": "Une erreur est survenue lors de l'enregistrement de votre fichier",
   "flashquizz.notification.drag.and.drop.questions.list": "Une erreur est survenue lors de l'enregistrement du nouvel ordre de vos questions",
+  "flashquizz.notification.slide.copied": "Slide copiée",
+  "flashquizz.notification.slide.pasted": "Slide collée avec succès",
+  "flashquizz.notification.slide.paste.error": "Erreur lors du collage de la slide",
+  "flashquizz.notification.no.slide.copied": "Aucune slide n'a été copiée",
 
   "flashquizz.first.slide.code": "Code :",
   "flashquizz.first.slide.text.generate.code": "Le code sera généré au lancement du quiz",

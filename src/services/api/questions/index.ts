@@ -2,6 +2,7 @@ import { Tags } from "@/services/enum";
 import { IQuestion } from "@/types/model/IQuestion.model";
 import { ICreateQuestionPayload } from "@/types/payload/CreateQuestionPayload";
 import { IDeleteQuestionPayload } from "@/types/payload/DeleteQuestionPayload";
+import { IDuplicateQuestionPayload } from "@/types/payload/DuplicateQuestionPayload";
 import { IGetAllQuestionsPayload } from "@/types/payload/GetAllQuestionsPayload";
 import { IGetQuestionByIdPayload } from "@/types/payload/GetQuestionByIdPayload";
 import { IUpdateQuestionPayload } from "@/types/payload/UpdateQuestionPayload";
@@ -61,6 +62,15 @@ export const questionApi = emptySplitApi.injectEndpoints({
       }),
       invalidatesTags: [Tags.QUESTION],
     }),
+
+    duplicateQuestion: builder.mutation<IQuestion, IDuplicateQuestionPayload>({
+      query: ({ quizzId, questionId, insertAtIndex }) => ({
+        url: `/quizz/${quizzId}/questions/${questionId}/duplicate?insertAtIndex=${insertAtIndex}`,
+        method: "POST",
+      }),
+      transformResponse: transformQuestion,
+      invalidatesTags: [Tags.QUESTION],
+    }),
   }),
 });
 
@@ -71,4 +81,5 @@ export const {
   useGetQuestionByIdQuery,
   useDeleteQuestionMutation,
   useUpdateQuestionsOrderMutation,
+  useDuplicateQuestionMutation,
 } = questionApi;

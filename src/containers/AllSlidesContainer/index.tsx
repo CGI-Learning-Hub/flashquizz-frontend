@@ -26,7 +26,7 @@ import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
 import { useModalProvider } from "@/providers/ModalProvider";
 import { ModalEnum } from "@/providers/ModalProvider/enums";
 import { useSlidesProvider } from "@/providers/SlidesProvider";
-import { useUpdateQuestionsOrderMutation } from "@/services/api/questions";
+import { useDuplicateQuestionMutation, useUpdateQuestionsOrderMutation } from "@/services/api/questions";
 import { IQuestion } from "@/types/model/IQuestion.model";
 
 import { AllSlidesPaper, boxNumberAndSlide, buttonStyle, listStyle, numberStyle } from "./style";
@@ -37,7 +37,9 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle, ha
   const { questions, handleCreateQuestion, setQuestions, addSlideButtonRef } = useSlidesProvider();
   const { currentQuestion, setCurrentQuestion } = useCurrentSlideProvider();
   const [oldQuestions, setOldQuestions] = useState<IQuestion[]>(questions);
+  const [copiedQuestion, setCopiedQuestion] = useState<IQuestion | null>(null);
   const [updateQuestionsOrder] = useUpdateQuestionsOrderMutation();
+  const [duplicateQuestion] = useDuplicateQuestionMutation();
   const params = useParams();
   const quizzId = params.quizzId as string;
   const slideItemsRef = useRef<(HTMLElement | null)[]>([]);
@@ -68,9 +70,55 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle, ha
     return questionIndex !== -1 ? questionIndex + 1 : 0;
   }, [currentQuestion, questions]);
 
+  const handleCopy = useCallback(() => {
+    if (currentQuestion) {
+      setCopiedQuestion(currentQuestion);
+      toast.success(t("flashquizz.notification.slide.copied"));
+    }
+  }, [currentQuestion, t]);
+
+  const handlePaste = useCallback(async () => {
+    if (!copiedQuestion) {
+      toast.info(t("flashquizz.notification.no.slide.copied"));
+      return;
+    }
+
+    try {
+      const insertAfterIndex = currentQuestion ? questions.findIndex(q => q.id === currentQuestion.id) : -1;
+
+      const newQuestion = await duplicateQuestion({
+        quizzId,
+        questionId: copiedQuestion.id.toString(),
+        insertAtIndex: insertAfterIndex + 2, // +2 car orderNum commence à 1 et on veut insérer APRÈS
+      }).unwrap();
+
+      setCurrentQuestion(newQuestion);
+      toast.success(t("flashquizz.notification.slide.pasted"));
+    } catch {
+      toast.error(t("flashquizz.notification.slide.paste.error"));
+    }
+  }, [copiedQuestion, currentQuestion, questions, duplicateQuestion, quizzId, setCurrentQuestion, t]);
+
   const handleKeyNavigation = useCallback(
     (event: globalThis.KeyboardEvent | KeyboardEvent, fromGlobal: boolean) => {
       const target = event.target as HTMLElement;
+      const isFocusedOnSlide = slideItemsRef.current.includes(target);
+
+      if ((event.ctrlKey || event.metaKey) && event.key === "c") {
+        if (isFocusedOnSlide && currentQuestion) {
+          event.preventDefault();
+          handleCopy();
+        }
+        return;
+      }
+
+      if ((event.ctrlKey || event.metaKey) && event.key === "v") {
+        if (isFocusedOnSlide && copiedQuestion) {
+          event.preventDefault();
+          void handlePaste();
+        }
+        return;
+      }
 
       if (fromGlobal) {
         if (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable) {
@@ -116,7 +164,17 @@ export const AllSlidesContainer: FC<AllSlidesContainerProps> = ({ quizzTitle, ha
         return;
       }
     },
-    [questions, currentQuestion, getCurrentIndex, navigateToIndex, openModal, handleSidebarClose],
+    [
+      questions,
+      currentQuestion,
+      copiedQuestion,
+      getCurrentIndex,
+      navigateToIndex,
+      openModal,
+      handleSidebarClose,
+      handleCopy,
+      handlePaste,
+    ],
   );
 
   useEffect(() => {
