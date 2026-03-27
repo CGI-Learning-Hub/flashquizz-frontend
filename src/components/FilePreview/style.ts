@@ -23,7 +23,7 @@ export const StyledIconButton = styled(IconButton, {
 
 export const videoStyle: SxProps = {
   objectFit: "contain",
-  width: "auto",
+  width: "100%",
 };
 
 export const StyledAudio = styled("audio", {
