@@ -15,13 +15,19 @@ export const useModalProvider = () => {
 
 export const ModalProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [activeModal, setActiveModal] = useState<ModalEnum | null>(null);
+  const [selectedTemplateId, setSelectedTemplateId] = useState<number | null>(null);
+  const [selectedTemplateName, setSelectedTemplateName] = useState<string | null>(null);
 
-  const openModal = (type: ModalEnum) => {
+  const openModal = (type: ModalEnum, templateId?: number, templateName?: string) => {
     setActiveModal(type);
+    if (templateId !== undefined) setSelectedTemplateId(templateId);
+    if (templateName !== undefined) setSelectedTemplateName(templateName);
   };
 
   const closeModal = () => {
     setActiveModal(null);
+    setSelectedTemplateId(null);
+    setSelectedTemplateName(null);
   };
 
   const value = useMemo<IModalProviderContextType>(
@@ -29,8 +35,10 @@ export const ModalProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       activeModal,
       openModal,
       closeModal,
+      selectedTemplateId,
+      selectedTemplateName,
     }),
-    [activeModal],
+    [activeModal, selectedTemplateId, selectedTemplateName],
   );
 
   return <ModalContext.Provider value={value}>{children}</ModalContext.Provider>;

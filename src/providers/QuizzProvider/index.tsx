@@ -2,7 +2,7 @@ import { useSearchParams } from "next/navigation";
 import { FC, createContext, useContext, useEffect, useMemo, useState } from "react";
 import { useSelector } from "react-redux";
 
-import { useGetQuizzQuery } from "@/services/api/quizz.service";
+import { useGetQuizzQuery, useGetTemplatesQuery } from "@/services/api/quizz.service";
 import { RootState } from "@/stores/store";
 
 import { useTabsProvider } from "../TabsProvider";
@@ -43,6 +43,11 @@ export const QuizzProvider: FC<IQuizzProviderProps> = ({ children }) => {
     isError,
     refetch,
   } = useGetQuizzQuery(queryArgs, {
+    refetchOnMountOrArgChange: true,
+    skip: !token,
+  });
+
+  const { data: quizzTemplates = [] } = useGetTemplatesQuery(undefined, {
     refetchOnMountOrArgChange: true,
     skip: !token,
   });
@@ -89,6 +94,7 @@ export const QuizzProvider: FC<IQuizzProviderProps> = ({ children }) => {
   const value = useMemo<IQuizzProviderContext>(
     () => ({
       quizzes,
+      quizzTemplates,
       search,
       hasMoreQuizzes,
       isLoading: isLoading || isFetching,
@@ -98,7 +104,7 @@ export const QuizzProvider: FC<IQuizzProviderProps> = ({ children }) => {
       resetPage,
       refetch,
     }),
-    [quizzes, hasMoreQuizzes, isLoading, isFetching, search],
+    [quizzes, hasMoreQuizzes, isLoading, isFetching, search, quizzTemplates],
   );
   return (
     <QuizzProviderContext.Provider key={selectedTab.name} value={value}>

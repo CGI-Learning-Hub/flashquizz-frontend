@@ -3,6 +3,7 @@ import { IGetIQuizzPayload } from "@/types/payload/GetQuizzPayload";
 import { IMoveTrashPayload } from "@/types/payload/MoveTrashPayload";
 import { IUpdateIQuizzPayload } from "@/types/payload/UpdateQuizzPayload";
 import { IAllQuizzResponse } from "@/types/response/AllQuizzResponse";
+import { ITemplateQuizzResponse } from "@/types/response/TemplateQuizzResponse";
 
 import { Tags } from "../enum";
 import { emptySplitApi } from "./emptySplitApi.service";
@@ -81,6 +82,17 @@ export const quizzApi = emptySplitApi.injectEndpoints({
         method: "DELETE",
       }),
     }),
+    getTemplates: builder.query<ITemplateQuizzResponse[], void>({
+      query: () => "/quizz/templates",
+      providesTags: [Tags.QUIZZ],
+    }),
+    duplicateTemplate: builder.mutation<IQuizz, string>({
+      query: (id: string) => ({
+        url: `/quizz/templates/${id}/duplicate`,
+        method: "POST",
+      }),
+      invalidatesTags: [Tags.QUIZZ],
+    }),
   }),
 });
 
@@ -92,4 +104,6 @@ export const {
   useUpdateQuizzMutation,
   useMoveTrashQuizzMutation,
   useDeleteQuizzMutation,
+  useGetTemplatesQuery,
+  useDuplicateTemplateMutation,
 } = quizzApi;

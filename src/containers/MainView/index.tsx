@@ -26,7 +26,7 @@ export const MainView: FC = () => {
 
   const handleCreateQuizz = () => {
     resetResources();
-    openModal(ModalEnum.CREATE_QUIZZ);
+    openModal(ModalEnum.CHOOSE_TEMPLATE);
   };
 
   const handleMenuClick = () => {

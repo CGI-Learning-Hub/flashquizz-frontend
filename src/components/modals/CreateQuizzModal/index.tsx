@@ -16,6 +16,7 @@ import {
   Typography,
   useMediaQuery,
 } from "@cgi-learning-hub/ui";
+import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import InfoIcon from "@mui/icons-material/InfoOutlined";
 import { ChangeEvent, FC, useEffect, useState } from "react";
 import { FileRejection } from "react-dropzone";
@@ -31,7 +32,12 @@ import { useModalProvider } from "@/providers/ModalProvider";
 import { ModalEnum } from "@/providers/ModalProvider/enums";
 import { useQuizzProvider } from "@/providers/QuizzProvider";
 import { useQuizzSelectedProvider } from "@/providers/QuizzSelectedProvider";
-import { useCreateQuizzMutation, useGetOneQuizzQuery, useUpdateQuizzMutation } from "@/services/api/quizz.service";
+import {
+  useCreateQuizzMutation,
+  useDuplicateTemplateMutation,
+  useGetOneQuizzQuery,
+  useUpdateQuizzMutation,
+} from "@/services/api/quizz.service";
 
 import { MobileLabel } from "./MobileImageLabel";
 import { ContentInput, InputContainer } from "./style";
@@ -42,7 +48,8 @@ export const CreateQuizzModal: FC<ICreateQuizzModalProps> = ({ open, onClose }) 
   const { t } = useTranslation();
   const { selectedQuizzes, resetResources } = useQuizzSelectedProvider();
   const { resetPage } = useQuizzProvider();
-  const { activeModal } = useModalProvider();
+  const { activeModal, selectedTemplateId, selectedTemplateName, openModal } = useModalProvider();
+  const [duplicateTemplate] = useDuplicateTemplateMutation();
   const { data: quizz } = useGetOneQuizzQuery(selectedQuizzes[0]?.id?.toString(), {
     skip: !selectedQuizzes.length || selectedQuizzes.length > 1,
     refetchOnMountOrArgChange: true,
@@ -122,28 +129,42 @@ export const CreateQuizzModal: FC<ICreateQuizzModalProps> = ({ open, onClose }) 
     }
   };
 
-  const onSubmit = async () => {
-    if (!file && !image) {
+  const handleDuplicateTemplate = async () => {
+    if (selectedTemplateId?.toString() === undefined) return;
+    const duplicateResult = await duplicateTemplate(selectedTemplateId.toString());
+    if (duplicateResult.error) {
+      toast.error(t("flashquizz.notification.create.quizz.error"));
       return;
     }
-    const formData = new FormData();
-    formData.append("title", title);
-    formData.append("public", isPublic.toString());
-    formData.append("displayRanking", rank.toString());
-    formData.append("nbOfWinnersDisplayed", winners.toString());
-    if (file) {
-      formData.append("image", file);
+    const newQuizzId = duplicateResult.data.id;
+    if (!newQuizzId) return;
+
+    const formData = buildFormData();
+    const updateResult = await updateQuizz({ id: newQuizzId.toString(), body: formData });
+    if (updateResult.error) {
+      toast.error(t("flashquizz.notification.create.quizz.error"));
+    } else {
+      toast.success(t("flashquizz.notification.create.quizz.success"));
     }
+  };
+
+  const onSubmit = async () => {
     try {
+      if (activeModal === ModalEnum.EDIT_QUIZZ || selectedTemplateId === null || selectedTemplateId === 0) {
+        if (!file && !image) return;
+      }
+
       if (activeModal === ModalEnum.EDIT_QUIZZ) {
-        const result = await updateQuizz({ id: quizz?.id.toString() ?? "", body: formData });
+        const result = await updateQuizz({ id: quizz?.id.toString() ?? "", body: buildFormData() });
         if (result.error) {
           toast.error(t("flashquizz.notification.update.quizz.error"));
         } else {
           toast.success(t("flashquizz.notification.update.quizz.success"));
         }
+      } else if (selectedTemplateId !== null && selectedTemplateId !== 0) {
+        await handleDuplicateTemplate();
       } else {
-        const result = await createQuizz(formData);
+        const result = await createQuizz(buildFormData());
         if (result.error) {
           toast.error(t("flashquizz.notification.create.quizz.error"));
         } else {
@@ -155,6 +176,16 @@ export const CreateQuizzModal: FC<ICreateQuizzModalProps> = ({ open, onClose }) 
     }
     resetPage();
     handleClose();
+  };
+
+  const buildFormData = () => {
+    const formData = new FormData();
+    formData.append("title", title);
+    formData.append("public", isPublic.toString());
+    formData.append("displayRanking", rank.toString());
+    formData.append("nbOfWinnersDisplayed", winners.toString());
+    if (file) formData.append("image", file);
+    return formData;
   };
 
   if (!open) return null;
@@ -176,16 +207,20 @@ export const CreateQuizzModal: FC<ICreateQuizzModalProps> = ({ open, onClose }) 
             : t("flashquizz.modal.create.quizz.title")}
         </Typography>
 
-        <Typography
-          variant="subtitle2"
-          component="p"
-          gutterBottom
-          sx={{
-            marginBottom: "1.5rem",
-            fontSize: "1.1rem",
-          }}>
-          {t("flashquizz.modal.create.quizz.subtitle")}
-        </Typography>
+        {activeModal === ModalEnum.CREATE_QUIZZ && selectedTemplateId !== null && (
+          <Box display="flex" alignItems="center" gap={1} mb={1}>
+            <IconButton
+              size="small"
+              onClick={() => {
+                openModal(ModalEnum.CHOOSE_TEMPLATE);
+              }}>
+              <ChevronLeftIcon />
+            </IconButton>
+            <Typography fontStyle="italic" fontSize="0.9rem" color="text.secondary">
+              {selectedTemplateName}
+            </Typography>
+          </Box>
+        )}
       </Box>
 
       <Box sx={contentStyle}>

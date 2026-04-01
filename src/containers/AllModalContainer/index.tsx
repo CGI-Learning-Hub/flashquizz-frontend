@@ -1,5 +1,6 @@
 import { FC } from "react";
 
+import { ChooseTemplateModal } from "@/components/modals/ChooseTemplateModal";
 import { CreateQuizzModal } from "@/components/modals/CreateQuizzModal";
 import { DeleteQuestionModal } from "@/components/modals/DeleteQuestionModal";
 import { DeleteQuizzModal } from "@/components/modals/DeleteQuizzModal";
@@ -11,6 +12,7 @@ export const AllModalContainer: FC = () => {
   const { closeModal, activeModal } = useModalProvider();
   return (
     <>
+      <ChooseTemplateModal onClose={closeModal} open={activeModal === ModalEnum.CHOOSE_TEMPLATE} />
       <CreateQuizzModal
         onClose={closeModal}
         open={activeModal === ModalEnum.CREATE_QUIZZ || activeModal === ModalEnum.EDIT_QUIZZ}

@@ -1,4 +1,5 @@
 export enum ModalEnum {
+  CHOOSE_TEMPLATE = "chooseTemplate",
   CREATE_QUIZZ = "createQuizz",
   EDIT_QUIZZ = "editQuizz",
   MOVE_TRASH = "moveTrash",

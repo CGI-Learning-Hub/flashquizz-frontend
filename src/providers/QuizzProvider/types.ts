@@ -11,6 +11,7 @@ import { ReactNode } from "react";
 import { Tags } from "@/services/enum";
 import { IGetIQuizzPayload } from "@/types/payload/GetQuizzPayload";
 import { IAllQuizzResponse } from "@/types/response/AllQuizzResponse";
+import { ITemplateQuizzResponse } from "@/types/response/TemplateQuizzResponse";
 
 export interface IQuizzProviderProps {
   children: ReactNode;
@@ -18,6 +19,7 @@ export interface IQuizzProviderProps {
 
 export interface IQuizzProviderContext {
   quizzes?: IAllQuizzResponse[];
+  quizzTemplates?: ITemplateQuizzResponse[];
   search: string | null;
   hasMoreQuizzes: boolean;
   isLoading: boolean;

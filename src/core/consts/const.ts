@@ -1,6 +1,7 @@
 import { ITimeOption } from "@/components/slides/EditSlideQuestion/types";
 import { IQuestionInputs } from "@/providers/CurrentSlideProvider/types";
 import { IQuestion } from "@/types/model/IQuestion.model";
+import { ITemplateQuizzResponse } from "@/types/response/TemplateQuizzResponse";
 
 export const METATITLE: string = "FlashQuizz";
 export const BASE_URL = process.env.NEXT_PUBLIC_API_SERVER;
@@ -65,3 +66,17 @@ export const flashquizzWordCloudAnswers = rawWordCloudAnswersValue.map((value, i
   text: "Flashquizz" + "\u200B".repeat(index),
   value,
 }));
+
+export const BASIC_TEMPLATE: ITemplateQuizzResponse = {
+  id: 0,
+  description: "Modèle vide, repartez de 0.",
+  quizz: {
+    id: 0,
+    title: "Basique",
+    creationDate: new Date(),
+    deleted: false,
+    image: "",
+    public: false,
+    questions: 0,
+  },
+};
