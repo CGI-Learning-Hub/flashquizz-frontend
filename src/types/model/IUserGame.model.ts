@@ -5,4 +5,6 @@ export interface IUserGame {
   externalId?: string;
   isAuthor?: boolean;
   points?: number;
+  avatarEyes?: number;
+  avatarMouth?: number;
 }

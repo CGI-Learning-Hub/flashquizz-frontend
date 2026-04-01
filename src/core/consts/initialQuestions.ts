@@ -2,8 +2,8 @@ import { IQuestionInputs } from "@/providers/CurrentSlideProvider/types";
 import { IChoice } from "@/types/model/IChoice.model";
 import { IQuestion } from "@/types/model/IQuestion.model";
 
-import { QuestionType } from "../enum/questionType";
 import { ColorPalette } from "../enum/colorPalette";
+import { QuestionType } from "../enum/questionType";
 
 export const initialMultipleQuestion = (
   currentQuestion: IQuestion | null,

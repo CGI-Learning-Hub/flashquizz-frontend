@@ -5,4 +5,6 @@ export interface IRank {
   currentScore: number;
   prevPosition: number;
   currentPosition: number;
+  avatarEyes?: number;
+  avatarMouth?: number;
 }

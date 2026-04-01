@@ -3,6 +3,8 @@ import LogoutIcon from "@mui/icons-material/Logout";
 import { FC } from "react";
 import { useTranslation } from "react-i18next";
 
+import { CustomAvatar } from "@/components/CustomAvatar";
+import { EYES_OPTIONS, MOUTH_OPTIONS } from "@/components/CustomAvatar/utils";
 import { QuestionTimer } from "@/components/QuestionTimer";
 import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
 import { METATITLE } from "@/core/consts/const";
@@ -71,7 +73,20 @@ export const HeaderPlayer: FC<IHeaderPlayerProps> = ({ onLogout }) => {
           </Button>
         </Stack>
       </Stack>
-      <Stack direction="row" justifyContent="flex-end" sx={{ display: isCountdown ? "none" : "flex" }}>
+      <Stack
+        direction="row"
+        justifyContent="flex-end"
+        alignItems="center"
+        gap={1}
+        sx={{ display: isCountdown ? "none" : "flex" }}>
+        {myUser?.avatarEyes !== undefined && myUser.avatarMouth !== undefined && myUser.color && (
+          <CustomAvatar
+            color={myUser.color}
+            eyes={EYES_OPTIONS[myUser.avatarEyes]}
+            mouth={MOUTH_OPTIONS[myUser.avatarMouth]}
+            size="sm"
+          />
+        )}
         <Typography
           fontSize={{ mobile: "0.875rem", tablet: "1rem", laptop: "1.375rem" }}
           color={myUser?.color || "primary"}>

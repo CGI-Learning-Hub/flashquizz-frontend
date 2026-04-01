@@ -40,6 +40,8 @@ export type GameAction =
         id: number;
         username: string;
         color?: string;
+        avatarEyes?: number;
+        avatarMouth?: number;
       };
     }
   | { type: "SET_MEMBERS_SIZE"; payload: number }
@@ -94,6 +96,8 @@ export interface JoinResponsePayload {
   username: string;
   color?: string;
   externalId?: string;
+  avatarEyes?: number;
+  avatarMouth?: number;
 }
 
 interface MembersSizePayload {
@@ -150,6 +154,8 @@ export interface JoinMessagePayload {
   color?: string;
   externalId?: string;
   id?: number;
+  avatarEyes?: number;
+  avatarMouth?: number;
 }
 
 export type AnswerMessagePayload =

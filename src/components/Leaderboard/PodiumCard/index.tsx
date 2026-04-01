@@ -1,7 +1,9 @@
-import { Card, Typography } from "@cgi-learning-hub/ui";
-import { FC } from "react";
+import { Box, Card, Typography } from "@cgi-learning-hub/ui";
+import { FC, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 
+import { CustomAvatar } from "@/components/CustomAvatar";
+import { EYES_OPTIONS, MOUTH_OPTIONS } from "@/components/CustomAvatar/utils";
 import { podiumCardUsernameStyle } from "@/components/Leaderboard/style";
 import { PodiumCardProps } from "@/components/Leaderboard/types";
 import { CrownIcon } from "@/components/SVG/CrownIcon";
@@ -23,8 +25,14 @@ const positionSizes: Record<number, { minHeight: string; positionFontSize: strin
 
 export const PodiumCard: FC<PodiumCardProps> = ({ ranking }) => {
   const { t } = useTranslation();
-  const { username, color = "transparent", currentScore, currentPosition } = ranking;
+  const { username, color = "transparent", currentScore, currentPosition, avatarEyes, avatarMouth } = ranking;
   const { minHeight, positionFontSize } = positionSizes[ranking.currentPosition];
+  const hasAvatar = avatarEyes !== undefined && avatarMouth !== undefined;
+
+  useEffect(() => {
+    console.log("hey", avatarEyes);
+    console.log("hoy", avatarMouth);
+  }, [hasAvatar]);
 
   return (
     <Card
@@ -40,6 +48,11 @@ export const PodiumCard: FC<PodiumCardProps> = ({ ranking }) => {
         borderLeft: `0.4cqw solid ${color}`,
       }}>
       {currentPosition === 1 ? <CrownIcon width="auto" height="2cqw" /> : null}
+      {hasAvatar && color && (
+        <Box flexShrink={0} mt={0.5}>
+          <CustomAvatar color={color} eyes={EYES_OPTIONS[avatarEyes]} mouth={MOUTH_OPTIONS[avatarMouth]} size="sm" />
+        </Box>
+      )}
       <Typography fontSize="1.5cqw" sx={podiumCardUsernameStyle}>
         {username}
       </Typography>

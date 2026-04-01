@@ -18,6 +18,8 @@ export const mapWebSocketToAction = (message: WebSocketResponse): GameAction | n
           id: message.payload.id,
           username: message.payload.username,
           color: message.payload.color,
+          ...(message.payload.avatarEyes !== undefined && { avatarEyes: message.payload.avatarEyes }),
+          ...(message.payload.avatarMouth !== undefined && { avatarMouth: message.payload.avatarMouth }),
         },
       };
     case WebSocketMessageType.MEMBERS_SIZE:

@@ -1,17 +1,22 @@
-import { Button, ColorPicker, HexaColor, Stack, TextField, Typography, useMediaQuery } from "@cgi-learning-hub/ui";
+import { Box, Button, ColorPicker, HexaColor, Stack, TextField, Typography, useMediaQuery } from "@cgi-learning-hub/ui";
 import LogoutIcon from "@mui/icons-material/Logout";
 import PlayCircleIcon from "@mui/icons-material/PlayCircle";
 import { useSession } from "next-auth/react";
-import { ChangeEvent, FC, FormEvent, useState } from "react";
+import { ChangeEvent, FC, FormEvent, useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { CustomAvatar } from "@/components/CustomAvatar";
+import { EYES_OPTIONS, MOUTH_OPTIONS } from "@/components/CustomAvatar/utils";
 import { BackgroundSlide } from "@/components/SVG/BackgroundSlide";
 import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
 import { METATITLE } from "@/core/consts/const";
 import { useGame } from "@/providers/GameProvider";
 
+import { ChevronControls } from "./ChevronControls";
 import { DEFAULT_COLOR } from "./const";
+import { colorPickerStyle } from "./style";
 import { IPlayerPseudoProps } from "./types";
+import { getRandomIndex } from "./utils";
 
 export const PlayerPseudo: FC<IPlayerPseudoProps> = ({ onLogout }) => {
   const { t } = useTranslation();
@@ -21,6 +26,8 @@ export const PlayerPseudo: FC<IPlayerPseudoProps> = ({ onLogout }) => {
 
   const [nickname, setNickname] = useState<string>("");
   const [color, setColor] = useState<HexaColor>(DEFAULT_COLOR);
+  const [eyesIndex, setEyesIndex] = useState<number>(() => getRandomIndex(EYES_OPTIONS.length));
+  const [mouthIndex, setMouthIndex] = useState<number>(() => getRandomIndex(MOUTH_OPTIONS.length));
 
   const handleNicknameChange = (e: ChangeEvent<HTMLInputElement>) => {
     setNickname(e.target.value);
@@ -32,10 +39,19 @@ export const PlayerPseudo: FC<IPlayerPseudoProps> = ({ onLogout }) => {
       username: nickname,
       color,
       externalId: session ? session.user.id : undefined,
+      avatarEyes: eyesIndex,
+      avatarMouth: mouthIndex,
     });
   };
 
   const isNicknameValid = nickname.trim().length > 0;
+
+  const createIndexHandler = useCallback(
+    (setter: React.Dispatch<React.SetStateAction<number>>, length: number, delta: number) => () => {
+      setter(prev => (prev + delta + length) % length);
+    },
+    [],
+  );
 
   return (
     <Stack
@@ -71,23 +87,30 @@ export const PlayerPseudo: FC<IPlayerPseudoProps> = ({ onLogout }) => {
           {game?.quizz.title}
         </Typography>
         <Stack component="form" onSubmit={handleSubmit} spacing={2.5} sx={{ marginTop: "5rem" }}>
-          <Stack direction="row" alignItems="center">
-            <TextField
-              required
-              variant="outlined"
-              color="primary"
-              label={t("flashquizz.game.players.pseudo")}
-              value={nickname}
-              onChange={handleNicknameChange}
-              helperText={`${nickname.length}/25`}
-              slotProps={{
-                htmlInput: {
-                  maxLength: 25,
-                },
-              }}
+          <TextField
+            required
+            variant="outlined"
+            color="primary"
+            label={t("flashquizz.game.players.pseudo")}
+            value={nickname}
+            onChange={handleNicknameChange}
+            helperText={`${nickname.length}/25`}
+            slotProps={{ htmlInput: { maxLength: 25 } }}
+          />
+          <Box display="flex" alignItems="center" justifyContent="center" gap={2}>
+            <ChevronControls
+              direction="left"
+              onTopClick={createIndexHandler(setEyesIndex, EYES_OPTIONS.length, -1)}
+              onBottomClick={createIndexHandler(setMouthIndex, MOUTH_OPTIONS.length, -1)}
             />
-            <ColorPicker value={color} onChange={setColor} />
-          </Stack>
+            <CustomAvatar color={color} eyes={EYES_OPTIONS[eyesIndex]} mouth={MOUTH_OPTIONS[mouthIndex]} size="xl" />
+            <ChevronControls
+              direction="right"
+              onTopClick={createIndexHandler(setEyesIndex, EYES_OPTIONS.length, 1)}
+              onBottomClick={createIndexHandler(setMouthIndex, MOUTH_OPTIONS.length, 1)}
+            />
+          </Box>
+          <ColorPicker slotProps={colorPickerStyle} value={color} onChange={setColor} />
           <Button
             type="submit"
             variant="contained"

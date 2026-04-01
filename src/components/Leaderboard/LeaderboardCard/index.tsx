@@ -1,9 +1,11 @@
-import { Card, Stack, Typography } from "@cgi-learning-hub/ui";
+import { Box, Card, Stack, Typography } from "@cgi-learning-hub/ui";
 import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
 import ArrowDropUpIcon from "@mui/icons-material/ArrowDropUp";
-import { FC } from "react";
+import { FC, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 
+import { CustomAvatar } from "@/components/CustomAvatar";
+import { EYES_OPTIONS, MOUTH_OPTIONS } from "@/components/CustomAvatar/utils";
 import { usernameTypographyStyle } from "@/components/Leaderboard/style";
 import { LeaderboardCardProps } from "@/components/Leaderboard/types";
 
@@ -12,6 +14,11 @@ export const LeaderboardCard: FC<LeaderboardCardProps> = ({ ranking, showPositio
   const positionChange = ranking.prevPosition - ranking.currentPosition;
   const PositionIcon = positionChange > 0 ? ArrowDropUpIcon : ArrowDropDownIcon;
   const changeColor = positionChange > 0 ? "success" : "error";
+  const hasAvatar = ranking.avatarEyes !== undefined && ranking.avatarMouth !== undefined;
+
+  useEffect(() => {
+    console.log("hey", hasAvatar);
+  }, [hasAvatar]);
 
   return (
     <Card
@@ -40,6 +47,16 @@ export const LeaderboardCard: FC<LeaderboardCardProps> = ({ ranking, showPositio
           ) : null}
         </Stack>
       ) : null}
+      {hasAvatar && ranking.color && (
+        <Box flexShrink={0} mr={1}>
+          <CustomAvatar
+            color={ranking.color}
+            eyes={EYES_OPTIONS[ranking.avatarEyes!]}
+            mouth={MOUTH_OPTIONS[ranking.avatarMouth!]}
+            size="sm"
+          />
+        </Box>
+      )}
       <Typography variant="body1" fontSize="1.5cqw" flex={10} sx={usernameTypographyStyle}>
         {ranking.username}
       </Typography>
