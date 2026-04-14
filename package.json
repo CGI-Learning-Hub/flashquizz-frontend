@@ -1,6 +1,6 @@
 {
   "name": "flashquizz-frontend",
-  "version": "0.5-SNAPSHOT",
+  "version": "1.0.0",
   "private": true,
   "groupId": "fr.cgi.learninghub.flashquizz",
   "docker": {
