@@ -47,9 +47,9 @@ export const PodiumCard: FC<PodiumCardProps> = ({ ranking }) => {
         padding: "0.8cqw 0.4cqw",
         borderLeft: `0.4cqw solid ${color}`,
       }}>
-      {currentPosition === 1 ? <CrownIcon width="auto" height="2cqw" /> : null}
+      {currentPosition === 1 ? <CrownIcon width="auto" height="1.5cqw" /> : null}
       {hasAvatar && color && (
-        <Box flexShrink={0} mt={0.5}>
+        <Box flexShrink={0} mt={0.5} mb={-0.8}>
           <CustomAvatar color={color} eyes={EYES_OPTIONS[avatarEyes]} mouth={MOUTH_OPTIONS[avatarMouth]} size="sm" />
         </Box>
       )}

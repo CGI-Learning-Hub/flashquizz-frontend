@@ -86,7 +86,7 @@ export const PlayerPseudo: FC<IPlayerPseudoProps> = ({ onLogout }) => {
           }}>
           {game?.quizz.title}
         </Typography>
-        <Stack component="form" onSubmit={handleSubmit} spacing={2.5} sx={{ marginTop: "5rem" }}>
+        <Stack component="form" onSubmit={handleSubmit} spacing={2.5} sx={{ marginTop: "5rem", width: "50%" }}>
           <TextField
             required
             variant="outlined"
@@ -110,14 +110,15 @@ export const PlayerPseudo: FC<IPlayerPseudoProps> = ({ onLogout }) => {
               onBottomClick={createIndexHandler(setMouthIndex, MOUTH_OPTIONS.length, 1)}
             />
           </Box>
-          <ColorPicker slotProps={colorPickerStyle} value={color} onChange={setColor} />
+          <Box display="flex" justifyContent="center" alignItems="center">
+            <ColorPicker slotProps={colorPickerStyle} value={color} onChange={setColor} />
+          </Box>
           <Button
             type="submit"
             variant="contained"
             color="primary"
             startIcon={<PlayCircleIcon />}
-            disabled={!isNicknameValid}
-            sx={{ alignSelf: "flex-start" }}>
+            disabled={!isNicknameValid}>
             {t("flashquizz.game.players.pseudo.access")}
           </Button>
         </Stack>
