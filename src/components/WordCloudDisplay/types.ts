@@ -6,4 +6,5 @@ export interface WordCloudDisplayProps {
   cloudHeight?: number;
   random?: () => number;
   palette?: ColorPalette;
+  padding?: number;
 }

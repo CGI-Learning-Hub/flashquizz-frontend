@@ -216,7 +216,7 @@ export const CreateQuizzModal: FC<ICreateQuizzModalProps> = ({ open, onClose }) 
               }}>
               <ChevronLeftIcon />
             </IconButton>
-            <Typography fontStyle="italic" fontSize="0.9rem" color="text.secondary">
+            <Typography fontStyle="italic" fontSize="0.9rem" color="theme.palette.primary.main">
               {selectedTemplateName}
             </Typography>
           </Box>

@@ -129,3 +129,12 @@ export const transformQuestionText = (text: string) => {
 export const isValidCode = (code: string): boolean => {
   return code.length === 6 && /^\d{6}$/.test(code);
 };
+
+export const seededRandom = (seed: string | number) => {
+  const seedStr = seed.toString();
+  let hash = Array.from(seedStr).reduce((acc, char) => acc + char.charCodeAt(0), 0);
+  return () => {
+    hash = (hash * 1664525 + 1013904223) & 0xffffffff;
+    return (hash >>> 0) / 0xffffffff;
+  };
+};

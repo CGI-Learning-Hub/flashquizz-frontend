@@ -11,7 +11,18 @@ import { ColorPalette } from "@/core/enum/colorPalette";
 import { QuestionType } from "@/core/enum/questionType";
 
 import { formatPunctuation } from "../Slide/utils";
-import { slideHeaderTitleStyle } from "./style";
+import {
+  backgroundSlideBoxStyle,
+  backgroundSlideInnerStackStyle,
+  mediaFileStackStyle,
+  slideHeaderTitleStyle,
+  wordCloudNoMediaBoxStyle,
+  wordCloudNoMediaContainerStyle,
+  wordCloudWithMediaContainerStyle,
+  wordCloudWithMediaImageBoxStyle,
+  wordCloudWithMediaLeftPanelStyle,
+  wordCloudWithMediaRightPanelStyle,
+} from "./style";
 import { SlidePreviewProps } from "./types";
 
 export const SlidePreview: FC<SlidePreviewProps> = ({ question }) => {
@@ -22,6 +33,17 @@ export const SlidePreview: FC<SlidePreviewProps> = ({ question }) => {
   const isPresentationQuestion = question.type === QuestionType.PRESENTATION;
   const isWordCloud = question.type === QuestionType.WORD_CLOUD;
   const questionText = formatPunctuation(question.questionText);
+  const hasMedia = !!question.mediaFile;
+
+  const renderWordCloud = () => (
+    <WordCloudDisplay
+      words={flashquizzWordCloudAnswers}
+      cloudHeight={hasMedia ? 1590 : 795}
+      cloudWidth={hasMedia ? 2000 : 1000}
+      random={() => 0.4}
+      palette={question.colorPalette ?? ColorPalette.PALETTE_1}
+    />
+  );
 
   return (
     <Stack sx={{ height: "100%" }}>
@@ -31,21 +53,47 @@ export const SlidePreview: FC<SlidePreviewProps> = ({ question }) => {
           {question.title}
         </Typography>
       </Stack>
+
       <Stack
         flex={1}
         justifyContent="center"
         alignItems="center"
         alignSelf="center"
         spacing="2.5cqw"
-        sx={{ width: isPresentationQuestion ? "100%" : "70%" }}>
+        sx={{ width: isPresentationQuestion || isWordCloud ? "100%" : "70%" }}>
         {isWordCloud ? (
-          <WordCloudDisplay
-            words={flashquizzWordCloudAnswers}
-            cloudHeight={795}
-            cloudWidth={1000}
-            random={() => 0.4}
-            palette={question.colorPalette ?? ColorPalette.PALETTE_1}
-          />
+          hasMedia ? (
+            <Box sx={wordCloudWithMediaContainerStyle}>
+              <Box sx={wordCloudWithMediaLeftPanelStyle}>
+                {questionText && (
+                  <Typography fontSize="1.3cqw" whiteSpace="pre-line" textAlign="center">
+                    {questionText}
+                  </Typography>
+                )}
+                <Box sx={wordCloudWithMediaImageBoxStyle}>
+                  <FilePreview question={question} isIntoSlidePreview={true} />
+                </Box>
+              </Box>
+              <Box sx={wordCloudWithMediaRightPanelStyle}>{renderWordCloud()}</Box>
+            </Box>
+          ) : (
+            <Box sx={wordCloudNoMediaContainerStyle}>
+              {questionText && (
+                <Typography fontSize="2cqw" whiteSpace="pre-line" textAlign="center">
+                  {questionText}
+                </Typography>
+              )}
+              <Box sx={wordCloudNoMediaBoxStyle}>
+                <WordCloudDisplay
+                  words={flashquizzWordCloudAnswers}
+                  cloudHeight={1192}
+                  cloudWidth={1500}
+                  random={() => 0.4}
+                  palette={question.colorPalette ?? ColorPalette.PALETTE_1}
+                />
+              </Box>
+            </Box>
+          )
         ) : (
           <>
             {questionText ? (
@@ -54,23 +102,18 @@ export const SlidePreview: FC<SlidePreviewProps> = ({ question }) => {
               </Typography>
             ) : null}
             {question.mediaFile ? (
-              <Stack
-                justifyContent="center"
-                alignItems="center"
-                sx={{ width: "100%", maxHeight: "35cqw", objectFit: "contain", overflow: "hidden" }}>
+              <Stack justifyContent="center" alignItems="center" sx={mediaFileStackStyle}>
                 <FilePreview question={question} isIntoSlidePreview={true} />
               </Stack>
             ) : null}
           </>
         )}
       </Stack>
+
       {!isPresentationQuestion ? (
-        <Box sx={{ position: "absolute", right: 0, top: 0, bottom: 0, width: "22cqw" }}>
+        <Box sx={backgroundSlideBoxStyle}>
           <BackgroundSlide width="100%" style={{ borderRadius: "0 4px 4px 0" }} />
-          <Stack
-            justifyContent="space-between"
-            alignItems="flex-end"
-            sx={{ position: "relative", height: "100%", padding: "2.3cqw 2.7cqw" }}>
+          <Stack justifyContent="space-between" alignItems="flex-end" sx={backgroundSlideInnerStackStyle}>
             <Box sx={{ flexShrink: 0 }}>
               <FlashQuizzLogo width="4.3cqw" color="#FFFFFF" />
             </Box>

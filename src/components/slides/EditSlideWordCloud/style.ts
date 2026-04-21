@@ -3,11 +3,14 @@ import { SxProps, Theme } from "@mui/material";
 export const paperStyle: SxProps<Theme> = {
   display: "flex",
   flexDirection: "column",
-  gap: "1.5rem",
-  padding: "1.5rem",
-  borderRadius: "0.5rem",
-  width: "100%",
-  height: "100%",
+  flexGrow: 1,
+  padding: "2rem",
+  marginBottom: "2rem",
+  backgroundColor: "background.paper",
+  overflowY: "auto",
+  gap: "2rem",
+  height: "fit-content",
+  maxHeight: "calc(100vh - 10rem)",
 };
 
 export const formControlSx: SxProps<Theme> = {

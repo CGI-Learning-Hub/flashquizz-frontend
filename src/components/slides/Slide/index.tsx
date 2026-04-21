@@ -7,7 +7,10 @@ import { FilePreview } from "@/components/FilePreview";
 import { QuestionTimer } from "@/components/QuestionTimer";
 import { BackgroundSlide } from "@/components/SVG/BackgroundSlide";
 import { FlashQuizzLogo } from "@/components/SVG/FlashQuizzLogo";
+import { WordCloudDisplay } from "@/components/WordCloudDisplay";
+import { ColorPalette } from "@/core/enum/colorPalette";
 import { QuestionType } from "@/core/enum/questionType";
+import { seededRandom } from "@/core/utils";
 import { useGame } from "@/providers/GameProvider";
 import { WebSocketMessageType } from "@/providers/GameProvider/types";
 import { useSlideContainer } from "@/providers/SlideContainerProvider";
@@ -18,7 +21,7 @@ import { formatPunctuation } from "./utils";
 
 export const Slide: FC<SlideProps> = ({ showTimer = false }) => {
   const { t } = useTranslation();
-  const { allAnswersSize, allPlayersSize, currentQuestion, game, sendWsMessage } = useGame();
+  const { allAnswersSize, allPlayersSize, currentQuestion, game, sendWsMessage, wordCloudAnswers } = useGame();
   const theme = useTheme();
   const { cqwToPx } = useSlideContainer();
 
@@ -27,7 +30,10 @@ export const Slide: FC<SlideProps> = ({ showTimer = false }) => {
 
   const handleClickNext = () => {
     sendWsMessage({
-      type: isPresentationQuestion ? WebSocketMessageType.NEXT_QUESTION : WebSocketMessageType.START_RESULTS,
+      type:
+        isPresentationQuestion || isWordCloudQuestion
+          ? WebSocketMessageType.NEXT_QUESTION
+          : WebSocketMessageType.START_RESULTS,
     });
   };
 
@@ -36,6 +42,7 @@ export const Slide: FC<SlideProps> = ({ showTimer = false }) => {
   }
 
   const questionText = formatPunctuation(currentQuestion.questionText);
+  const random = seededRandom(currentQuestion.id);
 
   return (
     <Stack sx={{ height: "100%" }}>
@@ -45,28 +52,39 @@ export const Slide: FC<SlideProps> = ({ showTimer = false }) => {
         alignItems="center"
         alignSelf="center"
         spacing="2.5cqw"
-        sx={{ width: isPresentationQuestion ? "100%" : "70%" }}>
-        {questionText ? (
-          <Typography fontSize={isPresentationQuestion ? "1.6cqw" : "2.3cqw"} whiteSpace="pre-line">
-            {questionText}
-          </Typography>
-        ) : null}
-        {currentQuestion.mediaFile ? (
-          <Stack
-            justifyContent="center"
-            alignItems="center"
-            sx={{ width: "100%", maxHeight: "22cqw", objectFit: "contain", overflow: "hidden" }}>
-            <FilePreview question={currentQuestion} isIntoSlidePreview={false} />
-          </Stack>
-        ) : null}
-        {!isPresentationQuestion && !isWordCloudQuestion ? (
-          <Typography fontSize="1.7cqw" color="primary.main">
-            {t("flashquizz.slide.presentation.responses", {
-              nbResponses: allAnswersSize,
-              nbMaxResponses: allPlayersSize,
-            })}
-          </Typography>
-        ) : null}
+        sx={{ width: isPresentationQuestion || isWordCloudQuestion ? "100%" : "70%" }}>
+        {isWordCloudQuestion ? (
+          <WordCloudDisplay
+            words={Object.entries(wordCloudAnswers ?? {}).map(([text, value]) => ({ text, value }))}
+            palette={currentQuestion.colorPalette ?? ColorPalette.PALETTE_1}
+            random={random}
+            padding={3}
+          />
+        ) : (
+          <>
+            {questionText ? (
+              <Typography fontSize={isPresentationQuestion ? "1.6cqw" : "2.3cqw"} whiteSpace="pre-line">
+                {questionText}
+              </Typography>
+            ) : null}
+            {currentQuestion.mediaFile ? (
+              <Stack
+                justifyContent="center"
+                alignItems="center"
+                sx={{ width: "100%", maxHeight: "22cqw", objectFit: "contain", overflow: "hidden" }}>
+                <FilePreview question={currentQuestion} isIntoSlidePreview={false} />
+              </Stack>
+            ) : null}
+            {!isPresentationQuestion ? (
+              <Typography fontSize="1.7cqw" color="primary.main">
+                {t("flashquizz.slide.presentation.responses", {
+                  nbResponses: allAnswersSize,
+                  nbMaxResponses: allPlayersSize,
+                })}
+              </Typography>
+            ) : null}
+          </>
+        )}
       </Stack>
       {!isPresentationQuestion ? (
         <Box sx={{ position: "absolute", right: 0, top: 0, bottom: 0, width: "22cqw" }}>

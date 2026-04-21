@@ -8,6 +8,7 @@ import { WordCloudDisplay } from "@/components/WordCloudDisplay";
 import { ColorPalette } from "@/core/enum/colorPalette";
 import { QuestionType } from "@/core/enum/questionType";
 import { RANK } from "@/core/enum/rank";
+import { seededRandom } from "@/core/utils";
 import { useGame } from "@/providers/GameProvider";
 import { WebSocketMessageType } from "@/providers/GameProvider/types";
 
@@ -30,17 +31,27 @@ export const PresentationResultsSlide: FC = () => {
     return null;
   }
 
-  const canShowRanking = currentQuestion.scoreable && !currentQuestion.poll;
+  const isWordCloud = currentQuestion.type === QuestionType.WORD_CLOUD;
+
+  const random = seededRandom(currentQuestion.id);
+
+  const canShowRanking =
+    currentQuestion.scoreable && !currentQuestion.poll && currentQuestion.type !== QuestionType.WORD_CLOUD;
   const shouldShowRankingButton =
     game?.quizz.displayRanking === RANK.EVERYTIME && currentQuestion.orderNum !== maxQuestionSize && canShowRanking;
 
   return (
-    <Stack justifyContent="space-between" sx={{ height: "100%" }}>
-      <Stack flex={1} justifyContent="center" alignItems="center" spacing="5cqw">
-        {currentQuestion.type === QuestionType.WORD_CLOUD ? (
+    <Stack
+      justifyContent={isWordCloud ? "flex-start" : "space-between"}
+      gap={isWordCloud ? "2cqw" : 0}
+      sx={{ height: "100%" }}>
+      <Stack flex={1} justifyContent="center" alignItems="center" spacing={isWordCloud ? "-2cqw" : "5cqw"}>
+        {isWordCloud ? (
           <WordCloudDisplay
             words={Object.entries(wordCloudAnswers ?? {}).map(([text, value]) => ({ text, value }))}
             palette={currentQuestion.colorPalette ?? ColorPalette.PALETTE_1}
+            random={random}
+            padding={3}
           />
         ) : (
           <ResultsGraph results={allResults} showCheckIcon={!currentQuestion.poll} />

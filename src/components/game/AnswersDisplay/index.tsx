@@ -85,7 +85,7 @@ export const AnswersDisplay: FC = () => {
           </Stack>
         ) : null}
       </Stack>
-      {!isAnswered && currentStep === GameStep.ANSWER_SELECTION ? (
+      {(!isAnswered || question.type === QuestionType.WORD_CLOUD) && currentStep === GameStep.ANSWER_SELECTION ? (
         <AnswerSelector
           choices={choices}
           questionType={question.type}
@@ -94,7 +94,7 @@ export const AnswersDisplay: FC = () => {
           handleValidate={question.type === QuestionType.WORD_CLOUD ? handleValidateWordCloud : handleValidate}
           wordCloudInputValue={wordCloudInput}
           onWordCloudInputChange={setWordCloudInput}
-          isValidated={isAnswered}
+          isValidated={isAnswered || remainingWords === 0}
           wordCloudRemainingWords={remainingWords}
         />
       ) : (

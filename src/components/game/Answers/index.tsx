@@ -28,7 +28,7 @@ export const AnswerSelector: FC<IAnswerSelectorProps> = ({
           : questionType === QuestionType.UNIQUE
             ? t("flashquizz.game.players.answer.select.unique.type")
             : questionType === QuestionType.WORD_CLOUD
-              ? t("flashquizz.game.players.wordcloud.remaining", { count: wordCloudRemainingWords ?? undefined })
+              ? t("flashquizz.slide.wordcloud.maxwords.limit", { maxWords: wordCloudRemainingWords ?? undefined })
               : t("flashquizz.game.players.answer.select.boolean.type")}
       </Typography>
       <Grid container columns={{ mobile: 1, tablet: 2 }} spacing={{ mobile: 2, tablet: 3 }}>
@@ -53,6 +53,11 @@ export const AnswerSelector: FC<IAnswerSelectorProps> = ({
               value={wordCloudInputValue ?? ""}
               onChange={e => onWordCloudInputChange?.(e.target.value)}
               disabled={isValidated}
+              slotProps={{ htmlInput: { maxLength: 20 } }}
+              helperText={t("flashquizz.game.players.wordcloud.characters", {
+                current: wordCloudInputValue?.length ?? 0,
+                max: 20,
+              })}
             />
             <Button
               variant="contained"

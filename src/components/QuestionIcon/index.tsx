@@ -1,4 +1,5 @@
 import CheckBoxIcon from "@mui/icons-material/CheckBox";
+import CloudIcon from "@mui/icons-material/Cloud";
 import RadioButtonCheckedIcon from "@mui/icons-material/RadioButtonChecked";
 import TextFieldsIcon from "@mui/icons-material/TextFields";
 import ToggleOffIcon from "@mui/icons-material/ToggleOff";
@@ -18,6 +19,8 @@ export const QuestionIcon: FC<QuestionIconProps> = ({ questionType, ...otherProp
       return <ToggleOffIcon {...otherProps} />;
     case QuestionType.PRESENTATION:
       return <TextFieldsIcon {...otherProps} />;
+    case QuestionType.WORD_CLOUD:
+      return <CloudIcon {...otherProps} />;
     default:
       return <TextFieldsIcon {...otherProps} />;
   }
