@@ -1,8 +1,9 @@
 import { Box } from "@cgi-learning-hub/ui";
-import { FC, useCallback, useRef } from "react";
+import { FC, useCallback, useEffect, useRef } from "react";
 import WordCloud from "react-d3-cloud";
 
-import { COLOR_PALETTE_VALUES, ColorPalette } from "@/core/enum/colorPalette";
+import { ColorPalette } from "@/core/enum/colorPalette";
+import { useEnvironment } from "@/providers/EnvironmentProvider";
 
 import { WordCloudDisplayProps } from "./types";
 
@@ -15,6 +16,10 @@ export const WordCloudDisplay: FC<WordCloudDisplayProps> = ({
   palette = ColorPalette.PALETTE_1,
 }) => {
   const wordColorMapRef = useRef<Map<string, string>>(new Map());
+  const containerRef = useRef<HTMLDivElement>(null);
+  const prevWordsRef = useRef<Set<string>>(new Set());
+  const { colorPaletteValues } = useEnvironment();
+
   const fontSize = useCallback(
     (word: { value: number; text: string }) => {
       const base = Math.log2(word.value + 1) * 20 + 14;
@@ -23,7 +28,8 @@ export const WordCloudDisplay: FC<WordCloudDisplayProps> = ({
     },
     [cloudWidth],
   );
-  const paletteValues = COLOR_PALETTE_VALUES[palette];
+
+  const paletteValues = colorPaletteValues[palette];
 
   const fill = useCallback(
     (word: { text: string }) => {
@@ -35,8 +41,42 @@ export const WordCloudDisplay: FC<WordCloudDisplayProps> = ({
     },
     [paletteValues],
   );
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const timer = setTimeout(() => {
+      const textEls = container.querySelectorAll<SVGTextElement>("svg text");
+
+      textEls.forEach(el => {
+        const text = el.textContent;
+
+        if (!prevWordsRef.current.has(text)) {
+          el.style.opacity = "0";
+          el.style.transition = "none";
+
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              el.style.transition = "opacity 0.6s ease, transform 0.6s ease";
+              el.style.opacity = "1";
+            });
+          });
+        } else {
+          el.style.transition = "opacity 0.6s ease, transform 0.6s ease";
+        }
+      });
+
+      prevWordsRef.current = new Set(Array.from(textEls).map(el => el.textContent));
+    }, 50);
+
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [words]);
+
   return (
-    <Box sx={{ width: "100%", flex: 1, "& svg": { width: "100%", height: "100%" } }}>
+    <Box ref={containerRef} sx={{ width: "100%", flex: 1, "& svg": { width: "100%", height: "100%" } }}>
       <WordCloud
         data={words}
         width={cloudWidth}

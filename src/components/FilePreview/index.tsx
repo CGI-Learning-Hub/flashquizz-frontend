@@ -13,6 +13,7 @@ export const FilePreview: FC<IPreviewFileProps> = ({
   question: { mediaFile, mediaType, completeMediaType },
   handleReset,
   isIntoSlidePreview,
+  isFullsize = false,
 }) => {
   const { t } = useTranslation();
 
@@ -21,7 +22,10 @@ export const FilePreview: FC<IPreviewFileProps> = ({
   const questionFileUrl = fileUrl(mediaFile);
 
   return (
-    <FilePreviewContainer isAudio={mediaType === MediaType.AUDIO} isIntoPreview={!!isIntoSlidePreview}>
+    <FilePreviewContainer
+      isAudio={mediaType === MediaType.AUDIO}
+      isIntoPreview={!!isIntoSlidePreview}
+      isFullsize={isFullsize}>
       {mediaType.startsWith(MediaType.IMAGE) ? (
         // <Box component="img" src={questionFileUrl} alt="Preview" sx={nonAudioStyle} position="relative" />
         <img

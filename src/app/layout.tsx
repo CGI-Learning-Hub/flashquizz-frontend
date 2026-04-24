@@ -35,7 +35,7 @@ async function AsyncLayoutData({
   children: ReactNode;
 }>) {
   const session: Session | null = await getServerSession(authOptions);
-  const { logo, headerColor, theme, logoutURL } = await getPlatformInfos();
+  const { logo, headerColor, theme, logoutURL, colorPaletteValues } = await getPlatformInfos();
 
   const environment: IEnvironment = {
     theme: theme as Theme,
@@ -44,6 +44,7 @@ async function AsyncLayoutData({
     logo,
     headerColor,
     logoutURL,
+    colorPaletteValues,
     apiServerWs: process.env.NEXT_PUBLIC_API_SERVER_WS,
     keycloakIssuer: process.env[`${session?.provider?.toUpperCase()}_KEYCLOAK_ISSUER`],
     keycloakClientId: process.env[`${session?.provider?.toUpperCase()}_KEYCLOAK_CLIENT_ID`],

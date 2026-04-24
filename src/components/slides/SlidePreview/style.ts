@@ -27,18 +27,18 @@ export const wordCloudWithMediaLeftPanelStyle: SxProps = {
   justifyContent: "center",
   alignItems: "center",
   gap: "1cqw",
-  transform: "translateY(-65%) translateX(30%)",
+  transform: "translateY(-40%) translateX(45%)",
 };
 
 export const wordCloudWithMediaImageBoxStyle: SxProps = {
   width: "100%",
-  maxHeight: "15cqw",
+  maxHeight: "30cqw",
   display: "flex",
   justifyContent: "center",
   alignItems: "center",
   "& img": {
     maxWidth: "100%",
-    maxHeight: "15cqw",
+    maxHeight: "30cqw",
     objectFit: "contain",
   },
 };
@@ -47,7 +47,7 @@ export const wordCloudWithMediaRightPanelStyle: SxProps = {
   display: "flex",
   justifyContent: "center",
   alignItems: "center",
-  transform: "translateY(-2%) translateX(8%)",
+  transform: "translateY(-1%) translateX(18%)",
 };
 
 export const wordCloudNoMediaContainerStyle: SxProps = {
@@ -61,7 +61,7 @@ export const wordCloudNoMediaContainerStyle: SxProps = {
 export const wordCloudNoMediaBoxStyle: SxProps = {
   width: "100%",
   height: "30cqw",
-  transform: "translateY(-50%)",
+  transform: "translateY(-55%) translateX(6%)",
 };
 
 export const mediaFileStackStyle: SxProps = {

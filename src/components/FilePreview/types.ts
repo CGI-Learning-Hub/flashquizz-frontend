@@ -4,6 +4,7 @@ export interface IPreviewFileProps {
   question: IQuestion;
   handleReset?: () => void;
   isIntoSlidePreview?: boolean;
+  isFullsize?: boolean;
 }
 
 export type StyledMediaFileProps = {

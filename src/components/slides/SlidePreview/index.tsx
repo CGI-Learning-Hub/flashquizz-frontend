@@ -31,15 +31,15 @@ export const SlidePreview: FC<SlidePreviewProps> = ({ question }) => {
   }
 
   const isPresentationQuestion = question.type === QuestionType.PRESENTATION;
-  const isWordCloud = question.type === QuestionType.WORD_CLOUD;
+  const isWordCloudQuestion = question.type === QuestionType.WORD_CLOUD;
   const questionText = formatPunctuation(question.questionText);
   const hasMedia = !!question.mediaFile;
 
   const renderWordCloud = () => (
     <WordCloudDisplay
       words={flashquizzWordCloudAnswers}
-      cloudHeight={hasMedia ? 1590 : 795}
-      cloudWidth={hasMedia ? 2000 : 1000}
+      cloudHeight={hasMedia ? 1192 : 795}
+      cloudWidth={hasMedia ? 1500 : 1000}
       random={() => 0.4}
       palette={question.colorPalette ?? ColorPalette.PALETTE_1}
     />
@@ -60,18 +60,18 @@ export const SlidePreview: FC<SlidePreviewProps> = ({ question }) => {
         alignItems="center"
         alignSelf="center"
         spacing="2.5cqw"
-        sx={{ width: isPresentationQuestion || isWordCloud ? "100%" : "70%" }}>
-        {isWordCloud ? (
+        sx={{ width: isPresentationQuestion || isWordCloudQuestion ? "100%" : "70%" }}>
+        {isWordCloudQuestion ? (
           hasMedia ? (
             <Box sx={wordCloudWithMediaContainerStyle}>
               <Box sx={wordCloudWithMediaLeftPanelStyle}>
                 {questionText && (
-                  <Typography fontSize="1.3cqw" whiteSpace="pre-line" textAlign="center">
+                  <Typography fontSize="1.3cqw" whiteSpace="pre-line" textAlign="center" paddingBottom={"0.75rem"}>
                     {questionText}
                   </Typography>
                 )}
                 <Box sx={wordCloudWithMediaImageBoxStyle}>
-                  <FilePreview question={question} isIntoSlidePreview={true} />
+                  <FilePreview question={question} isIntoSlidePreview={true} isFullsize={true} />
                 </Box>
               </Box>
               <Box sx={wordCloudWithMediaRightPanelStyle}>{renderWordCloud()}</Box>
@@ -110,7 +110,7 @@ export const SlidePreview: FC<SlidePreviewProps> = ({ question }) => {
         )}
       </Stack>
 
-      {!isPresentationQuestion ? (
+      {!isPresentationQuestion && !isWordCloudQuestion ? (
         <Box sx={backgroundSlideBoxStyle}>
           <BackgroundSlide width="100%" style={{ borderRadius: "0 4px 4px 0" }} />
           <Stack justifyContent="space-between" alignItems="flex-end" sx={backgroundSlideInnerStackStyle}>

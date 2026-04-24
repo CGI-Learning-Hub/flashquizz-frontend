@@ -21,7 +21,7 @@ import { toast } from "react-toastify";
 import { QuestionIcon } from "@/components/QuestionIcon";
 import { AllModalContainer } from "@/containers/AllModalContainer";
 import { MAX_LENGTH_QUESTION, timeOptions } from "@/core/consts/const";
-import { COLOR_PALETTE_VALUES, ColorPalette } from "@/core/enum/colorPalette";
+import { ColorPalette } from "@/core/enum/colorPalette";
 import { useDefaultChoices } from "@/core/hooks/useDefaultChoices";
 import { fileUrl, isInitialQuestion } from "@/core/utils";
 import { useCurrentSlideProvider } from "@/providers/CurrentSlideProvider";
@@ -212,7 +212,7 @@ export const EditSlideWordCloud: FC<IEditSlideWordCloudProps> = ({ question }) =
                     size="small"
                   />
                   <Box sx={colorSwatchContainerStyle}>
-                    {COLOR_PALETTE_VALUES[palette].map((color, index) => (
+                    {environment.colorPaletteValues[palette].map((color, index) => (
                       <Box
                         key={index}
                         sx={{

@@ -1,5 +1,7 @@
 import { ReactNode, createContext, useContext } from "react";
 
+import { COLOR_PALETTE_VALUES } from "@/core/enum/colorPalette";
+
 import { IEnvironment } from "./types";
 
 const EnvironmentContext = createContext<IEnvironment | null>(null);
@@ -13,5 +15,8 @@ export const useEnvironment = () => {
   if (!context) {
     throw new Error("useEnvironment must be used within an EnvironmentProvider");
   }
-  return context;
+  return {
+    ...context,
+    colorPaletteValues: context.colorPaletteValues ?? COLOR_PALETTE_VALUES,
+  };
 };

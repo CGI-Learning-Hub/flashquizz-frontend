@@ -26,6 +26,7 @@ export const GamePlayerView: FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const isPresentationQuestion = currentQuestion?.type === QuestionType.PRESENTATION;
+  const isWordCloudQuestion = currentQuestion?.type === QuestionType.WORD_CLOUD;
   const isLastQuestion = currentQuestion?.orderNum === maxQuestionSize;
   const isQuizOver =
     (currentStep === GameStep.DISPLAY_RANKING && isLastQuestion) ||
@@ -73,6 +74,9 @@ export const GamePlayerView: FC = () => {
     }
     if (currentStep === GameStep.QUESTION_DISPLAY && !isPresentationQuestion) {
       return <SingleQuestionDisplay />;
+    }
+    if (currentStep === GameStep.DISPLAY_RESULTS && isWordCloudQuestion) {
+      return <WaitingMessage />;
     }
     if ([GameStep.ANSWER_SELECTION, GameStep.DISPLAY_RESULTS].includes(currentStep) && !isPresentationQuestion) {
       return <AnswersDisplay />;

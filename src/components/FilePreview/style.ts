@@ -3,15 +3,17 @@ import { Box, IconButton, SxProps, styled } from "@cgi-learning-hub/ui";
 import { StyledAudioProps, StyledMediaFileProps } from "./types";
 
 export const FilePreviewContainer = styled(Box, {
-  shouldForwardProp: prop => !["isAudio", "isIntoPreview"].includes(prop as string),
-})<StyledMediaFileProps & { isIntoPreview?: boolean }>(({ isAudio, isIntoPreview }) => ({
-  display: "flex",
-  height: isAudio ? "auto" : "100%",
-  width: isAudio && isIntoPreview ? "100%" : "60%", // Plus large pour audio en preview
-  position: "relative",
-  justifyContent: "center",
-  alignItems: "center",
-}));
+  shouldForwardProp: prop => !["isAudio", "isIntoPreview", "isFullsize"].includes(prop as string),
+})<StyledMediaFileProps & { isIntoPreview?: boolean; isFullsize?: boolean }>(
+  ({ isAudio, isIntoPreview, isFullsize }) => ({
+    display: "flex",
+    height: isAudio ? "auto" : "100%",
+    width: isAudio && isIntoPreview ? "100%" : isFullsize ? "80%" : "60%", // Plus large pour audio en preview
+    position: "relative",
+    justifyContent: "center",
+    alignItems: "center",
+  }),
+);
 
 export const StyledIconButton = styled(IconButton, {
   shouldForwardProp: prop => prop !== "isAudio",
