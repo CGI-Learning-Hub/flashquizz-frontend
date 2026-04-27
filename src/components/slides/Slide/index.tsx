@@ -54,13 +54,13 @@ export const Slide: FC<SlideProps> = ({ showTimer = false }) => {
         spacing="2.5cqw"
         sx={{ width: isPresentationQuestion || isWordCloudQuestion ? "100%" : "70%" }}>
         {isWordCloudQuestion ? (
-          <Stack direction="row" sx={{ width: "100%", height: "100%", gap: "2cqw" }}>
+          <Stack direction="row" sx={{ width: "100%", height: "100%", gap: "1cqw" }}>
             {currentQuestion.mediaFile && (
               <Box sx={fileSlideWrapperStyle}>
                 <FilePreview question={currentQuestion} isIntoSlidePreview={false} />
               </Box>
             )}
-            <Box sx={{ width: currentQuestion.mediaFile ? "65cqw" : "100%", flexShrink: 0 }}>
+            <Box sx={{ flex: 1, minWidth: 0, display: "flex", justifyContent: "center" }}>
               <WordCloudDisplay
                 words={Object.entries(wordCloudAnswers ?? {}).map(([text, value]) => ({ text, value }))}
                 palette={currentQuestion.colorPalette ?? ColorPalette.PALETTE_1}
@@ -97,7 +97,7 @@ export const Slide: FC<SlideProps> = ({ showTimer = false }) => {
       </Stack>
       {!isPresentationQuestion ? (
         <Box sx={{ position: "absolute", right: 0, top: 0, bottom: 0, width: "22cqw" }}>
-          <BackgroundSlide width="100%" style={{ borderRadius: "0 4px 4px 0" }} />
+          {!isWordCloudQuestion && <BackgroundSlide width="100%" style={{ borderRadius: "0 4px 4px 0" }} />}
           <Stack
             justifyContent="space-between"
             alignItems="flex-end"
