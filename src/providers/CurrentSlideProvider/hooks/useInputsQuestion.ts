@@ -371,7 +371,7 @@ export const useInputsQuestion = (
         return;
       case QuestionType.WORD_CLOUD:
         setWordCloudQuestionInputsField(MEDIA_FILE, current.question.mediaFile);
-        setWordCloudQuestionInputsField(COLOR_PALETTE, current.question.colorPalette);
+        setWordCloudQuestionInputsField(COLOR_PALETTE, current.question.colorPalette ?? Object.values(ColorPalette)[0]);
         setWordCloudQuestionInputsField(MAX_WORDS, current.question.maxWords);
         return;
       default:

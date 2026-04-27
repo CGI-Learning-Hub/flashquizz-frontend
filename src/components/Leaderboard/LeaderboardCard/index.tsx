@@ -16,10 +16,6 @@ export const LeaderboardCard: FC<LeaderboardCardProps> = ({ ranking, showPositio
   const changeColor = positionChange > 0 ? "success" : "error";
   const hasAvatar = ranking.avatarEyes !== undefined && ranking.avatarMouth !== undefined;
 
-  useEffect(() => {
-    console.log("hey", hasAvatar);
-  }, [hasAvatar]);
-
   return (
     <Card
       component="li"

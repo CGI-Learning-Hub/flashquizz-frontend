@@ -17,16 +17,16 @@ export const WordCloudDisplay: FC<WordCloudDisplayProps> = ({
 }) => {
   const wordColorMapRef = useRef<Map<string, string>>(new Map());
   const containerRef = useRef<HTMLDivElement>(null);
-  const prevWordsRef = useRef<Set<string>>(new Set());
   const { colorPaletteValues } = useEnvironment();
 
   const fontSize = useCallback(
     (word: { value: number; text: string }) => {
-      const base = Math.log2(word.value + 1) * 20 + 14;
+      const scaleFactor = Math.max(0.3, 1 - (words.length - 10) * 0.012);
+      const base = Math.log2(word.value + 1) * 20 * scaleFactor + 14 * scaleFactor;
       const max = (cloudWidth * 0.9) / (word.text.length * 0.6);
       return Math.min(base, max);
     },
-    [cloudWidth],
+    [cloudWidth, words.length],
   );
 
   const paletteValues = colorPaletteValues[palette];
@@ -48,26 +48,9 @@ export const WordCloudDisplay: FC<WordCloudDisplayProps> = ({
 
     const timer = setTimeout(() => {
       const textEls = container.querySelectorAll<SVGTextElement>("svg text");
-
       textEls.forEach(el => {
-        const text = el.textContent;
-
-        if (!prevWordsRef.current.has(text)) {
-          el.style.opacity = "0";
-          el.style.transition = "none";
-
-          requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-              el.style.transition = "opacity 0.6s ease, transform 0.6s ease";
-              el.style.opacity = "1";
-            });
-          });
-        } else {
-          el.style.transition = "opacity 0.6s ease, transform 0.6s ease";
-        }
+        el.style.transition = "opacity 0.6s ease, transform 0.6s ease";
       });
-
-      prevWordsRef.current = new Set(Array.from(textEls).map(el => el.textContent));
     }, 50);
 
     return () => {

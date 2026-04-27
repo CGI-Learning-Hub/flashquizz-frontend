@@ -78,7 +78,7 @@ export const initialWordCloudQuestion = (question: IQuestion): IQuestionInputs =
   return {
     ...question,
     file: null,
-    colorPalette: question.colorPalette ?? ColorPalette.PALETTE_1,
+    colorPalette: question.colorPalette ?? Object.values(ColorPalette)[0],
     maxWords: question.maxWords ?? 1,
     choices: [],
     scoreable: false,

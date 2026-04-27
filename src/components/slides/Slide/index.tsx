@@ -15,7 +15,7 @@ import { useGame } from "@/providers/GameProvider";
 import { WebSocketMessageType } from "@/providers/GameProvider/types";
 import { useSlideContainer } from "@/providers/SlideContainerProvider";
 
-import { StyledButton } from "./style";
+import { StyledButton, fileSlideWrapperStyle } from "./style";
 import { SlideProps } from "./types";
 import { formatPunctuation } from "./utils";
 
@@ -54,12 +54,21 @@ export const Slide: FC<SlideProps> = ({ showTimer = false }) => {
         spacing="2.5cqw"
         sx={{ width: isPresentationQuestion || isWordCloudQuestion ? "100%" : "70%" }}>
         {isWordCloudQuestion ? (
-          <WordCloudDisplay
-            words={Object.entries(wordCloudAnswers ?? {}).map(([text, value]) => ({ text, value }))}
-            palette={currentQuestion.colorPalette ?? ColorPalette.PALETTE_1}
-            random={random}
-            padding={3}
-          />
+          <Stack direction="row" sx={{ width: "100%", height: "100%", gap: "2cqw" }}>
+            {currentQuestion.mediaFile && (
+              <Box sx={fileSlideWrapperStyle}>
+                <FilePreview question={currentQuestion} isIntoSlidePreview={false} />
+              </Box>
+            )}
+            <Box sx={{ width: currentQuestion.mediaFile ? "65cqw" : "100%", flexShrink: 0 }}>
+              <WordCloudDisplay
+                words={Object.entries(wordCloudAnswers ?? {}).map(([text, value]) => ({ text, value }))}
+                palette={currentQuestion.colorPalette ?? ColorPalette.PALETTE_1}
+                random={random}
+                padding={3}
+              />
+            </Box>
+          </Stack>
         ) : (
           <>
             {questionText ? (

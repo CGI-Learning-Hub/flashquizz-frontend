@@ -29,11 +29,6 @@ export const PodiumCard: FC<PodiumCardProps> = ({ ranking }) => {
   const { minHeight, positionFontSize } = positionSizes[ranking.currentPosition];
   const hasAvatar = avatarEyes !== undefined && avatarMouth !== undefined;
 
-  useEffect(() => {
-    console.log("hey", avatarEyes);
-    console.log("hoy", avatarMouth);
-  }, [hasAvatar]);
-
   return (
     <Card
       component="li"

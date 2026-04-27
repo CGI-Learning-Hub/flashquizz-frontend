@@ -85,7 +85,9 @@ export const ChooseTemplateModal: FC<IChooseTemplateModalProps> = ({ open, onClo
                   justifyContent: "space-between",
                 }}>
                 <Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 1 }}>
-                  <Typography fontWeight="bold">{template.quizz.title}</Typography>
+                  <Typography fontWeight="bold" textAlign="center">
+                    {template.quizz.title}
+                  </Typography>
                   <Typography variant="body2" fontStyle="italic" textAlign="center">
                     {template.description}
                   </Typography>

@@ -1,5 +1,5 @@
 import { Button, Grid, Stack, TextField, Typography } from "@cgi-learning-hub/ui";
-import { FC } from "react";
+import { FC, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 
 import { QuestionType } from "@/core/enum/questionType";
@@ -28,7 +28,9 @@ export const AnswerSelector: FC<IAnswerSelectorProps> = ({
           : questionType === QuestionType.UNIQUE
             ? t("flashquizz.game.players.answer.select.unique.type")
             : questionType === QuestionType.WORD_CLOUD
-              ? t("flashquizz.slide.wordcloud.maxwords.limit", { maxWords: wordCloudRemainingWords ?? undefined })
+              ? wordCloudRemainingWords != null
+                ? t("flashquizz.slide.wordcloud.maxwords.limit", { maxWords: wordCloudRemainingWords })
+                : null
               : t("flashquizz.game.players.answer.select.boolean.type")}
       </Typography>
       <Grid container columns={{ mobile: 1, tablet: 2 }} spacing={{ mobile: 2, tablet: 3 }}>
