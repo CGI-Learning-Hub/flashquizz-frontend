@@ -1,30 +1,6 @@
 stages: [build, test, deploy]
 
 include:
-  # - component: $CI_SERVER_FQDN/devops/cicd/gitlab-ci-toolkit/nextjs-unit-tests@1.8.0
-  #   inputs:
-  #     artifacts:
-  #       - coverage
-  #       - gl-codequality.json
-  #     only:
-  #       - dev
-  #       - multitenant
-  # - component: $CI_SERVER_FQDN/devops/cicd/gitlab-ci-toolkit/nextjs-sonarqube-analysis@1.8.0
-  #   inputs:
-  #     dependencies:
-  #       - nextjs-unit-tests
-  #     only:
-  #       - dev
-  #       - multitenant
-  - component: $CI_SERVER_FQDN/devops/cicd/gitlab-ci-toolkit/nextjs-build-docker-image@1.8.0
-    inputs:
-      # dependencies:
-      #   - nextjs-sonarqube-analysis
-      only:
-        - dev
-        - release-candidate
-        - test
-
   - component: $CI_SERVER_FQDN/devops/cicd/gitlab-ci-toolkit/nextjs-build@1.13.0
     inputs:
       stage: build
@@ -34,8 +10,6 @@ include:
         - .next
       only:
         - dev
-        - release-candidate
-        - tags
 
   - component: $CI_SERVER_FQDN/devops/cicd/gitlab-ci-toolkit/nextjs-upload-artifact@1.13.0
     inputs:
@@ -44,8 +18,6 @@ include:
         - nextjs-build
       only:
         - dev
-        - release-candidate
-        - tags
 
 gitleaks:
   stage: test
@@ -56,25 +28,27 @@ gitleaks:
       --source=.
       --no-banner
       --exit-code 1
-      --report-format json
-      --report-path gitleaks-report.json
-  artifacts:
-    when: on_failure
-    paths:
-      - gitleaks-report.json
 
 deploy:
-  image:
-    name: bitnamisecure/kubectl:latest
-    entrypoint: [ '' ]
   stage: deploy
-  needs:
-    - nextjs-build-docker-image
+  variables:
+    VERSION_VAR_NAME: "flashquizz_frontend_version"
+    VERSION: "1.0.0"
+    ENV_NAMES: "dev"
+  tags:
+    - dev
+  script:
+    # - git config --global credential.helper 'store --file ~/.git-credentials'
+    # - echo "" > ~/.git-credentials
+    # - echo "https://cgi-flashquizz:${FLASHQUIZZ_DEV_ACCESS_TOKEN}@git-pic1.support-ent.fr" > ~/.git-credentials
+    - mkdir -p /appli/ansible/deploy/
+    - git clone https://git-pic1.support-ent.fr/ENTEXPLOIT/ansible/clients/cgi/flashquizz-mutu /appli/ansible/deploy/flashquizz-mutu-frontend
+    - cd /appli/ansible/deploy/flashquizz-mutu-frontend && git pull --rebase
+    - python -m venv .venv
+    - source .venv/bin/activate
+    - pip install -r requirements.txt
+    - echo "Using variable fetched ${VERSION_VAR_NAME}=${VERSION} and deploying ${ENV_NAMES}"
+    - ansible-galaxy install -r requirements.yml
+    - ansible-playbook flashquizz.yml -i "environments/${ENV_NAMES}/hosts.ini" --extra-vars "${VERSION_VAR_NAME}=${VERSION}"
   only:
     - dev
-    - release-candidate
-    - test
-  before_script:
-    - echo "$KUBE_CONFIG_DEV" | base64 -d > kubeconfig
-  script:
-    - kubectl --kubeconfig kubeconfig rollout restart deployment.apps/flashquizz-frontend -n flashquizz
