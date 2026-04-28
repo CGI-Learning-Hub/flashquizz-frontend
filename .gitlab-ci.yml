@@ -40,9 +40,9 @@ deploy:
   script:
     # - git config --global credential.helper 'store --file ~/.git-credentials'
     # - echo "" > ~/.git-credentials
-    # - echo "https://cgi-flashquizz:${FLASHQUIZZ_DEV_ACCESS_TOKEN}@git-pic1.support-ent.fr" > ~/.git-credentials
+    # - echo "https://exploit:${EXPLOIT_CGI_CI_TOKEN}@git-pic1.support-ent.fr" > ~/.git-credentials
     - mkdir -p /appli/ansible/deploy/
-    - git clone https://git-pic1.support-ent.fr/ENTEXPLOIT/ansible/clients/cgi/flashquizz-mutu /appli/ansible/deploy/flashquizz-mutu-frontend
+    - git clone https://exploit:${EXPLOIT_CGI_CI_TOKEN}@git-pic1.support-ent.fr/ENTEXPLOIT/ansible/clients/cgi/flashquizz-mutu /appli/ansible/deploy/flashquizz-mutu-frontend
     - cd /appli/ansible/deploy/flashquizz-mutu-frontend && git pull --rebase
     - python -m venv .venv
     - source .venv/bin/activate
