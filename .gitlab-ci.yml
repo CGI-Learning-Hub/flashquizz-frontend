@@ -33,10 +33,9 @@ gitleaks:
 
 deploy:
   stage: deploy
-  image: python:3.12
+  tags:
+    - ctrl-dev
   variables:
-    VERSION_VAR_NAME: "flashquizz_frontend_version"
-    VERSION: "1.0.0"
     ENV_NAMES: "dev"
   script:
     - hostname
@@ -51,7 +50,7 @@ deploy:
     - pip install -r requirements.txt
     - echo "Using variable fetched ${VERSION_VAR_NAME}=${VERSION} and deploying ${ENV_NAMES}"
     - ansible-galaxy install -r requirements.yml
-    - ansible-playbook flashquizz.yml -i "environments/${ENV_NAMES}/hosts.ini" --extra-vars "${VERSION_VAR_NAME}=${VERSION}"
+    - ansible-playbook flashquizz.yml -i "environments/${ENV_NAMES}/hosts.ini"
   only:
     - dev
     - new_cli_rgar
