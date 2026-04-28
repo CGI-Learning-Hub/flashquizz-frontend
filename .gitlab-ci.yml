@@ -1,4 +1,4 @@
-stages: [build, deploy]
+stages: [build, test, deploy]
 
 include:
   # - component: $CI_SERVER_FQDN/devops/cicd/gitlab-ci-toolkit/nextjs-unit-tests@1.8.0
