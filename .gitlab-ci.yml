@@ -38,13 +38,14 @@ deploy:
     VERSION: "1.0.0"
     ENV_NAMES: "dev"
   script:
+    - hostname
     # - git config --global credential.helper 'store --file ~/.git-credentials'
     # - echo "" > ~/.git-credentials
     # - echo "https://exploit:${EXPLOIT_CGI_CI_TOKEN}@git-pic1.support-ent.fr" > ~/.git-credentials
     - mkdir -p /appli/ansible/deploy/
     - git clone https://exploit:${EXPLOIT_CGI_CI_TOKEN}@git-pic1.support-ent.fr/ENTEXPLOIT/ansible/clients/cgi/flashquizz-mutu /appli/ansible/deploy/flashquizz-mutu-frontend
     - cd /appli/ansible/deploy/flashquizz-mutu-frontend && git pull --rebase
-    - python -m venv .venv
+    - python3.12 -m venv .venv
     - source .venv/bin/activate
     - pip install -r requirements.txt
     - echo "Using variable fetched ${VERSION_VAR_NAME}=${VERSION} and deploying ${ENV_NAMES}"
