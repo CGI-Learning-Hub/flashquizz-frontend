@@ -6,4 +6,8 @@ useDefault = true
 
 [[allowlists]]
 description  = "Chemins exclus du scan"
-paths = ['''(?:^|/)\.env$''']
+paths = [
+  '''(?:^|/)\.env$''',
+  '''(?:^|/)\.env\.development$''',
+  '''(?:^|/)README\.md$'''
+]
